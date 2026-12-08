@@ -19,7 +19,11 @@ type Params = { slug: string };
 
 // El archivo se regenera cada hora: las instituciones no cambian de
 // licencia a cada minuto y la casa no quiere golpearlas en cada visita.
-export const revalidate = 3600;
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 export function generateStaticParams() {
   return COLECCIONES_MEMORIA.map((c) => ({ slug: c.slug }));
 }

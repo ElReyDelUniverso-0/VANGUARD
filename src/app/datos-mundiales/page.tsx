@@ -20,7 +20,11 @@ import { TablaRanking } from "@/components/mundial/tabla-ranking";
 import { INDICADORES, CATEGORIAS, indicador as buscar, categoriaDe, VERSION_MUNDIAL } from "@/lib/mundial/catalogo";
 import { rankingDeIndicador, catalogoPaises } from "@/lib/mundial/banco";
 
-export const revalidate = 1800;
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 
 export const metadata: Metadata = {
   title: "Centro de datos mundiales: 52 indicadores de 200 países con su fuente | VANGUARD",

@@ -19,7 +19,11 @@ import { Pie } from "@/components/portada/pie";
 import { IcoCheck, IcoExterno } from "@/components/portada/iconos";
 import { inter } from "@/components/portada/fuente";
 
-export const revalidate = 300;
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 
 type Props = { params: Promise<{ clave: string }> };
 

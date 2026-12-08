@@ -26,7 +26,11 @@ import { PortadaSala } from "@/components/vanguard/portada-sala";
 // Server-rendered con revalidate 180: Google lee el radar y el radar
 // no golpea a nadie (caché de escuchas de 10 min en el módulo).
 
-export const revalidate = 180;
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vanguard.vanguard-casa.workers.dev";

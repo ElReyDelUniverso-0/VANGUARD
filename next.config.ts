@@ -17,6 +17,12 @@ const BOTS_DE_FABRICA =
   "[\\w-]+-Google|Google-[\\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight";
 const BUSCADORES = "Googlebot|GoogleOther|Storebot|bingbot|msnbot|YandexBot|PetalBot|SeznamBot|Qwantify|Mojeek|Amazonbot";
 
+// v446.7 — cabecera del HTML: revalida en el navegador (max-age=0) y deja
+// 60 s de caché compartida en el borde. Ponla en
+// "no-cache, no-store, must-revalidate" para el comportamiento antiguo.
+const CACHE_COMPARTIDA =
+  "public, max-age=0, s-maxage=60, stale-while-revalidate=600";
+
 const nextConfig: NextConfig = {
   output: "standalone",
   /* v443.0 LA MUDANZA A CLOUDFLARE: en Cloudflare Workers no hay sharp (binario
@@ -441,12 +447,35 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
         ],
       },
+      // v446.7 EL BORDE TRABAJA (parche de rendimiento, sin quitar nada de la ley v125)
+      // El HTML sigue SIN caducar en el navegador (max-age=0: cada visita
+      // revalida, nunca se ve una portada vieja — la ley v125 queda intacta).
+      // Lo que cambia es la CACHÉ COMPARTIDA: s-maxage=60 deja que el borde
+      // (Cloudflare, con dominio propio) sirva la misma copia durante un
+      // minuto y la refresque sola en segundo plano (stale-while-revalidate).
+      // De 100 visitas a la portada, 99 dejan de costar CPU del Worker.
+      // Para volver al comportamiento anterior, cambia la constante de abajo por
+      // "no-cache, no-store, must-revalidate".
       {
-        source: "/((?!_next/static|_next/image|favicon|assets/|videos/|imagenes-reales/|ilustraciones/|posters/|uploads/).*)",
+        source: "/((?!_next/static|_next/image|favicon|assets/|videos/|imagenes-reales/|ilustraciones/|posters/|uploads/|api/).*)",
         headers: [
-          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
-          { key: "Pragma", value: "no-cache" },
-          { key: "Expires", value: "0" },
+          { key: "Cache-Control", value: CACHE_COMPARTIDA },
+        ],
+      },
+      // Los trozos de /_next/static llevan hash en el nombre: si cambia el
+      // contenido cambia la URL. Un año inmutable es gratis y ahorra una
+      // revalidación por cada archivo y por cada visita.
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      // Las API nunca se cachean (ley v125b): no-store explícito.
+      {
+        source: "/api/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
         ],
       },
     ];

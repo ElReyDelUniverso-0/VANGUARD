@@ -9,7 +9,6 @@
 // Componente de servidor: cero JavaScript. Los puntos laten con CSS.
 // ═══════════════════════════════════════════════════════════════════
 import { geoMercator } from "d3-geo";
-import worldPaths from "@/lib/world-paths.json";
 
 const W = 1000;
 const H = 500;
@@ -55,15 +54,15 @@ export function MiniMapa({
           <stop offset="55%" stopColor="#FF9F45" stopOpacity="0.05" />
           <stop offset="100%" stopColor="#FF9F45" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="vxm-tierra" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1b2734" />
-          <stop offset="100%" stopColor="#0f1720" />
-        </linearGradient>
       </defs>
       {brillo && <rect width={W} height={H} fill="url(#vxm-halo)" />}
-      <path d={worldPaths.graticulePath} fill="none" stroke="#1a2733" strokeWidth={0.6} />
-      <path d={worldPaths.landPath} fill="url(#vxm-tierra)" stroke="#2b3b4d" strokeWidth={0.6} />
-      <path d={worldPaths.borderPath} fill="none" stroke="#31455c" strokeWidth={0.45} opacity={0.9} />
+      {/* v446.8 LA GEOGRAFÍA SALE DEL HTML — los tres trazados del planeta
+          (166 KB de coordenadas Natural Earth) ya no viajan dentro de cada
+          página ni se serializan otra vez en el vuelo de React. Viven en un
+          archivo inmutable de /mapas/base-mundo.svg, dibujado exactamente con
+          las mismas coordenadas, la misma proyección y los mismos colores.
+          El mapa se ve idéntico; el HTML adelgaza 166 KB por cada instancia. */}
+      <image href="/mapas/base-mundo.svg" x={0} y={0} width={W} height={H} />
       {trazos.map((t, i) => (
         <path
           key={`t${i}`}

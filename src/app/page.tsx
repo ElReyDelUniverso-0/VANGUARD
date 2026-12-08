@@ -64,7 +64,11 @@ import { FocoAcademiaMotores } from "@/components/portada/foco-academia-motores"
 import { TrailerVanguard } from "@/components/trailer/trailer-vanguard";
 
 
-export const revalidate = 300;
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 
 export const metadata: Metadata = {
   title: { absolute: "VANGUARD · El mundo en tiempo real — conflictos, mapa en vivo y última hora" },

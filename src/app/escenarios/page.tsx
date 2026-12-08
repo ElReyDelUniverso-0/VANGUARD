@@ -32,7 +32,15 @@ import { PortadaSala } from "@/components/vanguard/portada-sala";
 // v443.3 LA CASA LIGERA — antes force-dynamic: en Cloudflare gratis (10 ms de CPU)
 // renderizar en CADA visita daba 503. Ahora se regenera como mucho cada 2 min
 // y entre medias se sirve desde la caché.
-export const revalidate = 120
+// v446.9 EL TURNO LARGO — de 120 s a 600 s: cada regeneración es un render
+// completo y en el plan gratuito de Workers cada render arriesga el 1102
+// («me saca del módulo»). Diez minutos de antigüedad no se notan en una
+// fuente que se actualiza una vez al día; el 1102 sí se nota.
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vanguard.vanguard-casa.workers.dev";

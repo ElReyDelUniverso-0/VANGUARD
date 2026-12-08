@@ -74,7 +74,11 @@ function fmtTasa(r: number): string {
 const lineaDivisas = `Las monedas del planeta — ${WORLD_CURRENCIES_FULL.length} países y territorios con su moneda oficial real en ${REGIONES.length} regiones y ${MONEDAS_UNICAS.size} monedas únicas; la más compartida: ${MAS_COMPARTIDA.name}, que sirve a ${MAS_COMPARTIDA.paises.length} países`;
 
 // v402.4: con una cifra viva dentro, la sala se refresca cada 15 minutos.
-export const revalidate = 900;
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 
 export default async function DivisasPage() {
   const cambio = await tipoDeCambio().catch(() => null);

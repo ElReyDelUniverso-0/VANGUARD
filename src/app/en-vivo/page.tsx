@@ -26,7 +26,11 @@ export const metadata: Metadata = {
 };
 
 // revalidate 30: la sala vive — Google re-rastrea y ve el mundo moviéndose
-export const revalidate = 30;
+// v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
+// genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
+// estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
+// 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
+export const revalidate = false;
 
 // v242.0 EL KIT COMPLETO — CONECTA server-rendered bajo la sala (patrón
 // v230/v236): rutas REALES del censo v218, verificadas por la prueba.
