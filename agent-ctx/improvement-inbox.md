@@ -1406,3 +1406,13 @@ Notas: integración con Google Search Console por API (sin credenciales todavía
 Acceso Git confirmado por el propietario. Rebase sobre ce83c8c preservando Cámara de Inteligencia y ambos enlaces de país. Resolución de versión: v419.2, sin sustituir el registro v419.1 previo. Despliegue y validación pública pendientes de resultado. No se guarda la credencial en archivos del proyecto.
 
 Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); versión final v420.2. Enlaces recíprocos de la biblioteca /memoria y sitemap de las fichas. Se corrigió el normalizador del censo para prefijos con varios segmentos dinámicos consecutivos: /memoria/documento/[fuente]/[id] generaba barras dobles y un falso huérfano pese a enlaces reales en TarjetaDocumento. No se suprimió la prueba.
+
+## v447.0 · la sala abierta y el peso que mata la cuota
+
+- **Medir antes de incrustar.** Lo que rompió el despliegue no fue el código: fueron 4,03 MB por visita.
+  Regla nueva propuesta: ninguna página que se sirva desde el Worker por encima de 500 KB de HTML.
+  Si hace falta más, las imágenes van a `public/` con caché, nunca en base64 dentro del documento.
+- **WebP por defecto** para lo que se genere o se comprima aquí: mismo aspecto, 40 % menos. Las que ya
+  existían en `/imagenes-reales` siguen como están; no se ha tocado nada ajeno.
+- **La sala abierta** (`/sala-abierta`) puede servir de plantilla para cualquier documento largo que no
+  necesite React: se construye una vez, Cloudflare lo sirve como archivo y no gasta CPU.

@@ -426,3 +426,25 @@ Work Log:
 Stage Summary:
 - Cero rutas tocadas: solo cambia qué puerta lleva cada signo y cuánto mide.
 - El menú del móvil deja de ser iconos genéricos: ahora son los cuatro signos únicos vivos.
+
+## v447.0 · LA SALA ABIERTA — el cuerpo, la guerra y el miedo en un solo archivo
+
+Puerta nueva: **`/sala-abierta`**. Contenido estático en `public/sala-abierta/` (index.html + img/).
+No hay `page.tsx`: Cloudflare sirve archivos, no renderiza, así que esta ruta no puede caer en `1102`.
+
+- `public/sala-abierta/index.html` · 447 KB — 22 secciones, índice general, cinemática, portadas.
+- `public/sala-abierta/img/` · 29 WebP · 1,27 MB — salieron del HTML (antes iban en base64 dentro).
+- `public/sala-abierta/LEEME.md` — qué es, cuánto pesa y por qué cumple la ley de la casa.
+- `src/lib/bitacora.ts` — entrada v447.0 añadida al principio del array.
+
+**El peso, medido.** 4,03 MB → 1,71 MB. Imágenes 3,47 MB → 1,27 MB (JPEG base64 → WebP en archivos con
+caché). El HTML de la sala pasa de 4,03 MB a 447 KB. Primera visita 1,71 MB; revisita ~0,10 MB.
+
+**El contenido.** Atlas anatómico real (4 capas × 30 vistas, Z-Anatomy / BodyParts3D, CC BY-SA 4.0);
+11 estados de herida y enfermedad sobre un modelo de distancia con signo; cinemática de 16 s con trueno,
+clic y zumbido sintetizados con WebAudio; cinco portadas con la marca quemada; 22 secciones con sus cifras
+fechadas y firmadas, y sus huecos declarados.
+
+Stage Summary:
+- Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
+- Cambio aditivo: sólo contenido estático + una entrada de bitácora.
