@@ -7,12 +7,15 @@ import Link from "next/link";
 import { ModulosRejilla } from "@/components/portada/modulos-rejilla";
 import { BarraExplorar } from "@/components/portada/barra-explorar";
 import { MODULOS, MODULOS_PUBLICOS } from "@/components/portada/modulos";
-// v403.8 LA PUERTA: el mapa de TODAS las salas de la casa, no solo las 46 de
-// los módulos. Las 155 del cuartel, en sus 20 constelaciones, con su puerta.
+// v403.8 LA PUERTA: el mapa de TODAS las salas de la casa, no solo las de los
+// módulos. Las 156 pestañas del cuartel clásico, en sus 20 constelaciones, con
+// su puerta. OJO: son dos censos distintos y los dos son ciertos — las puertas
+// de módulo son rutas con página (hoy 115, contadas aquí en vivo desde
+// modulos.ts) y estas 156 son pestañas del cuartel, que no tienen ruta propia.
 import { MapaConstelaciones } from "@/components/vanguard/mapa-constelaciones";
 import { CONSTELACIONES, TOTAL_SALAS } from "@/lib/vanguard/mapa-salas";
 
-const SALAS = MODULOS_PUBLICOS.reduce((t, m) => t + m.pestanas.length, 0);
+const SALAS = MODULOS_PUBLICOS.reduce((t, m) => t + m.pestanas.length, 0); // hoy 115: no escribir el número a mano
 
 export const metadata: Metadata = {
   title: "Los módulos de Vanguard — mucho más que noticias",

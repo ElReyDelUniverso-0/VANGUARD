@@ -115,6 +115,11 @@ export const MODULOS: Modulo[] = [
             // /inteligencia tenía página y funcionaba, pero no la nombraba ningún
             // módulo: sólo se llegaba escribiendo la dirección.
             { href: "/inteligencia", label: "Cámara de inteligencia", img: "/imagenes-reales/cia.jpg", txt: "El centro de investigación con fuentes: qué se sabe, quién lo dice y qué falta por saber." },
+            // v446.0 · DOS ATLAS QUE ESTABAN A OSCURAS: el atlas de lugares
+            // abandonados y el radar de desastres tenían página, y sus datos ya
+            // asomaban dentro de Global Danger, pero no tenían puerta propia.
+            { href: "/abandonados", label: "Abandoned World", img: "/imagenes-reales/chernobyl.jpg", txt: "Ciudades fantasma, hospitales históricos, hoteles y fábricas: cada lugar documentado, con su historia, por qué se abandonó y cómo verlo por vías oficiales." },
+            { href: "/desastres", label: "Disaster Radar", img: "/imagenes-reales/satelite.jpg", txt: "Los eventos naturales abiertos, con fuente NASA EONET y USGS. No sustituye a las alertas oficiales: lo dice la propia sala." },
     ],
   },
   {
@@ -135,9 +140,12 @@ export const MODULOS: Modulo[] = [
             { href: "/historia", label: "Historia", img: "/imagenes-reales/muroberlin.jpg", txt: "Las guerras que enseñaron a leer las de hoy." },
             { href: "/dark-history", label: "DARK HISTORY", img: "/imagenes-reales/chernobyl.jpg", txt: "El archivo de los hechos más oscuros de la humanidad: genocidios, atrocidades, experimentos no éticos, tragedias, abusos institucionales e injusticias." },
             { href: "/traductor", label: "Traductor", img: "/imagenes-reales/estambul.jpg", txt: "Las noticias del mundo en tu idioma." },
-            { href: "/ciencia", label: "Centro", img: "/imagenes-reales/sumeria.jpg", txt: "Buscador, cifras y la taxonomía editorial del centro." },
+            // v446.0 · LA PROMESA SE QUEDA DONDE SE CUMPLE: «Publicaciones»
+            // apuntaba a /ciencia/buscar, que desde v434.1 es un 308 a /buscar
+            // (el buscador único). Los filtros por disciplina, tipo editorial y
+            // nivel de evidencia viven en /ciencia, que ya es esta puerta.
+            { href: "/ciencia", label: "Centro", img: "/imagenes-reales/sumeria.jpg", txt: "Buscador de publicaciones con filtros por disciplina, tipo editorial y nivel de evidencia, las cifras del centro y su taxonomía editorial." },
             { href: "/ciencia/explorador", label: "Explorador", img: "/assets/real/radar-1.jpg", txt: "Elige una idea y recorre sus pasos: qué añadió cada publicación y qué no demuestra." },
-            { href: "/ciencia/buscar", label: "Publicaciones", img: "/imagenes-reales/arco.jpg", txt: "Filtros por disciplina, tipo editorial, nivel de evidencia y fecha." },
             { href: "/ciencia/cronologia", label: "Cronología", txt: "Publicaciones, premios e hitos en el orden en que ocurrieron." },
             { href: "/ciencia/instituciones", label: "Instituciones", txt: "Laboratorios y centros con su URL comprobada y su vínculo documentado." },
             { href: "/ciencia/premios", label: "Premios", txt: "Motivación oficial literal y su traducción de trabajo." },
@@ -208,6 +216,11 @@ export const MODULOS: Modulo[] = [
             { href: "/espacio", label: "Tu espacio", img: "/imagenes-reales/dubai.jpg", txt: "Proyectos, sesiones e historial: tu mesa de trabajo dentro de la casa." },
             { href: "/navegacion", label: "Navegación adaptativa", img: "/imagenes-reales/shanghai.jpg", txt: "Diez espacios de trabajo para llegar a cualquier sala en dos toques." },
             { href: "/mercado", label: "El mercado", img: "/imagenes-reales/singapur.jpg", txt: "Las diez familias, puesto a puesto: qué se compra, qué se cambia y con qué créditos." },
+            // v446.0 · LO QUE FALTABA EN LA CASA: la votación del día, la sala
+            // que explica los signos y el tráiler de 80 segundos.
+            { href: "/votacion", label: "La votación del mundo", img: "/imagenes-reales/pentagono.jpg", txt: "Una pregunta geopolítica al día para todo el planeta: el tablero base es el mismo para todos por fecha y tu voto suma uno real, una vez por día." },
+            { href: "/simbolos", label: "La sala de los símbolos", img: "/imagenes-reales/control.jpg", txt: "Los signos de la casa y su vida: chispas de «?» en lo que nunca has entrado y el signo de la ira donde dejaste algo a medias." },
+            { href: "/trailer", label: "El tráiler", img: "/imagenes-reales/panama.jpg", txt: "Vanguard explicado en 80 segundos, para enseñárselo a alguien que no lo conoce." },
     ],
   },
 ];

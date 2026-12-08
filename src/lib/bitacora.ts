@@ -21,6 +21,19 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v446.0",
+    nombre: "LAS PUERTAS QUE FALTABAN — cinco salas que existían y dos puertas que mentían",
+    tipo: "nav",
+    hitos: [
+      "EL PROBLEMA: /abandonados, /desastres, /votacion, /simbolos y /trailer tenían página, datos y mantenimiento, pero no colgaban de ningún módulo. Sólo se llegaba escribiendo la dirección — la misma enfermedad de las ocho salas enterradas de v436.9.",
+      "EL MUNDO gana dos atlas que ya asomaban dentro de Global Danger sin puerta propia: Abandoned World (ciudades fantasma, hospitales, hoteles y fábricas, con su historia y cómo verlos por vías oficiales) y Disaster Radar (eventos naturales con NASA EONET y USGS, y el aviso de que no sustituye a las alertas oficiales).",
+      "LA CASA gana La votación del mundo (una pregunta al día, el mismo tablero para todos por fecha, tu voto suma uno real), La sala de los símbolos (los signos y su vida) y El tráiler (80 segundos para quien no conoce la casa).",
+      "SIN DUPLICAR: cero repetidas; ninguna sala vive en dos módulos a la vez y las destacadas siguen en seis por módulo, que es lo que cabe en la barra.",
+      "DOS PUERTAS QUE MENTÍAN, medidas contra el sitio publicado: /vertigo era un 308 a /en-vivo desde v436.6 (y /en-vivo ya tiene puerta) y /ciencia/buscar era un 308 a /buscar desde v434.1. Se retiran las dos; los filtros que prometía la segunda se escriben en la puerta «Centro» de /ciencia, que es donde se cumplen.",
+      "MEDIDO EN PÚBLICO: las puertas probadas una por una contra vanguard.vanguard-casa.workers.dev. Las que quedan responden 200; ninguna manda a otra sala y ninguna repite a otra.",
+    ],
+  },
+  {
     version: "v445.0",
     nombre: "LOS MÓDULOS AL MENÚ — los cuatro módulos y sus signos vivos mandan en el menú principal",
     tipo: "nav",

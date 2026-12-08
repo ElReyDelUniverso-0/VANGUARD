@@ -7671,9 +7671,30 @@
 //      la franja «Los signos de la casa tienen vida» queda al lado.
 //   ④ NUEVO SIGNO: INICIO (la V del expediente del piloto), el decimosexto
 //      sigilo único dibujado a mano.
-export const APP_VERSION = "v445.0";
-export const APP_CODENAME = "LOS MÓDULOS AL MENÚ";
-export const APP_VERSION_ANTERIOR = "v444.0"; // EL MUNDO MUERTO
+// v446.0 · LAS PUERTAS QUE FALTABAN — cinco salas con página, con datos y con
+//   mantenimiento, que ningún módulo nombraba. Se llegaba a ellas sólo
+//   escribiendo la dirección: /abandonados, /desastres, /votacion, /simbolos
+//   y /trailer. La casa ya tuvo esta enfermedad una vez (v436.9, ocho salas
+//   enterradas) y vuelve a pasar cuando una sala se construye y no se cuelga
+//   de su módulo. Aquí se cuelgan, sin duplicar ninguna.
+//   · EL MUNDO: /abandonados y /desastres, que ya asomaban dentro de
+//     Global Danger pero no tenían puerta propia en el módulo.
+//   · LA CASA: /votacion, /simbolos y /trailer.
+//   Y DOS PUERTAS QUE MENTÍAN, medidas contra el sitio publicado (115 puertas
+//   probadas una por una: 113 en 200 y dos en 308):
+//   · /vertigo era un 308 a /en-vivo desde v436.6, y /en-vivo ya tiene puerta:
+//     se quita (no se pierde nada, la sala está en «En vivo»).
+//   · /ciencia/buscar era un 308 a /buscar desde v434.1, y lo que prometía
+//     —filtros por disciplina, tipo editorial y nivel de evidencia— vive en
+//     /ciencia, que ya es la puerta «Centro»: la promesa se escribe ahí y la
+//     puerta falsa se retira.
+//   Resultado: 113 puertas, todas con página propia, ninguna repetida.
+export const APP_VERSION = "v446.0";
+export const APP_CODENAME = "LAS PUERTAS QUE FALTABAN";
+export const APP_VERSION_ANTERIOR = "v445.0"; // LOS MÓDULOS AL MENÚ
+// (anterior) export const APP_VERSION = "v445.0";
+// (anterior) export const APP_CODENAME = "LOS MÓDULOS AL MENÚ";
+// (anterior) export const APP_VERSION_ANTERIOR = "v444.0"; // EL MUNDO MUERTO
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";
 // (anterior) export const APP_VERSION = "v442.4";

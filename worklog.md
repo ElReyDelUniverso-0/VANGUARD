@@ -1,4 +1,15 @@
 
+### v446.0 · LAS PUERTAS QUE FALTABAN (2026-12-01)
+- **Mandato**: «sigue trabajando en los módulos».
+- **El problema, medido**: auditoría de los cuatro módulos contra las 202 páginas de `src/app`. Cinco salas tenían página, datos y mantenimiento, y **ningún módulo las nombraba**: `/abandonados`, `/desastres`, `/votacion`, `/simbolos` y `/trailer`. Sólo se llegaba escribiendo la dirección. Es la misma enfermedad de v436.9 (ocho salas enterradas).
+- **Lo construido** en `src/components/portada/modulos.ts`: El mundo +2 (Abandoned World, Disaster Radar, que ya asomaban dentro de Global Danger); La casa +3 (La votación del mundo, La sala de los símbolos, El tráiler).
+- **Y dos puertas que mentían**, medidas contra el sitio publicado (ver abajo): `/vertigo` (308 a `/en-vivo` desde v436.6) y `/ciencia/buscar` (308 a `/buscar` desde v434.1). Se retiran; la promesa de filtros científicos se escribe en la puerta «Centro» de `/ciencia`, que es donde se cumple.
+- **Las cuentas**: **113 puertas** (antes 109), **0 repetidas** entre módulos, **0** enlaces a rutas inexistentes, todas las `img` existen, `destacadas` ⊆ `pestanas` y siguen en **6 por módulo**.
+- **Prueba pública**: las puertas probadas una por una contra `vanguard.vanguard-casa.workers.dev` → **113/113 en 200** y ninguna manda a otra sala. Las más pesadas: `/conocimiento` 1.373 KB, `/global-danger` 1.029 KB, `/dark-history` 1.025 KB. Las más lentas: `/en-vivo` 4,1 s y `/guerra-hoy` 3,0 s.
+- **Dos censos, los dos ciertos**: 113 puertas de módulo (rutas con página, contadas en vivo) y 156 pestañas del cuartel clásico (`mapa-salas.ts`, sin ruta propia). Queda explicado en el comentario de `/modulos`.
+- **Verificación**: `node tools/tsc-acotado.mjs portada --extra src/lib/bitacora.ts --extra src/lib/version.ts` → SIN ERRORES. `tsc --noEmit` completo y `next build` no caben en esta caja (2 GB, sin swap).
+- **Versión**: `v446.0` · LAS PUERTAS QUE FALTABAN · anterior v445.0.
+
 ### v436.1 · EL TRÁILER DE FAMILIAS (2026-11-19)
 - **Mandato** (clarificado por el Dueño como «combinación de todo»): actualizar los módulos del Cuartel, ponerlos en el Vanguard principal, agregarlos a las 10 familias, y presentar las familias como un **tráiler** donde estén **todos los módulos con sus portadas y animaciones** — todo en Vanguard (ecosistema + portada).
 - **Lo construido**:
