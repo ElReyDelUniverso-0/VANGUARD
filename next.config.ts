@@ -121,6 +121,17 @@ const nextConfig: NextConfig = {
   // la caja (4GB). En dev, /socket.io responde 404 BARATO via rewrite a
   // una ruta API ya compilada — cero compiles repetidos. En produccion no
   // aplica (standalone no recompila nada).
+  /* v457.0 EL NEXO — el archivo de lugares y el centro de mando (public/nexo) son
+     estáticos puros: el Worker y el servidor NO los renderizan (cero CPU, cero 1102).
+     Next no sirve index.html de carpetas en public/ automáticamente: estas dos
+     rewrites abren la puerta bonita /nexo y /nexo/mando apuntando al index.html
+     real. Van ANTES del spread de dev para no pisar la guardia de /socket.io. */
+  async rewrites() {
+    return [
+      { source: "/nexo", destination: "/nexo/index.html" },
+      { source: "/nexo/mando", destination: "/nexo/mando/index.html" },
+    ];
+  },
   ...(process.env.NODE_ENV === "development"
     ? {
         async rewrites() {

@@ -1,0 +1,706 @@
+{
+ "total": 100,
+ "vivos": 98,
+ "items": [
+  {
+   "n": 1,
+   "vivo": true,
+   "nombre": "Aire: calidad del aire por lugar",
+   "fuente": "Open-Meteo Air Quality (PM2.5, ozono)",
+   "uso": "ficha y mapa."
+  },
+  {
+   "n": 2,
+   "vivo": true,
+   "nombre": "Alertas de desastres en vivo",
+   "fuente": "GDACS (UE/ONU)",
+   "uso": "cinta roja en el mapa."
+  },
+  {
+   "n": 3,
+   "vivo": true,
+   "nombre": "Anthem: himnos nacionales (audio/partitura)",
+   "fuente": "Wikimedia Commons vía Wikidata (P1058)",
+   "uso": "ficha «escucha tu himno»."
+  },
+  {
+   "n": 4,
+   "vivo": true,
+   "nombre": "Arte: obras y artistas por país",
+   "fuente": "Art Institute of Chicago API (IIIF); la búsqueda del Met se retiró en 2026-10-01.",
+   "uso": ""
+  },
+  {
+   "n": 5,
+   "vivo": true,
+   "nombre": "Astronomía: foto del día + asteroides cercanos",
+   "fuente": "NASA APOD y NeoWs (clave libre DEMO_KEY)",
+   "uso": "módulo «Mirá arriba»."
+  },
+  {
+   "n": 6,
+   "vivo": true,
+   "nombre": "Aeropuertos y puertos",
+   "fuente": "Overpass API (OSM)",
+   "uso": "capa «cómo se conecta el país»."
+  },
+  {
+   "n": 7,
+   "vivo": true,
+   "nombre": "Arqueología: yacimientos y museos",
+   "fuente": "Overpass (historic=archaeological_site)",
+   "uso": "puntos de historia."
+  },
+  {
+   "n": 8,
+   "vivo": true,
+   "nombre": "Banderas de los 372 lugares",
+   "fuente": "flagcdn + atlas propio",
+   "uso": "todas las fichas."
+  },
+  {
+   "n": 9,
+   "vivo": true,
+   "nombre": "Biodiversidad: especies registradas por país",
+   "fuente": "GBIF API",
+   "uso": "«qué vive ahí» (aliado de Abyss)."
+  },
+  {
+   "n": 10,
+   "vivo": true,
+   "nombre": "Billetes y monedas históricas",
+   "fuente": "Wikimedia Commons",
+   "uso": "vitrina del dinero."
+  },
+  {
+   "n": 11,
+   "vivo": true,
+   "nombre": "Bibliotecas libres: libros y autores del país",
+   "fuente": "Open Library (primaria) + Gutendex si responde",
+   "uso": "botón 📚 Libros libres en la ficha del país"
+  },
+  {
+   "n": 12,
+   "vivo": true,
+   "nombre": "Calendario: feriados de cada país",
+   "fuente": "Nager.Date",
+   "uso": "«hoy es festivo en…»."
+  },
+  {
+   "n": 13,
+   "vivo": true,
+   "nombre": "Cambio de moneda actual",
+   "fuente": "open.er-api.com",
+   "uso": "conversor en la ficha."
+  },
+  {
+   "n": 14,
+   "vivo": true,
+   "nombre": "Cambio histórico desde 1999",
+   "fuente": "Frankfurter (datos del BCE)",
+   "uso": "gráfica del dinero."
+  },
+  {
+   "n": 15,
+   "vivo": true,
+   "nombre": "Capital, región y subregión",
+   "fuente": "mledoze/countries",
+   "uso": "base de las fichas."
+  },
+  {
+   "n": 16,
+   "vivo": true,
+   "nombre": "Cifras macro",
+   "fuente": "Banco Mundial v2 (censo de Abyss) + FMI Datamapper API",
+   "uso": "población, PIB, PIB/c."
+  },
+  {
+   "n": 17,
+   "vivo": true,
+   "nombre": "Ciudades principales con población",
+   "fuente": "GeoNames (cuenta gratis)",
+   "uso": "mapa de luces."
+  },
+  {
+   "n": 18,
+   "vivo": true,
+   "nombre": "Clima actual y pronóstico",
+   "fuente": "Open-Meteo",
+   "uso": "termómetro en vivo."
+  },
+  {
+   "n": 19,
+   "vivo": true,
+   "nombre": "Clima marino (oleaje, temperatura del mar)",
+   "fuente": "Open-Meteo Marine (oleaje y temperatura del mar)",
+   "uso": "botón del mar en la ficha"
+  },
+  {
+   "n": 20,
+   "vivo": true,
+   "nombre": "Criptomonedas: precio del mercado",
+   "fuente": "CoinGecko API",
+   "uso": "demo 💰 Criptomonedas en «Las 100»"
+  },
+  {
+   "n": 21,
+   "vivo": true,
+   "nombre": "Costas y fronteras dibujadas (GeoJSON)",
+   "fuente": "geoBoundaries API (ADM0 simplificado, CORS abierto)",
+   "uso": "botón 🗺️ Costas y fronteras dibujadas — lienzo propio del NEXO"
+  },
+  {
+   "n": 22,
+   "vivo": true,
+   "nombre": "Datos por indicador (educación, energía, bosques…)",
+   "fuente": "Banco Mundial API v2 completa",
+   "uso": "1400+ indicadores por país."
+  },
+  {
+   "n": 23,
+   "vivo": true,
+   "nombre": "Desastres y respuesta humanitaria",
+   "fuente": "ReliefWeb API (OCHA)",
+   "uso": "sala de crisis."
+  },
+  {
+   "n": 24,
+   "vivo": true,
+   "nombre": "Diccionario: definiciones y pronunciación",
+   "fuente": "dictionaryapi.dev (EN) + MyMemory",
+   "uso": "botón de diccionario en la ficha"
+  },
+  {
+   "n": 25,
+   "vivo": true,
+   "nombre": "Distancias y rutas entre capitales",
+   "fuente": "OSRM (servidor demo)",
+   "uso": "«¿cuánto hay de RD a Japón?»."
+  },
+  {
+   "n": 26,
+   "vivo": true,
+   "nombre": "Diario: tal día como hoy",
+   "fuente": "Wikipedia «On this day» API",
+   "uso": "efemérides diarias."
+  },
+  {
+   "n": 27,
+   "vivo": true,
+   "nombre": "Elevación del terreno por punto",
+   "fuente": "Open-Meteo Elevation / OpenTopoData",
+   "uso": "perfil del país."
+  },
+  {
+   "n": 28,
+   "vivo": true,
+   "nombre": "Energía y emisiones por país",
+   "fuente": "Banco Mundial (EN.GHG.CO2.PC.CE.AR5, EG.USE.ELEC.KH.PC, EG.FEC.RNEW.ZS)",
+   "uso": "botón ⚡ Energía y emisiones"
+  },
+  {
+   "n": 29,
+   "vivo": false,
+   "nombre": "Especies amenazadas (estado de conservación)",
+   "fuente": "iNat «threatened» devuelve 0 desde el sandbox y la API IUCN requiere credencial — EN COLA honesta",
+   "uso": "semáforo de la vida."
+  },
+  {
+   "n": 30,
+   "vivo": true,
+   "nombre": "Estaciones: salida/puesta del sol y fase lunar",
+   "fuente": "api.sunrise-sunset.org + cálculo local",
+   "uso": "reloj del cielo."
+  },
+  {
+   "n": 31,
+   "vivo": true,
+   "nombre": "Educación: alfabetización y escolaridad",
+   "fuente": "Banco Mundial (SE.ADT.LITR.ZS, SE.SEC.ENRR, SE.PRE.ENRR — herederos de UNESCO UIS)",
+   "uso": "botón 🎓 Educación"
+  },
+  {
+   "n": 32,
+   "vivo": true,
+   "nombre": "Fronteras terrestres (lista de vecinos)",
+   "fuente": "mledoze",
+   "uso": "chips clicables en la ficha."
+  },
+  {
+   "n": 33,
+   "vivo": true,
+   "nombre": "Fotos de la Tierra hoy: nubes, incendios, polvo",
+   "fuente": "NASA GIBS (WMTS sin clave)",
+   "uso": "capa «satélite en vivo»."
+  },
+  {
+   "n": 34,
+   "vivo": true,
+   "nombre": "Fotos destacadas del mundo",
+   "fuente": "Commons Featured Pictures API",
+   "uso": "museo diario."
+  },
+  {
+   "n": 35,
+   "vivo": true,
+   "nombre": "Gentilicio",
+   "fuente": "mledoze",
+   "uso": "«👥 Dominican»."
+  },
+  {
+   "n": 36,
+   "vivo": true,
+   "nombre": "Geocoding: buscar cualquier lugar del mundo",
+   "fuente": "Nominatim (+ Photon de reserva)",
+   "uso": "buscador con 📍."
+  },
+  {
+   "n": 37,
+   "vivo": true,
+   "nombre": "Gastronomía: platos típicos",
+   "fuente": "TheMealDB (clave libre «1»)",
+   "uso": "«la mesa de cada país»."
+  },
+  {
+   "n": 38,
+   "vivo": true,
+   "nombre": "Hora local en vivo",
+   "fuente": "Intl + tzdata",
+   "uso": "reloj con segundero."
+  },
+  {
+   "n": 39,
+   "vivo": true,
+   "nombre": "Historia por capítulos de cada país",
+   "fuente": "Wikipedia REST (Historia de X, explaintext + regex)",
+   "uso": "botón 📜 La historia corta"
+  },
+  {
+   "n": 40,
+   "vivo": true,
+   "nombre": "Huella de lectura: artículos más vistos por país",
+   "fuente": "Wikimedia Pageviews API",
+   "uso": "«qué lee el mundo»."
+  },
+  {
+   "n": 41,
+   "vivo": true,
+   "nombre": "Índice de desarrollo humano (IDH)",
+   "fuente": "Our World in Data Grapher (human-development-index.csv)",
+   "uso": "botón 🏆 IDH — desarrollo humano"
+  },
+  {
+   "n": 42,
+   "vivo": true,
+   "nombre": "Imágenes reales con crédito y licencia",
+   "fuente": "Wikimedia Commons API",
+   "uso": "galería de fotos."
+  },
+  {
+   "n": 43,
+   "vivo": true,
+   "nombre": "Informes de noticias en vivo",
+   "fuente": "GDELT DOC + export.CSV",
+   "uso": "muro de noticias y canales."
+  },
+  {
+   "n": 44,
+   "vivo": true,
+   "nombre": "ISS: ¿dónde está la estación ahora?",
+   "fuente": "wheretheiss.at",
+   "uso": "rastreador espacial."
+  },
+  {
+   "n": 45,
+   "vivo": true,
+   "nombre": "Idiomas oficiales",
+   "fuente": "mledoze",
+   "uso": "chips de lenguas."
+  },
+  {
+   "n": 46,
+   "vivo": true,
+   "nombre": "Islas y archipiélagos (lista)",
+   "fuente": "Wikidata SPARQL (islas por país, área P2046)",
+   "uso": "botón 🏝️ Sus islas"
+  },
+  {
+   "n": 47,
+   "vivo": true,
+   "nombre": "Juegos Olímpicos: medallero histórico por país",
+   "fuente": "Wikipedia: Anexo «Medallero histórico de los JJ.OO. de verano»",
+   "uso": "botón 🏅 Medallero olímpico histórico"
+  },
+  {
+   "n": 48,
+   "vivo": true,
+   "nombre": "Jefes de Estado y gobierno (rotulado, con fecha)",
+   "fuente": "Wikidata (P35/P6)",
+   "uso": "«quién manda hoy»."
+  },
+  {
+   "n": 49,
+   "vivo": true,
+   "nombre": "Kilómetros cuadrados y forma del país",
+   "fuente": "mledoze",
+   "uso": "superficie real."
+  },
+  {
+   "n": 50,
+   "vivo": true,
+   "nombre": "Kilómetros de red vial y ferrocarriles",
+   "fuente": "Banco Mundial (IS.RRS.TOTL.KM, IS.SHP.GOOD.TU, IS.AIR.PSG.RR)",
+   "uso": "botón 🛤️ Ferrocarriles y puertos"
+  },
+  {
+   "n": 51,
+   "vivo": true,
+   "nombre": "KWh: electricidad por habitante",
+   "fuente": "Banco Mundial (EG.USE.ELEC.KH.PC, serie de 6 años)",
+   "uso": "botón 🔌 Electricidad por habitante"
+  },
+  {
+   "n": 52,
+   "vivo": true,
+   "nombre": "Leyendas y folclore por país",
+   "fuente": "Wikipedia es (Folclore de X → Cultura de X)",
+   "uso": "botón 🎭 Leyendas y folclore"
+  },
+  {
+   "n": 53,
+   "vivo": true,
+   "nombre": "Lenguas vivas: cuántas se hablan y cuántos hablantes",
+   "fuente": "mledoze/countries (idiomas oficiales por país)",
+   "uso": "lista 🗣️ en la ficha del país"
+  },
+  {
+   "n": 54,
+   "vivo": true,
+   "nombre": "Límites marinos: zona económica exclusiva (EEZ)",
+   "fuente": "VLIZ MarineRegions WFS (EEZ v12, cql iso_sov1)",
+   "uso": "botón 🌊 Zona económica exclusiva — RD: 350.694 km² + régimen conjunto RD/Colombia"
+  },
+  {
+   "n": 55,
+   "vivo": true,
+   "nombre": "Literatura: libros libres por autor local",
+   "fuente": "Open Library Subjects (gentilicio → slug «_authors»)",
+   "uso": "botón ✒️ Autores de aquí — RD: 148 obras"
+  },
+  {
+   "n": 56,
+   "vivo": true,
+   "nombre": "Mapas base (4 estilos)",
+   "fuente": "OpenStreetMap, OpenTopoMap, HOT, CyclOSM",
+   "uso": "capas del mapa."
+  },
+  {
+   "n": 57,
+   "vivo": true,
+   "nombre": "Mapa ferroviario del mundo",
+   "fuente": "OpenRailwayMap (teselas libres)",
+   "uso": "capa de trenes."
+  },
+  {
+   "n": 58,
+   "vivo": true,
+   "nombre": "Mapa náutico",
+   "fuente": "OpenSeaMap (teselas libres)",
+   "uso": "capa del mar (hermana de Abyss)."
+  },
+  {
+   "n": 59,
+   "vivo": true,
+   "nombre": "Música: artistas y discos por país",
+   "fuente": "iTunes Search API + MusicBrainz (reserva)",
+   "uso": "«suena mi tierra»."
+  },
+  {
+   "n": 60,
+   "vivo": true,
+   "nombre": "Monumentos y puntos de interés",
+   "fuente": "Overpass (historic, monument)",
+   "uso": "capa «oro viejo»."
+  },
+  {
+   "n": 61,
+   "vivo": true,
+   "nombre": "Moneda: nombre oficial y código ISO",
+   "fuente": "mledoze + open.er-api + Commons (billetes)",
+   "uso": "ficha + 💱 cambio + 💵 billetes"
+  },
+  {
+   "n": 62,
+   "vivo": true,
+   "nombre": "Nombres: de dónde sale el nombre del país (etimología)",
+   "fuente": "Wikcionario/Wikipedia",
+   "uso": "«¿por qué se llama así?»."
+  },
+  {
+   "n": 63,
+   "vivo": true,
+   "nombre": "Nivel de vida: agua, saneamiento, electricidad",
+   "fuente": "Banco Mundial (SH.H2O.BASW.ZS, SH.STA.BASS.ZS, EG.ELC.ACCS.ZS)",
+   "uso": "botón 🚰 Agua, saneamiento y luz"
+  },
+  {
+   "n": 64,
+   "vivo": true,
+   "nombre": "Notables: personas nacidas en cada país",
+   "fuente": "Wikidata SPARQL",
+   "uso": "sala de retratos."
+  },
+  {
+   "n": 65,
+   "vivo": true,
+   "nombre": "ONU News: titulares oficiales de la ONU",
+   "fuente": "news.un.org RSS",
+   "uso": "canal «la voz mundial»."
+  },
+  {
+   "n": 66,
+   "vivo": true,
+   "nombre": "Organizaciones a las que pertenece cada país",
+   "fuente": "Wikidata (P463)",
+   "uso": "«sus clubes»: ONU, UE, CELAC…"
+  },
+  {
+   "n": 67,
+   "vivo": false,
+   "nombre": "Oceanografía: corrientes y mareas para el juego",
+   "fuente": "mareas: sin API libre global con CORS verificada (Open-Meteo no cubre mareas; NOAA solo EE.UU.); oleaje y temperatura del mar ya viven en el ítem 19 — EN COLA honesta",
+   "uso": "motor real de Abyss."
+  },
+  {
+   "n": 68,
+   "vivo": true,
+   "nombre": "Población",
+   "fuente": "Banco Mundial (con año)",
+   "uso": "cifra reina de la ficha."
+  },
+  {
+   "n": 69,
+   "vivo": true,
+   "nombre": "PIB y PIB per cápita",
+   "fuente": "Banco Mundial",
+   "uso": "economía real."
+  },
+  {
+   "n": 70,
+   "vivo": true,
+   "nombre": "Premios Nobel por país",
+   "fuente": "nobelprize.org API (oficial, libre)",
+   "uso": "medallero del ingenio."
+  },
+  {
+   "n": 71,
+   "vivo": true,
+   "nombre": "Pesca y agricultura por país",
+   "fuente": "Banco Mundial (ER.FSH.PROD.MT, AG.LND.AGRI.ZS — datos FAO)",
+   "uso": "botón 🐟 Pesca y agricultura"
+  },
+  {
+   "n": 72,
+   "vivo": true,
+   "nombre": "Prefijo telefónico y TLD",
+   "fuente": "mledoze",
+   "uso": "📞 +1809 · 🌐 .do."
+  },
+  {
+   "n": 73,
+   "vivo": true,
+   "nombre": "Quiebros de la Tierra: terremotos en vivo",
+   "fuente": "USGS GeoJSON (sin clave)",
+   "uso": "mapa que tiembla."
+  },
+  {
+   "n": 74,
+   "vivo": true,
+   "nombre": "Quién compra, quién vende: comercio exterior",
+   "fuente": "Banco Mundial (NE.TRD…)",
+   "uso": "balanza comercial."
+  },
+  {
+   "n": 75,
+   "vivo": true,
+   "nombre": "Ríos, lagos y montañas célebres",
+   "fuente": "Wikidata SPARQL (montañas P2044, ríos Q4022, lagos Q23397)",
+   "uso": "botón ⛰️ Ríos, lagos y montañas"
+  },
+  {
+   "n": 76,
+   "vivo": true,
+   "nombre": "Rankings automáticos de todo",
+   "fuente": "curador propio sobre Banco Mundial country=all",
+   "uso": "botón 📊 Rankings mundiales (top 10 por indicador)"
+  },
+  {
+   "n": 77,
+   "vivo": true,
+   "nombre": "Recetas nacionales (abre la gastronomía)",
+   "fuente": "TheMealDB (28 cocinas; RD no disponible — rotulado honesto)",
+   "uso": "botón 🍽️ recetas en la ficha"
+  },
+  {
+   "n": 78,
+   "vivo": true,
+   "nombre": "Sismos históricos por país",
+   "fuente": "USGS API (consulta por rango)",
+   "uso": "línea del miedo."
+  },
+  {
+   "n": 79,
+   "vivo": true,
+   "nombre": "Satélites y lanzamientos espaciales",
+   "fuente": "LaunchLibrary 2 (TheSpacedevs, libre)",
+   "uso": "calendario de cohetes."
+  },
+  {
+   "n": 80,
+   "vivo": true,
+   "nombre": "Salud: historial de brotes por país",
+   "fuente": "disease.sh API",
+   "uso": "memoria de epidemias."
+  },
+  {
+   "n": 81,
+   "vivo": true,
+   "nombre": "Sol y luna para el reloj del cielo",
+   "fuente": "sunrise-sunset.org + cálculo local de fase lunar",
+   "uso": "botón 🌅 sol y luna en la ficha"
+  },
+  {
+   "n": 82,
+   "vivo": true,
+   "nombre": "Turismo: guías de viaje completas",
+   "fuente": "Wikivoyage (MediaWiki API)",
+   "uso": "«viaja antes de ir»."
+  },
+  {
+   "n": 83,
+   "vivo": true,
+   "nombre": "Traducción instantánea es↔en",
+   "fuente": "MyMemory API (límite diario libre)",
+   "uso": "que nada quede en otro idioma."
+  },
+  {
+   "n": 84,
+   "vivo": true,
+   "nombre": "Textos fundacionales: constituciones y discursos",
+   "fuente": "Wikisource (MediaWiki API)",
+   "uso": "palabras de cada nación."
+  },
+  {
+   "n": 85,
+   "vivo": true,
+   "nombre": "UNESCO: Patrimonio de la Humanidad por país",
+   "fuente": "Wikidata SPARQL (Q9259)",
+   "uso": "joyas oficiales del mundo."
+  },
+  {
+   "n": 86,
+   "vivo": true,
+   "nombre": "Urbanización: ciudades vs campo",
+   "fuente": "OWID/Banco Mundial",
+   "uso": "el país de cemento."
+  },
+  {
+   "n": 87,
+   "vivo": true,
+   "nombre": "Vida marina real por zona (OBIS/GBIF marino)",
+   "fuente": "OBIS v3 checklist con geometry WKT del cuadro de mar (±2.5°)",
+   "uso": "botón 🐠 Vida marina — RD: 1.438 especies"
+  },
+  {
+   "n": 88,
+   "vivo": true,
+   "nombre": "Volcanes del mundo (posición y estado)",
+   "fuente": "USGS/Smithsonian vía Wikidata",
+   "uso": "anillo de fuego."
+  },
+  {
+   "n": 89,
+   "vivo": true,
+   "nombre": "Vegetación en vivo (NDVI, cobertura)",
+   "fuente": "NASA GIBS WMTS — MODIS Terra NDVI 8-Day, Level9, time=default (última pasada)",
+   "uso": "botón 🛰️ Vegetación en vivo — mosaico centrado en el país"
+  },
+  {
+   "n": 90,
+   "vivo": true,
+   "nombre": "Vientos del mundo animados",
+   "fuente": "Open-Meteo (viento 10 m, dirección y ráfagas en vivo)",
+   "uso": "botón 💨 Vientos ahora"
+  },
+  {
+   "n": 91,
+   "vivo": true,
+   "nombre": "Wikipedia en vivo por país",
+   "fuente": "REST es/en",
+   "uso": "el resumen que ya lees en la ficha."
+  },
+  {
+   "n": 92,
+   "vivo": true,
+   "nombre": "Wikidata como columna vertebral",
+   "fuente": "SPARQL (himnos, jefes de Estado, patrimonio…)",
+   "uso": "el pegamento de todo."
+  },
+  {
+   "n": 93,
+   "vivo": true,
+   "nombre": "Wikipedia cerca (geosearch)",
+   "fuente": "API geosearch",
+   "uso": "«qué hay a 10 km»."
+  },
+  {
+   "n": 94,
+   "vivo": true,
+   "nombre": "Xilografías, grabados y mapas antiguos de cada país",
+   "fuente": "Commons (categorías históricas)",
+   "uso": "sala de mapas viejos."
+  },
+  {
+   "n": 95,
+   "vivo": true,
+   "nombre": "Yacimientos arqueológicos y dinosaurios del país",
+   "fuente": "Overpass (yacimientos arqueológicos); dinosaurios sin fuente libre — rotulado",
+   "uso": "botón de yacimientos en la ficha"
+  },
+  {
+   "n": 96,
+   "vivo": true,
+   "nombre": "Yates y marinas: puertos deportivos",
+   "fuente": "Overpass (leisure=marina en 150 km)",
+   "uso": "botón ⛵ Marinas y puertos deportivos"
+  },
+  {
+   "n": 97,
+   "vivo": true,
+   "nombre": "Zonas horarias completas",
+   "fuente": "mledoze + Intl",
+   "uso": "lista y reloj por país."
+  },
+  {
+   "n": 98,
+   "vivo": true,
+   "nombre": "Zonas protegidas: parques y reservas",
+   "fuente": "Overpass (boundary=protected_area)",
+   "uso": "el escudo verde."
+  },
+  {
+   "n": 99,
+   "vivo": true,
+   "nombre": "Zoológicos y acuarios reales",
+   "fuente": "Overpass (tourism=zoo/aquarium)",
+   "uso": "hermanos pequeños de Abyss."
+  },
+  {
+   "n": 100,
+   "vivo": true,
+   "nombre": "Zoom final: síntesis del país en una tarjeta",
+   "fuente": "el curador mezcla todo lo anterior",
+   "uso": "«EL NEXO CARD» exportable."
+  }
+ ]
+}
