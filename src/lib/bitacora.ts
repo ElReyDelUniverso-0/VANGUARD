@@ -21,6 +21,19 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v458.0",
+    nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
+    tipo: "ia",
+    hitos: [
+      "MANDATO DEL DUEÑO: «publica todo tu trabajo que está en local, publicalo ¡YA». Canal único: push a main → workflow Cloudflare (Vercel fuera de cuota: 402 DEPLOYMENT_DISABLED).",
+      "NUEVO MÓDULO (/aliens): un universo alienígena completo en el navegador — mundos con biomas fractal, seis civilizaciones con razas, personajes, recursos, noticias y eventos — sin red: todo se genera y se guarda en localStorage.",
+      "LA ZONA CERRO: cápsula con energía, piezas, motores, automatización, claves, tecnologías y agujero negro (erradicar/aislar). La página se construye una vez (revalidate = false), nada de force-dynamic: cero CPU en el Worker.",
+      "EL HERMANO LEGENDARIO: golpe al jugador como evento aleatorio — nunca se sabe qué Hermano vendrá ni cuándo; su leyenda solo se revela al impactar y el jugador puede resistir el golpe.",
+      "EL HERMANO DIVINO: blanco brillante y dorado; habla del mundo, los tiempos, Enoc, el diluvio y las religiones, con cada emoción como una ENERGÍA (8 emoquias con su discurso).",
+      "GALERÍA CON FOTOS REALES (no IA) de las seis razas. Módulo registrado en el menú y ficha en el atlas de portadas.",
+    ],
+  },
+  {
     version: "v457.2",
     nombre: "EL RÓTULO VUELVE A COINCIDIR CON EL CÓDIGO",
     tipo: "nav",

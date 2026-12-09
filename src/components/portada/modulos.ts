@@ -223,6 +223,19 @@ export const MODULOS: Modulo[] = [
             { href: "/trailer", label: "El tráiler", img: "/imagenes-reales/panama.jpg", txt: "Vanguard explicado en 80 segundos, para enseñárselo a alguien que no lo conoce." },
     ],
   },
+  {
+    id: "aliens",
+    nombre: "Los aliens",
+    corto: "Aliens",
+    lema: "El universo alienígena como zona cero: mundos, civilizaciones, el Hermano legendario y el Hermano Divino",
+    nav: "/aliens",
+    img: "/imagenes-reales/satelite.jpg",
+    gancho: "El módulo aliens: un universo generado con mundos, civilizaciones, personajes, recursos y noticias, la Zona Cero de la cápsula, el Hermano legendario que golpea al jugador como evento aleatorio, y el Hermano Divino que habla del mundo, los tiempos, Enoc, el diluvio y las religiones. Todas las fotos son reales.",
+    destacadas: ["/aliens"],
+    pestanas: [
+            { href: "/aliens", label: "El universo aliens", img: "/imagenes-reales/satelite.jpg", txt: "El universo completo: mundos, civilizaciones, personajes, recursos y noticias, con sus diecisiete vistas." },
+    ],
+  },
 ];
 
 // ── recuperados tal cual del registro anterior (mi reemplazo se los había

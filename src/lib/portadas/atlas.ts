@@ -88,6 +88,7 @@ export type FichaPortada = {
  */
 export const PORTADAS: FichaPortada[] = [
   { ruta: "academia", nombre: "La Academia", lema: "Lo que la casa enseña, ordenado para aprenderse", tono: 268, tecnica: "espiral", glifo: "corona", auto: true },
+  { ruta: "aliens", nombre: "Los aliens", lema: "El universo alienígena como zona cero: mundos, civiles, el Hermano y el Divino", tono: 196, tecnica: "constelacion", glifo: "estrella", auto: false },
   { ruta: "archivo-mundial", nombre: "Archivo mundial", lema: "El papel de cada país, con su fecha y su fuente", tono: 34, tecnica: "reticula", glifo: "libro", auto: false },
   { ruta: "armeria", nombre: "La Armería", lema: "Qué se dispara, cuánto alcanza y quién lo tiene", tono: 6, tecnica: "prisma", glifo: "daga", auto: true },
   { ruta: "arquitectura", nombre: "Arquitectura", lema: "Cómo está hecha la casa por dentro", tono: 198, tecnica: "reticula", glifo: "torre", auto: true },

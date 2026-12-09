@@ -426,3 +426,28 @@ Work Log:
 Stage Summary:
 - Cero rutas tocadas: solo cambia qué puerta lleva cada signo y cuánto mide.
 - El menú del móvil deja de ser iconos genéricos: ahora son los cuatro signos únicos vivos.
+
+## v446.0 · EL UNIVERSO ALIEN (publicación del módulo aliens)
+Mandato del Dueño: «publica todo tu trabajo que está en local, publicalo ¡YA». Canal único:
+push a `main` → workflow Cloudflare (Vercel fuera de cuota: 402 DEPLOYMENT_DISABLED).
+
+- **Módulo aliens** transferido al repo remoto `main` (clone `vanguard-pub`, v445.0 → v446.0):
+  `src/lib/aliens/aliens-lib.ts` (capa de datos, bundle JS vendorado con `@ts-nocheck`),
+  re-exports finos (`modelo/generador/zona/razas/eventos/energia/civilizaciones`),
+  `almacen.ts` (localStorage), `hermano.ts` (6 Hermanos legendarios, golpe aleatorio),
+  `divino.ts` (portadas blanco/dorado, 6 discursos, 8 emoquias-energía).
+- **Cliente** `src/components/aliens/universo-aliens-cliente.tsx`: 13 vistas (Resumen,
+  Generar, Mundos, Civilizaciones, Personajes, Recursos, Noticias, Eventos, Zona Cero,
+  Hermano, Divino, Galería, Sobre) + toolbar de herramientas; todo client-side, sin red.
+- **Página** `src/app/aliens/page.tsx`: `export const revalidate = false;` — se construye
+  una vez, nada de `force-dynamic`, cero CPU en el Worker (plan gratuito).
+- **Integración**: módulo «Los aliens» en `src/components/portada/modulos.ts` y ficha en
+  `src/lib/portadas/atlas.ts`; versión bumeada a v446.0 (`version.ts`, `bitacora.ts`).
+- **Fotos reales** (no IA) en `public/aliens/fotos/`: grises, reptilianos, rubios,
+  felinoides, insectoides, arcturianos (6 jpg verificados con PIL).
+- **QA**: `tsc --noEmit` acotado a los archivos nuevos = 0 errores. Build/prueba de curl
+  pendientes del despliegue del workflow Cloudflare.
+
+Stage Summary:
+- El universo alienígena queda publicado como zona cero: mundos, civilizaciones, Hermano
+  legendario (golpe aleatorio) y Hermano Divino (emociones como energía), fotos reales.
