@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v462.0",
+    nombre: "LA CORTINA SALE DEL DOCUMENTO — 29 KB menos en las 203 páginas",
+    tipo: "tecno",
+    hitos: [
+      "LO QUE SE BUSCÓ: dónde se va el peso de la casa. Se midieron 40 rutas al azar en producción: NINGUNA baja de 260 KB de HTML, y hasta la página más humilde (/privacidad) pesa 306 KB. Ese cascarón lo paga cada visita, en el navegador y en la CPU del Worker.",
+      "EL DESGLOSE DE /privacidad (306 KB): 209 KB son scripts (68 %), 45 KB son SVG en línea (14 %), 8 KB de estilos. Dentro de los scripts, el bloque más gordo era la CORTINA: 29 KB de JavaScript en línea, dentro del árbol de React.",
+      "EL DOBLE GASTO: al ir en línea dentro de React, la cortina viajaba DOS veces en cada página — una en el HTML y otra serializada en el payload RSC — y el Worker la volvía a serializar en cada render. 29 KB × 2 × 203 páginas.",
+      "EL ARREGLO: public/js/cortina.js. El mismo código, byte por byte, fuera del documento; la versión llega por data-ver como antes llegaba interpolada. El navegador lo descarga una vez y lo cachea (next.config le da una semana en /js/). Es la misma ley que ya se aplicaba a los SVG grandes.",
+      "LO QUE ABRE: quedan 45 KB de SVG en línea y ~5 KB de la entrada en la misma situación. El camino está marcado y medido; la cortina era el trozo más grande y el que más costaba al Worker.",
+    ],
+  },
+  {
     version: "v458.0",
     nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
     tipo: "ia",
