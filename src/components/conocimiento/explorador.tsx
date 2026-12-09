@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from 'react';
-import type {DatosConocimiento,Concepto,Hito,Indicador,PaisConocimiento} from '@/lib/conocimiento/tipos';
+import type {DatosConocimiento,Concepto,Hito,Indicador,PaisConocimiento,Snapshot} from '@/lib/conocimiento/tipos';
 import {normalizar,anno,observacion,formato,relacionesDe,indicadoresParaArea} from '@/lib/conocimiento/indice';
 
 type Modo='inicio'|'enciclopedia'|'centros'|'cronologia'|'paises'|'civilizaciones'|'acontecimientos'|'biblioteca'|'conceptos'|'organizaciones'|'glosario'|'estadisticas'|'indicadores'|'relaciones'|'fuentes';
@@ -18,7 +18,26 @@ function MiniGraph({id,d}:{id:string;d:DatosConocimiento}){const c=d.conceptos.f
 function EventMap({hitos,d}:{hitos:Hito[];d:DatosConocimiento}){return <><div className="kg-map"><svg viewBox="0 0 1000 500" role="img" aria-label="Localizaciones de referencia de acontecimientos"><title>Mapa esquemático equirectangular, puntos de referencia y no extensión territorial</title>{[0,1,2,3,4,5].map(i=><line key={'h'+i} x1="0" x2="1000" y1={i*100} y2={i*100} stroke="#23414b"/>)}{[0,1,2,3,4,5,6,7,8,9,10].map(i=><line key={'v'+i} y1="0" y2="500" x1={i*100} x2={i*100} stroke="#23414b"/>)}{hitos.map(h=><a key={h.id} href={`#hito-${h.id}`} aria-label={h.nombre}><circle cx={(h.lng+180)/360*1000} cy={(90-h.lat)/180*500} r="5" fill="#e8c277"><title>{`${h.nombre} · ${anno(h.desde)}`}</title></circle></a>)}<text x="15" y="483" fill="#809eaa" fontSize="12">90° N → 90° S · −180° → 180°</text></svg></div><p className="kg-caption">Esquema de coordenadas, no mapa de fronteras. Cada punto sitúa una referencia del acontecimiento; no representa todos sus escenarios. Para cartografía: <a className="kg-link" href="/mapas">Centro de Mapas</a>.</p></>}
 function LineChart({indicator,paises,year}:{indicator:Indicador;paises:PaisConocimiento[];year:number}){const values=paises.flatMap(p=>Object.entries(indicator.series[p.iso3]??{}).map(([y,v])=>({y:+y,v})));if(!values.length)return <Empty>Sin serie disponible para esta selección.</Empty>;const min=Math.min(...values.map(v=>v.v)),max=Math.max(...values.map(v=>v.v));const low=min===max?min-1:min,high=min===max?max+1:max;const x=(y:number)=>70+(y-2010)/15*640,y=(v:number)=>215-(v-low)/(high-low)*175;return <div className="kg-chart"><h3>{indicator.name}</h3><p className="kg-small kg-muted">{indicator.unit} · 2010–2025</p><svg viewBox="0 0 760 270" role="img" aria-label={`${indicator.name}, series históricas. Tabla accesible debajo.`}><title>Solo observaciones publicadas; huecos interrumpen la línea</title>{[0,.5,1].map(t=><g key={t}><line x1="70" x2="710" y1={40+175*t} y2={40+175*t} stroke="#29404a" strokeDasharray="3 5"/><text x="62" y={44+175*t} textAnchor="end" fill="#7e9aa8" fontSize="10">{formato(high-(high-low)*t,true)}</text></g>)}{[2010,2015,2020,2025].map(a=><text key={a} x={x(a)} y="244" textAnchor="middle" fill="#7e9aa8" fontSize="10">{a}</text>)}<line x1={x(year)} x2={x(year)} y1="25" y2="220" stroke="#e8c277" strokeDasharray="3 4" opacity=".4"/>{paises.map((p,i)=>{const points=Object.entries(indicator.series[p.iso3]??{}).map(([a,v])=>({a:+a,v})).sort((a,b)=>a.a-b.a);let prev:number|undefined;const path=points.map(t=>{const cmd=prev===t.a-1?'L':'M';prev=t.a;return `${cmd}${x(t.a)},${y(t.v)}`}).join(' ');return <g key={p.iso2}><path d={path} stroke={palette[i]} strokeWidth="2.5" fill="none"/>{points.map(t=><circle key={t.a} cx={x(t.a)} cy={y(t.v)} r={t.a===year?4:2} fill={palette[i]}><title>{`${p.nombre} · ${t.a}: ${formato(t.v)} ${indicator.unit}`}</title></circle>)}</g>})}</svg><div className="kg-legend">{paises.map((p,i)=><span key={p.iso2}><i style={{background:palette[i]}}/>{p.nombre}</span>)}</div><p className="kg-caption">Sin interpolación ni relleno de huecos. El eje vertical se ajusta a los datos y no siempre comienza en cero.</p></div>}
 
-export function ExploradorConocimiento({datos:d,initialMode='inicio',initialTopic,initialArea='',initialCenter='',initialCountry='do',initialQuery=''}:{datos:DatosConocimiento;initialMode?:string;initialTopic?:string;initialArea?:string;initialCenter?:string;initialCountry?:string;initialQuery?:string}){
+export function ExploradorConocimiento({datos:d0,initialMode='inicio',initialTopic,initialArea='',initialCenter='',initialCountry='do',initialQuery=''}:{datos:DatosConocimiento;initialMode?:string;initialTopic?:string;initialArea?:string;initialCenter?:string;initialCountry?:string;initialQuery?:string}){
+ // v458.1 · LOS INDICADORES LLEGAN DESPUÉS DEL PRIMER TRAZO.
+ // /conocimiento servía 924 KB de series del Banco Mundial dentro del HTML de
+ // la página (1,41 MB en crudo / 450 KB comprimido, la más pesada de la casa)
+ // para que casi todo el mundo leyera el Observatorio, que no usa ni una.
+ // Ahora el servidor manda la ficha sin series y el navegador las pide como
+ // archivo estático (/datos/conocimiento-indicadores.json): 0 ms de CPU en el
+ // Worker, caché de borde y fuera del camino crítico. Si el visitante abre
+ // Indicadores, Estadísticas, Comparador o un expediente, el dato ya está.
+ const [sindic,setSindic]=useState<Snapshot|null>(null);
+ const d=((!d0.indicadores.indicators.length&&sindic)?{...d0,indicadores:sindic}:d0) as DatosConocimiento;
+ useEffect(()=>{
+   if(d0.indicadores.indicators.length)return;
+   let vivo=true;
+   fetch('/datos/conocimiento-indicadores.json')
+     .then(r=>r.ok?r.json():null)
+     .then((j:Snapshot|null)=>{if(vivo&&j)setSindic(j);})
+     .catch(()=>{});
+   return ()=>{vivo=false;};
+ },[d0.indicadores.indicators.length]);
  const [modo,setModo]=useState<Modo>(MODOS.some(m=>m[0]===initialMode)?initialMode as Modo:'inicio');
  const [q,setQ]=useState(initialQuery),[area,setArea]=useState(initialArea),[page,setPage]=useState(0);
  const [iso,setIso]=useState(d.paises.some(p=>p.iso2===initialCountry)?initialCountry:'do');
