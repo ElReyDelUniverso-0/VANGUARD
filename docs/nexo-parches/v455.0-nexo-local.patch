@@ -1,0 +1,275 @@
+diff --git a/public/nexo/mando/index.html b/public/nexo/mando/index.html
+index dc8cd7e..6a2aefc 100644
+--- a/public/nexo/mando/index.html
++++ b/public/nexo/mando/index.html
+@@ -107,13 +107,23 @@ input,select{background:#0c1220;border:1px solid var(--line);color:var(--text);b
+ .alerta-g{position:fixed;inset:0;pointer-events:none;z-index:900;box-shadow:inset 0 0 140px rgba(255,59,48,.5);display:none}
+ /* SALA NEGRA */
+ .salanegra{background:#160404!important}.salanegra .terminal{border-color:#5e1111;color:#ff6b6b}
++/* terror v500.1: grano + viñeta + parpadeo + susurros — todo CSS barato (sin lag) */
++#grano{position:fixed;inset:-120px;z-index:800;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.55'/></svg>");animation:grano .9s steps(6) infinite}
++@keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-14px,8px)}40%{transform:translate(10px,-12px)}60%{transform:translate(-8px,14px)}80%{transform:translate(12px,6px)}100%{transform:translate(0,0)}}
++#vina{position:fixed;inset:0;z-index:799;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
++body.terror #grano{opacity:.3}body.terror #vina{background:radial-gradient(ellipse at center,transparent 38%,rgba(58,0,0,.78) 100%)}
++@keyframes flk{0%,91%,100%{opacity:1}93%{opacity:.7}95%{opacity:.92}97%{opacity:.58}}
++#shell.flk{animation:flk 7s infinite}
++#susurro{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:810;pointer-events:none;font-family:JetBrains Mono;font-size:12px;letter-spacing:3px;color:rgba(255,211,112,0);transition:color 2.5s}
++#susurro.on{color:rgba(255,211,112,.55)}
++@media(prefers-reduced-motion:reduce){#grano,#vina,#susurro{display:none}#shell.flk{animation:none}}
+ /* responsive */
+ @media(max-width:900px){#cuerpo{grid-template-columns:1fr}#menu{position:fixed;left:-280px;top:46px;bottom:0;width:250px;transition:left .25s;z-index:300}#menu.abierto{left:0}.grid2,.grid3{grid-template-columns:1fr}.mapa{height:380px}#boot-t{font-size:30px;letter-spacing:8px}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ </style>
+ </head>
+ <body>
+-<div id="bg-grid"></div><canvas id="particulas"></canvas><div id="scan"></div>
++<div id="bg-grid"></div><canvas id="particulas"></canvas><div id="scan"></div><div id="grano"></div><div id="vina"></div><div id="susurro"></div>
+ <div id="boot">
+   <div>
+     <div class="iris"><i></i><div class="ojo"><i></i></div></div>
+@@ -155,8 +165,8 @@ const CJ=(u,ms=12000)=>new Promise(r=>{const c=new AbortController(),t=setTimeou
+ const CTX=(u,ms=12000)=>new Promise(r=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);fetch(u,{signal:c.signal}).then(x=>x.ok?x.text():null).then(j=>{clearTimeout(t);r(j)}).catch(()=>{clearTimeout(t);r(null)})});
+ const RND=u=>"/rss?url="+encodeURIComponent(u); // proxy del taller (ONU, GDACS, Al Jazeera)
+ const CI_KEY="vanguard-cmand-v1";
+-let EST={ci:0,xp:0,vistos:{},medallas:{},rango:1,eggs:{},misiones:{}};
+-try{EST={ci:0,xp:0,vistos:{},medallas:{},rango:1,eggs:{},misiones:{},...JSON.parse(localStorage.getItem(CI_KEY)||"{}")}}catch{}
++let EST={ci:0,xp:0,vistos:{},medallas:{},rango:1,eggs:{},misiones:{},reliquias:{}};
++try{EST={ci:0,xp:0,vistos:{},medallas:{},rango:1,eggs:{},misiones:{},reliquias:{},...JSON.parse(localStorage.getItem(CI_KEY)||"{}")}}catch{}
+ const guardar=()=>localStorage.setItem(CI_KEY,JSON.stringify(EST));
+ const ganaCI=(n,por)=>{EST.ci+=n;EST.xp+=n;guardar();pintaCI();chequeoRango();if(por)toast("+"+n+" CI · "+por)};
+ const RANGOS=["Recluta","Cabo","Sargento","Teniente","Capitán","Comandante","Coronel","General","Teniente General","Mariscal de VANGUARD"];
+@@ -199,15 +209,23 @@ function alarma(){[0,.18,.36].forEach(t=>setTimeout(()=>beeper(660,.14,"sawtooth
+ const CC={AF:[33.9,67.7],DZ:[28,2.6],AO:[-11.2,17.9],AR:[-38.4,-63.6],AM:[40.1,45],AU:[-25.3,133.8],AT:[47.5,14.6],AZ:[40.1,47.6],BD:[23.7,90.4],BY:[53.7,28],BE:[50.5,4.5],BO:[-16.3,-63.6],BA:[43.9,17.7],BW:[-22.3,24.7],BR:[-14.2,-51.9],BG:[42.7,25.5],BF:[12.2,-1.6],KH:[12.6,105],CM:[7.4,12.4],CA:[56.1,-106.3],CF:[6.6,20.9],TD:[15.5,18.7],CL:[-35.7,-71.5],CN:[35.9,104.2],CO:[4.6,-74.3],CD:[-4,21.8],CG:[-0.8,15.7],CR:[9.7,-84.2],HR:[45.1,15.2],CU:[21.5,-77.8],CY:[35.1,33.4],CZ:[49.8,15.5],DK:[56.3,9.5],DO:[18.7,-70.2],EC:[-1.8,-78.2],EG:[26.8,30.8],SV:[13.8,-88.9],EE:[58.6,25],ET:[9.1,40.5],FI:[61.9,25.7],FR:[46.6,2.2],GA:[-0.8,11.6],GE:[42.3,43.4],DE:[51.2,10.4],GH:[7.9,-1],GR:[39.1,21.8],GT:[15.8,-90.2],GN:[9.9,-9.7],HT:[19,-72.3],HN:[15.2,-86.2],HU:[47.2,19.5],IN:[20.6,79],ID:[-0.8,113.9],IR:[32.4,53.7],IQ:[33.2,43.7],IE:[53.4,-8.2],IL:[31,34.9],IT:[41.9,12.6],CI:[7.5,-5.5],JP:[36.2,138.3],JO:[30.6,36.2],KZ:[48,66.9],KE:[-0.02,37.9],KP:[40.3,127.5],KR:[35.9,127.8],KW:[29.3,47.5],LB:[33.9,35.9],LY:[26.3,17.2],MY:[4.2,101.9],ML:[17.6,-4],MT:[35.9,14.4],MX:[23.6,-102.5],MD:[47.4,28.4],MN:[46.9,103.8],ME:[42.7,19.4],MA:[31.8,-7.1],MZ:[-18.7,35.5],MM:[21.9,95.9],NP:[28.4,84.1],NL:[52.1,5.3],NZ:[-40.9,174.9],NI:[12.9,-85.2],NE:[17.6,8.1],NG:[9.1,8.7],NO:[60.5,8.5],OM:[21.5,55.9],PK:[30.4,69.3],PA:[8.5,-80.8],PY:[-23.4,-58.4],PE:[-9.2,-75],PH:[12.9,121.8],PL:[51.9,19.1],PT:[39.4,-8.2],QA:[25.4,51.2],RO:[45.9,25],RU:[61.5,105.3],SA:[23.9,45.1],SN:[14.5,-14.5],RS:[44,21],SG:[1.35,103.8],SO:[5.2,46.2],ZA:[-30.6,22.9],SS:[6.9,31.3],ES:[40.5,-3.7],LK:[7.9,80.8],SD:[12.9,30.2],SE:[60.1,18.6],CH:[46.8,8.2],SY:[34.8,39],TW:[23.7,121],TZ:[-6.4,34.9],TH:[15.9,101],TN:[34,9.6],TR:[38.9,35.2],UG:[1.4,32.3],UA:[48.4,31.2],AE:[23.4,53.8],GB:[55.4,-3.4],US:[37.1,-95.7],UY:[-32.5,-55.8],UZ:[41.4,64.6],VE:[6.4,-66.6],VN:[14.1,108.3],YE:[15.6,48.2],ZM:[-13.1,27.8],ZW:[-19,29.8]};
+ /* ═══ BOOT ═══ */
+ const MODULOS=[
+- [1,"🌍","Globo 3D: El Ojo Mundial","globo",1],[2,"🌡️","Termómetro del Apocalipsis","termo",1],[3,"🖥️","Sala de Crisis","crisis",1],[4,"🗄️","Archivo Desclasificado","archivo",1],[5,"🎭","El Poder Real","poder",1],[6,"🕸️","Red Sombra","red",1],[7,"📉","Lo Que No Sale En Noticias","silencio-n",1],[8,"🕳️","Mapa del Silencio","silencio",1],[9,"🔮","La Profecía","profecia",1],[10,"🪞","El Nombre Que No Se Dice","nombre",1],[11,"🧫","Sala de Autopsias","autopsias",1],[12,"🎙️","El Último Testimonio","testimonio",1],[13,"🚜","Visor 3D de Armamento","arsenal3d",1],[14,"🎖️","Uniformes: comparador","uniformes",1],[15,"⏳","Evolución Temporal 3D","evolucion",1],[16,"⚔️","Simulador de Batalla","simbat",1],[17,"🚩","Simulador de Invasión","siminv",1],[18,"🛢️","Simulador de Embargo","simemb",1],[19,"🤝","Simulador de Alianzas","simalia",1],[20,"🗺️","War Room","warroom",1],[21,"🎯","Defensa Aérea (radar)","simaerea",1],[22,"🕊️","Simulador Diplomático","simdiplo",1],[23,"📐","Alcance de Misiles","alcance",1],[24,"☢️","Arsenal Nuclear","nuclear",1],[25,"🕳","Mapa de Silos","silos",1],[26,"☠️","Armas Prohibidas","prohibidas",1],[27,"📁","Expediente de Conflicto","expediente",1],[28,"🪖","Base de Ejércitos","ejercitos",1],[29,"🌐","Presencia Militar Global","presencia",1],[30,"🐺","Grupos Armados No Estatales","grupos",1],[31,"💼","Mapa de Mercenarios","mercenarios",1],[32,"📦","Rutas de Armamento","rutas",1],[33,"🪞","Comparador de Narrativas","narrativas",1],[34,"🔍","Detector de Desinformación","desinfo",1],[35,"🖼️","Propaganda Histórica","propaganda",1],[36,"🚫","Mapa de Censura","censura",1],[37,"📡","Cortes de Internet","cortes",1],[38,"🎖️","Líderes Militares Reales","generales",1],[39,"🛥️","Oligarcas Rastreados","oligarcas",1],[40,"⛏️","Recursos que Causan Guerras","recursos",1],[41,"🧾","Deuda como Arma","deuda",1],[42,"🫨","Estados Frágiles","fragiles",1],[43,"💵","Gasto Militar vs Humanidad","gasto",1],[44,"🧒","Niños Soldado","ninossoldado",1],[45,"🎤","Periodistas Caídos","periodistas",1],[46,"💧","Agua como Arma","agua",1],[47,"⚖️","Crímenes de Guerra (TPI)","icc",1],[48,"🪦","Archivo Muerto","archivomuerto",1],[49,"🎬","Cronología Animada","cronologia",1],[50,"📢","Discursos Históricos","discursos",1],[51,"🕯️","Contador de Muertos","contador",1],[52,"🩺","Simulador Médico (TCCC)","medico",1],[53,"🏛️","Panteón de los Caídos","panteon",1],[54,"🧮","El Costo Real","costo",1],[55,"⚰️","Fosas Documentadas","fosas",1],[56,"🏆","Battle Royale de Ejércitos","royale",1],[57,"🎖","General de VANGUARD (RPG)","rpg",1],[58,"🧠","Trivia de Guerra","trivia",1],[59,"🧩","Constructor de Escenarios","escenarios",1],[60,"📻","VANGUARD Radio","radio",1],[61,"⌨️","Terminal OSINT","terminal",1],[62,"🖼","Verificador de Imágenes","verificador",1],[63,"📄","Generador de Informes","informes",1],[64,"🧰","Modo Periodista","periodista",1],[65,"💬","Foro de Análisis (local)","foro",1],[66,"🎖","Embajadores","embajadores",1],[67,"📚","Wiki Interna","wiki",1],[68,"👁️","Símbolos Divinos","simbolos",1],[69,"🎬","Inicio Cinematográfico","boot",1],[70,"🗣️","Narrador de Situación","narrador",1],[71,"🩸","Sala Negra (Rango 7+)","salanegra",1],[72,"🥚","Easter Eggs","eggs",1],[73,"🪙","Créditos de Inteligencia","ci",1],[74,"🛒","Mercado de Inteligencia","mercado",1],[75,"📊","Ranking Global (local)","ranking",1]];
++ [1,"🌍","Globo 3D: El Ojo Mundial","globo",1],[2,"🌡️","Termómetro del Apocalipsis","termo",1],[3,"🖥️","Sala de Crisis","crisis",1],[4,"🗄️","Archivo Desclasificado","archivo",1],[5,"🎭","El Poder Real","poder",1],[6,"🕸️","Red Sombra","red",1],[7,"📉","Lo Que No Sale En Noticias","silencio-n",1],[8,"🕳️","Mapa del Silencio","silencio",1],[9,"🔮","La Profecía","profecia",1],[10,"🪞","El Nombre Que No Se Dice","nombre",1],[11,"🧫","Sala de Autopsias","autopsias",1],[12,"🎙️","El Último Testimonio","testimonio",1],[13,"🚜","Visor 3D de Armamento","arsenal3d",1],[14,"🎖️","Uniformes: comparador","uniformes",1],[15,"⏳","Evolución Temporal 3D","evolucion",1],[16,"⚔️","Simulador de Batalla","simbat",1],[17,"🚩","Simulador de Invasión","siminv",1],[18,"🛢️","Simulador de Embargo","simemb",1],[19,"🤝","Simulador de Alianzas","simalia",1],[20,"🗺️","War Room","warroom",1],[21,"🎯","Defensa Aérea (radar)","simaerea",1],[22,"🕊️","Simulador Diplomático","simdiplo",1],[23,"📐","Alcance de Misiles","alcance",1],[24,"☢️","Arsenal Nuclear","nuclear",1],[25,"🕳","Mapa de Silos","silos",1],[26,"☠️","Armas Prohibidas","prohibidas",1],[27,"📁","Expediente de Conflicto","expediente",1],[28,"🪖","Base de Ejércitos","ejercitos",1],[29,"🌐","Presencia Militar Global","presencia",1],[30,"🐺","Grupos Armados No Estatales","grupos",1],[31,"💼","Mapa de Mercenarios","mercenarios",1],[32,"📦","Rutas de Armamento","rutas",1],[33,"🪞","Comparador de Narrativas","narrativas",1],[34,"🔍","Detector de Desinformación","desinfo",1],[35,"🖼️","Propaganda Histórica","propaganda",1],[36,"🚫","Mapa de Censura","censura",1],[37,"📡","Cortes de Internet","cortes",1],[38,"🎖️","Líderes Militares Reales","generales",1],[39,"🛥️","Oligarcas Rastreados","oligarcas",1],[40,"⛏️","Recursos que Causan Guerras","recursos",1],[41,"🧾","Deuda como Arma","deuda",1],[42,"🫨","Estados Frágiles","fragiles",1],[43,"💵","Gasto Militar vs Humanidad","gasto",1],[44,"🧒","Niños Soldado","ninossoldado",1],[45,"🎤","Periodistas Caídos","periodistas",1],[46,"💧","Agua como Arma","agua",1],[47,"⚖️","Crímenes de Guerra (TPI)","icc",1],[48,"🪦","Archivo Muerto","archivomuerto",1],[49,"🎬","Cronología Animada","cronologia",1],[50,"📢","Discursos Históricos","discursos",1],[51,"🕯️","Contador de Muertos","contador",1],[52,"🩺","Simulador Médico (TCCC)","medico",1],[53,"🏛️","Panteón de los Caídos","panteon",1],[54,"🧮","El Costo Real","costo",1],[55,"⚰️","Fosas Documentadas","fosas",1],[56,"🏆","Battle Royale de Ejércitos","royale",1],[57,"🎖","General de VANGUARD (RPG)","rpg",1],[58,"🧠","Trivia de Guerra","trivia",1],[59,"🧩","Constructor de Escenarios","escenarios",1],[60,"📻","VANGUARD Radio","radio",1],[61,"⌨️","Terminal OSINT","terminal",1],[62,"🖼","Verificador de Imágenes","verificador",1],[63,"📄","Generador de Informes","informes",1],[64,"🧰","Modo Periodista","periodista",1],[65,"💬","Foro de Análisis (local)","foro",1],[66,"🎖","Embajadores","embajadores",1],[67,"📚","Wiki Interna","wiki",1],[68,"👁️","Símbolos Divinos","simbolos",1],[69,"🎬","Inicio Cinematográfico","boot",1],[70,"🗣️","Narrador de Situación","narrador",1],[71,"🩸","Sala Negra (Rango 7+)","salanegra",1],[72,"🥚","Easter Eggs","eggs",1],[73,"🪙","Créditos de Inteligencia","ci",1],[74,"🛒","Mercado de Inteligencia","mercado",1],[75,"📊","Ranking Global (local)","ranking",1],[76,"🧟","La Muerte Verde","zombies",2],[77,"🕷️","Psicopastas: folclore digital","creepypastas",2],[78,"🕳️","EL PASILLO SIN FIN ⭐","pasillo",3]];
+ let modActual=null;
+ function pintaMenu(filtro=""){
+-  const grupos={};MODULOS.forEach(m=>{const g=m[0]<=12?"▸ OJO MUNDIAL":m[0]<=22?"▸ SIMULADORES":m[0]<=32?"▸ GUERRA REAL":m[0]<=42?"▸ ECONOMÍA Y PODER":m[0]<=55?"▸ COSTO HUMANO":m[0]<=64?"▸ ÉPICOS Y OSINT":m[0]<=72?"▸ IDENTIDAD SAGRADA":"▸ ECONOMÍA VIRTUAL";(grupos[g]=grupos[g]||[]).push(m)});
+-  $("#menu").innerHTML=Object.entries(grupos).map(([g,ms])=>`<div class="grp">${g}</div>`+ms.filter(m=>(m[2]+" "+m[1]).toLowerCase().includes(filtro.toLowerCase())).map(m=>`<button data-m="${m[3]}" class="${modActual===m[3]?"act":""}"><span class="si">${m[1]}</span>${m[2]}<span class="st ${m[4]?"v":"d"}">${m[4]?"EN LÍNEA":"EN COLA"}</span></button>`).join("")).join("");
++  const grupos={};MODULOS.forEach(m=>{const g=m[0]<=12?"▸ OJO MUNDIAL":m[0]<=22?"▸ SIMULADORES":m[0]<=32?"▸ GUERRA REAL":m[0]<=42?"▸ ECONOMÍA Y PODER":m[0]<=55?"▸ COSTO HUMANO":m[0]<=64?"▸ ÉPICOS Y OSINT":m[0]<=72?"▸ IDENTIDAD SAGRADA":m[0]<=75?"▸ ECONOMÍA VIRTUAL":"▸ SECRETOS Y LEYENDAS";(grupos[g]=grupos[g]||[]).push(m)});
++  $("#menu").innerHTML=Object.entries(grupos).map(([g,ms])=>`<div class="grp">${g}</div>`+ms.filter(m=>(m[2]+" "+m[1]).toLowerCase().includes(filtro.toLowerCase())).map(m=>`<button data-m="${m[3]}" class="${modActual===m[3]?"act":""}"><span class="si">${m[1]}</span>${m[2]}<span class="st ${m[4]>=2?(EST.reliquias&&EST.reliquias[m[3]])?"v":"d":m[4]?"v":"d"}">${m[4]===2?((EST.reliquias&&EST.reliquias[m[3]])?"SECRETO ✓":"🔒 SECRETO"):m[4]===3?((EST.reliquias&&EST.reliquias[m[3]])?"⭐ LEGENDARIO":"⭐ ??"):m[4]?"EN LÍNEA":"EN COLA"}</span></button>`).join("")).join("");
+   $$("#menu button").forEach(b=>b.addEventListener("click",()=>{$("#menu").classList.remove("abierto");abre(b.dataset.m)}));
+ }
+ function abre(id){
+   const m=MODULOS.find(x=>x[3]===id);if(!m)return;
++  if(window.__pl){try{window.__pl.scene.getScenes(true,false).forEach(sc=>{try{sc.scene.pause()}catch{}})}catch{}try{window.__pl.destroy(true)}catch{}window.__pl=null;window.__plSc=null;document.body.classList.remove("terror")}
++  const pasaSecreto = id==="pasillo" ? !!(EST.reliquias&&EST.reliquias.zombies&&EST.reliquias.creepypastas) : !!EST.reliquias[id];
++  if(m[4]>=2&&!pasaSecreto){
++    const acertijo={zombies:["🧟 LA MUERTE VERDE","El mito camina desde Haití, el ejército lo entrenó en 2011 y los CDC lo usaron para enseñarte a prepararte. Nombra lo que temes en la Terminal.","pista: el comando se llama como lo que camina de noche"],
++    creepypastas:["🕷️ PSICOPASTAS","Hay un cuarto amarillento que empezó como un hilo de foro en 2019. Escribe el nombre de su casa en cualquier parte de esta pantalla.","pista: b•••rooms — escríbelo con el teclado"],
++    pasillo:["⭐ EL PASILLO SIN FIN (LEGENDARIO)","Esta puerta solo se abre con las DOS reliquias secretas: la Verde y la Digital. La curiosidad verificada es la única llave.","pista: desbloquea los módulos 76 y 77"]}[id];
++    vista(`<div class="mod panel"><h2>🔒 ${acertijo[0]}</h2><p class="sub">MÓDULO SECRETO ${m[4]===3?"LEGENDARIO ":""}BLOQUEADO</p><p>${acertijo[1]}</p><p class="etq">${acertijo[2]}</p><p class="etq" style="margin-top:8px">nada aquí se compra: se descubre</p></div>`);return;
++  }
+   if(!m[4]){vista(`<div class="mod panel"><h2>${m[1]} ${esc(m[2])}</h2><p class="sub">EN COLA DE DESPLIEGUE</p><p>Este módulo está registrado en el ciclo OBSERVAR→ANTICIPAR pero su fuente aún no está conectada en esta versión. No se simula contenido: cuando entre, entrará con datos reales. Sugerencia: abre su módulo hermano ya en línea.</p></div>`);return}
+   if(id==="salanegra"&&EST.rango<7&&!EST.medallas.salanegra){vista(`<div class="mod panel"><h2>🩸 Sala Negra</h2><p class="sub">requiere Rango 7+</p><p>Tu rango: ${RANGOS[EST.rango-1]}. La Sala Negra solo se abre para Coronel+ (o se desbloquea en el Mercado de Inteligencia con CI).</p><button class="btn oro" onclick="abre('mercado')">Ir al Mercado</button></div>`);return}
+   modActual=id;
+@@ -793,7 +811,7 @@ MODS.terminal=()=>{
+   const ejec=async cmd=>{
+     out(`&gt; ${esc(cmd)}`);tecla();
+     const [c,...a]=cmd.trim().split(/\s+/);const q=a.join(" ");
+-    if(/^ayuda|help$/i.test(c))out("comandos: SISMOS · CONFLICTOS · CONFLICTO &lt;n&gt; · EJERCITO &lt;nombre&gt; · GDELT &lt;tema&gt; · ONU · ICC · SILOS · ESTADO · HUEVO · ABRIR &lt;id&gt; · NARRAR &lt;texto&gt; · LIMPIAR");
++    if(/^ayuda|help$/i.test(c))out("comandos: SISMOS · CONFLICTOS · CONFLICTO &lt;n&gt; · EJERCITO &lt;nombre&gt; · GDELT &lt;tema&gt; · ONU · ICC · SILOS · ESTADO · HUEVO · ABRIR &lt;id&gt; · NARRAR &lt;texto&gt; · LIMPIAR — y hay 3 comandos CLASIFICADOS: se desclasifican siendo curioso");
+     else if(/^sismos$/i.test(c)){const j=await CJ("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson");out((j?.features||[]).slice(0,5).map(f=>`M${f.properties.mag} ${f.properties.place}`).join("<br>")||"sin respuesta USGS")}
+     else if(/^conflictos$/i.test(c))out(CONFLICTOS.map((x,i)=>`[${i}] ${x.n} — ≈${num(x.muertos)} muertos`).join("<br>"));
+     else if(/^conflictos?$/i.test(c)&&q){const x=CONFLICTOS[Number(q)];out(x?`${x.n} (${x.desde}) · muertos ≈${num(x.muertos)} · ${x.obs}`:"índice no válido")}
+@@ -802,11 +820,14 @@ MODS.terminal=()=>{
+     else if(/^onu$/i.test(c)){const r=await feedONU();out((r||[]).slice(0,4).map(x=>`• ${esc(x.t).slice(0,90)}`).join("<br>")||"sin respuesta ONU")}
+     else if(/^icc$/i.test(c))out(ICC.map(x=>`• ${x[0]} (${x[1]})`).join("<br>"));
+     else if(/^silos$/i.test(c))out(OJIVAS.map(x=>`• ${x[0]}: ${num(x[1])} ojivas`).join("<br>"));
+-    else if(/^estado$/i.test(c))out(`CI: ${EST.ci} · XP: ${EST.xp} · rango: ${RANGOS[EST.rango-1]} · módulos vistos: ${Object.keys(EST.vistos).length}/75`);
++    else if(/^estado$/i.test(c))out(`CI: ${EST.ci} · XP: ${EST.xp} · rango: ${RANGOS[EST.rango-1]} · módulos vistos: ${Object.keys(EST.vistos).length}/78`);
+     else if(/^abrir$/i.test(c)&&q){if(MODULOS.find(x=>x[3]===q))abre(q);else out("módulo no existe — usa AYUDA")}
+     else if(/^narrar$/i.test(c)&&q){narrarTexto(q);out("🔊 narrando…")}
+     else if(/^limpiar$/i.test(c))$("#tm-t").innerHTML='<div class="linea">limpio.</div>';
+-    else out("comando no reconocido — AYUDA");
++    else if(/^zombies?$/i.test(c)){desbloquea("zombies");out("CONPLAN 8888 (USSTRATCOM, 2011) y la campaña CDC documentados — módulo 76 desbloqueado")}
++    else if(/^creepypastas?$/i.test(c)){desbloquea("creepypastas");out("Ted the Caver (2001) · Slender Man (2009) · Backrooms (2019) — módulo 77 desbloqueado")}
++    else if(/^pasillo$/i.test(c)){if(EST.reliquias.pasillo||((EST.reliquias.zombies&&EST.reliquias.creepypastas)))abre("pasillo");else out("⭐ el pasillo exige las dos reliquias: los módulos 76 y 77")}
++    else out("comando no reconocido — AYUDA (3 comandos siguen clasificados)");
+   };
+   t.onkeydown=e=>{if(e.key==="Enter"&&t.value.trim()){ejec(t.value);t.value=""}};
+   $("#tm-send").onclick=()=>{if(t.value.trim()){ejec(t.value);t.value=""}};
+@@ -900,7 +921,7 @@ MODS.salanegra=()=>{
+ };
+ MODS.eggs=()=>{
+   const lista=[["konami","↑↑↓↓←→←→BA en la pantalla"],["vanguard","escribe VANGUARD con la página abierta"],["logo7","7 toques al logo VANGUARD"],["vistos25","25 módulos abiertos"],["alarma","termómetro ≥86"],["vela","primera vela encendida"],["negra","Sala Negra abierta"]];
+-  $("#m-cuerpo").innerHTML=`<p class="sub">Huevos de pascua — secretos que premian la curiosidad. ${Object.keys(EST.eggs).length}/${lista.length} encontrados.</p>`+lista.map(l=>`<div class="doc"><span class="sello" style="background:${EST.eggs[l[0]]?"#0f2e14":"#222"}">${EST.eggs[l[0]]?"✦ ENCONTRADO":"··· OCULTO"}</span><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join("");
++  $("#m-cuerpo").innerHTML=`<p class="sub">Huevos de pascua — secretos que premian la curiosidad. ${Object.keys(EST.eggs).length}/${lista.length} encontrados · ${(EST.reliquias?Object.keys(EST.reliquias).length:0)}/3 reliquias.</p>`+lista.map(l=>`<div class="doc"><span class="sello" style="background:${EST.eggs[l[0]]?"#0f2e14":"#222"}">${EST.eggs[l[0]]?"✦ ENCONTRADO":"··· OCULTO"}</span><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join("");
+ };
+ MODS.ci=()=>{
+   $("#m-cuerpo").innerHTML=`<div class="panel"><h3 style="color:#FFD700">🪙 ${EST.ci} CI · ${EST.xp} XP · ${RANGOS[EST.rango-1]}</h3><p class="etq">CI (Créditos de Inteligencia) — MONEDA VIRTUAL del mando. Se gana explorando módulos (+8), compilando expedientes (+2), completando trivia/simulacros. NO se compra con dinero real. Nada aquí tiene valor fuera de este archivo.</p><div class="grid3">${[["+8 CI","cada módulo nuevo"],["+5 CI","informes y panteón"],["+15 CI","battle royale"]].map(k=>`<div class="kpi"><b>${k[0]}</b><small>${k[1]}</small></div>`).join("")}</div></div>`;
+@@ -925,7 +946,7 @@ function aplicarCompras(){
+ }
+ MODS.ranking=()=>{
+   const vistos=Object.keys(EST.vistos).length;
+-  const filas=[["Módulos explorados",vistos+" / 75",vistos/75*100],["CI acumulados",EST.ci,Math.min(100,EST.ci/20)],["XP de servicio",EST.xp,Math.min(100,EST.xp/30)],["Rango",RANGOS[EST.rango-1]+" ("+EST.rango+"/10)",EST.rango*10],["Huevos encontrados",Object.keys(EST.eggs).length+" / 7",Object.keys(EST.eggs).length/7*100],["Medallas de mercado",Object.keys(EST.medallas).length+" / 4",Object.keys(EST.medallas).length/4*100]];
++  const filas=[["Módulos explorados",vistos+" / 78",vistos/78*100],["CI acumulados",EST.ci,Math.min(100,EST.ci/20)],["XP de servicio",EST.xp,Math.min(100,EST.xp/30)],["Rango",RANGOS[EST.rango-1]+" ("+EST.rango+"/10)",EST.rango*10],["Huevos encontrados",Object.keys(EST.eggs).length+" / 7",Object.keys(EST.eggs).length/7*100],["Reliquias legendarias",(EST.reliquias?Object.keys(EST.reliquias).length:0)+" / 3",(EST.reliquias?Object.keys(EST.reliquias).length:0)/3*100],["Medallas de mercado",Object.keys(EST.medallas).length+" / 4",Object.keys(EST.medallas).length/4*100]];
+   $("#m-cuerpo").innerHTML=`<p class="sub">Ranking GLOBAL — LOCAL: compites contra tu versión de ayer. El mando no compara personas; compara hábitos.</p><table class="tabla">${filas.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td class="num">${esc(String(f[1]))}</td><td><div class="barra"><i style="width:${f[2]}%;background:linear-gradient(90deg,#00FF87,#FFD700)"></i></div></td></tr>`).join("")}</table><div class="panel"><p class="etq">insignia máxima: completar 68 módulos + 7 huevos + Mariscal. La fila final se escribe sola.</p></div>`;
+ };
+ /* ═══ v500 · los 7 que estaban EN COLA, ahora con datos reales ═══ */
+@@ -1037,13 +1058,108 @@ MODS.wiki=()=>{
+   };
+   pinta();
+ };
++/* ═══ SECRETOS 76-78 · todo documentado, nada de gore, nada inventado ═══ */
++MODS.zombies=()=>{
++  desbloquea("zombies");
++  const cards=[
++    ["FOLCLORE","Zombi (zonbi) — Haití","La palabra salió del vodú haitiano al inglés en 1819 (documentado por el Oxford English Dictionary). El caso Clairvius Narcisse (1980) inspiró la hipótesis de la tetrodotoxina del etnobotánico Wade Davis — la ciencia la CONTESTÓ: se rotula como hipótesis, no como hecho.","https://es.wikipedia.org/wiki/Zombi"],
++    ["MILITAR","CONPLAN 8888 «Counter-Zombie Dominance» (2011)","Plan de entrenamiento REAL de USSTRATCOM desclasificado: ejercicios con escenarios de zombis para practicar planificación. Sus propias notas dicen que era ficción de entrenamiento. El PDF original está en archive.org.","https://en.wikipedia.org/wiki/Counter-Zombie_Dominance"],
++    ["ARCHIVO ORIGINAL","PDF desclasificado en archive.org","El documento escaneado, público: identificador conplan-8888-11. Léelo tú mismo — nada aquí parafrasea a oscuras.","https://archive.org/details/conplan-8888-11"],
++    ["SALUD PÚBLICA","CDC «Zombie Preparedness» (desde 2011)","Campaña REAL de los CDC de EE.UU.: usar el tema zombie para enseñar preparación ante emergencias reales (agua, refugio, plan familiar). Documentado por prensa y por el propio CDC.","https://en.wikipedia.org/wiki/Zombie_Preparedness"],
++    ["CULTURA","El zombi como espejo","Estudios académicos de cine documentan cómo cada ola de películas de zombis refleja el miedo de su época (radiación, infección, colapso social). El mito cambia porque cambia el miedo.","https://es.wikipedia.org/wiki/Zombi"]
++  ];
++  $("#m-cuerpo").innerHTML=`<p class="sub">REGLA DEL MÓDULO: nada aquí afirma que existan muertos caminantes. Lo real es la historia del mito y lo que los gobiernos hicieron con él. Fuentes enlazadas.</p>`+cards.map(c=>`<div class="doc"><span class="sello">${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><a class="btn" target="_blank" rel="noopener" href="${c[3]}">fuente ↗</a></div>`).join("")+`<div class="doc" style="border-color:#FFD700"><span class="sello">RELIQUIA</span><h3>🧟 SERUM 8888</h3><p>Reliquia LEGENDARIA de archivo · +25 CI</p></div>`;
++};
++MODS.creepypastas=()=>{
++  desbloquea("creepypastas");
++  const cards=[
++    ["ORIGEN","Ted the Caver (2001)","Considerado el primer creepypasta largo: un blog real en Angelfire que relató la exploración de una cueva. Su estructura (journal que se degrada) definió el género. El blog sigue en línea.","https://en.wikipedia.org/wiki/Ted_the_Caver"],
++    ["MITO","Slender Man (2009)","Nació en un hilo de «crear monstruos» de Something Awful: fotos editadas de un hombre sin rostro. En 2014 el mito llegó a los tribunales de Wisconsin (caso documentado por la justicia — se cita el hecho, sin detalles gráficos).","https://en.wikipedia.org/wiki/Slender_Man"],
++    ["RITUAL","The Backrooms (2019)","Un hilo de 4chan: «si no haces no-clip de la realidad en un área vacía, acabas en las Backrooms». Generó un universo colectivo de niveles y reglas, documentado por prensa (Wired, Vox) y expandido por miles.","https://en.wikipedia.org/wiki/Backrooms"],
++    ["ESTUDIO","Folclore digital","Académicos estudian las creepypastas como leyendas urbanas de internet: transmisión, variantes y rituales de verificación («si lo lees te pasa») — el mismo mecanismo de las leyendas de siempre, en red.","https://en.wikipedia.org/wiki/Creepypasta"]
++  ];
++  $("#m-cuerpo").innerHTML=`<p class="sub">«Psicopastas» = creepypastas: el folclore nacido en foros. Documentados como fenómeno cultural. Sin enlaces a contenido shock y sin gore — aquí se estudia el mito, no se imita.</p>`+cards.map(c=>`<div class="doc"><span class="sello">${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><a class="btn" target="_blank" rel="noopener" href="${c[3]}">fuente ↗</a></div>`).join("")+`<div class="doc" style="border-color:#FFD700"><span class="sello">RELIQUIA</span><h3>🕷️ LLAVE 4CHAN</h3><p>Reliquia LEGENDARIA de archivo · +25 CI</p></div><div class="panel"><p class="etq">Honestidad: las historias son ficción colectiva. Sus consecuencias (prensa, tribunales, estudios académicos) son las reales.</p></div>`;
++};
++MODS.pasillo=()=>{
++  desbloquea("pasillo");
++  document.body.classList.add("terror");
++  $("#m-cuerpo").innerHTML=`<p class="sub">⭐ MÓDULO LEGENDARIO · las Backrooms se vuelven ingeniería: un motor de pasillos con luz propia (Phaser Light2D). Recoge las 5 marcas doradas y encuentra la salida verde. WASD o flechas.</p><div id="pl-j" style="height:460px;border-radius:14px;border:1px solid var(--line);background:#000"></div><p class="etq">El grano y la viñeta suben mientras estás dentro. Sin gore: la amenaza es la oscuridad misma.</p><button class="btn" id="pl-out">salir del pasillo</button><div id="pl-log" style="margin-top:6px"></div>`;
++  $("#pl-out").onclick=()=>{try{window.__pl&&window.__pl.destroy(true)}catch{}window.__pl=null;window.__plSc=null;document.body.classList.remove("terror");$("#pl-log").innerHTML=`<p class="etq">saliste. la luz es de nuevo tuya.</p>`};
++  try{
++    const W=19,H=19;
++    const malla=Array.from({length:H},()=>Array(W).fill(1));
++    const pila=[[1,1]];malla[1][1]=0;
++    while(pila.length){
++      const [cy,cx]=pila[pila.length-1];
++      const vec=[[2,0],[-2,0],[0,2],[0,-2]].map(([dy,dx])=>[cy+dy,cx+dx]).filter(([ny,nx])=>ny>0&&nx>0&&ny<H-1&&nx<W-1&&malla[ny][nx]===1);
++      if(!vec.length){pila.pop();continue}
++      const [ny,nx]=vec[Math.floor(Math.random()*vec.length)];
++      malla[(cy+ny)/2][(cx+nx)/2]=0;malla[ny][nx]=0;pila.push([ny,nx]);
++    }
++    malla[H-2][W-2]=0;
++    const libre=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!malla[y][x]&&!(x<4&&y<4))libre.push([x,y]);
++    const marcas=[];while(marcas.length<5&&libre.length){const p=libre.splice(Math.floor(Math.random()*libre.length),1)[0];marcas.push(p)}
++    new Phaser.Game({
++      type:Phaser.AUTO,parent:"pl-j",width:W*40,height:H*40,backgroundColor:"#000000",pixelArt:true,
++      physics:{default:"arcade",arcade:{gravity:{x:0,y:0},debug:false}},
++      scale:{mode:Phaser.Scale.FIT},
++      scene:{
++        create(){
++          const sc=this;
++          this.lights.enable().setAmbientColor(0x050507);
++          this.luz=this.lights.addLight(60,60,160,0xffe3b0,1.15);
++          const g=this.make.graphics({x:0,y:0,add:false});
++          g.fillStyle(0x17120a,1);g.fillRect(0,0,40,40);g.generateTexture("muro",40,40);
++          g.fillStyle(0x0d0b06,1);g.fillRect(0,0,40,40);g.generateTexture("suelo",40,40);
++          g.fillStyle(0xffd700,1);g.fillRect(0,0,12,12);g.generateTexture("marca",12,12);
++          g.fillStyle(0x00ff87,1);g.fillRect(0,0,16,16);g.generateTexture("salida",16,16);
++          g.fillStyle(0xffe3b0,1);g.fillRect(0,0,12,12);g.generateTexture("jug",12,12);
++          g.destroy();
++          this.add.rectangle(W*20,H*20,W*40+80,H*40+80,0x050507);
++          for(let y=0;y<H;y++)for(let x=0;x<W;x++)this.add.image(x*40+20,y*40+20,malla[y][x]?"muro":"suelo").setPipeline("Light2D");
++          this.paredes=this.physics.add.staticGroup();
++          for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(malla[y][x]){const w=this.physics.add.staticImage(x*40+20,y*40+20,"muro");w.setVisible(false)}
++          this.jug=this.physics.add.image(60,60,"jug").setPipeline("Light2D");
++          this.physics.add.collider(this.jug,this.paredes);
++          this.grupoM=this.physics.add.staticGroup();
++          marcas.forEach(([x,y])=>{const m=this.grupoM.create(x*40+20,y*40+20,"marca").setPipeline("Light2D").setScale(.9)});
++          this.sal=this.physics.add.staticImage((W-2)*40+20,(H-2)*40+20,"salida").setPipeline("Light2D").setVisible(false);
++          this.physics.add.overlap(this.jug,this.grupoM,(_j,m)=>{m.destroy();this.luz.intensity+=.12;beeper(900,.1,"sine",.06);toast("marca "+(5-this.grupoM.countActive(true))+"/5");if(!this.grupoM.countActive(true)){this.sal.setVisible(true);toast("salida abierta: esquina SE")}});
++          this.physics.add.overlap(this.jug,this.sal,()=>{if(this.fin)return;this.fin=true;beeper(700,.2,"sine",.08);setTimeout(()=>beeper(980,.3,"sine",.08),200);$("#pl-log").innerHTML=`<div class="doc"><span class="sello">ESCAPE</span><h3>saliste del pasillo</h3><p>+50 CI · ⭐ CORONA DEL PASILLO asegurada</p></div>`;ganaCI(50,"⭐ escapaste del pasillo (legendario)");sc.scene.pause()});
++          this.cur=this.input.keyboard.createCursorKeys();
++          this.wasd=this.input.keyboard.addKeys("W,A,S,D");
++          window.__pl=this.game;window.__plSc=this;
++        },
++        update(){
++          if(this.fin)return;
++          const v=130,d=this.cur,x=this.wasd;
++          let vx=0,vy=0;
++          if(d.left.isDown||x.A.isDown)vx=-v;if(d.right.isDown||x.D.isDown)vx=v;
++          if(d.up.isDown||x.W.isDown)vy=-v;if(d.down.isDown||x.S.isDown)vy=v;
++          this.jug.setVelocity(vx,vy);
++          this.luz.setPosition(this.jug.x,this.jug.y);
++        }
++      }
++    });
++  }catch(e){$("#pl-j").innerHTML=`<p class="etq" style="padding:20px">Phaser/WebGL no disponible aquí (${esc(String(e)).slice(0,60)}) — las reliquias siguen en tu archivo.</p>`}
++};
++/* ═══ SECRETOS ═══ */
++function desbloquea(id){
++  if(EST.reliquias[id])return;
++  EST.reliquias[id]=1;guardar();
++  const nom={zombies:"🧟 SERUM 8888",creepypastas:"🕷️ LLAVE 4CHAN",pasillo:"⭐ CORONA DEL PASILLO"}[id]||id;
++  ganaCI(id==="pasillo"?50:25,"reliquia "+nom);
++  toast("🔓 SECRETO desbloqueado · "+nom);
++  pintaMenu();
++}
++const SUSURROS=["…algo camina en la sala negra…","…la sala 8888 guarda un suero…","…el pasillo no tiene fin: tiene salida…","…backrooms: nivel cero…","…escribe lo que temes, con mayúsculas no…","…la luz es tu único inventario…"];
+ /* ═══ ARRANQUE ═══ */
+ function arrancaBoot(re){
+   const boot=$("#boot");boot.style.display="grid";$("#shell").style.display="grid";
+   const t=$("#boot-t"),p=$("#boot-proto");t.textContent="";p.innerHTML="";
+   const frase="EL DIOS DE LA GUERRA";
+   let i=0;const it=setInterval(()=>{t.textContent=frase.slice(0,++i);tecla();if(i>=frase.length){clearInterval(it);
+-    const lines=["[OK] fuentes públicas conectadas: USGS · GDACS · GDELT · OONI · OpenSky · ONU","[OK] 75 módulos registrados · 75 en línea · todo rotulado con fuente","[WARN] el Mapbox token provisto es inválido → MapLibre libre activado","[OK] sin contenido inventado · sin contenido sin verificar","VER ANTES · COMPRENDER MEJOR"];
++    const lines=["[OK] fuentes públicas conectadas: USGS · GDACS · GDELT · OONI · OpenSky · ONU","[OK] 78 módulos: 75 abiertos · 3 SECRETOS ocultos · 1 LEGENDARIO","[WARN] el Mapbox token provisto es inválido → MapLibre libre activado","[OK] sin contenido inventado · sin contenido sin verificar","VER ANTES · COMPRENDER MEJOR"];
+     let k=0;const it2=setInterval(()=>{p.innerHTML+=`<div>${lines[k]||""}</div>`;tecla();k++;if(k>=lines.length){clearInterval(it2);setTimeout(fin,900)}},700);
+   }},130);
+   let finHecho=false;
+@@ -1052,12 +1168,13 @@ function arrancaBoot(re){
+   if(!re)setTimeout(fin,9000);else setTimeout(fin,7500);
+ }
+ function pintaHub(){
+-  vista(`<div class="mod"><h2 style="color:#FFD700">EL DIOS DE LA GUERRA</h2><p class="sub">CENTRO DE MANDO GEOPOLÍTICO · v500.0 · 75 módulos · 75 en línea</p>
++  vista(`<div class="mod"><h2 style="color:#FFD700">EL DIOS DE LA GUERRA</h2><p class="sub">CENTRO DE MANDO GEOPOLÍTICO · v500.0 · 78 módulos · 3 secretos ocultos</p>
+   <div class="grid3" style="margin-top:14px">${[["🌍","OJO MUNDIAL","globo"],["🌡️","TERMÓMETRO","termo"],["🖥️","SALA DE CRISIS","crisis"],["⚔️","SIMULADORES","simbat"],["☢️","NUCLEAR","nuclear"],["🧮","COSTO REAL","costo"]].map(h=>`<div class="panel" style="cursor:pointer" onclick="abre('${h[2]}')"><div style="font-size:34px">${h[0]}</div><h3>${h[1]}</h3><p class="etq">tocar para abrir</p></div>`).join("")}</div>
+   <div class="panel"><p class="etq">REGLA DEL MANDO: solo datos públicos y legales · nada inventado · si un enlace falla, se rotula · moneda virtual CI (nunca dinero real) · el silencio también se cartografía.</p><p class="etq">atajos: Ctrl+K buscador · ⌂ vuelve aquí · 🔊 narrador</p></div></div>`);
+ }
+ function initHub(){
+ pintaMenu();
++  try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){$("#shell").classList.add("flk");setInterval(()=>{if(document.hidden||Math.random()>.5)return;const el=$("#susurro");if(!el)return;el.textContent=SUSURROS[Math.floor(Math.random()*SUSURROS.length)];el.classList.add("on");setTimeout(()=>el.classList.remove("on"),3200)},42000)}}catch{}
+   window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&MODULOS.find(m=>m[3]===id)&&modActual!==id)abre(id)});
+   const id0=location.hash.slice(1);
+   if(id0&&MODULOS.find(m=>m[3]===id0))abre(id0);
+@@ -1106,7 +1223,11 @@ function initCaja(){
+   ov.onclick=e=>{if(e.target===ov)cerrarCaja()};
+   addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();abrirCaja()}});
+   /* egg: palabra vanguard */
+-  let buf="";addEventListener("keydown",e=>{if(e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-10);if(buf.includes("vanguard")&&!EST.eggs.vanguard){EST.eggs.vanguard=1;guardar();toast("🥚 huevo: la palabra clave te nombra (+10 CI)");ganaCI(10,"huevo vanguard")}}});
++  let buf="";addEventListener("keydown",e=>{if(e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-10);
++    if(buf.includes("vanguard")&&!EST.eggs.vanguard){EST.eggs.vanguard=1;guardar();toast("🥚 huevo: la palabra clave te nombra (+10 CI)");ganaCI(10,"huevo vanguard")}
++    if(buf.includes("zombie"))desbloquea("zombies");
++    if(buf.includes("backrooms"))desbloquea("creepypastas");
++  }});
+   /* konami */
+   const KON=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let ki=0;
+   addEventListener("keydown",e=>{ki=e.key===KON[ki]?ki+1:(e.key===KON[0]?1:0);if(ki===KON.length){ki=0;if(!EST.eggs.konami){EST.eggs.konami=1;guardar();toast("🥚 KONAMI — modo centinela (+30 CI)");ganaCI(30,"konami");beeper(660,.1);setTimeout(()=>beeper(880,.1),120);setTimeout(()=>beeper(1100,.15),240)}}});
+diff --git a/public/nexo/nexo.js b/public/nexo/nexo.js
+index fb45443..9dc4412 100644
+--- a/public/nexo/nexo.js
++++ b/public/nexo/nexo.js
+@@ -4246,7 +4246,7 @@ void main() {
+   </div>`}function fT(){xn.innerHTML=`
+   <section class="nexo-panel">
+     <h2>\u2622\uFE0F EL DIOS DE LA GUERRA \u2014 centro de mando geopol\xEDtico \xB7 v500.0</h2>
+-    <p class="nexo-etq">Subm\xF3dulo del NEXO en archivo \xFAnico: 75 m\xF3dulos (globo 3D con capas en vivo \xB7 term\xF3metro derivado del riesgo \xB7 sala de crisis terminal \xB7 archivo desclasificado \xB7 simuladores de batalla/invasi\xF3n/embargo/alianzas/defensa a\xE9rea \xB7 nuclear y silos \xB7 costo humano \xB7 OSINT \xB7 econom\xEDa virtual CI). <b>75 en l\xEDnea \u2014 todos los m\xF3dulos operativos.</b></p>
++    <p class="nexo-etq">Subm\xF3dulo del NEXO en archivo \xFAnico: 75 m\xF3dulos (globo 3D con capas en vivo \xB7 term\xF3metro derivado del riesgo \xB7 sala de crisis terminal \xB7 archivo desclasificado \xB7 simuladores de batalla/invasi\xF3n/embargo/alianzas/defensa a\xE9rea \xB7 nuclear y silos \xB7 costo humano \xB7 OSINT \xB7 econom\xEDa virtual CI). <b>75 abiertos + 3 SECRETOS ocultos (2 reliquias + 1 m\xF3dulo LEGENDARIO \xABEl Pasillo Sin Fin\xBB con Phaser Light2D).</b></p>
+     <p class="nexo-fila"><a class="nexo-boton" href="mando/" target="_blank" rel="noopener">\u26A1 ABRIR EL CENTRO DE MANDO (pantalla completa)</a></p>
+     <div style="margin-top:12px;border:1px solid #1E3A5F;border-radius:12px;overflow:hidden;height:600px"><iframe src="mando/" style="width:100%;height:100%;border:0" title="EL DIOS DE LA GUERRA"></iframe></div>
+     <p class="nexo-etq">Regla del mando: solo datos p\xFAblicos y legales \xB7 nada inventado \xB7 si un enlace falla, se rotula \xB7 CI es moneda virtual (nunca dinero real) \xB7 el silencio tambi\xE9n se cartograf\xEDa.</p>
+diff --git a/public/nexo/nexo.ts b/public/nexo/nexo.ts
+index 31d80d4..45c70b5 100644
+--- a/public/nexo/nexo.ts
++++ b/public/nexo/nexo.ts
+@@ -714,7 +714,7 @@ function pintaMando() {
+   RAIZ.innerHTML = `
+   <section class="nexo-panel">
+     <h2>☢️ EL DIOS DE LA GUERRA — centro de mando geopolítico · v500.0</h2>
+-    <p class="nexo-etq">Submódulo del NEXO en archivo único: 75 módulos (globo 3D con capas en vivo · termómetro derivado del riesgo · sala de crisis terminal · archivo desclasificado · simuladores de batalla/invasión/embargo/alianzas/defensa aérea · nuclear y silos · costo humano · OSINT · economía virtual CI). <b>75 en línea — todos los módulos operativos.</b></p>
++    <p class="nexo-etq">Submódulo del NEXO en archivo único: 75 módulos (globo 3D con capas en vivo · termómetro derivado del riesgo · sala de crisis terminal · archivo desclasificado · simuladores de batalla/invasión/embargo/alianzas/defensa aérea · nuclear y silos · costo humano · OSINT · economía virtual CI). <b>75 abiertos + 3 SECRETOS ocultos (2 reliquias + 1 módulo LEGENDARIO «El Pasillo Sin Fin» con Phaser Light2D).</b></p>
+     <p class="nexo-fila"><a class="nexo-boton" href="mando/" target="_blank" rel="noopener">⚡ ABRIR EL CENTRO DE MANDO (pantalla completa)</a></p>
+     <div style="margin-top:12px;border:1px solid #1E3A5F;border-radius:12px;overflow:hidden;height:600px"><iframe src="mando/" style="width:100%;height:100%;border:0" title="EL DIOS DE LA GUERRA"></iframe></div>
+     <p class="nexo-etq">Regla del mando: solo datos públicos y legales · nada inventado · si un enlace falla, se rotula · CI es moneda virtual (nunca dinero real) · el silencio también se cartografía.</p>

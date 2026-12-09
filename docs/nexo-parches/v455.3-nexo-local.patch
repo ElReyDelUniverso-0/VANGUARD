@@ -1,0 +1,176 @@
+diff --git a/public/nexo/mando/index.html b/public/nexo/mando/index.html
+index e1f03b2..3f2517b 100644
+--- a/public/nexo/mando/index.html
++++ b/public/nexo/mando/index.html
+@@ -212,7 +212,7 @@ function alarma(){[0,.18,.36].forEach(t=>setTimeout(()=>beeper(660,.14,"sawtooth
+ const CC={AF:[33.9,67.7],DZ:[28,2.6],AO:[-11.2,17.9],AR:[-38.4,-63.6],AM:[40.1,45],AU:[-25.3,133.8],AT:[47.5,14.6],AZ:[40.1,47.6],BD:[23.7,90.4],BY:[53.7,28],BE:[50.5,4.5],BO:[-16.3,-63.6],BA:[43.9,17.7],BW:[-22.3,24.7],BR:[-14.2,-51.9],BG:[42.7,25.5],BF:[12.2,-1.6],KH:[12.6,105],CM:[7.4,12.4],CA:[56.1,-106.3],CF:[6.6,20.9],TD:[15.5,18.7],CL:[-35.7,-71.5],CN:[35.9,104.2],CO:[4.6,-74.3],CD:[-4,21.8],CG:[-0.8,15.7],CR:[9.7,-84.2],HR:[45.1,15.2],CU:[21.5,-77.8],CY:[35.1,33.4],CZ:[49.8,15.5],DK:[56.3,9.5],DO:[18.7,-70.2],EC:[-1.8,-78.2],EG:[26.8,30.8],SV:[13.8,-88.9],EE:[58.6,25],ET:[9.1,40.5],FI:[61.9,25.7],FR:[46.6,2.2],GA:[-0.8,11.6],GE:[42.3,43.4],DE:[51.2,10.4],GH:[7.9,-1],GR:[39.1,21.8],GT:[15.8,-90.2],GN:[9.9,-9.7],HT:[19,-72.3],HN:[15.2,-86.2],HU:[47.2,19.5],IN:[20.6,79],ID:[-0.8,113.9],IR:[32.4,53.7],IQ:[33.2,43.7],IE:[53.4,-8.2],IL:[31,34.9],IT:[41.9,12.6],CI:[7.5,-5.5],JP:[36.2,138.3],JO:[30.6,36.2],KZ:[48,66.9],KE:[-0.02,37.9],KP:[40.3,127.5],KR:[35.9,127.8],KW:[29.3,47.5],LB:[33.9,35.9],LY:[26.3,17.2],MY:[4.2,101.9],ML:[17.6,-4],MT:[35.9,14.4],MX:[23.6,-102.5],MD:[47.4,28.4],MN:[46.9,103.8],ME:[42.7,19.4],MA:[31.8,-7.1],MZ:[-18.7,35.5],MM:[21.9,95.9],NP:[28.4,84.1],NL:[52.1,5.3],NZ:[-40.9,174.9],NI:[12.9,-85.2],NE:[17.6,8.1],NG:[9.1,8.7],NO:[60.5,8.5],OM:[21.5,55.9],PK:[30.4,69.3],PA:[8.5,-80.8],PY:[-23.4,-58.4],PE:[-9.2,-75],PH:[12.9,121.8],PL:[51.9,19.1],PT:[39.4,-8.2],QA:[25.4,51.2],RO:[45.9,25],RU:[61.5,105.3],SA:[23.9,45.1],SN:[14.5,-14.5],RS:[44,21],SG:[1.35,103.8],SO:[5.2,46.2],ZA:[-30.6,22.9],SS:[6.9,31.3],ES:[40.5,-3.7],LK:[7.9,80.8],SD:[12.9,30.2],SE:[60.1,18.6],CH:[46.8,8.2],SY:[34.8,39],TW:[23.7,121],TZ:[-6.4,34.9],TH:[15.9,101],TN:[34,9.6],TR:[38.9,35.2],UG:[1.4,32.3],UA:[48.4,31.2],AE:[23.4,53.8],GB:[55.4,-3.4],US:[37.1,-95.7],UY:[-32.5,-55.8],UZ:[41.4,64.6],VE:[6.4,-66.6],VN:[14.1,108.3],YE:[15.6,48.2],ZM:[-13.1,27.8],ZW:[-19,29.8]};
+ /* ═══ BOOT ═══ */
+ const MODULOS=[
+- [1,"🌍","Globo 3D: El Ojo Mundial","globo",1],[2,"🌡️","Termómetro del Apocalipsis","termo",1],[3,"🖥️","Sala de Crisis","crisis",1],[4,"🗄️","Archivo Desclasificado","archivo",1],[5,"🎭","El Poder Real","poder",1],[6,"🕸️","Red Sombra","red",1],[7,"📉","Lo Que No Sale En Noticias","silencio-n",1],[8,"🕳️","Mapa del Silencio","silencio",1],[9,"🔮","La Profecía","profecia",1],[10,"🪞","El Nombre Que No Se Dice","nombre",1],[11,"🧫","Sala de Autopsias","autopsias",1],[12,"🎙️","El Último Testimonio","testimonio",1],[13,"🚜","Visor 3D de Armamento","arsenal3d",1],[14,"🎖️","Uniformes: comparador","uniformes",1],[15,"⏳","Evolución Temporal 3D","evolucion",1],[16,"⚔️","Simulador de Batalla","simbat",1],[17,"🚩","Simulador de Invasión","siminv",1],[18,"🛢️","Simulador de Embargo","simemb",1],[19,"🤝","Simulador de Alianzas","simalia",1],[20,"🗺️","War Room","warroom",1],[21,"🎯","Defensa Aérea (radar)","simaerea",1],[22,"🕊️","Simulador Diplomático","simdiplo",1],[23,"📐","Alcance de Misiles","alcance",1],[24,"☢️","Arsenal Nuclear","nuclear",1],[25,"🕳","Mapa de Silos","silos",1],[26,"☠️","Armas Prohibidas","prohibidas",1],[27,"📁","Expediente de Conflicto","expediente",1],[28,"🪖","Base de Ejércitos","ejercitos",1],[29,"🌐","Presencia Militar Global","presencia",1],[30,"🐺","Grupos Armados No Estatales","grupos",1],[31,"💼","Mapa de Mercenarios","mercenarios",1],[32,"📦","Rutas de Armamento","rutas",1],[33,"🪞","Comparador de Narrativas","narrativas",1],[34,"🔍","Detector de Desinformación","desinfo",1],[35,"🖼️","Propaganda Histórica","propaganda",1],[36,"🚫","Mapa de Censura","censura",1],[37,"📡","Cortes de Internet","cortes",1],[38,"🎖️","Líderes Militares Reales","generales",1],[39,"🛥️","Oligarcas Rastreados","oligarcas",1],[40,"⛏️","Recursos que Causan Guerras","recursos",1],[41,"🧾","Deuda como Arma","deuda",1],[42,"🫨","Estados Frágiles","fragiles",1],[43,"💵","Gasto Militar vs Humanidad","gasto",1],[44,"🧒","Niños Soldado","ninossoldado",1],[45,"🎤","Periodistas Caídos","periodistas",1],[46,"💧","Agua como Arma","agua",1],[47,"⚖️","Crímenes de Guerra (TPI)","icc",1],[48,"🪦","Archivo Muerto","archivomuerto",1],[49,"🎬","Cronología Animada","cronologia",1],[50,"📢","Discursos Históricos","discursos",1],[51,"🕯️","Contador de Muertos","contador",1],[52,"🩺","Simulador Médico (TCCC)","medico",1],[53,"🏛️","Panteón de los Caídos","panteon",1],[54,"🧮","El Costo Real","costo",1],[55,"⚰️","Fosas Documentadas","fosas",1],[56,"🏆","Battle Royale de Ejércitos","royale",1],[57,"🎖","General de VANGUARD (RPG)","rpg",1],[58,"🧠","Trivia de Guerra","trivia",1],[59,"🧩","Constructor de Escenarios","escenarios",1],[60,"📻","VANGUARD Radio","radio",1],[61,"⌨️","Terminal OSINT","terminal",1],[62,"🖼","Verificador de Imágenes","verificador",1],[63,"📄","Generador de Informes","informes",1],[64,"🧰","Modo Periodista","periodista",1],[65,"💬","Foro de Análisis (local)","foro",1],[66,"🎖","Embajadores","embajadores",1],[67,"📚","Wiki Interna","wiki",1],[68,"👁️","Símbolos Divinos","simbolos",1],[69,"🎬","Inicio Cinematográfico","boot",1],[70,"🗣️","Narrador de Situación","narrador",1],[71,"🩸","Sala Negra (Rango 7+)","salanegra",1],[72,"🥚","Easter Eggs","eggs",1],[73,"🪙","Créditos de Inteligencia","ci",1],[74,"🛒","Mercado de Inteligencia","mercado",1],[75,"📊","Ranking Global (local)","ranking",1],[76,"🧟","La Muerte Verde","zombies",2],[77,"🕷️","Psicopastas: folclore digital","creepypastas",2],[78,"🕳️","EL PASILLO SIN FIN ⭐","pasillo",3],[79,"⚔️","Quién lucha contra quién","quien",1],[80,"👔","Élites: los que deciden","elites",1],[81,"👁️","OJO DE DIOS (nivel Dios)","ojo",1]];
++ [1,"🌍","Globo 3D: El Ojo Mundial","globo",1],[2,"🌡️","Termómetro del Apocalipsis","termo",1],[3,"🖥️","Sala de Crisis","crisis",1],[4,"🗄️","Archivo Desclasificado","archivo",1],[5,"🎭","El Poder Real","poder",1],[6,"🕸️","Red Sombra","red",1],[7,"📉","Lo Que No Sale En Noticias","silencio-n",1],[8,"🕳️","Mapa del Silencio","silencio",1],[9,"🔮","La Profecía","profecia",1],[10,"🪞","El Nombre Que No Se Dice","nombre",1],[11,"🧫","Sala de Autopsias","autopsias",1],[12,"🎙️","El Último Testimonio","testimonio",1],[13,"🚜","Visor 3D de Armamento","arsenal3d",1],[14,"🎖️","Uniformes: comparador","uniformes",1],[15,"⏳","Evolución Temporal 3D","evolucion",1],[16,"⚔️","Simulador de Batalla","simbat",1],[17,"🚩","Simulador de Invasión","siminv",1],[18,"🛢️","Simulador de Embargo","simemb",1],[19,"🤝","Simulador de Alianzas","simalia",1],[20,"🗺️","War Room","warroom",1],[21,"🎯","Defensa Aérea (radar)","simaerea",1],[22,"🕊️","Simulador Diplomático","simdiplo",1],[23,"📐","Alcance de Misiles","alcance",1],[24,"☢️","Arsenal Nuclear","nuclear",1],[25,"🕳","Mapa de Silos","silos",1],[26,"☠️","Armas Prohibidas","prohibidas",1],[27,"📁","Expediente de Conflicto","expediente",1],[28,"🪖","Base de Ejércitos","ejercitos",1],[29,"🌐","Presencia Militar Global","presencia",1],[30,"🐺","Grupos Armados No Estatales","grupos",1],[31,"💼","Mapa de Mercenarios","mercenarios",1],[32,"📦","Rutas de Armamento","rutas",1],[33,"🪞","Comparador de Narrativas","narrativas",1],[34,"🔍","Detector de Desinformación","desinfo",1],[35,"🖼️","Propaganda Histórica","propaganda",1],[36,"🚫","Mapa de Censura","censura",1],[37,"📡","Cortes de Internet","cortes",1],[38,"🎖️","Líderes Militares Reales","generales",1],[39,"🛥️","Oligarcas Rastreados","oligarcas",1],[40,"⛏️","Recursos que Causan Guerras","recursos",1],[41,"🧾","Deuda como Arma","deuda",1],[42,"🫨","Estados Frágiles","fragiles",1],[43,"💵","Gasto Militar vs Humanidad","gasto",1],[44,"🧒","Niños Soldado","ninossoldado",1],[45,"🎤","Periodistas Caídos","periodistas",1],[46,"💧","Agua como Arma","agua",1],[47,"⚖️","Crímenes de Guerra (TPI)","icc",1],[48,"🪦","Archivo Muerto","archivomuerto",1],[49,"🎬","Cronología Animada","cronologia",1],[50,"📢","Discursos Históricos","discursos",1],[51,"🕯️","Contador de Muertos","contador",1],[52,"🩺","Simulador Médico (TCCC)","medico",1],[53,"🏛️","Panteón de los Caídos","panteon",1],[54,"🧮","El Costo Real","costo",1],[55,"⚰️","Fosas Documentadas","fosas",1],[56,"🏆","Battle Royale de Ejércitos","royale",1],[57,"🎖","General de VANGUARD (RPG)","rpg",1],[58,"🧠","Trivia de Guerra","trivia",1],[59,"🧩","Constructor de Escenarios","escenarios",1],[60,"📻","VANGUARD Radio","radio",1],[61,"⌨️","Terminal OSINT","terminal",1],[62,"🖼","Verificador de Imágenes","verificador",1],[63,"📄","Generador de Informes","informes",1],[64,"🧰","Modo Periodista","periodista",1],[65,"💬","Foro de Análisis (local)","foro",1],[66,"🎖","Embajadores","embajadores",1],[67,"📚","Wiki Interna","wiki",1],[68,"👁️","Símbolos Divinos","simbolos",1],[69,"🎬","Inicio Cinematográfico","boot",1],[70,"🗣️","Narrador de Situación","narrador",1],[71,"🩸","Sala Negra (Rango 7+)","salanegra",1],[72,"🥚","Easter Eggs","eggs",1],[73,"🪙","Créditos de Inteligencia","ci",1],[74,"🛒","Mercado de Inteligencia","mercado",1],[75,"📊","Ranking Global (local)","ranking",1],[76,"🧟","La Muerte Verde","zombies",2],[77,"🕷️","Psicopastas: folclore digital","creepypastas",2],[78,"🕳️","EL PASILLO SIN FIN ⭐","pasillo",3],[79,"⚔️","Quién lucha contra quién","quien",1],[80,"👔","Élites: los que deciden","elites",1],[81,"👁️","OJO DE DIOS (nivel Dios)","ojo",1],[82,"🤝","Bloques y alianzas","bloques",1],[83,"🧭","Desplazados y refugiados","refugiados",1],[84,"🩺","Salud de enlaces","salud",1]];
+ let modActual=null;
+ function pintaMenu(filtro=""){
+   const grupos={};MODULOS.forEach(m=>{const g=m[0]<=12?"▸ OJO MUNDIAL":m[0]<=22?"▸ SIMULADORES":m[0]<=32?"▸ GUERRA REAL":m[0]<=42?"▸ ECONOMÍA Y PODER":m[0]<=55?"▸ COSTO HUMANO":m[0]<=64?"▸ ÉPICOS Y OSINT":m[0]<=72?"▸ IDENTIDAD SAGRADA":m[0]<=75?"▸ ECONOMÍA VIRTUAL":m[0]<=78?"▸ SECRETOS Y LEYENDAS":"▸ RASTREO NIVEL DIOS";(grupos[g]=grupos[g]||[]).push(m)});
+@@ -826,7 +826,7 @@ MODS.terminal=()=>{
+     else if(/^onu$/i.test(c)){const r=await feedONU();out((r||[]).slice(0,4).map(x=>`• ${esc(x.t).slice(0,90)}`).join("<br>")||"sin respuesta ONU")}
+     else if(/^icc$/i.test(c))out(ICC.map(x=>`• ${x[0]} (${x[1]})`).join("<br>"));
+     else if(/^silos$/i.test(c))out(OJIVAS.map(x=>`• ${x[0]}: ${num(x[1])} ojivas`).join("<br>"));
+-    else if(/^estado$/i.test(c))out(`CI: ${EST.ci} · XP: ${EST.xp} · rango: ${RANGOS[EST.rango-1]} · módulos vistos: ${Object.keys(EST.vistos).length}/81`);
++    else if(/^estado$/i.test(c))out(`CI: ${EST.ci} · XP: ${EST.xp} · rango: ${RANGOS[EST.rango-1]} · módulos vistos: ${Object.keys(EST.vistos).length}/84`);
+     else if(/^abrir$/i.test(c)&&q){if(MODULOS.find(x=>x[3]===q))abre(q);else out("módulo no existe — usa AYUDA")}
+     else if(/^narrar$/i.test(c)&&q){narrarTexto(q);out("🔊 narrando…")}
+     else if(/^limpiar$/i.test(c))$("#tm-t").innerHTML='<div class="linea">limpio.</div>';
+@@ -952,7 +952,7 @@ function aplicarCompras(){
+ }
+ MODS.ranking=()=>{
+   const vistos=Object.keys(EST.vistos).length;
+-  const filas=[["Módulos explorados",vistos+" / 81",vistos/81*100],["CI acumulados",EST.ci,Math.min(100,EST.ci/20)],["XP de servicio",EST.xp,Math.min(100,EST.xp/30)],["Rango",RANGOS[EST.rango-1]+" ("+EST.rango+"/10)",EST.rango*10],["Huevos encontrados",Object.keys(EST.eggs).length+" / 7",Object.keys(EST.eggs).length/7*100],["Reliquias legendarias",(EST.reliquias?Object.keys(EST.reliquias).length:0)+" / 3",(EST.reliquias?Object.keys(EST.reliquias).length:0)/3*100],["Medallas de mercado",Object.keys(EST.medallas).length+" / 4",Object.keys(EST.medallas).length/4*100]];
++  const filas=[["Módulos explorados",vistos+" / 84",vistos/84*100],["CI acumulados",EST.ci,Math.min(100,EST.ci/20)],["XP de servicio",EST.xp,Math.min(100,EST.xp/30)],["Rango",RANGOS[EST.rango-1]+" ("+EST.rango+"/10)",EST.rango*10],["Huevos encontrados",Object.keys(EST.eggs).length+" / 7",Object.keys(EST.eggs).length/7*100],["Reliquias legendarias",(EST.reliquias?Object.keys(EST.reliquias).length:0)+" / 3",(EST.reliquias?Object.keys(EST.reliquias).length:0)/3*100],["Medallas de mercado",Object.keys(EST.medallas).length+" / 4",Object.keys(EST.medallas).length/4*100]];
+   $("#m-cuerpo").innerHTML=`<p class="sub">Ranking GLOBAL — LOCAL: compites contra tu versión de ayer. El mando no compara personas; compara hábitos.</p><table class="tabla">${filas.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td class="num">${esc(String(f[1]))}</td><td><div class="barra"><i style="width:${f[2]}%;background:linear-gradient(90deg,#00FF87,#FFD700)"></i></div></td></tr>`).join("")}</table><div class="panel"><p class="etq">insignia máxima: completar 68 módulos + 7 huevos + Mariscal. La fila final se escribe sola.</p></div>`;
+ };
+ /* ═══ v500 · los 7 que estaban EN COLA, ahora con datos reales ═══ */
+@@ -1208,7 +1208,7 @@ MODS.ojo=async()=>{
+   $("#oj-go").onclick=async()=>{
+     const k=$("#oj-s").value,nom=nombres[k],res=$("#oj-res");if(!res)return;
+     res.innerHTML=`<span class="etq">ABRIENDO EL OJO sobre ${esc(nom)}…</span>`;
+-    const [p35,p6,gd]=await Promise.all([cargoActual(QID[k]||"Q212","P35"),cargoActual(QID[k]||"Q212","P6"),CJ("/gdelt?query="+encodeURIComponent(nom)+"&mode=artlist&maxrecords=5&format=json&timespan=1d",12000)]);
++    const [p35,p6,gd,orgs]=await Promise.all([cargoActual(QID[k]||"Q212","P35"),cargoActual(QID[k]||"Q212","P6"),CJ("/gdelt?query="+encodeURIComponent(nom)+"&mode=artlist&maxrecords=5&format=json&timespan=1d",12000),(await sparqlW(`SELECT ?oLabel WHERE { wd:${QID[k]||"Q212"} wdt:P463 ?o . SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". } } LIMIT 10`).catch(()=>[])).map(b=>b.oLabel?.value).filter(Boolean)]);
+     const vocab=VOCAB[nom]||[nom];
+     const conflictos=CONFLICTOS.filter(c=>vocab.some(v=>c.n.includes(v))||vocab.some(v=>c.bandos?.includes(v)));
+     const bordes=BANDOS_NET.filter(e=>vocab.some(v=>e[0].includes(v))||vocab.some(v=>e[1].includes(v)));
+@@ -1223,6 +1223,7 @@ MODS.ojo=async()=>{
+       `BASES (alojadas/propias en la lista): ${bases.length?bases.map(b=>b[1]+" ("+b[2]+")").join(" · "):"ninguna en la lista documentada"}\n`+
+       `CONFLICTOS ACTIVOS DOCUMENTADOS: ${conflictos.length?conflictos.map(c=>c.n+" (≈"+num(c.muertos)+" muertos)").join(" · "):"ninguno en la lista"}\n`+
+       `ROL EN LA RED: ${bordes.length?bordes.map(e=>e[0]+" "+e[2]+" "+e[1]).join(" | "):"sin vínculos en la red"}\n`+
++      `ALIANZAS/BLOQUES: ${orgs.length?orgs.join(" · "):"ninguno registrado en Wikidata"}\n`+
+       `COBERTURA GDELT 24 H: ${gd?.articles?.length?gd.articles.slice(0,5).map(a=>a.title.slice(0,70)+" ("+a.domain+")").join(" · "):"sin artículos"}\n`+
+       `AVISO: compilación de fuentes públicas citadas. No es veredicto ni predicción.`;
+     res.innerHTML=`<div class="terminal" style="white-space:pre-wrap">${esc(txt)}</div><div class="fila">${bordes.map(e=>`<span class="etq" style="border:1px solid ${TIPO_C[e[2]]};padding:2px 8px;border-radius:8px">${esc(e[0])} ${e[2]} ${esc(e[1])}</span>`).join("")}</div><p class="etq">fuentes: Wikidata (P35/P6) · SIPRI · UCDP/ACLED · GDELT · paneles ONU · BASES/RUTAS de módulos 29/32</p>`;
+@@ -1231,6 +1232,83 @@ MODS.ojo=async()=>{
+   $("#oj-cop").onclick=async()=>{if(!txt){toast("abre el ojo primero");return}try{await navigator.clipboard.writeText(txt);toast("dossier copiado")}catch{toast("selecciona y copia manualmente")}};
+   $("#oj-go").click();
+ };
++/* ═══ 82-84 · alianzas, desplazados y salud del sistema ═══ */
++const ORGS=[["OTAN","Q7184","Tratado del Atlántico Norte, 1949"],["Unión Europea","Q458","Tratado de Maastricht, 1993"],["BRICS","Q243630","bloque en expansión documentada desde 2009"],["OTSC/CSTO","Q318693","Tratado de Tashkent, 1992"],["Mercosur","Q4264","Tratado de Asunción, 1991"],["ASEAN","Q7768","Declaración de Bangkok, 1967"],["Unión Africana","Q7159","Acta de Sirte/Durban, 2001-2002"]];
++MODS.bloques=async()=>{
++  $("#m-cuerpo").innerHTML=`<p class="sub">Bloques y alianzas con miembros EN VIVO desde Wikidata (propiedad P463). Las listas cambian: aquí se ven HOY.</p><div class="panel fila"><span class="etq">Bloque:</span><select id="bl-s">${ORGS.map(o=>`<option value="${o[1]}">${o[0]}</option>`).join("")}</select><button class="btn" id="bl-go">consultar miembros</button></div><div id="bl-res"><span class="etq">consultando…</span></div><div class="panel"><p class="etq">Regla: la pertenencia es la que Wikidata publica ahora mismo. Para el papel militar de cada bloque, cruza con los módulos 79 (red de guerra) y 19 (simulador de alianzas).</p></div>`;
++  const lee=async()=>{
++    const q=$("#bl-s").value,caja=$("#bl-res");if(!caja)return;
++    caja.innerHTML=`<span class="etq">consultando Wikidata…</span>`;
++    const org=ORGS.find(o=>o[1]===q);
++    const filas=(await sparqlW(`SELECT ?mLabel WHERE { ?m wdt:P463 wd:${q} . SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". } } ORDER BY ?mLabel`).catch(()=>[])).map(b=>b.mLabel?.value).filter(Boolean);
++    const c2=$("#bl-res");if(!c2)return;
++    c2.innerHTML=`<div class="doc"><span class="sello">MIEMBROS HOY</span><h3>${esc(org[0])} · ${filas.length} entidades registradas</h3><p class="etq">${esc(org[2])}</p><p style="color:#b9d9ea">${filas.length?esc(filas.join(" · ")):"sin miembros registrados en Wikidata ahora mismo"}</p><a class="btn" target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/${q}">verificar en Wikidata ↗</a></div>`;
++    ganaCI(2,"bloque consultado");
++  };
++  $("#bl-go").onclick=lee;lee();
++};
++MODS.refugiados=()=>{
++  const casos=[["Ucrania","Refugiados de la guerra de Ucrania","UKR"],["Siria","Refugiados de la guerra civil siria","SYR"],["Afganistán","Refugiados de Afganistán","AFG"],["Sudán","Desplazamiento en Sudán","SDN"],["Venezuela","Éxodo venezolano","VEN"],["Haití","Crisis en Haití (desplazados)","HTI"],["Myanmar","Desplazamiento en Myanmar","MMR"]];
++  $("#m-cuerpo").innerHTML=`<p class="sub">Desplazados y refugiados — contexto EN VIVO desde Wikipedia (cifras citadas en cada artículo) + intento ACNUR/UNHCR en vivo (si la API no devuelve datos, se rotula). Nada inventado: cada cifra vive en su fuente.</p><div class="panel fila"><span class="etq">Caso:</span><select id="rf-s">${casos.map(c=>`<option value="${c[2]}" data-t="${esc(c[1])}">${c[0]}</option>`).join("")}</select><button class="btn" id="rf-go">consultar</button></div><div id="rf-res"><span class="etq">esperando…</span></div><div class="panel"><p class="etq">Verificación oficial de los stocks de población desplazada: ACNUR <a target="_blank" rel="noopener" href="https://data.unhcr.org/">data.unhcr.org ↗</a> · informes Globales <a target="_blank" rel="noopener" href="https://www.unhcr.org/global-trends">unhcr.org/global-trends ↗</a></p></div>`;
++  $("#rf-go").onclick=async()=>{
++    const sel=$("#rf-s"),caja=$("#rf-res");if(!sel||!caja)return;
++    const titulo=sel.selectedOptions[0].dataset.t,iso=sel.value;
++    caja.innerHTML=`<span class="etq">consultando…</span>`;
++    const wiki=(async()=>{
++      const t=await CTX(`https://es.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext&exintro&redirects=1&titles=${encodeURIComponent(titulo)}&format=json&origin=*`,14000);
++      try{const pg=Object.values(JSON.parse(t||"null")?.query?.pages||{})[0];return pg&&!pg.missing?String(pg.extract||""):""}catch{return ""}
++    })();
++    const unhcr=(async()=>{
++      const j=await CJ(`https://api.unhcr.org/population/v1/population/?coo=${iso}&yearFrom=2024&yearTo=2026`,12000);
++      const rows=j?.rows||[];
++      if(!rows.length)return null;
++      const por=new Map();rows.forEach(r=>por.set(r.coa_name,(por.get(r.coa_name)||0)+Number(r.persons||0)));
++      return [...por.entries()].filter(([a,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
++    })();
++    const [w,u]=await Promise.all([wiki,unhcr]);
++    const c2=$("#rf-res");if(!c2)return;
++    c2.innerHTML=`${u?`<div class="doc"><span class="sello">ACNUR EN VIVO</span><h3>acogida por país (2024-)</h3>${u.map(([a,v])=>`<p><b>${esc(String(a))}</b> · ${num(v)} personas</p>`).join("")}</div>`:`<div class="doc"><span class="sello">ACNUR</span><h3>API sin datos para este caso ahora mismo</h3><p>El API público de población no devolvió filas (suele exigir combinaciones específicas de parámetros). La verificación oficial está en data.unhcr.org — el contexto citado está abajo.</p></div>`}<div class="doc"><span class="sello">CONTEXTO WIKIPEDIA</span><h3>${esc(titulo)}</h3><p>${w?esc(w.slice(0,1100))+"…":"el artículo no respondió ahora mismo"}</p><a class="btn" target="_blank" rel="noopener" href="https://es.wikipedia.org/wiki/${encodeURIComponent(titulo)}">artículo completo ↗</a></div>`;
++    ganaCI(3,"caso de desplazamiento leído");
++  };
++  $("#rf-go").click();
++};
++const ENDPOINTS=[
++ ["USGS sismos 2.5_day","https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson","json","módulos 1/2/3"],
++ ["Wikidata SPARQL","https://query.wikidata.org/sparql?format=json&query=ASK%7B%3Fa%20%3Fb%20%3Fc%7D","json","módulos 79/80/81"],
++ ["Wikipedia es","https://es.wikipedia.org/w/api.php?action=query&titles=Zombi&format=json","json","módulos 5/52/76"],
++ ["Wikimedia Commons","https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=military&gsrlimit=1&gsrnamespace=6&format=json&origin=*","json","módulos 14/35"],
++ ["GDELT (vía /gdelt)","/gdelt?query=war&mode=artlist&maxrecords=1&format=json","json","módulos 2/3/79/81"],
++ ["GDACS (vía /rss)","/rss?url=https%3A%2F%2Fwww.gdacs.org%2Fxml%2Frss.xml","json","módulos 1/2/3"],
++ ["ONU News (vía /rss)","/rss?url=https%3A%2F%2Fnews.un.org%2Ffeed%2Fsubscribe%2Fes%2Fnews%2Fall%2Frss.xml","json","módulos 3/60"],
++ ["OONI mediciones","https://api.ooni.io/api/v1/measurements?limit=1","json","módulo 36"],
++ ["OpenSky Network","https://opensky-network.org/api/states/all","json","módulo 1"],
++ ["ISS wheretheiss","https://api.wheretheiss.at/v1/satellites/25544","json","módulo 1"],
++ ["Banco Mundial","https://api.worldbank.org/v2/country/DOM?format=json","json","módulo 18"],
++ ["CDN MapLibre","https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js","json","motor del globo"],
++ ["CDN Three.js","https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js","json","módulos 13/15"],
++ ["CDN Phaser","https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js","json","módulos 21/56/78"],
++ ["Teselas CARTO","https://a.basemaps.cartocdn.com/dark_all/1/1/1@2x.png","cdn","globo y mapas"]
++];
++MODS.salud=()=>{
++  $("#m-cuerpo").innerHTML=`<p class="sub">🩺 SALUD DE ENLACES — ping en vivo de cada API y CDN que este mando usa, con latencia medida. Si algo está rojo, el módulo correspondiente se rotulará honesto: aquí puedes VER por qué.</p><div class="panel fila"><button class="btn oro" id="sa-go">PING DE NUEVO</button><span class="etq" id="sa-info"></span></div><div class="panel"><table class="tabla" id="sa-t"></table></div><p class="etq">rojo = sin respuesta AHORA (rate-limit, CORS del navegador o caída) — no significa que la fuente haya muerto. Nada se oculta.</p>`;
++  const corre=async()=>{
++    const t=$("#sa-t");if(!t)return;
++    t.innerHTML=ENDPOINTS.map((e,i)=>`<tr id="sa-${i}"><td>${esc(e[0])}</td><td><small class="etq">${e[3]}</small></td><td><b class="num" id="sa-ms${i}">…</b></td><td id="sa-ck${i}" class="num">·</td></tr>`).join("");
++    const t0=performance.now();
++    ENDPOINTS.forEach(async(e,i)=>{
++      const inicio=performance.now();
++      let ok=false;
++      if(e[2]==="json"){try{const r=await fetch(e[1],{signal:AbortSignal.timeout(9000)});ok=r.ok}catch{ok=false}}
++      else{ok=await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);setTimeout(()=>r(false),9000);im.src=e[1]})}
++      const ms=Math.round(performance.now()-inicio);
++      const msEl=$("#sa-ms"+i),ck=$("#sa-ck"+i);
++      if(msEl)msEl.textContent=ok?ms+" ms":"—";
++      if(ck)ck.innerHTML=`<span style="color:${ok?"#00FF87":"#FF3B30"};font-size:16px">${ok?"●":"✕"}</span>`;
++    });
++    setTimeout(()=>{const i=$("#sa-info");if(i)i.textContent=`completado en ${Math.round(performance.now()-t0)/1000}s · ${ENDPOINTS.length} enlaces probados`},9500);
++  };
++  $("#sa-go").onclick=corre;corre();
++};
+ /* ═══ SECRETOS ═══ */
+ function desbloquea(id){
+   if(EST.reliquias[id])return;
+@@ -1247,7 +1325,7 @@ function arrancaBoot(re){
+   const t=$("#boot-t"),p=$("#boot-proto");t.textContent="";p.innerHTML="";
+   const frase="EL DIOS DE LA GUERRA";
+   let i=0;const it=setInterval(()=>{t.textContent=frase.slice(0,++i);tecla();if(i>=frase.length){clearInterval(it);
+-    const lines=["[OK] fuentes públicas conectadas: USGS · GDACS · GDELT · OONI · OpenSky · ONU","[OK] 81 módulos: 75 abiertos · 3 SECRETOS · 3 de rastreo NIVEL DIOS","[WARN] el Mapbox token provisto es inválido → MapLibre libre activado","[OK] sin contenido inventado · sin contenido sin verificar","VER ANTES · COMPRENDER MEJOR"];
++    const lines=["[OK] fuentes públicas conectadas: USGS · GDACS · GDELT · OONI · OpenSky · ONU","[OK] 84 módulos: 75 abiertos · 3 SECRETOS · 6 de rastreo NIVEL DIOS con datos vivos","[WARN] el Mapbox token provisto es inválido → MapLibre libre activado","[OK] sin contenido inventado · sin contenido sin verificar","VER ANTES · COMPRENDER MEJOR"];
+     let k=0;const it2=setInterval(()=>{p.innerHTML+=`<div>${lines[k]||""}</div>`;tecla();k++;if(k>=lines.length){clearInterval(it2);setTimeout(fin,900)}},700);
+   }},130);
+   let finHecho=false;
+@@ -1256,7 +1334,7 @@ function arrancaBoot(re){
+   if(!re)setTimeout(fin,9000);else setTimeout(fin,7500);
+ }
+ function pintaHub(){
+-  vista(`<div class="mod"><h2 style="color:#FFD700">EL DIOS DE LA GUERRA</h2><p class="sub">CENTRO DE MANDO GEOPOLÍTICO · v500.0 · 81 módulos · 3 secretos · NIVEL DIOS</p>
++  vista(`<div class="mod"><h2 style="color:#FFD700">EL DIOS DE LA GUERRA</h2><p class="sub">CENTRO DE MANDO GEOPOLÍTICO · v500.0 · 84 módulos · 3 secretos · NIVEL DIOS</p>
+   <div class="grid3" style="margin-top:14px">${[["🌍","OJO MUNDIAL","globo"],["🌡️","TERMÓMETRO","termo"],["🖥️","SALA DE CRISIS","crisis"],["⚔️","SIMULADORES","simbat"],["☢️","NUCLEAR","nuclear"],["🧮","COSTO REAL","costo"]].map(h=>`<div class="panel" style="cursor:pointer" onclick="abre('${h[2]}')"><div style="font-size:34px">${h[0]}</div><h3>${h[1]}</h3><p class="etq">tocar para abrir</p></div>`).join("")}</div>
+   <div class="panel"><p class="etq">REGLA DEL MANDO: solo datos públicos y legales · nada inventado · si un enlace falla, se rotula · moneda virtual CI (nunca dinero real) · el silencio también se cartografía.</p><p class="etq">atajos: Ctrl+K buscador · ⌂ vuelve aquí · 🔊 narrador</p></div></div>`);
+ }
+diff --git a/public/nexo/nexo.js b/public/nexo/nexo.js
+index 6203c7b..016d67f 100644
+--- a/public/nexo/nexo.js
++++ b/public/nexo/nexo.js
+@@ -4246,7 +4246,7 @@ void main() {
+   </div>`}function fT(){xn.innerHTML=`
+   <section class="nexo-panel">
+     <h2>\u2622\uFE0F EL DIOS DE LA GUERRA \u2014 centro de mando geopol\xEDtico \xB7 v500.0</h2>
+-    <p class="nexo-etq">Subm\xF3dulo del NEXO en archivo \xFAnico: 75 m\xF3dulos (globo 3D con capas en vivo \xB7 term\xF3metro derivado del riesgo \xB7 sala de crisis terminal \xB7 archivo desclasificado \xB7 simuladores de batalla/invasi\xF3n/embargo/alianzas/defensa a\xE9rea \xB7 nuclear y silos \xB7 costo humano \xB7 OSINT \xB7 econom\xEDa virtual CI). <b>81 m\xF3dulos: 75 abiertos + 3 SECRETOS (reliquias + \xABEl Pasillo Sin Fin\xBB LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Qui\xE9n lucha contra qui\xE9n (red de guerra), \xC9lites en vivo (Wikidata P35/P6 + CEOs de armadoras) y \u{1F441}\uFE0F OJO DE DIOS (dossier cruzado por pa\xEDs).</b></p>
++    <p class="nexo-etq">Subm\xF3dulo del NEXO en archivo \xFAnico: 75 m\xF3dulos (globo 3D con capas en vivo \xB7 term\xF3metro derivado del riesgo \xB7 sala de crisis terminal \xB7 archivo desclasificado \xB7 simuladores de batalla/invasi\xF3n/embargo/alianzas/defensa a\xE9rea \xB7 nuclear y silos \xB7 costo humano \xB7 OSINT \xB7 econom\xEDa virtual CI). <b>84 m\xF3dulos: 75 abiertos + 3 SECRETOS (reliquias + \xABEl Pasillo Sin Fin\xBB LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Qui\xE9n lucha contra qui\xE9n (red de guerra), \xC9lites en vivo (Wikidata P35/P6 + CEOs de armadoras) y \u{1F441}\uFE0F OJO DE DIOS (dossier cruzado por pa\xEDs).</b></p>
+     <p class="nexo-fila"><a class="nexo-boton" href="mando/" target="_blank" rel="noopener">\u26A1 ABRIR EL CENTRO DE MANDO (pantalla completa)</a></p>
+     <div style="margin-top:12px;border:1px solid #1E3A5F;border-radius:12px;overflow:hidden;height:600px"><iframe src="mando/" style="width:100%;height:100%;border:0" title="EL DIOS DE LA GUERRA"></iframe></div>
+     <p class="nexo-etq">Regla del mando: solo datos p\xFAblicos y legales \xB7 nada inventado \xB7 si un enlace falla, se rotula \xB7 CI es moneda virtual (nunca dinero real) \xB7 el silencio tambi\xE9n se cartograf\xEDa.</p>
+diff --git a/public/nexo/nexo.ts b/public/nexo/nexo.ts
+index 5332a10..7f05e4f 100644
+--- a/public/nexo/nexo.ts
++++ b/public/nexo/nexo.ts
+@@ -714,7 +714,7 @@ function pintaMando() {
+   RAIZ.innerHTML = `
+   <section class="nexo-panel">
+     <h2>☢️ EL DIOS DE LA GUERRA — centro de mando geopolítico · v500.0</h2>
+-    <p class="nexo-etq">Submódulo del NEXO en archivo único: 75 módulos (globo 3D con capas en vivo · termómetro derivado del riesgo · sala de crisis terminal · archivo desclasificado · simuladores de batalla/invasión/embargo/alianzas/defensa aérea · nuclear y silos · costo humano · OSINT · economía virtual CI). <b>81 módulos: 75 abiertos + 3 SECRETOS (reliquias + «El Pasillo Sin Fin» LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Quién lucha contra quién (red de guerra), Élites en vivo (Wikidata P35/P6 + CEOs de armadoras) y 👁️ OJO DE DIOS (dossier cruzado por país).</b></p>
++    <p class="nexo-etq">Submódulo del NEXO en archivo único: 75 módulos (globo 3D con capas en vivo · termómetro derivado del riesgo · sala de crisis terminal · archivo desclasificado · simuladores de batalla/invasión/embargo/alianzas/defensa aérea · nuclear y silos · costo humano · OSINT · economía virtual CI). <b>84 módulos: 75 abiertos + 3 SECRETOS (reliquias + «El Pasillo Sin Fin» LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Quién lucha contra quién (red de guerra), Élites en vivo (Wikidata P35/P6 + CEOs de armadoras) y 👁️ OJO DE DIOS (dossier cruzado por país).</b></p>
+     <p class="nexo-fila"><a class="nexo-boton" href="mando/" target="_blank" rel="noopener">⚡ ABRIR EL CENTRO DE MANDO (pantalla completa)</a></p>
+     <div style="margin-top:12px;border:1px solid #1E3A5F;border-radius:12px;overflow:hidden;height:600px"><iframe src="mando/" style="width:100%;height:100%;border:0" title="EL DIOS DE LA GUERRA"></iframe></div>
+     <p class="nexo-etq">Regla del mando: solo datos públicos y legales · nada inventado · si un enlace falla, se rotula · CI es moneda virtual (nunca dinero real) · el silencio también se cartografía.</p>
