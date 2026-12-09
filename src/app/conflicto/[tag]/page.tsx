@@ -26,7 +26,19 @@ import { puntosDelNucleo, idPunto } from "@/lib/nucleo/puntos";
 // citada y la precisión a la vista. El teatro sin sala (korea) declara
 // la ausencia — la casa no inventa puntos.
 
-export const dynamic = "force-dynamic";
+// v457.2 LA PUERTA QUE ESTABA MUERTA — /conflicto/ucrania respondía
+// 0 de 8 en producción (error 1102: sin CPU en el plan gratis del Worker).
+// Era la página más muerta de la casa. Ahora se construye UNA vez en el
+// build de GitHub y Cloudflare la sirve como archivo: un archivo no gasta
+// CPU. La paginación profunda (?page=N) ya no se renderiza en el servidor;
+// la cabeza de la sala se sirve completa.
+export const dynamic = "force-static";
+export const revalidate = false;
+
+// Cada teatro del mapa tiene su puerta ya escrita en el build.
+export function generateStaticParams() {
+  return Object.keys(TEATROS).map((tag) => ({ tag }));
+}
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vanguard.vanguard-casa.workers.dev";
@@ -181,10 +193,8 @@ async function getCandidatos(claves: string[]): Promise<Candidato[]> {
 
 export async function generateMetadata({
   params,
-  searchParams,
 }: {
   params: Promise<{ tag: string }>;
-  searchParams: Promise<{ page?: string }>;
 }): Promise<Metadata> {
   const { tag } = await params;
   const teatro = TEATROS[tag];
@@ -192,13 +202,10 @@ export async function generateMetadata({
   const { total } = await getCables(tag, 1);
   // v261.0 — cada página del archivo se canónica a sí misma (la 1, al
   // limpio): Google puede indexar el archivo entero, no solo la cabeza.
-  const pedida = Number.parseInt((await searchParams).page ?? "1", 10);
-  const page = Number.isInteger(pedida) && pedida > 1 ? pedida : 1;
-  const canon =
-    page > 1
-      ? `${SITE_URL}/conflicto/${tag}?page=${page}`
-      : `${SITE_URL}/conflicto/${tag}`;
-  const sufijo = page > 1 ? ` — página ${page}` : "";
+  // v457.2: la canonical es la sala limpia. Antes anunciaba ?page=N, que
+  // el Worker no puede servir (mentía a Google con URLs muertas).
+  const canon = `${SITE_URL}/conflicto/${tag}`;
+  const sufijo = "";
   // v206.1: sin «| VANGUARD» — el title.template del layout (%s · VANGUARD)
   // ya añade la marca; duplicarla era redundante en resultados.
   const title = `Guerra en ${teatro.nombre}: noticias del conflicto en vivo hoy${sufijo}`;
@@ -222,10 +229,8 @@ export async function generateMetadata({
 
 export default async function ConflictoPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ tag: string }>;
-  searchParams: Promise<{ page?: string }>;
 }) {
   const { tag } = await params;
   const teatro = TEATROS[tag];
@@ -233,15 +238,13 @@ export default async function ConflictoPage({
 
   // v261.0 LA SALA COMPLETA — la página pedida: entera y ≥ 1, o 404
   // limpio (una sala vacía para Google jamás).
-  const pedida = Number.parseInt((await searchParams).page ?? "1", 10);
-  if (!Number.isInteger(pedida) || pedida < 1) notFound();
-
-  const { total, items, ultimaSenal } = await getCables(tag, pedida);
+  // v457.2: la sala se construye con su cabeza. Renderizar aquí cada visita
+  // era exactamente el 1102 del plan gratis.
+  const page = 1;
+  const { total, items, ultimaSenal } = await getCables(tag, page);
   // Sin cables vivos la puerta no se abre (nada vacío para Google)
   if (items.length === 0) notFound();
   const paginas = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  if (pedida > paginas) notFound();
-  const page = pedida;
 
   // v227.0 EL DESPLIEGUE — los frentes documentados del teatro (sala
   // OSINT v129 proyectada por v220 como entidades v225). CERO
