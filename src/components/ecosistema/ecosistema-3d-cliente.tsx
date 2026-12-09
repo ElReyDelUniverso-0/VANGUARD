@@ -7,7 +7,8 @@
 // SACA nodos al círculo —módulos, mapas, archivos— y los lleva a su
 // MESA PERSONAL (estilo Zona Cero), puede EXPLORAR archivos, CREAR
 // archivos y RELACIONARlos. Animaciones bien hechas: círculo que gira y
-// late, nodos orbitando, pull-out al clic, partículas ambientales.
+// late, núcleo con halo y anillo pulsante, nodos orbitando, hover que
+// resalte, pull-out al clic suavizado con bob, partículas ambientales.
 //
 // El 3D corre solo en el cliente (three.js por ruta); la página se construye
 // una vez (revalidate = false) y nada de force-dynamic: cero CPU en el
@@ -48,6 +49,8 @@ type Nodo3D = {
   objetivo: THREE.Vector3;
   /** estado pull-out */
   sacado: boolean;
+  /** progreso del pull-out (0 = orbita, 1 = sacado), suavizado */
+  pullT: number;
 };
 
 /* ── UI pequeña ─────────────────────────────────────────────────── */
@@ -99,6 +102,7 @@ export default function Ecosistema3DCliente() {
   const labelsRef = useRef<HTMLDivElement | null>(null);
   const nodosRef = useRef<Nodo3D[]>([]);
   const selectedRef = useRef<string | null>(null);
+  const hoverRef = useRef<string | null>(null);
 
   const [mesa, setMesa] = useState<MesaEco>({ items: [], relaciones: [] });
   const [seleccionado, setSeleccionado] = useState<NodoFamilia | null>(null);
@@ -108,7 +112,7 @@ export default function Ecosistema3DCliente() {
   const [archivoTitulo, setArchivoTitulo] = useState("");
   const [archivoNota, setArchivoNota] = useState("");
 
-  // referencia a seleccionarFamilia para el ciclo 3D (declarada antes del efecto)
+  // referencias usadas por el ciclo 3D (declaradas antes de los efectos)
   const seleccionarFamiliaRef = useRef<(id: string) => void>(() => {});
 
   // Cargar mesa al iniciar
@@ -122,12 +126,12 @@ export default function Ecosistema3DCliente() {
     guardarMesa(mesa);
   }, [mesa]);
 
-  /* ── Seleccionar familia (desde el 3D o el detalle) ───────────── */
+  /* ── Seleccionar familia (desde el 3D o el rail) ─────────────── */
   const seleccionarFamilia = useCallback((id: string) => {
     const fam = FAMILIAS.find((f) => f.id === id) ?? null;
     setSeleccionado(fam);
     selectedRef.current = id;
-    // marcar pull-out en los nodos 3D
+    // marcar pull-out en los nodos 3D: solo uno sacado a la vez
     nodosRef.current.forEach((n) => (n.sacado = n.familia.id === id));
     if (fam) setMsg(`${fam.nombre} sacada al círculo. Elige qué sacar para tu mesa.`);
   }, []);
@@ -143,6 +147,14 @@ export default function Ecosistema3DCliente() {
     [seleccionado]
   );
 
+  const quitarItem = useCallback((id: string) => {
+    setMesa((prev) => ({
+      items: prev.items.filter((i) => i.id !== id),
+      relaciones: prev.relaciones.filter((r) => r.desde !== id && r.hasta !== id),
+    }));
+    setMsg("Item quitado de tu mesa.");
+  }, []);
+
   const crearArchivoHandler = useCallback(() => {
     const item = crearArchivo(archivoTitulo, archivoNota);
     setMesa((prev) => ({ ...prev, items: [item, ...prev.items].slice(0, 40) }));
@@ -152,9 +164,7 @@ export default function Ecosistema3DCliente() {
   }, [archivoTitulo, archivoNota]);
 
   const relacionarHandler = useCallback(() => {
-    if (!relacionando || !seleccionado || !relMotivo) return;
-    // necesitamos dos items: el primero en relacionANDO y el segundo elegimos
-    // aquí usamos el item seleccionado en la mesa + el primero de la lista
+    if (!relacionando || !relMotivo) return;
     setMesa((prev) => {
       const primera = prev.items.find((i) => i.id === relacionando);
       const segunda = prev.items.find((i) => i.id !== relacionando);
@@ -166,6 +176,11 @@ export default function Ecosistema3DCliente() {
     setRelacionando(null);
     setRelMotivo("");
   }, [relacionando, relMotivo]);
+
+  const quitarRelacion = useCallback((id: string) => {
+    setMesa((prev) => ({ ...prev, relaciones: prev.relaciones.filter((r) => r.id !== id) }));
+    setMsg("Relación quitada.");
+  }, []);
 
   // Construir la lista de "cosas por sacar" de la familia seleccionada
   const sacarOpciones = useCallback(() => {
@@ -185,11 +200,19 @@ export default function Ecosistema3DCliente() {
     let camera: THREE.PerspectiveCamera;
     let nodos: Nodo3D[] = [];
     let toro: THREE.Mesh | null = null;
+    let toroBrillo: THREE.Mesh | null = null;
     let clave: THREE.Mesh | null = null;
+    let halo: THREE.Mesh | null = null;
+    let anillo: THREE.Mesh | null = null;
     let particulas: THREE.Points | null = null;
     let visible = true;
     let girar = 0;
     let pulsacion = 0;
+
+    const reducida =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     try {
       scene = new THREE.Scene();
@@ -238,11 +261,11 @@ export default function Ecosistema3DCliente() {
       // segundo toro más grande y delgado (brillo)
       const toro2Geo = new THREE.TorusGeometry(2.6, 0.05, 8, 120);
       const toro2Mat = new THREE.MeshBasicMaterial({ color: 0xc4b5fd, transparent: true, opacity: 0.5 });
-      const toro2 = new THREE.Mesh(toro2Geo, toro2Mat);
-      toro2.rotation.x = Math.PI / 2;
-      scene.add(toro2);
+      toroBrillo = new THREE.Mesh(toro2Geo, toro2Mat);
+      toroBrillo.rotation.x = Math.PI / 2;
+      scene.add(toroBrillo);
 
-      // ── CLAVE CENTRAL (núcleo pulsante) ──────────────────────────
+      // ── NÚCLEO CENTRAL (esfera pulsante + halo + anillo) ─────────
       const claveGeo = new THREE.SphereGeometry(0.9, 32, 32);
       const claveMat = new THREE.MeshStandardMaterial({
         color: 0x4c1d95,
@@ -253,6 +276,27 @@ export default function Ecosistema3DCliente() {
       });
       clave = new THREE.Mesh(claveGeo, claveMat);
       scene.add(clave);
+
+      const haloGeo = new THREE.SphereGeometry(1.35, 24, 24);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: 0xa78bfa,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.BackSide,
+      });
+      halo = new THREE.Mesh(haloGeo, haloMat);
+      scene.add(halo);
+
+      const anilloGeo = new THREE.RingGeometry(1.6, 1.78, 64);
+      const anilloMat = new THREE.MeshBasicMaterial({
+        color: 0xc4b5fd,
+        transparent: true,
+        opacity: 0.5,
+        side: THREE.DoubleSide,
+      });
+      anillo = new THREE.Mesh(anilloGeo, anilloMat);
+      anillo.rotation.x = -Math.PI / 2.1;
+      scene.add(anillo);
 
       // ── NODOS ORBITALES (las diez familias) ───────────────────────
       const raycaster = new THREE.Raycaster();
@@ -293,36 +337,51 @@ export default function Ecosistema3DCliente() {
           labelEl = document.createElement("div");
           labelEl.textContent = fam.nombre;
           labelEl.style.cssText = `
-            position:absolute; left:0; top:0; transform:translate(-50%,-100%);
+            position:absolute; left:0; top:0; transform:translate(-50%,-120%);
             color:#fff; font-size:12px; font-weight:700; padding:3px 9px;
             border-radius:999px; white-space:nowrap; pointer-events:none;
             background:rgba(10,8,24,0.72); border:1px solid ${fam.color};
-            box-shadow:0 2px 10px rgba(0,0,0,.5); transition:opacity .2s ease;
+            box-shadow:0 2px 10px rgba(0,0,0,.5); transition:opacity .2s ease, font-size .25s ease;
             opacity:0.85;
           `;
           labelsEl.appendChild(labelEl);
         }
 
-        const nodo: Nodo3D = { familia: fam, grupo, angulo, objetivo, sacado: false };
-        // guardar label para actualizar
+        const nodo: Nodo3D = { familia: fam, grupo, angulo, objetivo, sacado: false, pullT: 0 };
+        // guardar disco (para el hover) y label para actualizar
+        (grupo as any)._disco = disco;
         (grupo as any)._label = labelEl;
         nodos.push(nodo);
-
       });
 
-      // ── CLIC EN LOS NODOS (raycast único, sobre todo el lienzo) ──
+      /* ── INTERACCIÓN: clic + hover ──────────────────────────────── */
+      const hitNodo = () => {
+        for (const n of nodos) {
+          const hit = raycaster.intersectObject(n.grupo, true);
+          if (hit.length > 0) return n;
+        }
+        return null;
+      };
+
       renderer.domElement.addEventListener("pointerdown", (ev) => {
         const rect = mount.getBoundingClientRect();
         pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
-        for (const n of nodos) {
-          const hit = raycaster.intersectObject(n.grupo, true);
-          if (hit.length > 0) {
-            seleccionarFamiliaRef.current(n.familia.id);
-            break;
-          }
+        const n = hitNodo();
+        if (n) {
+          seleccionarFamiliaRef.current(n.familia.id);
         }
+      });
+
+      renderer.domElement.addEventListener("pointermove", (ev) => {
+        const rect = mount.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const n = hitNodo();
+        hoverRef.current = n ? n.familia.id : null;
+        renderer!.domElement.style.cursor = n ? "pointer" : "default";
       });
 
       // ── PARTÍCULAS AMBIENTALES ───────────────────────────────────
@@ -354,38 +413,79 @@ export default function Ecosistema3DCliente() {
         raf = requestAnimationFrame(animate);
         if (!visible) return;
 
-        girar += 0.0035;
-        pulsacion += 0.04;
+        // la rotación frena al hacer foco (hover o nodo sacado)
+        const foco = hoverRef.current !== null || nodos.some((n) => n.sacado);
+        if (!reducida) girar += foco ? 0.0012 : 0.0035;
+        pulsacion += reducida ? 0.01 : 0.04;
 
-        // círculo central gira + late
-        if (toro) toro.rotation.z = girar;
+        // círculo central: gira, wobbla y late
+        if (toro) {
+          toro.rotation.z = girar;
+          toro.rotation.x = Math.PI / 2 + Math.sin(pulsacion * 0.5) * 0.02;
+        }
+        if (toroBrillo) toroBrillo.rotation.z = -girar * 0.7;
         if (clave) {
           const p = 1 + Math.sin(pulsacion) * 0.08;
           clave.scale.setScalar(p);
         }
+        // halo y anillo del núcleo
+        if (halo) {
+          const hp = 1 + Math.sin(pulsacion) * 0.12;
+          halo.scale.setScalar(hp);
+          (halo.material as THREE.MeshBasicMaterial).opacity = 0.18 * (0.7 + 0.3 * Math.sin(pulsacion));
+        }
+        if (anillo) {
+          anillo.rotation.z = girar * 1.4;
+          const ap = 0.5 * (0.6 + 0.4 * Math.sin(pulsacion * 1.3));
+          (anillo.material as THREE.MeshBasicMaterial).opacity = ap;
+        }
 
-        // nodos orbitan + pull-out
+        // nodos: orbitan, hover y pull-out suavizado
         for (const n of nodos) {
-          if (!n.sacado) {
-            n.objetivo.set(Math.cos(n.angulo + girar * 0.6) * R, 0, Math.sin(n.angulo + girar * 0.6) * R);
+          // progreso del pull-out (suavizado)
+          n.pullT += ((n.sacado ? 1 : 0) - n.pullT) * 0.05;
+
+          const hover = hoverRef.current === n.familia.id ? 1 : 0;
+
+          if (n.pullT < 0.999) {
+            // orbita (la posición sigue al ángulo que gira)
+            const a = n.angulo + girar * 0.6;
+            n.objetivo.set(Math.cos(a) * R, Math.sin(pulsacion + n.angulo) * 0.25 * (1 - n.pullT), Math.sin(a) * R);
           } else {
-            // pull-out: subir hacia la cámara
-            n.objetivo.lerp(new THREE.Vector3(0, 2.2, 6.2), 0.08);
+            // pull-out: subir hacia la cámara con un bob leve
+            n.objetivo.lerp(new THREE.Vector3(0, 2.2 + Math.sin(pulsacion * 1.5) * 0.14, 6.2), 0.08);
           }
           n.grupo.position.lerp(n.objetivo, 0.12);
-          // escala del pull-out
-          const targetScale = n.sacado ? 1.6 : 1;
+
+          // escala: base + pull-out + hover
+          const targetScale = 1 + 0.6 * n.pullT + 0.14 * hover;
           n.grupo.scale.x += (targetScale - n.grupo.scale.x) * 0.12;
           n.grupo.scale.y = n.grupo.scale.x;
           n.grupo.scale.z = n.grupo.scale.x;
+
+          // brillo: el disco se enciende con el hover/pull-out
+          const disco = (n.grupo as any)._disco as THREE.Mesh | undefined;
+          if (disco) {
+            const mat = disco.material as THREE.MeshStandardMaterial;
+            const targetEmis = 0.55 + 0.35 * n.pullT + 0.3 * hover;
+            mat.emissiveIntensity += (targetEmis - mat.emissiveIntensity) * 0.15;
+          }
+
           // el disco mira a la cámara
           n.grupo.lookAt(camera.position);
+
+          // label: grande y nítido el sacado; pequeño el orbital
+          const labelEl = (n.grupo as any)._label as HTMLDivElement | null;
+          if (labelEl) {
+            labelEl.style.fontSize = n.pullT > 0.5 ? "14px" : "12px";
+            labelEl.style.opacity = n.pullT > 0.5 ? "1" : "0.85";
+          }
         }
 
         // partículas giran lentamente
         if (particulas) particulas.rotation.y = girar * 0.2;
 
-        // actualizar labels
+        // actualizar posiciones de labels
         if (labelsEl) {
           const v = new THREE.Vector3();
           for (const n of nodos) {
@@ -396,7 +496,7 @@ export default function Ecosistema3DCliente() {
             const x = (v.x * 0.5 + 0.5) * mount.clientWidth;
             const y = (-v.y * 0.5 + 0.5) * mount.clientHeight;
             labelEl.style.transform = `translate(${x}px, ${y}px) translate(-50%,-120%)`;
-            labelEl.style.opacity = v.z < 1 ? "0.9" : "0";
+            labelEl.style.opacity = v.z < 1 ? labelEl.style.opacity : "0";
           }
         }
 
@@ -455,7 +555,7 @@ export default function Ecosistema3DCliente() {
         </h1>
         <p style={{ color: "#a5b4fc", maxWidth: 720, margin: "0 auto", fontSize: 14 }}>
           Un círculo 3D donde orbitan las diez familias de Vanguard. Toca un nodo para sacarlo —módulos, mapas,
-          archivos— y arrastra lo que saques a tu mesa personal. Explorarás archivos, crearás los tuyos y
+          archivos— y lleva lo que saques a tu mesa personal. Explorarás archivos, crearás los tuyos y
           relacionarás lo que importa. Todo en tu navegador.
         </p>
       </header>
@@ -483,8 +583,34 @@ export default function Ecosistema3DCliente() {
         <div ref={mountRef} style={{ width: "100%", height: "min(60vh, 560px)", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(167,139,250,0.25)", background: "#07050f" }} />
         <div ref={labelsRef} style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", borderRadius: 16 }} />
         <div style={{ position: "absolute", left: 12, bottom: 12, color: "#818cf8", fontSize: 11, background: "rgba(10,8,24,0.6)", padding: "4px 10px", borderRadius: 999 }}>
-          ▶ toca un nodo para sacarlo · círculo 3D en vivo
+          ▶ toca un nodo (o usa el rail) para sacarlo · círculo 3D en vivo
         </div>
+      </div>
+
+      {/* RAIL DE FAMILIAS (acceso sin el 3D) */}
+      <div style={{ maxWidth: 1180, margin: "14px auto 0", display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+        {FAMILIAS.map((fam) => {
+          const activa = seleccionado?.id === fam.id;
+          return (
+            <button
+              key={fam.id}
+              onClick={() => seleccionarFamilia(fam.id)}
+              style={{
+                padding: "6px 12px",
+                borderRadius: 999,
+                border: `1px solid ${activa ? fam.color : "rgba(167,139,250,0.25)"}`,
+                background: activa ? `${fam.color}33` : "rgba(255,255,255,0.04)",
+                color: activa ? "#fff" : "#a5b4fc",
+                fontSize: 12,
+                fontWeight: 600,
+                fontFamily: "inherit",
+                cursor: "pointer",
+              }}
+            >
+              <span aria-hidden style={{ color: fam.color }}>{fam.numero}</span> {fam.nombre}
+            </button>
+          );
+        })}
       </div>
 
       {/* DETALLE DE LA FAMILIA SELECCIONADA */}
@@ -575,7 +701,7 @@ export default function Ecosistema3DCliente() {
           <div style={{ ...cardStyle, marginBottom: 14, borderColor: "#fbbf24" }}>
             <div style={{ ...labelStyle, color: "#fbbf24" }}>Relacionar</div>
             <p style={{ color: "#c4b5fd", fontSize: 13, margin: "6px 0 8px" }}>
-              Pulsa en un item para elegir el primero, luego escribe el motivo y confirma.
+              Ya tienes elegida la primera cosa ({relacionando === null ? "—" : "la marcada arriba"}). Escribe el motivo y confirma.
             </p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <input style={{ ...inputStyle, flex: 2 }} placeholder="Motivo de la relación" value={relMotivo} onChange={(e) => setRelMotivo(e.target.value)} />
@@ -587,13 +713,14 @@ export default function Ecosistema3DCliente() {
 
         {/* items de la mesa */}
         {mesa.items.length === 0 ? (
-          <div style={{ ...cardStyle, textAlign: "center", color: "#818cf8" }}>
-            Toca un nodo del círculo 3D y saca algo para tu mesa. También puedes crear un archivo arriba.
+          <div style={{ ...cardStyle, textAlign: "center", color: "#818cf8", fontSize: 13, padding: "26px 16px" }}>
+            Tu mesa está vacía. Toca un nodo del círculo —o un botón del rail arriba— y saca módulos, mapas o
+            archivos para ver cómo se acomodan aquí.
           </div>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>
             {mesa.items.map((item) => (
-              <div key={item.id} style={{ ...cardStyle, borderColor: item.color }}>
+              <div key={item.id} style={{ ...cardStyle, borderColor: item.color, position: "relative" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                   <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     <span style={{ fontSize: 18, color: item.color }}>{ICONO_TIPO[item.tipo]}</span>
@@ -602,15 +729,23 @@ export default function Ecosistema3DCliente() {
                       <div style={{ color: "#818cf8", fontSize: 11 }}>{tipoLabel(item.tipo)}{item.familia ? ` · ${item.familia}` : ""}</div>
                     </div>
                   </div>
-                  <button
-                    onClick={() => {
-                      setRelacionando((p) => (p === item.id ? null : item.id));
-                      setRelMotivo("");
-                    }}
-                    style={{ ...miniBtn, borderColor: relacionando === item.id ? "#fbbf24" : "rgba(255,255,255,0.15)", color: relacionando === item.id ? "#fbbf24" : "#a5b4fc" }}
-                  >
-                    {relacionando === item.id ? "● seleccionado" : "🤝"}
-                  </button>
+                  <div style={{ display: "flex", gap: 4, flexDirection: "column", alignItems: "flex-end" }}>
+                    <button
+                      onClick={() => {
+                        setRelacionando((p) => (p === item.id ? null : item.id));
+                        setRelMotivo("");
+                      }}
+                      style={{ ...miniBtn, borderColor: relacionando === item.id ? "#fbbf24" : "rgba(255,255,255,0.15)", color: relacionando === item.id ? "#fbbf24" : "#a5b4fc" }}
+                    >
+                      {relacionando === item.id ? "● seleccionado" : "🤝"}
+                    </button>
+                    <button
+                      onClick={() => quitarItem(item.id)}
+                      style={{ ...miniBtn, borderColor: "rgba(255,255,255,0.15)", color: "#fca5a5" }}
+                    >
+                      ✕ quitar
+                    </button>
+                  </div>
                 </div>
                 <p style={{ color: "#c4b5fd", fontSize: 12, margin: "8px 0 10px", minHeight: 32 }}>{item.descripcion}</p>
                 {item.href ? (
@@ -626,7 +761,10 @@ export default function Ecosistema3DCliente() {
         {/* relaciones */}
         {mesa.relaciones.length > 0 ? (
           <div style={{ marginTop: 22 }}>
-            <div style={{ ...labelStyle, color: "#fbbf24" }}>Relaciones</div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+              <div style={{ ...labelStyle, color: "#fbbf24" }}>Relaciones</div>
+              <span style={{ color: "#818cf8", fontSize: 11 }}>{mesa.relaciones.length} vínculos</span>
+            </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
               {mesa.relaciones.map((rel) => {
                 const a = mesa.items.find((i) => i.id === rel.desde);
@@ -637,6 +775,7 @@ export default function Ecosistema3DCliente() {
                     <span style={{ color: "#fbbf24" }}>⇄</span>
                     <b style={{ color: "#fff" }}>{b?.titulo ?? "—"}</b>
                     <span style={{ color: "#818cf8", fontSize: 12 }}>· {rel.motivo}</span>
+                    <button onClick={() => quitarRelacion(rel.id)} style={{ marginLeft: "auto", ...miniBtn, borderColor: "rgba(255,255,255,0.15)", color: "#fca5a5" }}>✕</button>
                   </div>
                 );
               })}

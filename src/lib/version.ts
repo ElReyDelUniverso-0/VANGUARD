@@ -7735,7 +7735,22 @@
 //      de force-dynamic, cero dependencias nuevas (reusa three@0.185.1).
 //   ⑤ INDICE DESDE EL REGISTRO: el índice de las experiencias sigue saliendo
 //      del mismo registro que la portada — la lista no se escribe dos veces.
-export const APP_VERSION = "v459.0";
+// v459.1 · EL ECOSISTEMA 3D — PULIDO (mandato del Dueño: seguir puliendo
+//   Vanguard en todo). Ronda de calidad sobre el círculo 3D, sin cambiar
+//   el contrato: la misma capa de datos, la misma página liviana.
+//   ① ANIMACIÓN DE CALIDAD: núcleo con halo y anillo pulsante, el toro
+//      wobbla al girar, los nodos orbitan con leve flotación vertical y
+//      el pull-out se suaviza con un bob (suave, no un salto).
+//   ② INTERACCIÓN RESALTAR: hover con raycast — el nodo crece y se
+//      enciende; el cursor cambia a puntero; la rotación frena al hacer
+//      foco (hover o nodo sacado) y vuelve a su ritmo al soltar.
+//   ③ ACCESIBILIDAD: RAIL de las diez familias bajo el círculo — la
+//      selección funciona sin el 3D (teclado, móvil, WebGL ausente).
+//   ④ PREFER-REDUCED-MOVE: la animación se reduce cuando el sistema
+//      lo pide; la escena sigue siendo interactiva y fija.
+//   ⑤ MESA PERSONAL: items con «✕ quitar» y relaciones con «✕» para
+//      desvincular; estado vacío con guía de cómo empezar.
+export const APP_VERSION = "v459.1";
 export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
