@@ -44,6 +44,9 @@ import "./operacion.css";
 import "./pantallas.css";
 // v437.2 EL SELLO DE SALIDA — la puerta del módulo y sus ocho destrucciones.
 import "./salida.css";
+// v460.0 EL MENÚ QUE SE ENTIENDE — corrección de la cabecera (solapes medidas
+// en producción), de las frases de la entrada y del sello de salida.
+import "./menu-v460.css";
 // v442.0 LA OSCURIDAD PROFUNDA — la piel nueva: viñeta, sombras tras las imágenes,
 // clima de fondo y módulos que salen de la oscuridad. La última hoja: gana por orden.
 import { OscuridadVanguard } from "@/components/oscuridad/oscuridad-vanguard";

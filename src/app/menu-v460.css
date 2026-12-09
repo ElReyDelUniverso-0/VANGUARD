@@ -1,0 +1,120 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   v460.0 · EL MENÚ QUE SE ENTIENDE — tres averías vistas en el navegador
+   y arregladas donde estaban, sin rehacer nada.
+
+   Lo que se midió en producción (1440 px), antes de tocar una línea:
+
+     · el menú terminaba en x=778 y el bloque de la derecha empezaba en x=629
+       → 149 px de solape. Las etiquetas de las siete puertas se imprimían
+       unas sobre otras hasta formar una sola palabra ilegible:
+       «ORDENBUSCARMERCADOREDACCIONMUNDOSABERCASA».
+     · la causa: el `margin-left:auto` del bloque derecho se anulaba en la
+       media query de 980 px, y el menú (flex:1, hueco mínimo automático) se
+       salía por encima en vez de encogerse.
+     · en el teléfono, la cabecera mostraba cuatro puntos de colores sin
+       texto (guía, mundos, radio) y «EN VIVO» era un cuadro rojo mudo,
+       mientras el buscador estaba escondido.
+
+   Nada de esto toca datos, rutas ni lógica: es una hoja de corrección que
+   se carga la última, así que gana por orden y no pelea con nadie.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 1 · LA BARRA: reparto rígido, una sola fila, nadie se sale ─────────── */
+.vx-cab-in{
+  display:flex !important;
+  align-items:center !important;
+  gap:14px !important;
+  height:68px !important;
+  flex-wrap:nowrap !important;
+}
+.vx-cab-in > a{ flex:0 0 auto !important; }
+.vx-cab-in > a .vx-logo{ flex:0 0 auto !important; }
+.vx-cab-in > a .vx-logo-t{ min-width:0; }
+
+/* el logo deja de comerse 262 px de barra */
+.vx-logo svg{ width:30px !important; height:30px !important; }
+.vx-logo-t b{ font-size:15px !important; letter-spacing:.2em !important; }
+.vx-logo-t small{ font-size:8px !important; letter-spacing:.16em !important; margin-top:3px !important; }
+.vx-logo{ gap:8px !important; }
+
+/* ─── 2 · EL MENÚ: siete puertas con su etiqueta legible ────────────────── */
+.vx-nav{
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+}
+.vx-nav a{
+  flex:0 0 auto !important;
+  min-width:max-content !important;
+  padding:6px 8px 7px !important;
+  gap:3px !important;
+}
+.vx-nav a .vx-nav-t{
+  font-size:9px !important;
+  letter-spacing:.06em !important;
+  white-space:nowrap;
+}
+.vx-nav-icowrap{ width:26px !important; height:26px !important; }
+.vx-nav-ico{ width:20px !important; height:20px !important; }
+.vx-nav a:has(.vx-nav-ico--mod) .vx-nav-icowrap{ width:30px !important; height:30px !important; }
+.vx-nav-ico--mod{ width:24px !important; height:24px !important; }
+
+/* ─── 3 · LA DERECHA recupera su sitio y se aprieta ─────────────────────── */
+.vx-cab-der{ margin-left:auto !important; flex:0 0 auto !important; gap:4px !important; }
+.vx-cab-der .op-ajustes-boton{ position:static !important; transform:none !important; }
+
+/* por debajo de 1520 px las tres etiquetas largas se van enteras
+   (antes se quedaban en iconos sueltos que no explican nada) */
+@media (max-width:1520px){
+  .vx-cab-der .group{ display:none !important; }
+}
+
+/* ─── 4 · EL TELÉFONO: sólo lo que se usa ───────────────────────────────── */
+@media (max-width:979px){
+  .vx-cab-der .group{ display:none !important; }        /* los tres puntos de colores */
+  .vx-cab-der .vx-ico{ display:flex !important; }       /* el buscador vuelve */
+  .vx-vivo{ width:auto !important; padding:0 10px !important; }
+  .vx-vivo .vx-vivo-t{ display:inline !important; }     /* «EN VIVO» se lee */
+  .vx-cab-in{ gap:8px !important; height:58px !important; }
+  .vx-logo-t small{ display:none !important; }
+  .vx-cab-der{ gap:6px !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5 · LA ENTRADA: las frases dejan de pisar el wordmark
+   Medido: a los 6 s, «TODAS LAS LENGUAS» caía encima de «VANGUARD» y las dos
+   se volvían ilegibles. El acto de frases baja al 62 % (el hueco vacío de
+   debajo) y el degradado de oro se centra para que ninguna quede apagada.
+   ═══════════════════════════════════════════════════════════════════════════ */
+#vg-intro .vi-frases{ top:62% !important; font-size:clamp(16px,4.6vw,40px) !important; }
+#vg-intro .vi-frase{ background-position:50% 0 !important; background-size:200% 100% !important; }
+@media (max-width:760px){ #vg-intro .vi-frases{ top:64% !important; } }
+
+/* el botón SALTAR no puede quedarse flotando encima de la portada:
+   sin entrada en marcha (html sin data-vi) no existe. */
+html:not([data-vi]) .vi-salta{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  animation:none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   6 · EL SELLO DE SALIDA no tapa lo que se lee
+   En el teléfono el sello flota a media altura y caía sobre el párrafo de la
+   portada. No se quita —es la puerta del módulo— : baja al borde inferior,
+   donde llega el pulgar, y se hace un poco más pequeño.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width:760px){
+  .vxs-sello{
+    top:auto !important;
+    bottom:92px !important;
+    right:10px !important;
+    transform:none !important;
+    width:52px !important;
+    height:52px !important;
+    opacity:.92;
+  }
+}

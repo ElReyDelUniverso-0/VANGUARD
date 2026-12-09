@@ -21,6 +21,20 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v460.0",
+    nombre: "EL MENÚ QUE SE ENTIENDE — tres averías medidas con el navegador, y el 1102 que no deja verlas",
+    tipo: "nav",
+    hitos: [
+      "LO QUE DIJO EL DUEÑO: «ese menú está horrible, la entrada está súper bugeada y es aburrida, y tu módulo se perdió entre tanto que hay». Las tres cosas eran verdad y las tres se midieron antes de tocar nada.",
+      "EL MENÚ ESTABA ROTO, NO FEO: a 1440 px, el menú terminaba en x=778 y el bloque de la derecha empezaba en x=629 — 149 px de solape. Las etiquetas de las siete puertas se imprimían una encima de otra hasta formar una sola palabra ilegible. Causa: la media query de 980 px anulaba el margin-left:auto del bloque derecho y el menú, con hueco mínimo automático, se salía por encima en vez de encogerse. Arreglado en src/app/menu-v460.css: cero solapes medidos a 1440, 1280, 1024 y 390.",
+      "EN EL TELÉFONO la cabecera enseñaba cuatro puntos de colores sin texto (guía, mundos, radio), «EN VIVO» era un cuadro rojo mudo y el buscador estaba escondido. Ahora: logo, buscador, EN VIVO con su palabra y nada más; lo demás sigue en MÁS, donde ya estaba.",
+      "LA ENTRADA: a los 6 s la frase «TODAS LAS LENGUAS» caía encima del wordmark VANGUARD y las dos se volvían ilegibles; el acto de frases baja al 62 % y el oro se centra para que ninguna quede apagada. Y el botón SALTAR ya no se queda flotando sobre la portada cuando la entrada no está en marcha — tapaba texto en el teléfono.",
+      "EL SELLO DE SALIDA no se quita (es la puerta del módulo): en el teléfono baja al borde inferior, donde llega el pulgar, y deja de tapar el párrafo de la portada.",
+      "LA SALA ABIERTA ENTRA EN EL MENÚ: /sala-abierta pasa a las seis destacadas de El saber. /teatro-3d cede el sitio porque ya tiene su pestaña y su puerta en la rejilla.",
+      "Y EL HALLAZGO QUE TAPA TODO LO DEMÁS: 4 de cada 10 peticiones a la portada devuelven 503 con error 1102 — «Worker exceeded CPU». Se midió en dos tandas (5 de 8 y 4 de 10). Mientras eso siga así, ninguna mejora del menú se puede disfrutar: la casa no carga. Queda documentado con sus ray IDs y sus tiempos en el worklog; no se toca en esta ronda porque el arreglo no es de estilos.",
+    ],
+  },
+  {
     version: "v458.0",
     nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
     tipo: "ia",
