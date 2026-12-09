@@ -7689,9 +7689,19 @@
 //     /ciencia, que ya es la puerta «Centro»: la promesa se escribe ahí y la
 //     puerta falsa se retira.
 //   Resultado: 113 puertas, todas con página propia, ninguna repetida.
-export const APP_VERSION = "v446.0";
-export const APP_CODENAME = "LAS PUERTAS QUE FALTABAN";
-export const APP_VERSION_ANTERIOR = "v445.0"; // LOS MÓDULOS AL MENÚ
+// v457.2 · EL RÓTULO VUELVE A COINCIDIR CON EL CÓDIGO.
+//   El 2-dic el rótulo se quedó en v446.0 (LAS PUERTAS QUE FALTABAN) mientras
+//   el código siguió creciendo por encima: v447.0 LA CASA SE CONSTRUYE UNA VEZ,
+//   v447.1 EL RESCATE DE LA PUERTA, v457.0 EL NEXO + EL DIOS DE LA GUERRA y
+//   v457.2 LA PUERTA MUERTA VUELVE. Medido en el sitio publicado: /api/health
+//   decía «v446.0» con el código de v457.2 dentro — la casa no puede mentir
+//   sobre su propia versión. Aquí se pone al día; ninguna otra línea cambia.
+export const APP_VERSION = "v457.2";
+export const APP_CODENAME = "LA PUERTA MUERTA VUELVE";
+export const APP_VERSION_ANTERIOR = "v457.0"; // EL NEXO + EL DIOS DE LA GUERRA
+// (anterior) export const APP_VERSION = "v446.0";
+// (anterior) export const APP_CODENAME = "LAS PUERTAS QUE FALTABAN";
+// (anterior) export const APP_VERSION_ANTERIOR = "v445.0"; // LOS MÓDULOS AL MENÚ
 // (anterior) export const APP_VERSION = "v445.0";
 // (anterior) export const APP_CODENAME = "LOS MÓDULOS AL MENÚ";
 // (anterior) export const APP_VERSION_ANTERIOR = "v444.0"; // EL MUNDO MUERTO
