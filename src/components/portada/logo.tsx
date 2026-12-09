@@ -1,10 +1,10 @@
 // ============================================================
-// VANGUARD · EMBLEMA HOLOGRÁFICO CUÁNTICO (v423.0 - "DE OTRO MUNDO")
+// VANGUARD · EL OJO Y EL ANILLO ROTO (v448.0)
 //
-// Nueva identidad visual hiperfuturista:
-// - Escudo de sigilo aerotáctico con bisel de plasma
-// - Núcleo de fusión de energía dual (Oro Solar & Cian Cuántico)
-// - Órbita satelital con telemetría viva y coordenadas OSINT
+// La casa deja de ser un escudo y pasa a ser lo que de verdad hace: mirar.
+// - Un ojo abierto, con el iris de cian y la niña partida
+// - Un anillo de oro al que le falta un trozo arriba
+// - Nada de órbitas ni telemetría: cuanto menos adornado, mejor se lee a 20 px
 // ============================================================
 
 export function LogoVanguard({
@@ -27,84 +27,39 @@ export function LogoVanguard({
           aria-hidden="true"
         >
           <defs>
-            <radialGradient id="vx-bg" cx="50%" cy="30%" r="75%">
-              <stop offset="0%" stopColor="#1e1b2e" />
-              <stop offset="45%" stopColor="#0a0a14" />
-              <stop offset="100%" stopColor="#020308" />
+            <radialGradient id="vx-bg" cx="50%" cy="26%" r="82%">
+              <stop offset="0%" stopColor="#1B1A2C" />
+              <stop offset="52%" stopColor="#0B0B14" />
+              <stop offset="100%" stopColor="#030306" />
             </radialGradient>
-            <linearGradient id="vx-rim-gold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#fef08a" />
-              <stop offset="35%" stopColor="#f59e0b" />
-              <stop offset="70%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#818cf8" />
+            <linearGradient id="vx-oro" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FFF1BC" />
+              <stop offset="40%" stopColor="#F5C542" />
+              <stop offset="100%" stopColor="#A9700A" />
             </linearGradient>
-            <linearGradient id="vx-wing-l" x1="12" y1="18" x2="32" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#fef9c3" />
-              <stop offset="40%" stopColor="#facc15" />
-              <stop offset="100%" stopColor="#b45309" />
-            </linearGradient>
-            <linearGradient id="vx-wing-r" x1="52" y1="18" x2="32" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#e0f2fe" />
-              <stop offset="40%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#0369a1" />
-            </linearGradient>
-            <linearGradient id="vx-core" x1="32" y1="12" x2="32" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="50%" stopColor="#fef08a" />
-              <stop offset="100%" stopColor="#f59e0b" />
-            </linearGradient>
-            <radialGradient id="vx-pulse" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+            <radialGradient id="vx-iris" cx="42%" cy="34%" r="72%">
+              <stop offset="0%" stopColor="#D8FBFF" />
+              <stop offset="55%" stopColor="#3DD6F5" />
+              <stop offset="100%" stopColor="#0E6E8C" />
             </radialGradient>
           </defs>
-
-          {/* Placa base blindada con corte cibernético */}
-          <polygon
-            points="12,4 52,4 60,12 60,52 52,60 12,60 4,52 4,12"
-            fill="url(#vx-bg)"
-            stroke="url(#vx-rim-gold)"
-            strokeWidth="1.6"
+          {/* el anillo roto: la casa mira, y algo se le ha caído */}
+          <rect width="64" height="64" rx="15" fill="url(#vx-bg)" />
+          <circle
+            cx="32" cy="32" r="26"
+            stroke="url(#vx-oro)" strokeWidth="1.5" strokeOpacity="0.5"
+            strokeDasharray="145 18.4" strokeLinecap="round"
+            transform="rotate(-70 32 32)"
           />
-
-          {/* Cuadrícula táctica interna */}
-          <line x1="4" y1="32" x2="60" y2="32" stroke="#38bdf8" strokeOpacity="0.15" strokeWidth="0.8" strokeDasharray="3 3" />
-          <line x1="32" y1="4" x2="32" y2="60" stroke="#f59e0b" strokeOpacity="0.15" strokeWidth="0.8" strokeDasharray="3 3" />
-
-          {/* Anillo de órbita y satélite */}
-          <ellipse
-            cx="32"
-            cy="33"
-            rx="24"
-            ry="9"
-            transform="rotate(-28 32 33)"
-            stroke="#38bdf8"
-            strokeOpacity="0.65"
-            strokeWidth="1.2"
-            strokeDasharray="4 2"
+          {/* el ojo */}
+          <path
+            d="M9 32 Q32 12.5 55 32 Q32 51.5 9 32 Z"
+            stroke="url(#vx-oro)" strokeWidth="2.1" fill="#07070C" fillOpacity="0.6"
+            strokeLinejoin="round"
           />
-          <circle cx="51" cy="22" r="2.2" fill="#38bdf8" />
-          <circle cx="51" cy="22" r="4.5" stroke="#38bdf8" strokeWidth="0.8" opacity="0.6" />
-
-          {/* Ala izquierda de combate en Oro Fusión */}
-          <path d="M12 20 L21 20 L32 44 L32 54 Z" fill="url(#vx-wing-l)" />
-          <path d="M21 20 L24 23 L32 41 L32 44 Z" fill="#78350f" opacity="0.4" />
-
-          {/* Ala derecha de combate en Cian Cuántico */}
-          <path d="M52 20 L43 20 L32 44 L32 54 Z" fill="url(#vx-wing-r)" />
-          <path d="M43 20 L40 23 L32 41 L32 44 Z" fill="#082f49" opacity="0.4" />
-
-          {/* Quilla y vértice inferior */}
-          <polygon points="30,47 34,47 32,54" fill="#ffffff" opacity="0.9" />
-
-          {/* Núcleo de fusión / Estrella Polaris polar */}
-          <circle cx="32" cy="18" r="8" fill="url(#vx-pulse)" />
-          <circle cx="32" cy="18" r="4.5" stroke="#fef08a" strokeWidth="0.8" strokeDasharray="1.5 1.5" />
-          <polygon
-            points="32,10 33.8,15.8 39.5,18 33.8,20.2 32,26 30.2,20.2 24.5,18 30.2,15.8"
-            fill="url(#vx-core)"
-          />
-          <circle cx="32" cy="18" r="1.3" fill="#ffffff" />
+          <circle cx="32" cy="32" r="7.6" fill="url(#vx-iris)" />
+          <ellipse cx="32" cy="32" rx="2.3" ry="7.4" fill="#04040A" />
+          <circle cx="29.1" cy="28.9" r="1.7" fill="#FFFFFF" fillOpacity="0.9" />
         </svg>
       </span>
 

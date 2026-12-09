@@ -1,6 +1,6 @@
 // ============================================================
-// VANGUARD · EMBLEMA CIBERNÉTICO VECTORIAL (v423.0)
-// Emblema holográfico seguro para SSR con doble energía oro/cian
+// VANGUARD · EL OJO Y EL ANILLO ROTO (v448.0)
+// Marcador reutilizable: sirve de 20 px a 256 px y en SSR.
 // ============================================================
 
 interface VanguardMarkSvgProps {
@@ -17,11 +17,8 @@ export function VanguardMarkSvg({
   label = "Emblema de VANGUARD",
 }: VanguardMarkSvgProps) {
   const bg = `${idPrefix}-bg`;
-  const rim = `${idPrefix}-rim`;
-  const wl = `${idPrefix}-wl`;
-  const wr = `${idPrefix}-wr`;
-  const star = `${idPrefix}-star`;
-  const arc = `${idPrefix}-arc`;
+  const oro = `${idPrefix}-oro`;
+  const iris = `${idPrefix}-iris`;
 
   return (
     <svg
@@ -34,64 +31,37 @@ export function VanguardMarkSvg({
       aria-label={label}
     >
       <defs>
-        <radialGradient id={bg} cx="50%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#1e1b2e" />
-          <stop offset="45%" stopColor="#0a0a14" />
-          <stop offset="100%" stopColor="#020308" />
+        <radialGradient id={bg} cx="50%" cy="26%" r="82%">
+          <stop offset="0%" stopColor="#1B1A2C" />
+          <stop offset="52%" stopColor="#0B0B14" />
+          <stop offset="100%" stopColor="#030306" />
         </radialGradient>
-        <linearGradient id={rim} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#fef08a" />
-          <stop offset="35%" stopColor="#f59e0b" />
-          <stop offset="70%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#818cf8" />
+        <linearGradient id={oro} x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFF1BC" />
+          <stop offset="40%" stopColor="#F5C542" />
+          <stop offset="100%" stopColor="#A9700A" />
         </linearGradient>
-        <linearGradient id={wl} x1="12" y1="18" x2="32" y2="52" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#fef9c3" />
-          <stop offset="40%" stopColor="#facc15" />
-          <stop offset="100%" stopColor="#b45309" />
-        </linearGradient>
-        <linearGradient id={wr} x1="52" y1="18" x2="32" y2="52" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#e0f2fe" />
-          <stop offset="40%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#0369a1" />
-        </linearGradient>
-        <linearGradient id={star} x1="32" y1="10" x2="32" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="50%" stopColor="#fef08a" />
-          <stop offset="100%" stopColor="#f59e0b" />
-        </linearGradient>
-        <linearGradient id={arc} x1="10" y1="45" x2="54" y2="20" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#f5c542" stopOpacity="0.1" />
-          <stop offset="40%" stopColor="#f5c542" stopOpacity="0.8" />
-          <stop offset="80%" stopColor="#38bdf8" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.1" />
-        </linearGradient>
+        <radialGradient id={iris} cx="42%" cy="34%" r="72%">
+          <stop offset="0%" stopColor="#D8FBFF" />
+          <stop offset="55%" stopColor="#3DD6F5" />
+          <stop offset="100%" stopColor="#0E6E8C" />
+        </radialGradient>
       </defs>
-
-      <polygon
-        points="12,4 52,4 60,12 60,52 52,60 12,60 4,52 4,12"
-        fill={`url(#${bg})`}
-        stroke={`url(#${rim})`}
-        strokeWidth="1.6"
+      <rect width="64" height="64" rx="15" fill={`url(#${bg})`} />
+      <circle
+        cx="32" cy="32" r="26"
+        stroke={`url(#${oro})`} strokeWidth="1.5" strokeOpacity="0.5"
+        strokeDasharray="145 18.4" strokeLinecap="round"
+        transform="rotate(-70 32 32)"
       />
-
-      <ellipse
-        cx="32"
-        cy="33"
-        rx="24"
-        ry="9"
-        transform="rotate(-28 32 33)"
-        stroke={`url(#${arc})`}
-        strokeWidth="1.3"
-        strokeDasharray="4 2"
+      <path
+        d="M9 32 Q32 12.5 55 32 Q32 51.5 9 32 Z"
+        stroke={`url(#${oro})`} strokeWidth="2.1" fill="#07070C" fillOpacity="0.6"
+        strokeLinejoin="round"
       />
-      <circle cx="51" cy="22" r="2.2" fill="#38bdf8" />
-
-      <path d="M12 20 L21 20 L32 44 L32 54 Z" fill={`url(#${wl})`} />
-      <path d="M52 20 L43 20 L32 44 L32 54 Z" fill={`url(#${wr})`} />
-
-      <polygon points="32,10 33.8,15.8 39.5,18 33.8,20.2 32,26 30.2,20.2 24.5,18 30.2,15.8" fill={`url(#${star})`} />
-      <circle cx="32" cy="18" r="1.3" fill="#ffffff" />
+      <circle cx="32" cy="32" r="7.6" fill={`url(#${iris})`} />
+      <ellipse cx="32" cy="32" rx="2.3" ry="7.4" fill="#04040A" />
+      <circle cx="29.1" cy="28.9" r="1.7" fill="#FFFFFF" fillOpacity="0.9" />
     </svg>
   );
 }
