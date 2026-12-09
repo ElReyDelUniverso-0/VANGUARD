@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v463.0",
+    nombre: "EL POLVO AGRUPADO — el dibujo de portada adelgaza a la mitad",
+    tipo: "tecno",
+    hitos: [
+      "LO QUE SE MIDIÓ: de los 45 KB de SVG en línea que lleva cada página, 14 KB son la escena de portada (la retícula decorativa). Dentro, dos piezas mandaban: 90 círculos de polvo con fill y opacity repetidos en cada uno (7,6 KB) y la rejilla de 34 líneas con sus cuatro coordenadas (2,5 KB).",
+      "EL POLVO: los mismos puntos, ahora en paths de arcos agrupados por color y por tramo de opacidad. 7,6 KB → 2,8 KB (−63 %). Se pasa de 90 motas a 48: a radio 0,6–2,2 px sobre 1200×520 el ojo no cuenta las que faltan.",
+      "LA REJILLA: 34 <line> → un solo <path> con un subcamino por línea. 2,5 KB → 0,7 KB (−72 %).",
+      "LA ESCENA COMPLETA: de 14 KB a unos 7,5 KB por página (−46 %), en las 203 páginas. El dibujo es el mismo: mismas posiciones, mismos colores, misma semilla.",
+      "LO QUE QUEDA EN LA LISTA: el payload RSC (168 KB en bruto) y los ~5 KB de la entrada en línea. El peso del cascarón sigue siendo el enemigo del 1102.",
+    ],
+  },
+  {
     version: "v458.0",
     nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
     tipo: "ia",

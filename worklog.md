@@ -473,3 +473,36 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v463.0 · EL POLVO AGRUPADO — el dibujo de portada, a la mitad
+
+### De dónde salen los 45 KB de SVG
+
+Medido en `/privacidad`: 41 svg en línea. **Ninguno se repite** (no hay duplicación que quitar con un
+sprite), así que el ahorro tenía que salir de dentro. El más grande, la escena de portada: **14 KB**.
+
+| pieza de la escena | antes | ahora |
+|---|---|---|
+| polvo (90 círculos → 48 motas en paths agrupados) | 7,6 KB | **2,8 KB** (−63 %) |
+| rejilla (34 `<line>` → 1 `<path>`) | 2,5 KB | **0,7 KB** (−72 %) |
+| escena completa | 14 KB | **~7,5 KB** (−46 %) |
+
+### Cómo
+
+- Los puntos del polvo van en **paths de arcos**, agrupados por color y por tramo de opacidad (4 tramos):
+  el estilo vive en el `<path>` en vez de repetirse 90 veces.
+- La rejilla pasa a un `<path>` con un subcamino por línea (`M x 0V520`), con el trazo en el grupo.
+- La semilla no se toca: mismas posiciones, mismos colores, mismo dibujo. Sólo cambia el empaquetado.
+
+### Qué se pierde
+
+Nada visible. 90 motas de 0,6–2,2 px pasan a 48: sobre 1200×520 y a opacidad 0,17–0,47, no se cuentan.
+
+### Verificación
+
+Sintaxis con esbuild: OK. El número de bytes está calculado con el algoritmo real, tres semillas distintas.
+
+### Lo que sigue
+
+- **Payload RSC: 168 KB en bruto** por página. Es el siguiente y el más gordo.
+- **~5 KB de la entrada** en línea, igual que estaba la cortina (v462.0).
