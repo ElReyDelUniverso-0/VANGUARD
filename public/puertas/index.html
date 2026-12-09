@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAS PUERTAS ABIERTAS · VANGUARD</title>
+<meta name="description" content="Las puertas de la casa que responden siempre, medidas una por una. Un archivo no gasta CPU.">
+<link rel="canonical" href="https://vanguard.vanguard-casa.workers.dev/puertas/">
+<style>
+  :root{
+    --negro:#05070b; --panel:#0a0e15; --linea:#1b2230; --hueso:#e8e2d4;
+    --oro:#c9a227; --oro2:#e8c76a; --rojo:#c4453c; --verde:#4a9a5a;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --serif:Georgia,'Times New Roman',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--negro);color:var(--hueso);font-family:var(--mono);
+       min-height:100vh;padding:0 0 80px;overflow-x:hidden}
+  /* fondo animado: la casa respira */
+  .fondo{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
+  .fondo i{position:absolute;border-radius:50%;filter:blur(60px);animation:flotar 18s ease-in-out infinite}
+  .fondo i:nth-child(1){width:340px;height:340px;left:-80px;top:-60px;background:rgba(201,162,39,.16)}
+  .fondo i:nth-child(2){width:280px;height:280px;right:-60px;top:30%;background:rgba(196,69,60,.13);animation-delay:-6s}
+  .fondo i:nth-child(3){width:400px;height:400px;left:40%;bottom:-160px;background:rgba(58,106,184,.12);animation-delay:-12s}
+  @keyframes flotar{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-24px) scale(1.12)}}
+  header{position:relative;z-index:1;padding:56px 22px 30px;text-align:center}
+  .kicker{font-size:8px;letter-spacing:.34em;color:#6d685d;text-transform:uppercase;margin-bottom:16px}
+  h1{font-family:var(--serif);font-size:clamp(30px,7.4vw,58px);font-weight:400;
+     line-height:1.04;letter-spacing:-.02em;margin-bottom:14px}
+  h1 em{font-style:normal;color:var(--oro2)}
+  .sub{font-size:clamp(10.5px,2.1vw,13px);line-height:1.75;color:#a9a294;max-width:640px;margin:0 auto}
+  .sub b{color:var(--oro2);font-weight:400}
+  .cinta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0;max-width:780px}
+  .cinta span{font-size:7px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;
+    border:1px solid var(--linea);color:#6d685d;background:rgba(10,14,21,.7)}
+  .cinta span.ok{color:var(--verde);border-color:rgba(74,154,90,.4)}
+  main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:34px 18px 0}
+  .grupo{margin-bottom:34px}
+  .grupo h2{font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:#5e594e;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--linea);
+    display:flex;justify-content:space-between;align-items:baseline}
+  .grupo h2 b{color:var(--oro2);font-size:7px;letter-spacing:.1em}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:9px}
+  a.puerta{display:block;position:relative;padding:15px 16px 14px;background:var(--panel);
+    border:1px solid var(--linea);text-decoration:none;color:inherit;overflow:hidden;
+    transition:border-color .3s,transform .3s,background .3s}
+  a.puerta:hover{border-color:rgba(201,162,39,.5);transform:translateY(-2px);background:#0d121b}
+  a.puerta::after{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--oro);
+    transform:scaleY(0);transform-origin:top;transition:transform .35s}
+  a.puerta:hover::after{transform:scaleY(1)}
+  .puerta .n{font-size:7px;letter-spacing:.2em;color:#4e4a41;margin-bottom:7px;
+    display:flex;justify-content:space-between;align-items:center}
+  .puerta .n em{font-style:normal;color:var(--verde);letter-spacing:.08em}
+  .puerta h3{font-family:var(--serif);font-size:16px;font-weight:400;line-height:1.25;
+    letter-spacing:-.01em;margin-bottom:7px;color:var(--hueso)}
+  .puerta p{font-size:9px;line-height:1.6;color:#8a8578}
+  .puerta .peso{margin-top:10px;padding-top:8px;border-top:1px solid rgba(27,34,48,.8);
+    font-size:6.5px;letter-spacing:.1em;color:#4e4a41;display:flex;justify-content:space-between}
+  .puerta .peso b{color:#6d685d;font-weight:400}
+  /* la puerta estrella */
+  a.puerta.estrella{background:linear-gradient(135deg,rgba(201,162,39,.10),rgba(10,14,21,.9));
+    border-color:rgba(201,162,39,.42)}
+  a.puerta.estrella .n em{color:var(--oro2)}
+  a.puerta.estrella h3{color:var(--oro2);font-size:19px}
+  a.puerta.muerta{opacity:.45;pointer-events:none}
+  a.puerta.muerta .n em{color:var(--rojo)}
+  .nota{max-width:980px;margin:40px auto 0;padding:18px 20px;border:1px solid var(--linea);
+    background:rgba(10,14,21,.6);font-size:9.5px;line-height:1.8;color:#8a8578}
+  .nota b{color:var(--oro2);font-weight:400}
+  footer{position:relative;z-index:1;text-align:center;margin-top:44px;font-size:7px;
+    letter-spacing:.18em;color:#3e3a33;text-transform:uppercase;line-height:2.2}
+  @media(max-width:520px){.rejilla{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.fondo i{animation:none}a.puerta:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="fondo"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="kicker">VANGUARD · el mapa de las salas</div>
+  <h1>Las puertas<br><em>abiertas</em></h1>
+  <p class="sub">
+    Cada sala de la casa, medida una por una el 23 de noviembre de 2026.
+    Las de arriba son <b>archivos</b>: Cloudflare las sirve sin arrancar nada,
+    no gastan CPU y <b>no fallan nunca</b>. Las de abajo piensan en el servidor
+    y a veces no les da tiempo. Aquí está dicho cuál es cuál, en vez de
+    esconderlo.
+  </p>
+  <div class="cinta">
+    <span class="ok">/casa · 12/12</span>
+    <span class="ok">/puertas/ · archivo</span>
+    <span>servido como archivo, coste cero</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="grupo">
+    <h2>puertas que no fallan <b>archivo puro · 0 ms de CPU</b></h2>
+    <div class="rejilla">
+      <a class="puerta estrella" href="/casa">
+        <div class="n"><span>LA CASA COMPLETA</span><em>12/12</em></div>
+        <h3>Vanguard · la casa entera</h3>
+        <p>20 piezas en una sola lámina. La máquina del tiempo con 103 cortes y 5.122 años, el mapa de sangre, el frente, el patio, el jardín, la radio sintetizada. Sin red, sin dependencias.</p>
+        <div class="peso"><span>470.736 B</span><b>20 piezas · 9 canvas</b></div>
+      </a>
+      <a class="puerta" href="/nexo/">
+        <div class="n"><span>EL NEXO</span><em>12/12</em></div>
+        <h3>El archivo de lugares</h3>
+        <p>El centro de mando en estático puro. 100 lugares y su memoria.</p>
+        <div class="peso"><span>public/nexo</span><b>sin Worker</b></div>
+      </a>
+      <a class="puerta" href="/puertas/">
+        <div class="n"><span>ESTA PÁGINA</span><em>archivo</em></div>
+        <h3>Las puertas abiertas</h3>
+        <p>El mapa de salas medido. La que estás leyendo.</p>
+        <div class="peso"><span>public/puertas</span><b>sin Worker</b></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="grupo">
+    <h2>salas que se construyen una vez <b>prerenderizadas · fallan al azar</b></h2>
+    <div class="rejilla">
+      <a class="puerta" href="/">
+        <div class="n"><span>LA PORTADA</span><em>10/12</em></div>
+        <h3>La casa hoy</h3>
+        <p>El telón. Pesa 640 KB: el 58 % es el árbol RSC que Next mete dentro del HTML.</p>
+        <div class="peso"><span>640 KB</span><b>RSC 371 KB</b></div>
+      </a>
+      <a class="puerta" href="/mundo">
+        <div class="n"><span>EL MUNDO</span><em>6/12</em></div>
+        <h3>El planeta en la mano</h3>
+        <p>El globo, los países, la defensa real.</p>
+        <div class="peso"><span>316 KB</span><b>RSC 160 KB</b></div>
+      </a>
+      <a class="puerta" href="/radio">
+        <div class="n"><span>RADIO VANGUARD</span><em>5/12</em></div>
+        <h3>La casa en voz alta</h3>
+        <p>El estudio. Sintetizada en el navegador, 0 bytes de audio descargado.</p>
+        <div class="peso"><span>419 KB</span><b>RSC 266 KB</b></div>
+      </a>
+      <a class="puerta" href="/nucleo">
+        <div class="n"><span>EL NÚCLEO</span><em>4/12</em></div>
+        <h3>El índice de la casa</h3>
+        <p>La sala más pesada: 853 KB. Aquí el Worker pide clemencia.</p>
+        <div class="peso"><span>853 KB</span><b>RSC 480 KB</b></div>
+      </a>
+      <a class="puerta" href="/conflictos">
+        <div class="n"><span>CONFLICTOS</span><em>8/12</em></div>
+        <h3>Los teatros del mundo</h3>
+        <p>Las puertas por conflicto ya son archivos: los 9 teatros responden 54/54.</p>
+        <div class="peso"><span>375 KB</span><b>RSC 205 KB</b></div>
+      </a>
+      <a class="puerta" href="/zona-cero">
+        <div class="n"><span>ZONA CERO</span><em>8/12</em></div>
+        <h3>El origen</h3>
+        <p>Donde empezó todo esto.</p>
+        <div class="peso"><span>353 KB</span><b>RSC 184 KB</b></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="grupo">
+    <h2>puertas por conflicto <b>estáticas · 54/54 en las 9</b></h2>
+    <div class="rejilla">
+      <a class="puerta" href="/conflicto/ukraine"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Ucrania</h3><p>La guerra más documentada de la historia.</p></a>
+      <a class="puerta" href="/conflicto/gaza"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Gaza</h3><p>Los datos que publica solo una parte.</p></a>
+      <a class="puerta" href="/conflicto/hormuz"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Ormuz</h3><p>El estrecho por donde pasa el mundo.</p></a>
+      <a class="puerta" href="/conflicto/taiwan"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Taiwán</h3><p>La tensión que nadie quiere nombrar.</p></a>
+      <a class="puerta" href="/conflicto/sahel"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Sahel</h3><p>Nueve golpes de Estado en tres años.</p></a>
+      <a class="puerta" href="/conflicto/redsea"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Mar Rojo</h3><p>Los barcos que ya no pasan.</p></a>
+      <a class="puerta" href="/conflicto/korea"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Corea</h3><p>Un armisticio, no una paz.</p></a>
+      <a class="puerta" href="/conflicto/sudan"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Sudán</h3><p>La guerra con menos imágenes.</p></a>
+      <a class="puerta" href="/conflicto/lebanon"><div class="n"><span>TEATRO</span><em>6/6</em></div><h3>Líbano</h3><p>El país que sostiene a otros.</p></a>
+    </div>
+  </div>
+
+  <div class="nota">
+    <b>Cómo se mide esto.</b> Cada número de esta página salió de
+    <code>npm run medir:peso</code>, que hace 12 peticiones por ruta — con 3 no se ve
+    un fallo del 50 %. La herramienta vive en <code>tools/medir-peso.mjs</code> y
+    sale con código de error si algo falla, así que se puede enchufar a un CI.
+    <br><br>
+    <b>Por qué unas fallan y otras no.</b> Un archivo servido por la capa de assets
+    de Cloudflare no arranca el Worker: cuesta 0 y nunca falla. Una página de Next
+    sí lo arranca, y arrancar Next dentro de un isolate cuesta más de los
+    <b>10 ms</b> de CPU que da el plan gratis. Cuando el isolate está frío, muere:
+    error <code>1102</code>. No es que una página sea mala: es que el arranque no
+    cabe en el presupuesto.
+    <br><br>
+    <b>Lo que arreglaría esto de raíz</b>, por orden de coste: pagar los 5 $/mes de
+    Workers (el límite pasa de 10 ms a 30 s y los 1102 desaparecen sin tocar
+    código), o servir cada página sin el Worker con rewrites estáticos a los
+    archivos prerenderizados — una tarde de trabajo y la navegación interna sigue
+    muriendo, porque el RSC siempre pasa por el Worker.
+  </div>
+
+</main>
+
+<footer>
+  VANGUARD · las puertas abiertas · 23 nov 2026<br>
+  20 piezas · 103 cortes · 5.122 años · 0 llamadas externas
+</footer>
+</body>
+</html>

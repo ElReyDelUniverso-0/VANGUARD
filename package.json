@@ -22,7 +22,9 @@
     "science:check": "node tools/ciencia/comprobar.mjs",
     "cf:build": "VANGUARD_CF=1 opennextjs-cloudflare build",
     "cf:deploy": "opennextjs-cloudflare deploy",
-    "cf:preview": "VANGUARD_CF=1 opennextjs-cloudflare build && opennextjs-cloudflare preview"
+    "cf:preview": "VANGUARD_CF=1 opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "medir:peso": "node tools/medir-peso.mjs",
+    "medir:peso:20": "node tools/medir-peso.mjs --intentos 20"
   },
   "dependencies": {
     "@next/swc-linux-x64-gnu": "16.1.3",
