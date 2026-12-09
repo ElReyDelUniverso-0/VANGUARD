@@ -164,4 +164,4 @@ if (fallos.length) {
   for (const f of fallos) console.error(`  · ${f}`);
   process.exit(1);
 }
-console.log(`✔ ${pasadas} comprobaciones · el ecosistema está en pie (11 familias, ${todas.length} puertas reales)`);
+console.log(`✔ ${pasadas} comprobaciones · el ecosistema está en pie (12 familias, ${todas.length} puertas reales)`);

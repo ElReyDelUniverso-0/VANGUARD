@@ -14,9 +14,12 @@ import {
   diasEntre,
   edadPartes,
   fechaMasDias,
+  ivaPartes,
+  itbPartes,
   salarioPartes,
   validarCedula,
   validarRnc,
+  type IvaModo,
 } from "@/lib/gobierno/gobierno-lib";
 
 const cardStyle: React.CSSProperties = {
@@ -132,6 +135,22 @@ export default function HerramientasGobierno() {
   const [rnc, setRnc] = useState("");
   const [ced, setCed] = useState<ReturnType<typeof validarCedula> | null>(null);
   const [rncRes, setRncRes] = useState<ReturnType<typeof validarRnc> | null>(null);
+
+  // ── 5. ITBIS ──────────────────────────────────────────────────
+  const [ivaImporte, setIvaImporte] = useState("");
+  const [ivaTasa, setIvaTasa] = useState(18);
+  const [ivaModo, setIvaModo] = useState<IvaModo>("base");
+  const [ivaRes, setIvaRes] = useState<ReturnType<typeof ivaPartes> | null>(null);
+  const calcularIva = () => {
+    setIvaRes(ivaPartes(Number(ivaImporte) || 0, Number(ivaTasa) || 0, ivaModo));
+  };
+
+  // ── 6. ITB ───────────────────────────────────────────────────
+  const [itbValor, setItbValor] = useState("");
+  const [itbRes, setItbRes] = useState<ReturnType<typeof itbPartes> | null>(null);
+  const calcularItb = () => {
+    setItbRes(itbPartes(Number(itbValor) || 0));
+  };
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 14 }}>
@@ -255,6 +274,61 @@ export default function HerramientasGobierno() {
           <button style={btnStyle} onClick={() => setRncRes(validarRnc(rnc))}>Verificar RNC</button>
         </div>
         {rncRes ? (rncRes.ok ? <div style={okStyle}>{rncRes.msg}</div> : <div style={errStyle}>{rncRes.msg}</div>) : null}
+      </div>
+
+      {/* 5. ITBIS */}
+      <div style={cardStyle}>
+        <div style={labelStyle}>ITBIS (IVA)</div>
+        <p style={{ color: "#a5b4fc", fontSize: 12, margin: "6px 0 10px" }}>
+          Cálculo del impuesto al valor agregado: 18% general, 16% reducida, 0% exportaciones.
+        </p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button
+            style={{ ...btnStyle, background: ivaModo === "base" ? "linear-gradient(135deg,#7c3aed,#4f46e5)" : "rgba(255,255,255,0.08)", color: ivaModo === "base" ? "#fff" : "#a5b4fc" }}
+            onClick={() => setIvaModo("base")}
+          >
+            Desde base
+          </button>
+          <button
+            style={{ ...btnStyle, background: ivaModo === "final" ? "linear-gradient(135deg,#7c3aed,#4f46e5)" : "rgba(255,255,255,0.08)", color: ivaModo === "final" ? "#fff" : "#a5b4fc" }}
+            onClick={() => setIvaModo("final")}
+          >
+            Desde precio con ITBIS
+          </button>
+        </div>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+          <input type="number" style={{ ...inputStyle, width: 140 }} value={ivaImporte} onChange={(e) => setIvaImporte(e.target.value)} placeholder={ivaModo === "base" ? "Base gravada" : "Precio final"} />
+          <select style={{ ...inputStyle, width: 110 }} value={ivaTasa} onChange={(e) => setIvaTasa(Number(e.target.value))}>
+            <option value={18}>18% general</option>
+            <option value={16}>16% reducida</option>
+            <option value={0}>0% exportación</option>
+          </select>
+          <button style={btnStyle} onClick={calcularIva}>Calcular</button>
+        </div>
+        {ivaRes ? (
+          <div style={resStyle}>
+            Base: {ivaRes.base.toFixed(2)} · ITBIS: {ivaRes.iva.toFixed(2)} · total: {ivaRes.total.toFixed(2)}
+            <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{ivaRes.nota}</div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* 6. ITB */}
+      <div style={cardStyle}>
+        <div style={labelStyle}>ITB (bienes raíces)</div>
+        <p style={{ color: "#a5b4fc", fontSize: 12, margin: "6px 0 10px" }}>
+          Impuesto sobre transferencias de bienes: tasa básica del 3% sobre el valor del bien.
+        </p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input type="number" style={{ ...inputStyle, width: 160 }} value={itbValor} onChange={(e) => setItbValor(e.target.value)} placeholder="Valor del bien" />
+          <button style={btnStyle} onClick={calcularItb}>Calcular</button>
+        </div>
+        {itbRes ? (
+          <div style={resStyle}>
+            ITB: {itbRes.impuesto.toFixed(2)} · total con impuesto: {itbRes.total.toFixed(2)}
+            <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{itbRes.nota}</div>
+          </div>
+        ) : null}
       </div>
     </div>
   );

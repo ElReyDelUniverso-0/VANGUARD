@@ -252,6 +252,22 @@ export const MODULOS: Modulo[] = [
             { href: "/gobierno/herramientas", label: "Herramientas", txt: "Plazos, fechas, edad, salario y formatos: calculados en el navegador." },
     ],
   },
+  {
+    // v459.3 · LO MORBOS — el módulo de las curiosidades morbosas:
+    // cementerios famosos, la ciencia forense de la hora de la muerte,
+    // catástrofes en cifras, curiosidades y mitos. Verdad, sin morbo.
+    id: "morbo",
+    nombre: "Lo morboso",
+    corto: "Morbo",
+    lema: "Lo macabro que de verdad interesa: cementerios, forense, catástrofes y mitos, con verdad",
+    nav: "/morbo",
+    img: "/imagenes-reales/chernobyl.jpg",
+    gancho: "El módulo de lo morboso de Vanguard: cementerios que son obras de arte, la ciencia forense que fija la hora de la muerte, las catástrofes en cifras (como estimaciones que son), las curiosidades de lo que se conserva y los mitos sobre los muertos. Todo real, sin morbo gratuito.",
+    destacadas: ["/morbo"],
+    pestanas: [
+            { href: "/morbo", label: "Lo morboso", img: "/imagenes-reales/chernobyl.jpg", txt: "Cementerios, la hora de la muerte, catástrofes, curiosidades y mitos: todo de verdad." },
+    ],
+  },
 ];
 
 // ── recuperados tal cual del registro anterior (mi reemplazo se los había

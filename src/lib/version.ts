@@ -7762,7 +7762,22 @@
 //   ② INTEGRACIÓN TOTAL (las mecánicas exploitadas al máximo): módulo
 //      en el menú, ficha en el atlas de portadas, registro en el Núcleo
 //      y familia 11 del ecosistema 3D — sacable a la mesa personal.
-export const APP_VERSION = "v459.2";
+// v459.3 · GOBIERNO (II) Y LO MORBOS — mandato del Dueño: seguir
+//   añadiendo a Vanguard — las cosas aburridas y las cosas de morbo.
+//   ① GOBIERNO (II): dos herramientas fiscales más calculadas en el
+//      navegador — ITBIS (18% general, 16% reducida, 0% exportación,
+//      y extracción del impuesto desde un precio final) e ITB de
+//      bienes raíces (3%). Y más contenido aburrido que se necesita:
+//      8 trámites comunes con su documentación y 8 tipos de
+//      documentos oficiales.
+//   ② LO MORBOS (/morbo): el módulo de curiosidades morbosas —
+//      cementerios famosos, la ciencia forense de la hora de la muerte,
+//      catástrofes en cifras, curiosidades de lo que se conserva y
+//      mitos vs realidad. Verdad, sin morbo gratuito.
+//   ③ MECÁNICAS EXPLOTADAS AL MÁXIMO: módulo morbo en el menú, ficha
+//      en el atlas, registro en el Núcleo y familia 12 del ecosistema
+//      3D — sacable a la mesa personal.
+export const APP_VERSION = "v459.3";
 export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";

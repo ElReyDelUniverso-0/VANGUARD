@@ -26,12 +26,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HerramientasGobierno from "@/components/gobierno/herramientas-gobierno-cliente";
 import {
+  DOCUMENTOS,
   GLOSARIO,
   INSTITUCIONES,
   NORMAS,
   PASOS_SOLICITUD,
   PLAZOS,
   REQUISITOS_SOLICITUD,
+  TRAMITES,
 } from "@/lib/gobierno/gobierno-lib";
 
 export const revalidate = false;
@@ -81,6 +83,9 @@ export default function PaginaGobierno() {
           </span>
           <span style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe" }}>
             {NORMAS.length} tipos de norma
+          </span>
+          <span style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe" }}>
+            {TRAMITES.length} trámites de todo el día
           </span>
         </div>
       </header>
@@ -189,6 +194,42 @@ export default function PaginaGobierno() {
             <div key={n.nombre} style={card}>
               <b style={{ color: "#fff", fontSize: 14 }}>{n.nombre}</b>
               <p style={{ color: "#c4b5fd", fontSize: 12, margin: "6px 0 0" }}>{n.queEs}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── TRÁMITES COMUNES ────────────────────────────────────── */}
+      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+        <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Trámites comunes</h2>
+        <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
+          Lo aburrido que siempre se necesita: qué documentación y a dónde, sin inventos y sin enlaces.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 12 }}>
+          {TRAMITES.map((t) => (
+            <div key={t.nombre} style={card}>
+              <b style={{ color: "#fff", fontSize: 14 }}>{t.nombre}</b>
+              <p style={{ color: "#c4b5fd", fontSize: 12, margin: "8px 0 8px" }}>{t.queNecesitas}</p>
+              <div style={{ fontSize: 12, color: "#818cf8" }}>
+                <span style={{ ...label, display: "inline-block", marginBottom: 4 }}>Dónde</span>
+                <div>{t.donde}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── TIPO DE DOCUMENTOS OFICIALES ────────────────────────── */}
+      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+        <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Tipos de documentos oficiales</h2>
+        <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
+          Cada documento tiene su papel: saber cuál es cuál, sin perderse entre papeles.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 10 }}>
+          {DOCUMENTOS.map((d) => (
+            <div key={d.nombre} style={card}>
+              <b style={{ color: "#fff", fontSize: 14 }}>{d.nombre}</b>
+              <p style={{ color: "#c4b5fd", fontSize: 12, margin: "6px 0 0" }}>{d.queEs}</p>
             </div>
           ))}
         </div>

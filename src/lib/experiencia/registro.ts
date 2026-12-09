@@ -33,6 +33,7 @@ import { CURSOS_ACADEMIA } from "@/lib/academia/datos-cursos";
 import { PAISES_GEO } from "@/lib/geo-paises";
 import { MODULOS_PUBLICOS } from "@/components/portada/modulos";
 import { INSTITUCIONES, GLOSARIO } from "@/lib/gobierno/gobierno-lib";
+import { CATASTROFES, CENTROS_DEPAZ } from "@/lib/morbo/morbo-lib";
 
 export type ClaveEje =
   | "actualidad"
@@ -45,7 +46,8 @@ export type ClaveEje =
   | "narrativa"
   | "investigacion"
   | "mundos"
-  | "gobierno";
+  | "gobierno"
+  | "morbo";
 
 /** Una experiencia concreta dentro de un eje: siempre una ruta que existe. */
 export type ExperienciaEje = {
@@ -331,6 +333,31 @@ export const EJES: Eje[] = [
       // v459.2 · EL MÓDULO EN LA FAMILIA — el módulo de gobierno entra a su
       // familia con su portada real, igual que los demás módulos de la casa.
       { nombre: "Gobierno", href: "/modulo/gobierno", detalle: "El módulo: herramientas, información pública y directorio, con su portada.", img: "/imagenes-reales/onu.jpg" },
+    ],
+  },
+  {
+    // v459.3 · LO MORBOS — la familia 12 del ecosistema: el módulo de las
+    // curiosidades morbosas. Sacable a la mesa personal, igual que los
+    // demás módulos de la casa.
+    id: "morbo",
+    numero: "12",
+    nombre: "Lo morboso",
+    lema: "Lo macabro que de verdad interesa",
+    promesa:
+      "Cementerios famosos, la ciencia forense de la hora de la muerte, las catástrofes en cifras, las curiosidades de lo que se conserva y los mitos sobre los muertos.",
+    puerta: "/morbo",
+    img: "/imagenes-reales/chernobyl.jpg",
+    color: "#94a3b8",
+    espacio: "leer",
+    cifras: [
+      { valor: `${CENTROS_DEPAZ.length}`, etiqueta: "cementerios de fama" },
+      { valor: `${CATASTROFES.length}`, etiqueta: "catástrofes en cifras" },
+    ],
+    experiencias: [
+      { nombre: "Lo morboso", href: "/morbo", detalle: "Cementerios, forense, catástrofes, curiosidades y mitos, con verdad.", img: "/imagenes-reales/chernobyl.jpg" },
+      // v459.3 · EL MÓDULO EN LA FAMILIA — el módulo de lo morbo entra a su
+      // familia con su portada real, igual que los demás módulos de la casa.
+      { nombre: "Lo morboso", href: "/modulo/morbo", detalle: "El módulo: cementerios, la hora de la muerte y las catástrofes, con su portada.", img: "/imagenes-reales/chernobyl.jpg" },
     ],
   },
 ];

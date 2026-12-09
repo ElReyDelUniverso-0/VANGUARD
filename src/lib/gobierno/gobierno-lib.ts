@@ -302,3 +302,89 @@ export function validarRnc(v: string): { ok: boolean; msg: string } {
   }
   return { ok: false, msg: "Formato inválido: debe ser XXX-XXXX-XX." };
 }
+
+/* ── Trámites comunes (lo "aburrido" que sí se necesita) ───────── */
+
+export type Tramite = {
+  nombre: string;
+  /** qué se necesita, en concreto, sin inventar documentos */
+  queNecesitas: string;
+  /** dónde se hace, por el tipo de dependencia (no se citan enlaces) */
+  donde: string;
+};
+
+export const TRAMITES: Tramite[] = [
+  { nombre: "Cédula de identidad", queNecesitas: "Documento de identidad anterior o partida de nacimiento, y comprobación de datos.", donde: "En las oficinas electorales y de registro civil habilitadas." },
+  { nombre: "Pasaporte", queNecesitas: "Cédula válida, partida de nacimiento y, según el caso, constancia de naturalización o rectificación.", donde: "En las dependencias de migración y registro civil competentes." },
+  { nombre: "RNC (registro de contribuyentes)", queNecesitas: "Cédula y, para personas jurídicas, los estatutos y la ficha de la empresa.", donde: "En la Dirección General de Impuestos Internos (DGII)." },
+  { nombre: "Licencia de conducir", queNecesitas: "Cédula, constancia de apto psicofísico y, según la categoría, examen teórico y práctico.", donde: "En la dependencia de tránsito correspondiente." },
+  { nombre: "Certificado de antecedentes penales", queNecesitas: "Cédula y, según la dependencia, una solicitud y el pago del derecho correspondiente.", donde: "En la dependencia de justicia o policial competente." },
+  { nombre: "Certificación de nacimiento o rectificación de nombre", queNecesitas: "Partida original y, para rectificaciones, sentencia o requerimiento del registro.", donde: "En las oficinas de registro civil que tengan la partida." },
+  { nombre: "Inscripción en el Registro Civil de comerciantes", queNecesitas: "Ficha del comercio, RNC y documentación de la condición de comerciante.", donde: "En el registro civil de comerciantes y, para impuestos, en la DGII." },
+  { nombre: "Solicitud de información pública", queNecesitas: "Los cinco requisitos de la Ley 200-04 (ver la guía de arriba).", donde: "En la Oficina de Acceso a la Información (OAI) del organismo o en SAIP." },
+];
+
+/* ── Tipos de documentos oficiales ──────────────────────────────── */
+
+export type Documento = { nombre: string; queEs: string };
+
+export const DOCUMENTOS: Documento[] = [
+  { nombre: "Certificado", queEs: "El documento que atestigua un hecho o un estado (nacimiento, defunción, antecedentes, estatus fiscal)." },
+  { nombre: "Licencia o permiso", queEs: "La autorización para realizar una actividad (conducir, vender, construir, operar)." },
+  { nombre: "Acta", queEs: "El documento que registra lo ocurrido en una sesión o un procedimiento." },
+  { nombre: "Resolución", queEs: "La decisión concreta de un organismo sobre un asunto determinado." },
+  { nombre: "Informe o dictamen", queEs: "El documento que resume un análisis o una evaluación técnica." },
+  { nombre: "Expediente", queEs: "El conjunto ordenado de actas, informes y resoluciones de un procedimiento." },
+  { nombre: "Circular", queEs: "La instrucción que aclaria o ordena un procedimiento a quienes lo aplican." },
+  { nombre: "Convenio", queEs: "El pacto entre dos o más autoridades o instituciones para regular un tema." },
+];
+
+/* ── Helpers de impuestos (tasas verificadas) ────────────────────── */
+
+/**
+ * ITBIS (impuesto al valor agregado, Código Tributario art. 345).
+ * Tasa general 18%, tasa reducida 16% (alimentos incluidos en la ley),
+ * exportaciones 0%. DesdeBase: importe = base gravada. DesdePrecioFinal:
+ * importe = precio que ya incluye el ITBIS (se divide entre 1 + tasa).
+ */
+export type IvaModo = "base" | "final";
+
+export function ivaPartes(
+  importe: number,
+  tasa: number,
+  modo: IvaModo
+): { base: number; iva: number; total: number; nota: string } | null {
+  if (!importe || importe <= 0) return null;
+  if (tasa < 0 || tasa > 100) return null;
+  const f = 1 + tasa / 100;
+  let base: number;
+  let iva: number;
+  if (modo === "base") {
+    base = importe;
+    iva = base * (tasa / 100);
+  } else {
+    base = importe / f;
+    iva = importe - base;
+  }
+  return {
+    base,
+    iva,
+    total: base + iva,
+    nota:
+      "Tasas del Código Tributario (art. 345): 18% general, 16% reducida, 0% exportaciones. " +
+      "Las exenciones y la clase del bien pueden cambiar el resultado: consulta a la DGII.",
+  };
+}
+
+/** ITB (Impuesto sobre Transferencias de Bienes): tasa básica 3% sobre bienes raíces. */
+export function itbPartes(valor: number): { impuesto: number; total: number; nota: string } | null {
+  if (!valor || valor <= 0) return null;
+  const impuesto = valor * 0.03;
+  return {
+    impuesto,
+    total: valor + impuesto,
+    nota:
+      "Tasa básica del 3% sobre la transferencia de bienes raíces (consulta a la DGII o a un notario: " +
+      "la casa no emite asesoría legal ni tributaria).",
+  };
+}
