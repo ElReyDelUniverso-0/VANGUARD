@@ -53,6 +53,7 @@ import { Carcasa } from "@/components/portada/carcasa";
 // v442.0 · LOS SÍMBOLOS VIVOS — la vida de los signos de toda la casa
 import { VidaGlobal } from "@/components/vanguard/simbolos-vivos";
 import { SalidaModulo } from "@/components/vanguard/salida-modulo";
+import { RescateNavegacion } from "@/components/vanguard/rescate-navegacion";
 // v439.4 LA PORTADA DE CADA SALA — el atlas de portadas y su piel
 import "./portada-ruta.css";
 import { PortadaRuta } from "@/components/portada/portada-ruta";
@@ -1005,6 +1006,10 @@ try{
             (/mercado, por ejemplo, no la tenía) y por eso el Dueño entraba a un
             módulo y no encontraba la puerta. Flota, se ve y está en todo. */}
         <SalidaModulo />
+        {/* v447.1 · EL RESCATE DE LA PUERTA — si el trozo RSC muere con 1102 y
+            la casa se queda a medias, a los 2,5 s se pide la página entera.
+            Las páginas enteras son archivos: no fallan. */}
+        <RescateNavegacion />
         {/* v405.10: el muelle contextual — se adapta a la sala en la que estás */}
         <BarraAdaptativa />
         <Registrador />
