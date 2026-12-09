@@ -473,3 +473,65 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v460.0 · EL MENÚ QUE SE ENTIENDE — lo que el navegador enseñó
+
+El Dueño: «ese menú está horrible, la entrada está súper bugeada y es aburrida, y tu módulo se perdió
+entre tanto que hay». Antes de tocar una línea se midió la producción con un navegador de verdad.
+
+### 1 · El menú no era feo: estaba roto
+
+| medida (1440 px, antes) | valor |
+|---|---|
+| el menú termina en | x = 778 |
+| el bloque derecho empieza en | x = 629 |
+| **solape** | **149 px** |
+| etiquetas ilegibles | las siete, impresas una sobre otra |
+
+Causa: `@media (min-width:980px){ .vx-cab-der{ margin-left:0 } }` mataba el `margin-left:auto` del bloque
+derecho, y `.vx-nav{flex:1}` con hueco mínimo automático se salía por encima en vez de encogerse.
+
+Arreglo en `src/app/menu-v460.css` (hoja nueva, cargada la última): **0 solapes** medidos a 1440, 1280, 1024 y
+390 px. Las siete puertas se leen: ORDEN · BUSCAR · MERCADO · REDACCION · MUNDO · SABER · CASA.
+
+### 2 · El teléfono
+
+Antes: cuatro puntos de colores sin texto, «EN VIVO» como cuadro rojo mudo y el buscador escondido.
+Ahora: logo, buscador, EN VIVO con su palabra. Lo demás sigue en MÁS.
+
+### 3 · La entrada
+
+- A los 6 s «TODAS LAS LENGUAS» caía sobre el wordmark VANGUARD: las frases bajan al 62 % y el oro se centra.
+- El botón SALTAR se quedaba flotando sobre la portada cuando la entrada no estaba en marcha (tapaba texto
+  en el teléfono). Ahora no existe sin `html[data-vi]`.
+- El sello de salida baja al borde inferior en el teléfono: es la puerta del módulo, no se quita, pero deja
+  de tapar el párrafo.
+
+### 4 · La sala abierta entra en el menú
+
+`/sala-abierta` pasa a las seis destacadas de **El saber**. `/teatro-3d` cede el sitio: ya tiene pestaña y
+puerta en la rejilla.
+
+### 5 · El hallazgo que tapa todo lo demás: 1102
+
+```
+10 peticiones a GET /   →  200: 6   ·   503: 4
+ 8 peticiones a GET /   →  200: 3   ·   503: 5
+```
+
+El cuerpo del 503 es `Error 1102 · Worker exceeded CPU`. Los 503 mueren en 0,11-0,18 s (el Worker se corta
+construyendo la respuesta); los 200 tardan 0,27-1,12 s. Es decir: **la portada se está renderizando en el
+Worker** y se pasa de los 10 ms del plan gratis. Mientras eso siga así, la casa no carga cuatro de cada diez
+veces y ninguna mejora de menú se puede disfrutar.
+
+No se toca en esta ronda: el arreglo no es de estilos. Caminos, en orden de coste:
+
+1. **Que la portada no se renderice por petición**: servirla como documento ya construido (el mismo truco de
+   `/sala-abierta`, que responde 200 · 458 KB · 0,12 s sin gastar CPU) y dejar en el cliente lo que cambia.
+2. **Cachear la respuesta completa en el borde** (Cache API del Worker) para que sólo la primera petición
+   pague el render.
+3. **Adelgazar el HTML**: 655 KB de documento es lo que hay que servir; cada KB se construye en el Worker.
+
+Stage Summary:
+- Tres averías medidas y arregladas; una diagnosticada y documentada con números.
+- `tsc --noEmit` sobre `modulos.ts`: 0 errores. Ninguna ruta, ni prisma, ni la base.

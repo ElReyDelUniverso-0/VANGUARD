@@ -130,7 +130,9 @@ export const MODULOS: Modulo[] = [
     nav: "/conocimiento",
     img: "/imagenes-reales/kremlin.jpg",
     gancho: "La enciclopedia, las ocho mil lenguas, el índice científico, los cursos y los simuladores que ponen a prueba lo aprendido. Antes eran dos módulos (Conocimiento y Método) y la fórmula vivía lejos del texto que la explicaba.",
-    destacadas: ["/conocimiento", "/ciencia", "/lingua", "/motores", "/teatro-3d", "/historia"],
+    // v460.0: /teatro-3d cede su sitio a la sala abierta — el arsenal ya tiene
+    // su pestaña y su puerta en la rejilla; la sala no aparecía en ningún menú.
+    destacadas: ["/conocimiento", "/ciencia", "/lingua", "/motores", "/sala-abierta/", "/historia"],
     pestanas: [
             { href: "/conocimiento", label: "Conocimiento global", txt: "Nueve centros, treinta áreas, enciclopedia conectada e indicadores con fuentes y límites." },
             { href: "/conocimiento/enciclopedia", label: "Enciclopedia", txt: "Artículos de fondo sobre continentes, países, civilizaciones, ciencia y naturaleza, con fuentes y fecha de revisión." },
