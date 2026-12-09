@@ -1,0 +1,108 @@
+import { FECHA_PUBLICACION, type InformeVanguard } from "../tipos";
+
+export const china: InformeVanguard = {
+  slug: "china-economia-tecnologia-relaciones",
+  titulo: "China: la segunda economía del mundo que ya dicta qué puede fabricarse",
+  entradilla:
+    "De taller de mano de obra barata a potencia tecnológica: 140 billones de yuanes, la mitad de los robots industriales del mundo, 5G y trenes de 400 km/h — y la clave de las tierras raras. Qué ha construido China, a qué precio y qué quiere hacer con ello.",
+  tema: "COLECCIÓN FUNDACIONAL · 06 / 10 — CHINA",
+  imagen: "/imagenes-reales/shanghai.jpg",
+  imagenAlt: "El horizonte de Pudong, Shanghái: el escaparate financiero y tecnológico de la China contemporánea",
+  publicado: FECHA_PUBLICACION,
+  actualizado: "2026-11-15",
+  revisarCada: 90,
+  cuerpo: [
+    { t: "h2", x: "Introducción", id: "introduccion" },
+    { t: "p", x: "China es la mayor historia de convergencia económica de la historia humana: en 40 años pasó de la pobreza absoluta generalizada a ser el mayor fabricante (28-30 % de la producción industrial mundial), la mayor nación comercial (exportaciones nº1) y la segunda economía del mundo. Y lo ha hecho sin democratizarse: el Partido Comunista (PCCh) dirige el Estado, el ejército, la justicia y los mercados." },
+    { t: "p", x: "Este informe analiza tres capas: la economía (escala, transición y deuda), la tecnología (semiconductores, 5G, IA, cuántica, espacio) y las relaciones internacionales (BRI, G20/BRICS, guerra comercial con EE.UU., Rusia, sudeste asiático y Global Sur)." },
+    { t: "h2", x: "Contexto", id: "contexto" },
+    { t: "p", x: "Tras 1978, Deng Xiaoping lanzó la «reforma y apertura»: zonas económicas especiales (Shenzhen 1980), inversión extranjera y empleo de mano de obra abundante. El ingreso a la OMC (2001) multiplicó las exportaciones. Desde 2013, Xi Jinping centraliza el poder (fines de límites de mandato en 2018) y cambia el modelo: inversión en alta tecnología, Made in China 2025, BRI (Nueva Ruta de la Seda), y «prosperidad común»." },
+    { t: "p", x: "El modelo ha mostrado grietas: desaceleración (crecimiento real ~4,8-5,0 % en 2025 vs doble dígito anterior), crisis inmobiliaria (Evergrande 2021; decenas de promotores impagos), deuda pública+privada alta, desempleo juvenil y deflación/consumo débil. La respuesta: estímulo fiscal, recorte de tipos, y apuesta total por «fuerzas productivas de nueva calidad» (IA, semiconductores, energía limpia)." },
+    { t: "h2", x: "Economía: de la cantidad a la calidad (con deuda)", id: "economia" },
+    { t: "lista", numerada: false, items: [
+      "PIB nominal 2025: ~19,4-19,6 billones USD (nº2 mundial, ~16,5 %; en PPA, nº1 con ~41 billones USD) — FMI WEO oct. 2025.",
+      "PIB per cápita: ~13.900-14.000 USD — ~1/6 del de EE.UU. — FMI WEO oct. 2025.",
+      "Crecimiento real 2025: ~4,8-5,0 % (f/ WEO).",
+      "Exportaciones: ~3,6 billones USD (nº1 mundial); superávit comercial >$1 billón en 2024.",
+      "Inversión directa: mayor receptor hasta 2016; desde entonces, gran exportador de inversión (BRI >$1 billón comprometidos, est.).",
+      "Robots industriales: China instala >50 % de los robots mundiales (IFR).",
+    ]},
+    { t: "datos", titulo: "China en cifras", filas: [[
+      "Población 2025", "~1.416 millones (cae por primer año desde 2022) — ONU WPP 2024",
+    ],[
+      "PIB nominal 2025", "~19,4-19,6 billones USD (nº2) — FMI WEO oct. 2025",
+    ],[
+      "PIB PPA 2025", "~41 billones USD (nº1) — FMI WEO oct. 2025",
+    ],[
+      "Gasto militar 2024", "~$314.000 millones (nº2, +7,0 % real) — SIPRI",
+    ],[
+      "Exportaciones 2024", "~$3,58 billones (nº1 mundial) — OMC / Aduanas China",
+    ],[
+      "Inversión I+D (% PIB)", "~2,7 % del PIB (2024); líder mundial en patentes nacionales",
+    ]]},
+    { t: "h2", x: "Tecnología: la línea de ataque y la de contención", id: "tecnologia" },
+    { t: "p", x: "China lidera el 5G a escala global, los pagos móviles, el comercio electrónico, los trenes de alta velocidad (>45.000 km de red), el vehículo eléctrico (BYD ya es el mayor fabricante mundial por volumen) y las energías renovables (mayor instalador de solar y eólica del mundo). La IA nacional avanza al ritmo del OpenAI chino (DeepSeek, enero 2025; Kimi). En chips lógicos avanzados, conserva una generación de retraso frente a TSMC — EE.UU. la contiene con controles de exportación (Entity List, 2022-2026) — pero fabricando cerca del nodo de 7 nm doméstico (SMIC) con herramientas litográficas DUV." },
+    { t: "h2", x: "Relaciones internacionales: de socio a rival sistémico", id: "relaciones" },
+    { t: "p", x: "Con Washington: guerra comercial y tecnológica, aranceles (2025), competencia en la periferia (Asia Central, África, América Latina, Pacífico). Con Moscú: «asociación sin límites» (2022), compra de energía siberiana a precio de descuento, semiconductores y drones. Con el sur global: BRI, bancos multilaterales (Banco de los BRICS), yuan en comercio petrolero (2023, primer crudo chino con yuan). Con Taiwán: presión militar y económica. Con ASEAN: primer socio comercial desde 2010; RCEP (2022)." },
+    { t: "cita", x: "China no compite por el orden liberal; compite por diseñarlo a su imagen y semejanza.", de: "Síntesis de la discusión académica (Gill/Economist/CSIS) sobre la visión de Xi" },
+  ],
+  cifras: [
+    { etiqueta: "Población 2025", valor: "~1.416 millones (decreciendo)", fuente: "ONU WPP 2024 / NBS China", anio: "2025" },
+    { etiqueta: "PIB nominal 2025", valor: "~19,4-19,6 billones USD (nº2 mundial)", fuente: "FMI, WEO oct. 2025", anio: "2025" },
+    { etiqueta: "PIB PPA 2025", valor: "~41 billones USD (nº1 mundial)", fuente: "FMI, WEO oct. 2025", anio: "2025" },
+    { etiqueta: "Crecimiento real 2025", valor: "~4,8-5,0 %", fuente: "FMI, WEO oct. 2025 / NBS China", anio: "2025" },
+    { etiqueta: "Exportaciones 2024", valor: "~$3,58 billones (nº1 mundial)", fuente: "OMC / Aduanas China", anio: "2024" },
+    { etiqueta: "Gasto militar 2024", valor: "~$314.000 M (SIPRI estimate; +7,0 % real vs 2023)", fuente: "SIPRI Yearbook 2025", anio: "2024" },
+    { etiqueta: "Robots industriales instalados", valor: ">50 % del total mundial anual", fuente: "IFR — World Robotics Report", anio: "2024-2025" },
+    { etiqueta: "Tierras raras (procesamiento)", valor: "~85-90 % del refinado mundial", fuente: "IEA Global Critical Minerals Outlook 2025", anio: "2025" },
+  ],
+  cronologia: [
+    { fecha: "1949", hecho: "Fundación de la RPC (Mao Zedong)." },
+    { fecha: "1958-62", hecho: "Gran Salto Adelante: hambruna catastrófica (15-45 millones de muertos)." },
+    { fecha: "1966-76", hecho: "Revolución Cultural." },
+    { fecha: "1971", hecho: "Resolución 2758 de la ONU: la RPC ocupa el asiento chino." },
+    { fecha: "1972", hecho: "Visita de Nixon a Mao; Comunicado de Shanghái." },
+    { fecha: "1978", hecho: "Reforma y apertura (3.º Pleno del XI Comité Central del PCCh)." },
+    { fecha: "1992", hecho: "Consenso de Consenso: «Un país, dos sistemas» (Deng)." },
+    { fecha: "2001", hecho: "Ingreso a la OMC." },
+    { fecha: "2008", hecho: "Olimpiadas de Pekín; China demuestra su ascenso al mundo." },
+    { fecha: "2013", hecho: "Xi Jinping asume el poder; lanzamiento de la Iniciativa de la Franja y la Ruta (BRI)." },
+    { fecha: "2018", hecho: "Xi logra la eliminación de límites de mandato presidencial; Guerra comercial con EE.UU. (tarifas Trump)." },
+    { fecha: "2020", hecho: "Pandemia de COVID-19; China cierra fronteras y rebrota con controles duros." },
+    { fecha: "2022", hecho: "XIX/XX Congreso: Xi refuerza la primacía del PCCh y el objetivo militar 2027." },
+    { fecha: "2024-2026", hecho: "DeepSeek y el salto en IA doméstica; controles chinos de tierras raras; guerra comercial con Trump; acercamiento a Rusia, Irán y «sur global»." },
+  ],
+  perspectivas: [
+    { quien: "Occidente (EE.UU./UE/Japón/Australia)", enfasis: "Competidor sistémico: dumping subsidiado, robo de IP, espionaje económico, coerción en el estrecho; «de-risking» e impulso a cadenas alternativas (CHIPS Act, REA)." },
+    { quien: "China", enfasis: "El ascenso pacífico ha terminado en éxito; Occidente se resiste al juego limpio; la BRI y las instituciones nuevas sirven a un mundo multipolar que rechaza la hegemonía única." },
+    { quien: "ASEAN/Asia en desarrollo", enfasis: "Socio comercial nº1 en la mayoría de sus economías; capital chino para infraestructuras; equilibrio entre seguridad con EE.UU. y prosperidad con China." },
+    { quien: "Sur global", enfasis: "Financiero alternativo: yuanes, bancos BRICS, proyectos sin condicionalidad política; China como socio, no como tutor." },
+  ],
+  fuentes: [
+    { nombre: "FMI — World Economic Outlook, oct. 2025", url: "https://www.imf.org/en/Publications/WEO", tipo: "primaria", fecha: "2025-10" },
+    { nombre: "ONU — World Population Prospects 2024", url: "https://population.un.org/wpp/", tipo: "primaria", fecha: "2024-07" },
+    { nombre: "SIPRI Yearbook 2025", url: "https://www.sipri.org/yearbook", tipo: "primaria", fecha: "2025-06" },
+    { nombre: "OMC — Estadísticas de comercio mundial 2025", url: "https://www.wto.org", tipo: "primaria", fecha: "2025" },
+    { nombre: "AIE — Global Critical Minerals Outlook 2025", url: "https://www.iea.org/reports/global-critical-minerals-outlook-2025", tipo: "primaria", fecha: "2025-05" },
+    { nombre: "National Bureau of Statistics of China", url: "https://www.stats.gov.cn", tipo: "primaria", fecha: "2026" },
+    { nombre: "International Federation of Robotics (IFR) — World Robotics 2024", url: "https://ifr.org", tipo: "secundaria", fecha: "2024" },
+    { nombre: "CIA — The World Factbook: China", url: "https://www.cia.gov/the-world-factbook/countries/china/", tipo: "primaria", fecha: "2026" },
+  ],
+  mapas: [
+    { href: "/mundos/cn", titulo: "Ficha de China", nota: "Geografía, economía, política e historia completa." },
+    { href: "/mundos/tw", titulo: "Ficha de Taiwán", nota: "El punto caliente del siglo XXI." },
+    { href: "/mapas", titulo: "Taller de mapas", nota: "Superpone rutas BRI, puertos e infraestructura." },
+  ],
+  enlaces: [
+    { href: "/editorial/tierras-raras-que-son-y-por-que-china-tiene-la-llave", etiqueta: "Tierras raras: qué son y por qué China tiene la llave" },
+    { href: "/editorial/la-maquina-mas-compleja-del-mundo-chips-y-litografia-euv", etiqueta: "Chips y litografía EUV: la máquina más compleja del mundo" },
+    { href: "/organizaciones", etiqueta: "Los foros que China vuelve a dibujar: BRICS, OCS, RCEP" },
+    { href: "/pulso-mundial", etiqueta: "Indicadores en vivo de la economía china" },
+  ],
+  relacionados: [
+    "estrecho-de-taiwan-importancia-estrategica",
+    "ee-uu-influencia-mundial",
+    "recursos-naturales-estrategicos",
+  ],
+  etiquetas: ["china", "geopolítica", "bdri", "bri", "economía", "tecnología", "tierras raras", "taiwán"],
+};

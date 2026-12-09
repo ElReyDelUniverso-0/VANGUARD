@@ -1,0 +1,106 @@
+import { FECHA_PUBLICACION, type InformeVanguard } from "../tipos";
+
+export const gaza: InformeVanguard = {
+  slug: "gaza-oriente-medio-conflicto",
+  titulo: "Gaza y el conflicto de Oriente Medio: la guerra que premia el tiempo",
+  entradilla:
+    "Un conflicto de ochenta años comprimido en dos millones de personas cercadas: la guerra más letal del siglo en Tierra Santa, su arquitectura regional —Irán, Hezbolá, los hutíes— y la pregunta que la humanidad no puede aplazar: cómo se acaba una guerra que premia el tiempo antes que el compromiso.",
+  tema: "COLECCIÓN FUNDACIONAL · 03 / 10 — GAZA Y ORIENTE MEDIO",
+  imagen: "/imagenes-reales/elcairo.jpg",
+  imagenAlt: "El Cairo, capital de la mediación entre Israel, Hamás, Egipto y Catar desde hace décadas",
+  publicado: FECHA_PUBLICACION,
+  actualizado: "2026-11-15",
+  revisarCada: 60,
+  cuerpo: [
+    { t: "h2", x: "Introducción", id: "introduccion" },
+    { t: "p", x: "Desde el 7 de octubre de 2023, Oriente Medio vive su mayor crisis militar del siglo. Gaza, 365 km² para ~2,2 millones de personas antes de la guerra, concentra una devastación con pocos precedentes: la mitad de la Franja reducida a escombros según estimaciones de la ONU, un alto el fuego nominal desde octubre de 2025 que no ha detenido ni los bombardeos ni la hambruna, y una guerra regional que toca Líbano, Yemen, Irán y Siria." },
+    { t: "p", x: "Este informe explica tres niveles: el conflicto inmediato (Gaza y Cisjordania), el eje regional (Irán-«eje de la resistencia»-Israel-EE.UU.) y el marco internacional (negociaciones, reconocimiento del Estado palestino, derecho internacional y la CPI)." },
+    { t: "h2", x: "Contexto", id: "contexto" },
+    { t: "p", x: "La cuestión palestina nace con la partición de Palestina por la ONU (Resolución 181, noviembre de 1947), la creación de Israel (mayo de 1948) y la Nakba (huida/expulsión de ~700.000 palestinos). Las guerras de 1967 (Guerra de los Seis Días: ocupación de Cisjordania, Gaza, Golán y Sinaí) y 1973, la primera Intifada (1987), Oslo (1993-1995), la Segunda Intifada (2000), la retirada israelí de Gaza (2005) y el bloqueo (2007-hoy) enmarcan lo ocurrido desde 2023." },
+    { t: "p", x: "El 7 de octubre de 2023, Hamás y otros grupos palestinos penetraron el sur de Israel: ~1.200 muertos (mayoría civiles) y ~250 rehenes. Israel declaró la guerra; la respuesta militar ha causado, según el Ministerio de Sanidad de Gaza reportado por OCHA, en torno a 74.000 muertos y 175.000 heridos (corte septiembre-noviembre 2026), con mayoría de niños y mujeres entre las víctimas identificadas. La CPI emitió órdenes de arresto contra líderes de Hamás e Israel (2024); la CIJ examina la acusación de genocidio (demandada por Sudáfrica)." },
+    { t: "p", x: "Regionalmente, Israel golpeó a Hezbolá en Líbano (septiembre-noviembre 2024: muerte de Hasán Nasralá), a Irán directamente (abril y octubre 2024: ataques israelíes sobre objetivos militares), y los hutíes de Yemen atacaron la navegación en el mar Rojo (afectando ~12-15 % del comercio contenedores global vía Suez-Bab el-Mandeb). Siria vio caer el régimen de Bashar al-Ásad (diciembre 2024) en los trece días que cambiaron Oriente Medio." },
+    { t: "h2", x: "Qué está en juego", id: "que-esta-en-juego" },
+    { t: "lista", numerada: false, items: [
+      "Humano: 2,2 millones de personas con necesidades humanitarias crítico-catastróficas (IPC, fase 4-5 en parte de la Franja); desplazamiento forzado repetido; hambruna declarada en norte de Gaza en 2025 (IPC/UN).",
+      "Jurídico: órdenes de arresto de la CPI (Netanyahu, Gallant, líderes de Hamás); caso de genocidio en la CIJ (Sudáfrica v. Israel); CPI y CIJ como primeros dispositivos de justicia penal internacional sobre un conflicto actual.",
+      "Regional: el eje Irán-Hezbolá-hutíes-milicias iraquíes debilitado pero no destruido; riesgo de guerra directa Irán-Israel; programas nucleares de Irán avanzando (~60 % de enriquecimiento reportado por la AIEA).",
+      "Internacional: reconocimiento del Estado de Palestina por ~160 países (incluye España, Irlanda, Noruega 2024; Francia, Reino Unido, Canadá, Australia, Portugal 2025); parálisis del Consejo de Seguridad (vetos EE.UU.).",
+    ]},
+    { t: "datos", titulo: "Gaza y Oriente Medio en cifras", filas: [[
+      "Muertos en Gaza desde oct. 2023", "~73.900-77.000 (Ministerio de Sanidad de Gaza vía OCHA; corte sep-oct 2026)",
+    ],[
+      "Heridos", "~175.000 (misma fuente)",
+    ],[
+      "Muertos el 7 de octubre de 2023 en Israel", "~1.200 (Gobierno de Israel; mayoría civiles)",
+    ],[
+      "Desplazados internos en Gaza", "~1,9 millones — más del 85 % de la población (OCHA)",
+    ],[
+      "Rehenes", "~250 secuestrados el 7-O; liberados por etapas; el grueso ya han regresado o su muerte ha sido confirmada (nov. 2026)",
+    ],[
+      "Ayuda humanitaria", "Acceso restringido desde 2025; hambruna declarada en norte de Gaza (IPC, agosto 2025)",
+    ]]},
+    { t: "cita", x: "La ayuda humanitaria no puede depender de la caridad: es una obligación del derecho internacional humanitario.", de: "Alto Comisionado de la ONU para los Derechos Humanos (resumen del principio)" },
+    { t: "aviso", x: "Las cifras de bajas en Gaza son controvertidas: el Ministerio de Sanidad de Gaza (fuentes del enclave) es la fuente que OCHA y la ONU usan por consistencia con conteos anteriores y verificables; el Lancet y Max Planck han estimado cifras de exceso de mortalidad mayores. Se reporta el dato oficial con su fuente y fecha, no una cifra definitiva." },
+  ],
+  cifras: [
+    { etiqueta: "Muertes en Gaza desde octubre 2023", valor: "~73.900-77.000 (Ministerio de Sanidad de Gaza vía OCHA)", fuente: "UN OCHA / Gaza MoH", anio: "2026" },
+    { etiqueta: "Muertos en Israel el 7-O", valor: "~1.200 (mayoría civiles)", fuente: "Gobierno de Israel / OCHA", anio: "2023" },
+    { etiqueta: "Heridos en Gaza", valor: "~175.000", fuente: "UN OCHA", anio: "2026" },
+    { etiqueta: "Población desplazada en Gaza", valor: "~1,9 millones (85-90 %)", fuente: "UN OCHA / UNRWA", anio: "2026" },
+    { etiqueta: "Territorio de Gaza", valor: "365 km² — ~2,2 millones de habitantes antes de la guerra", fuente: "ONU / PCBS", anio: "2023" },
+    { etiqueta: "Reconocimiento del Estado palestino", valor: "~160 Estados miembros de la ONU lo reconocen", fuente: "ONU / Ministerio de Exteriores palestino", anio: "2025" },
+    { etiqueta: "Navegación en el mar Rojo", valor: "Tráfico contenedores cayó ~50-60 % entre 2024 y la fase aguda de los ataques hutíes; Suez en mínimos desde 2020", fuente: "UNCTAD / IMF PortWatch", anio: "2024-2026" },
+    { etiqueta: "Coste de reconstrucción de Gaza", valor: "~50.000-80.000 millones USD (estimaciones del Banco Mundial/ONU 2024-2025)", fuente: "Banco Mundial — Gaza RDNA", anio: "2024-2025" },
+  ],
+  cronologia: [
+    { fecha: "1917", hecho: "Declaración Balfour: «establecimiento de un hogar nacional judío en Palestina»." },
+    { fecha: "1947", hecho: "Resolución 181 de la ONU: plan de partición; la guerra siguiente expulsa/desplaza a ~700.000 palestinos (Nakba)." },
+    { fecha: "1948", hecho: "14 de mayo: Declaración de Independencia de Israel." },
+    { fecha: "1967", hecho: "Guerra de los Seis Días: Israel ocupa Cisjordania, Gaza, Golán y Sinaí." },
+    { fecha: "1973", hecho: "Guerra de octubre (Yom Kipur): choque cerrado que abre Camp David (1978)." },
+    { fecha: "1987-93", hecho: "Primera Intifada; Acuerdos de Oslo: Autonomía Palestina y la OLP como interlocutor." },
+    { fecha: "2000", hecho: "Segunda Intifada tras el fracaso de Camp David II." },
+    { fecha: "2005", hecho: "Israel retira colonos y ejército de Gaza; bloqueo desde 2007 tras victoria electoral de Hamás." },
+    { fecha: "2023", hecho: "7 de octubre: ataque de Hamás (~1.200 muertos, ~250 rehenes); Israel lanza guerra total; ~74.000 muertos palestinos hasta fines de 2026." },
+    { fecha: "2024", hecho: "CPI emite órdenes de arresto (mayo y nov.); CIJ admite caso de genocidio; muerte de Sinwar (oct.); Israel golpea Hezbolá e Irán (abril y octubre)." },
+    { fecha: "2024-12", hecho: "Cae el régimen de Bashar al-Ásad en Siria en días; reacomodo regional profundo." },
+    { fecha: "2025", hecho: "Octubre: alto el fuego nominal en Gaza (mediación EE.UU.-Egipto-Catar-Turquía); el fuego y la hambruna no cesan del todo." },
+    { fecha: "2025-2026", hecho: "Reconocimiento del Estado palestino por Francia, Reino Unido, Canadá, Australia, Portugal y Malta (asamblea general, sept. 2025); negociaciones para fase 2 sin acuerdo pleno." },
+  ],
+  perspectivas: [
+    { quien: "Israel", enfasis: "Derecho a la autodefensa tras el mayor masacre de judíos desde el Holocausto; Hamás como organización terrorista que retiene rehenes y se incrusta en infraestructura civil; la seguridad prima sobre la negociación." },
+    { quien: "Palestina (Gaza y Cisjordania)", enfasis: "Colonización, bloqueo y guerra como continuidad de la Nakba; el Estado palestino como derecho inalienable; alto el fuego permanente, retirada total y reconstrucción con garantías." },
+    { quien: "Irán y el «eje de la resistencia»", enfasis: "Israel como proyecto colonial-militar en la región; el Eje como única disuasión regional; negociación solo tras debilitamiento israelí." },
+    { quien: "Occidente (EE.UU./UE)", enfasis: "Solución de dos Estados con seguridad para Israel e independencia palestina; alto el fuego, liberación de rehenes y reconstrucción — con vetos y divisiones que paralizan la diplomacia." },
+    { quien: "La comunidad árabe (Egipto, Catar, Arabia Saudí, EAU)", enfasis: "Normalización con Israel a cambio de Estado palestino (iniciativa de Beirut 2002); mediación práctica (Catar-Egipto) y contención humanitaria; rechazo al desplazamiento forzado de gazatíes a Sinaí." },
+  ],
+  fuentes: [
+    { nombre: "UN OCHA — Territorio Palestino Ocupado (datos de bajas y situación humanitaria)", url: "https://www.unocha.org/occupied-palestinian-territory", tipo: "primaria", fecha: "2026" },
+    { nombre: "Ministerio de Sanidad de Gaza / OCHA — conteo de muertos y heridos", url: "https://www.ochaopt.org", tipo: "primaria", fecha: "2026" },
+    { nombre: "Corte Penal Internacional — órdenes de arresto en el caso «Estado de Palestina»", url: "https://www.icc-cpi.int", tipo: "primaria", fecha: "2024" },
+    { nombre: "Corte Internacional de Justicia — Sudáfrica v. Israel (genocidio), medidas provisionales", url: "https://www.icj-cij.org", tipo: "primaria", fecha: "2024-2026" },
+    { nombre: "IPC — Clasificación Integrada de la Seguridad Alimentaria (hambruna en norte de Gaza)", url: "https://www.ipcinfo.org", tipo: "primaria", fecha: "2025" },
+    { nombre: "Banco Mundial — Gaza and West Bank Interim Damage Assessment (RDNA)", url: "https://www.worldbank.org", tipo: "primaria", fecha: "2024-2025" },
+    { nombre: "UNCTAD — Impacto de los ataques en el mar Rojo sobre el comercio", url: "https://unctad.org", tipo: "primaria", fecha: "2024-2026" },
+    { nombre: "The Lancet Global Health — estimaciones de exceso de mortalidad (febrero 2026)", url: "https://www.thelancet.com", tipo: "secundaria", fecha: "2026" },
+  ],
+  mapas: [
+    { href: "/mundos/ps", titulo: "Ficha de Palestina", nota: "Geografía, historia y situación internacional del Estado palestino." },
+    { href: "/mundos/il", titulo: "Ficha de Israel", nota: "El otro lado: territorio, población y alianzas." },
+    { href: "/mundos/eg", titulo: "Ficha de Egipto", nota: "El guardián de Rafah y la mediación del Cairo." },
+    { href: "/mapas", titulo: "Taller de mapas", nota: "Superpone rutas de energía, comercio y conflicto." },
+  ],
+  enlaces: [
+    { href: "/editorial/ormuz-y-los-cuellos-de-botella-del-comercio-mundial", etiqueta: "Ormuz y los cuellos de botella que sostienen el comercio mundial" },
+    { href: "/editorial/como-se-cuentan-los-muertos-de-una-guerra", etiqueta: "Cómo se cuentan los muertos en Gaza (y por qué las cifras no coinciden)" },
+    { href: "/mapa?q=suez", etiqueta: "Suez y el mar Rojo en el mapa" },
+    { href: "/organizaciones", etiqueta: "Quién media: ONU, Liga Árabe, OCI, UE" },
+    { href: "/pulso-mundial", etiqueta: "Indicadores en vivo del conflicto" },
+  ],
+  relacionados: [
+    "estrecho-de-taiwan-importancia-estrategica",
+    "recursos-naturales-estrategicos",
+    "historia-de-las-grandes-potencias",
+  ],
+  etiquetas: ["gaza", "israel", "hamás", "oriente medio", "irán", "hezbolá", "onu", "cpi", "cij-cpi", "reconocimiento"],
+};

@@ -1,0 +1,112 @@
+import { FECHA_PUBLICACION, type InformeVanguard } from "../tipos";
+
+export const rusia: InformeVanguard = {
+  slug: "rusia-territorio-economia-influencia",
+  titulo: "Rusia: el país más grande del mundo que pesa menos de lo que ocupa",
+  entradilla:
+    "Diecisiete millones de kilómetros cuadrados, 144 millones de habitantes y la mitad del veto del siglo XX. Cómo una potencia petrolera-nuclear sostiene su influencia con recursos menguantes, una guerra abierta en Europa y la necesidad existencial de no quedar subordinada ni a Occidente ni a China.",
+  tema: "COLECCIÓN FUNDACIONAL · 01 / 10 — RUSIA",
+  imagen: "/imagenes-reales/kremlin.jpg",
+  imagenAlt: "La Torre Spásskaya del Kremlin de Moscú, sede del poder ruso, junto a la Plaza Roja",
+  publicado: FECHA_PUBLICACION,
+  actualizado: "2026-11-15",
+  revisarCada: 90,
+  cuerpo: [
+    { t: "h2", x: "Introducción", id: "introduccion" },
+    { t: "p", x: "Rusia es el único país del mundo que limita con dos continentes y con catorce Estados, y que puede hacer inhabitable medio planeta. Ocupa en torno al 11 % de la superficie emergida y reúne alrededor del 1,8 % de la población mundial; su peso político deriva de la herencia soviética, del arsenal nuclear, de la energía y de su asiento en el Consejo de Seguridad de la ONU, no del peso económico ni demográfico." },
+    { t: "p", x: "Este informe responde a tres preguntas: cuánto territorio y cuánta gente tiene de verdad, cuánto produce y exporta, y cómo convierte recursos naturales y capacidad militar en influencia. Parte de datos verificables —FMI, ONU, SIPRI, EIA— y declara su fecha de corte: noviembre de 2026." },
+    { t: "h2", x: "Contexto", id: "contexto" },
+    { t: "p", x: "La arquitectura del poder ruso actual descansa en cuatro pilares: el recurso energético (petróleo y gas natural como moneda diplomática), el arsenal nuclear heredado de la URSS, el asiento permanente con derecho de veto en el Consejo de Seguridad y la narrativa histórica de la «gran guerra patriótica» y la «esfera de intereses» en el espacio postsoviético." },
+    { t: "p", x: "La invasión a gran escala de Ucrania (24 de febrero de 2022) partió Rusia del sistema financiero occidental: exclusión de SWIFT de parte de sus bancos, congelamiento de reservas del Banco Central (~300.000 millones de dólares), tope al precio del crudo (G7/UE, diciembre 2022) y embargo a los productos petroleros refinados. Lejos de colapsar, la economía se reorientó hacia China, India y el llamado «resto del mundo» —con descuentos sobre el crudo—, a costa de inflación, carestía de mano de obra y dependencia creciente de Pekín." },
+    { t: "p", x: "Internamente, el modelo es de autocracia electoral personalizada desde el 2000 bajo Vladímir Putin: reforzamiento del control sobre medios y justicia, naciones-fuerza como identidad estatal, y una constitución reformada en 2020 que permitió la reinicio de los mandatos presidenciales." },
+    { t: "h2", x: "Territorio y demografía: el gigante vacío", id: "territorio" },
+    { t: "lista", numerada: false, items: [
+      "17.098.246 km²: el país más extenso del mundo; once husos horarios.",
+      "Población ~144 millones (ONU WPP 2024, estimación 2025), con esperanza de vida de 73 años y crecimiento natural negativo desde 2016.",
+      "Densidad media ~8,4 hab/km²; más de la mitad vive en la Rusia europea al oeste de los Urales.",
+      "Minorías relevantes: tártaros, bashkires y chechenos en el Volga y el Cáucaso; rusos ~80 % según el censo de 2021.",
+    ]},
+    { t: "h2", x: "Economía: hidrocarburos con desgaste", id: "economia" },
+    { t: "p", x: "La economía rusa era, antes de la guerra, el 3-4 % del PIB mundial; hoy ronda el 2 %. El sector energéticorepresenta del orden del 40-50 % de las exportaciones y una cuarta parte de los ingresos presupuestarios. La economía de guerra sostiene el crecimiento mediante gasto militar elevado (~7,1 % del PIB en 2024, SIPRI) pero con inflación persistente (doble dígito en 2024) y tasas de interés altas." },
+    { t: "datos", titulo: "Rusia en cifras (fuentes y años al pie de cada dato)", filas: [[
+      "PIB nominal 2025", "~2,54 billones USD (9.ª economía mundial) — FMI, WEO oct. 2025",
+    ],[
+      "PIB per cápita 2025", "~17.500 USD (nominal) — FMI, WEO oct. 2025",
+    ],[
+      "Población 2025", "~144,0 millones — ONU, World Population Prospects 2024",
+    ],[
+      "Gasto militar 2024", "~149.000 millones USD, 7,1 % del PIB (+38 % real vs 2023) — SIPRI",
+    ],[
+      "Cabezas nucleares", "~5.459 totales (desplegadas + de reserva) — SIPRI Yearbook 2025",
+    ],[
+      "Petróleo (producción)", "~10,7 millones de barriles/día (antes de recortes OPEP+) — AIE/EIA, 2024",
+    ]]},
+    { t: "h2", x: "Influencia internacional: los cuatro vectores", id: "influencia" },
+    { t: "lista", numerada: false, items: [
+      "Energía: suministro de gas a Europa cayó de ~40 % (2021) a ~9 % (2024) de las compras europeas; el crudo y el GNL se redirigen a India y China.",
+      "Militar: presencia militar en Siria (desde 2015), África (Wagner/Africa Corps en Mali, R. Centroafricana, Libia), Caspio y Báltico; mercado armamentístico (India, Argelia, Vietnam, Etiopía).",
+      "Institucional: miembro permanente del Consejo de Seguridad (veto), G20, BRICS (fundador), OCS, EAEU; en 2024-2025 intensificó la narrativa antihegemonía en el «sur global».",
+      "Normativo: veto sistemático en el Consejo de Seguridad, reconocimiento de Abjasia y Osetia del Sur (2008), anexión de Crimea (2014) y de cuatro óblasts ucranianos (2022), no reconocidas internacionalmente.",
+    ]},
+    { t: "aviso", x: "Cifras de guerra y sanciones cambian semanalmente: los datos de este informe tienen fecha de corte noviembre de 2026. Para el día a día, véase /guerra-hoy y las actualizaciones de OCHA/SIPRI." },
+  ],
+  cifras: [
+    { etiqueta: "Superficie", valor: "17.098.246 km² (la mayor del mundo)", fuente: "ONU / CIA World Factbook", anio: "2024" },
+    { etiqueta: "Población", valor: "~144,0 millones", fuente: "ONU, World Population Prospects 2024", anio: "2025" },
+    { etiqueta: "PIB nominal 2025", valor: "~2,54 billones USD (9.ª posición)", fuente: "FMI, World Economic Outlook (oct. 2025)", anio: "2025" },
+    { etiqueta: "PIB PPA 2025", valor: "~7,2 billones USD (4.ª posición)", fuente: "FMI, World Economic Outlook (oct. 2025)", anio: "2025" },
+    { etiqueta: "Gasto militar 2024", valor: "~149.000 M USD — 7,1 % del PIB (+38 % real interanual)", fuente: "SIPRI Yearbook 2025", anio: "2024" },
+    { etiqueta: "Arsenales nucleares", valor: "~5.459 cabezas (total combinado)", fuente: "SIPRI Yearbook 2025", anio: "2025" },
+    { etiqueta: "Producción de petróleo", valor: "~10-11 millones de barriles diarios (3.º del mundo)", fuente: "EIA / AIE", anio: "2024-2025" },
+    { etiqueta: "Exportaciones energéticas", valor: "Hidrocarburos ≈ 40-50 % del valor exportado", fuente: "Aduanas rusas / Banco Mundial, estimaciones", anio: "2024" },
+  ],
+  cronologia: [
+    { fecha: "1462-1505", hecho: "Iván III «El Grande» unifica Moscú y acaba con el yugo tártaro (1480, río Ugrá)." },
+    { fecha: "1547", hecho: "Iván IV «El Terrible» se corona zar; nace el zarato." },
+    { fecha: "1613", hecho: "Comienza la dinastía Románov (Mijaíl Románov) tras el «tiempo de turbulencias»." },
+    { fecha: "1703", hecho: "Pedro I funda San Petersburgo; Rusia mira a Europa." },
+    { fecha: "1812", hecho: "Campaña de Napoleón en Rusia: victoria estratégica de Moscú y retirada francesa." },
+    { fecha: "1861", hecho: "Alejandro II: abolición de la servidumbre." },
+    { fecha: "1917", hecho: "Revolución de Febrero y Revolución de Octubre: cae el zarismo y nace la URSS (1922)." },
+    { fecha: "1941-1945", hecho: "«Gran guerra patriótica»: la URSS resiste y derrota a la Alemania nazi; ~27 millones de muertos soviéticos." },
+    { fecha: "1991", hecho: "Disolución de la URSS (diciembre); Rusia hereda el asiento y el arsenal." },
+    { fecha: "1999-2000", hecho: "Vladímir Putin, primer ministro y después presidente; inicio del ciclo actual." },
+    { fecha: "2008", hecho: "Guerra de Georgia; Rusia reconoce Abjasia y Osetia del Sur." },
+    { fecha: "2014", hecho: "Anexión de Crimea tras referéndum no reconocido internacionalmente; sanciones occidentales." },
+    { fecha: "2022", hecho: "24 de febrero: invasión a gran escala de Ucrania; la frontera europea vuelve a moverse por la fuerza." },
+    { fecha: "2024", hecho: "Putin es reelegido para un quinto mandato (marzo); Rusia y Corea del Norte firman asociación estratégica (junio)." },
+  ],
+  perspectivas: [
+    { quien: "El Kremlin", enfasis: "Una potencia civilizatoria resistiendo el cerco de la OTAN desde 2014; la «operación militar especial» defiende a la población rusófona y la soberanía frente a la «unipolaridad» occidental." },
+    { quien: "Occidente (UE/OTAN/EE.UU.)", enfasis: "Una guerra de agresión imperialista que rompe el orden de 1945; las sanciones buscan detener la máquina de guerra y preservar la soberanía y las fronteras de Ucrania." },
+    { quien: "El «sur global» (India, Brasil, Sudáfrica)", enfasis: "Un conflicto europeo con efectos globales en energía y cereales; llama a la negociación, no a elegir bando, y aprovecha descuentos en materias primas y arbitrajes no occidentales." },
+    { quien: "La propia sociedad rusa", enfasis: "Conformidad por miedo y hábito, ajuste económico por la economía de guerra, y una diáspora de cientos de miles de jóvenes, científicos e informáticos." },
+  ],
+  fuentes: [
+    { nombre: "FMI — World Economic Outlook, octubre de 2025 (base de cifras macro)", url: "https://www.imf.org/en/Publications/WEO", tipo: "primaria", fecha: "2025-10" },
+    { nombre: "ONU — World Population Prospects 2024", url: "https://population.un.org/wpp/", tipo: "primaria", fecha: "2024-07" },
+    { nombre: "SIPRI Yearbook 2025 — Gasto militar y fuerzas nucleares", url: "https://www.sipri.org/yearbook", tipo: "primaria", fecha: "2025-06" },
+    { nombre: "EIA — Country Analysis Brief: Russia", url: "https://www.eia.gov/international/analysis/country/RUS", tipo: "primaria", fecha: "2025" },
+    { nombre: "CIA World Factbook — Russia", url: "https://www.cia.gov/the-world-factbook/countries/russia/", tipo: "primaria", fecha: "2026" },
+    { nombre: "Banco Mundial — Russian Federation: datos y panorama", url: "https://data.worldbank.org/country/russian-federation", tipo: "primaria", fecha: "2026" },
+    { nombre: "International Institute for Strategic Studies — Military Balance 2025", url: "https://www.iiss.org/publications/military-balance", tipo: "secundaria", fecha: "2025" },
+  ],
+  mapas: [
+    { href: "/mundos/ru", titulo: "Ficha de Rusia", nota: "Geografía, economía, política, historia y fronteras en la ficha prerenderizada de la casa." },
+    { href: "/mundos/ua", titulo: "Ficha de Ucrania", nota: "La otra mitad del conflicto: territorio, población y guerra." },
+    { href: "/mapas", titulo: "Taller de mapas", nota: "Compara Rusia con cualquier otro país del mapa." },
+  ],
+  enlaces: [
+    { href: "/editorial/estados-con-reconocimiento-limitado", etiqueta: "Los Estados que existen solo a medias (Abjasia, Osetia del Sur)" },
+    { href: "/editorial/ormuz-y-los-cuellos-de-botella-del-comercio-mundial", etiqueta: "Los cuellos de botella de la energía (Ormuz, Báltico)" },
+    { href: "/conflicto", etiqueta: "Conflictos en seguimiento en la casa" },
+    { href: "/guerra-hoy", etiqueta: "Última hora de la guerra en Ucrania" },
+    { href: "/organizaciones", etiqueta: "Los foros donde Rusia se sienta: ONU, G20, BRICS, OCS" },
+  ],
+  relacionados: [
+    "ucrania-historia-geografia-situacion",
+    "china-economia-tecnologia-relaciones",
+    "historia-de-las-grandes-potencias",
+  ],
+  etiquetas: ["rusia", "geopolítica", "energía", "armas nucleares", "ucrania", "brcs", "consejo de seguridad"],
+};
