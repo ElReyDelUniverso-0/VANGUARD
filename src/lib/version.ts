@@ -7750,7 +7750,19 @@
 //      lo pide; la escena sigue siendo interactiva y fija.
 //   ⑤ MESA PERSONAL: items con «✕ quitar» y relaciones con «✕» para
 //      desvincular; estado vacío con guía de cómo empezar.
-export const APP_VERSION = "v459.1";
+// v459.2 · GOBIERNO — mandato del Dueño: Vanguard debe ser lo que
+//   prometió — TODO lo del gobierno (herramientas, información, lo que
+//   necesitamos, la información que NO es fácil de encontrar) — y
+//   aprovechar al máximo las mecánicas que ya tiene la casa.
+//   ① MÓDULO GOBIERNO (/gobierno): herramientas calculadas en el
+//      navegador (plazos y fechas, edad, salario por horas, formato de
+//      cédula/RNC), la guía de acceso a la información pública (Ley
+//      200-04), directorio de instituciones, glosario y tipos de normas.
+//      Cero red, cero BD: todo se calcula y se explica en el cliente.
+//   ② INTEGRACIÓN TOTAL (las mecánicas exploitadas al máximo): módulo
+//      en el menú, ficha en el atlas de portadas, registro en el Núcleo
+//      y familia 11 del ecosistema 3D — sacable a la mesa personal.
+export const APP_VERSION = "v459.2";
 export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";

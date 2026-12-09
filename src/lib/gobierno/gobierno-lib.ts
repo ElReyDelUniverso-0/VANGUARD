@@ -1,0 +1,304 @@
+// ═══════════════════════════════════════════════════════════════════
+// v459.2 · MÓDULO GOBIERNO — la información del Estado que no es fácil de
+// encontrar, y las herramientas para usarla.
+//
+// MANDATO DEL DUEÑO: Vanguard debe ser lo que prometió — TOODO lo del
+// gobierno (herramientas, información, las cosas que necesitamos, la
+// información que NO es fácil de encontrar) — y aprovechar al máximo las
+// mecánicas que ya tiene.
+//
+// LO QUE ESTE FICHERO ES:
+//   · DATOS CURADOS, propios y verificables: el directorio de instituciones
+//     con qué hacen y qué se les puede pedir, el glosario de las siglas que
+//     nadie explica, los tipos de normas para leer documentos oficiales y
+//     la guía práctica del acceso a la información pública (Ley 200-04).
+//   · HELPERS PUROS: las herramientas se CALCULANAN en el navegador
+//     (fechas, edad, salario por horas, validación de formato de cédula y
+//     RNC). Cero red, cero BD, cero dependencias.
+//
+// REGLAS:
+//   · Nada de enlaces ni números inventados: se nombran instituciones y
+//     leyes reales, y la verificación de formato explícitamente NO es
+//     sustitución de la institución.
+//   · La casa no emite asesoría legal: todo es orientativo y dice la
+//     convención o el plazo de la norma, para consultar a la institución.
+// ═══════════════════════════════════════════════════════════════════
+
+/* ── Directorio de instituciones ─────────────────────────────────── */
+
+export type Institucion = {
+  /** nombre de la institución, tal como se conoce */
+  nombre: string;
+  /** qué hace, en una línea, sin prometer nada que no haga */
+  queHace: string;
+  /** la información que se puede PEDIR, en concreto */
+  pedir: string;
+};
+
+export const INSTITUCIONES: Institucion[] = [
+  {
+    nombre: "Oficina de Acceso a la Información (OAI)",
+    queHace: "Recibe y tramita las solicitudes de información pública de cada organismo, por la Ley 200-04.",
+    pedir: "Cualquier información pública del organismo que la tenga; tramita la solicitud si no sabes a qué dependencia escribir.",
+  },
+  {
+    nombre: "Ministerio de la Presidencia",
+    queHace: "Coordina la administración pública y los asuntos de la presidencia.",
+    pedir: "Actas administrativas, circulares, ordenes de trabajo y información sobre decisiones y actos públicos.",
+  },
+  {
+    nombre: "Ministerio de Hacienda y Economía",
+    queHace: "La política fiscal, el presupuesto y las finanzas públicas.",
+    pedir: "El presupuesto asignado, informes de recaudación, licitaciones de contratación y normativa fiscal.",
+  },
+  {
+    nombre: "Ministerio de Relaciones Exteriores",
+    queHace: "Las relaciones con otros países y los asuntos consulares.",
+    pedir: "Información sobre servicios consulares, notas diplomáticas y normativa de tráfico internacional.",
+  },
+  {
+    nombre: "Ministerio de Educación",
+    queHace: "La política educativa y el sistema de enseñanza.",
+    pedir: "Estadísticas escolares, normativa educativa, planes y programas aprobados.",
+  },
+  {
+    nombre: "Ministerio de Salud",
+    queHace: "La salud pública y la regulación sanitaria.",
+    pedir: "Normativa sanitaria, campañas, regulaciones sobre medicamentos y información de salud pública.",
+  },
+  {
+    nombre: "Ministerio de Trabajo",
+    queHace: "Las relaciones laborales y la protección al trabajador.",
+    pedir: "Normativa laboral, informes de inspecciones, leyes y reglamentos del trabajo.",
+  },
+  {
+    nombre: "Ministerio de Agricultura",
+    queHace: "El desarrollo del campo y la seguridad alimentaria.",
+    pedir: "Normativa agraria, estadísticas de producción, programas de apoyo y licitaciones del sector.",
+  },
+  {
+    nombre: "Ministerio de Turismo",
+    queHace: "La política turística del país.",
+    pedir: "Estadísticas de turismo, normativa de la sectorial y planes de desarrollo turístico.",
+  },
+  {
+    nombre: "Ministerio de Energía y Minas",
+    queHace: "La energía y la minería, y su regulación.",
+    pedir: "Contratos de exploración y producción, normativa energética y informes de recursos.",
+  },
+  {
+    nombre: "Ministerio de Medio Ambiente",
+    queHace: "La conservación de los recursos naturales y la calidad ambiental.",
+    pedir: "Concedencias ambientales, evaluaciones de impacto, normativa de protección y datos de calidad.",
+  },
+  {
+    nombre: "Ministerio de Transporte",
+    queHace: "La movilidad y las obras de transporte.",
+    pedir: "Contratos de obras, normativa de transporte, permisos y planificación de infraestructura.",
+  },
+  {
+    nombre: "Junta Central Electoral (JCE)",
+    queHace: "La organización de las elecciones y el registro civil.",
+    pedir: "Cédulas y registros civiles (con la institución), actas y resultados electorales, normativa electoral.",
+  },
+  {
+    nombre: "Dirección General de Impuestos Internos (DGII)",
+    queHace: "La recaudación de los impuestos internos y el registro de contribuyentes.",
+    pedir: "Normativa fiscal, RNC registrada, informes públicos de recaudación y procedimientos tributarios.",
+  },
+  {
+    nombre: "Banco Central de la República Dominicana (BN)",
+    queHace: "La política monetaria, el tipo de cambio y la estabilidad financiera.",
+    pedir: "Estadísticas económicas y financieras, política cambiaria, informes anuales y normas bancarias.",
+  },
+  {
+    nombre: "Tribunal Supremo de Justicia (TSJ)",
+    queHace: "La cabeza del poder judicial y la jurisprudencia.",
+    pedir: "Sentencias, jurisprudencia, actas y normativa judicial publicada.",
+  },
+  {
+    nombre: "Instituto Dominicano de las Telecomunicaciones (INDOTEL)",
+    queHace: "La regulación de las telecomunicaciones.",
+    pedir: "Normativa de telecomunicaciones, adjudicaciones de licencias y estadísticas del sector.",
+  },
+  {
+    nombre: "Instituto Nacional de Agua Potable y Alcantarillado (INAPA)",
+    queHace: "El agua potable y el saneamiento.",
+    pedir: "Normativa del sector, contratos de acueductos y planificación de obras de agua.",
+  },
+];
+
+/* ── Glosario de siglas y conceptos ───────────────────────────────── */
+
+export type Glosario = { sigla: string; queEs: string };
+
+export const GLOSARIO: Glosario[] = [
+  { sigla: "OAI", queEs: "Oficina de Acceso a la Información: la dependencia que recibe y tramitará tu solicitud de información pública." },
+  { sigla: "SAIP", queEs: "Sistema de Solicitudes de Acceso a la Información Pública: la plataforma para pedir información pública de forma digital." },
+  { sigla: "RNC", queEs: "Registro Nacional de Contribuyentes: la identificación fiscal de personas y empresas ante Hacienda." },
+  { sigla: "Cédula", queEs: "La identificación personal; también la identidad jurídica de las personas frente a las instituciones." },
+  { sigla: "Expediente", queEs: "El conjunto de actas, documentos y resoluciones de un procedimiento administrativo." },
+  { sigla: "Acta", queEs: "El documento que registra lo ocurrido en una reunión o procedimiento; es información pública salvo excepciones." },
+  { sigla: "Licitación", queEs: "El procedimiento público para adjudicar contratos de obras, bienes o servicios." },
+  { sigla: "Presupuesto", queEs: "La estimación de lo que el Estado planea recaudar y gastar en un período." },
+  { sigla: "Transparencia", queEs: "La disponibilidad de la información pública para que todos puedan ver lo que hace el Estado." },
+  { sigla: "Normativa", queEs: "El conjunto de leyes, decretos y reglamentos que regulan una actividad." },
+  { sigla: "DGII", queEs: "Dirección General de Impuestos Internos: el organismo recaudador de los impuestos internos." },
+  { sigla: "BN", queEs: "Banco Central de la República Dominicana: el banco de los bancos y emisor de la política monetaria." },
+  { sigla: "SENASA", queEs: "El seguro de salud público de la Republica Dominicana." },
+  { sigla: "JCE", queEs: "Junta Central Electoral: el organismo que organiza las elecciones y el registro civil." },
+  { sigla: "TSJ", queEs: "Tribunal Supremo de Justicia: la máxima corte del poder judicial." },
+  { sigla: "Plazo", queEs: "El tiempo que tiene un organismo para cumplir un acto; en información pública, el plazo es de 15 días hábiles." },
+];
+
+/* ── Tipos de normas: para leer documentos oficiales ──────────────── */
+
+export type Norma = { nombre: string; queEs: string };
+
+export const NORMAS: Norma[] = [
+  { nombre: "Ley", queEs: "La norma que aprueba el Poder Legislativo. Es la más jerárquica después de la Constitución." },
+  { nombre: "Constitución", queEs: "La norma suprema; ninguna otra puede contradecirla." },
+  { nombre: "Decreto", queEs: "La norma que aprueba el Poder Ejecutivo, normalmente para desarrollar o ejecutar una ley." },
+  { nombre: "Decreto-ley", queEs: "Un decreto con fuerza de ley, normalmente para situaciones de urgencia o de orden público." },
+  { nombre: "Reglamento", queEs: "La norma que desarrolla los detalles de una ley o de una actividad administrativa." },
+  { nombre: "Resolución", queEs: "La decisión de un organismo o de una autoridad sobre un asunto concreto." },
+  { nombre: "Circular", queEs: "La instrucción que un organismo emite para aclarar o ordenar un procedimiento." },
+  { nombre: "Acuerdo", queEs: "El pacto entre autoridades o entre organismos para regular un tema concreto." },
+];
+
+/* ── Acceso a la información pública: la guía práctica ───────────── */
+
+/** Pasos para hacer una solicitud, según la Ley 200-04. */
+export const PASOS_SOLICITUD: string[] = [
+  "Decide qué información necesitas y qué organismo la tiene (el directorio de arriba ayuda).",
+  "Escribe la solicitud por escrito: quién la hace, qué se pide con precisión, a qué autoridad va, por qué se necesita y dónde se quiere recibir la respuesta.",
+  "Envía la solicitud a la Oficina de Acceso a la Información (OAI) del organismo, o a la plataforma SAIP si la tiene.",
+  "Guarda el acuse de recibo: la OAI debe entregarlo, y es tu prueba de que la solicitud entró.",
+  "Espera el plazo de 15 días hábiles; si hay prórroga excepcional, te la comunican por escrito antes de que venza.",
+  "Si te la rechazan, pide las razones por escrito y, si no te convencen, recurre ante la autoridad superior del organismo.",
+];
+
+/** Requisitos formales de la solicitud (artículo 7 de la Ley 200-04). */
+export const REQUISITOS_SOLICITUD: string[] = [
+  "Nombre completo y calidades de la persona que la hace.",
+  "Identificación clara y precisa de los datos e informaciones que se requieren.",
+  "Identificación de la autoridad pública que posee la información.",
+  "Motivación de las razones por las que se necesitan los datos.",
+  "Lugar o medio para recibir las notificaciones.",
+];
+
+/** Plazos y reglas clave de la Ley 200-04, para no confundirlos. */
+export const PLAZOS: { plazo: string; detalle: string }[] = [
+  { plazo: "15 días hábiles", detalle: "Plazo máximo para entregar la información solicitada (artículo 8)." },
+  { plazo: "+10 días hábiles", detalle: "Prórroga excepcional, comunicada por escrito antes de que venza el plazo original." },
+  { plazo: "5 días laborables", detalle: "Plazo para comunicar, por escrito, el rechazo de una solicitud." },
+  { plazo: "10 días hábiles", detalle: "Plazo para interponer el recurso ante la autoridad superior del organismo." },
+  { plazo: "Gratuito", detalle: "El acceso es gratuito; solo se cobra el costo de reproducción, con tarifas razonables (artículo 14)." },
+];
+
+/* ── Helpers puros para las herramientas (cero red) ──────────────── */
+
+function parseFecha(v: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const [y, m, d] = v.split("-").map(Number);
+  const fecha = new Date(Date.UTC(y, m - 1, d));
+  if (
+    fecha.getUTCFullYear() !== y ||
+    fecha.getUTCMonth() !== m - 1 ||
+    fecha.getUTCDate() !== d
+  ) {
+    return null; // fecha inválida como 2025-02-31
+  }
+  return fecha;
+}
+
+/** Días enteros entre dos fechas (pueden ser negativos si b < a). */
+export function diasEntre(a: string, b: string): number | null {
+  const fa = parseFecha(a);
+  const fb = parseFecha(b);
+  if (!fa || !fb) return null;
+  return Math.round((fb.getTime() - fa.getTime()) / 86400000);
+}
+
+/** La fecha que cae N días después de otra (días calendario). */
+export function fechaMasDias(fecha: string, dias: number): string | null {
+  const f = parseFecha(fecha);
+  if (!f) return null;
+  const resultante = new Date(f.getTime() + dias * 86400000);
+  const y = resultante.getUTCFullYear();
+  const m = String(resultante.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(resultante.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/** Edad en años, meses y días desde una fecha de nacimiento. */
+export function edadPartes(
+  nacimiento: string
+): { anos: number; meses: number; dias: number; totalDias: number } | null {
+  const fn = parseFecha(nacimiento);
+  if (!fn) return null;
+  const hoy = new Date();
+  const hoyUtc = Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  if (fn.getTime() > hoyUtc) return null;
+  let anos = hoy.getUTCFullYear() - fn.getUTCFullYear();
+  let meses = hoy.getUTCMonth() - fn.getUTCMonth();
+  let dias = hoy.getUTCDate() - fn.getUTCDate();
+  if (dias < 0) {
+    meses -= 1;
+    const prevMes = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), 0));
+    dias += prevMes.getUTCDate();
+  }
+  if (meses < 0) {
+    anos -= 1;
+    meses += 12;
+  }
+  return { anos, meses, dias, totalDias: Math.round((hoyUtc - fn.getTime()) / 86400000) };
+}
+
+/**
+ * Salarios por hora: conversión orientativa.
+ * Convención declarada: hora normal = sueldo mensual / (días del mes × horas del día).
+ * Extra = 1.35×, dominical = 1.75× (factores legales indicados, no asesoría).
+ */
+export function salarioPartes(
+  sueldoMensual: number,
+  diasAlMes: number,
+  horasAlDia: number
+): { normal: number; extra: number; dominical: number; nota: string } | null {
+  if (!sueldoMensual || sueldoMensual <= 0) return null;
+  if (!diasAlMes || diasAlMes <= 0 || !horasAlDia || horasAlDia <= 0) return null;
+  const normal = sueldoMensual / (diasAlMes * horasAlDia);
+  return {
+    normal,
+    extra: normal * 1.35,
+    dominical: normal * 1.75,
+    nota:
+      "Conversión orientativa: la hora normal sale de dividir el sueldo mensual entre los días y horas trabajadas. " +
+      "Los factores de hora extra (1.35) y dominical (1.75) son los indicados por la normativa laboral; " +
+      "consulta a tu patrón o al Ministerio de Trabajo: esto no es asesoría legal.",
+  };
+}
+
+/** Validación de FORMATO de cédula (XXX-XXXXXXX-X, 11 dígitos). */
+export function validarCedula(v: string): { ok: boolean; msg: string } {
+  const limpio = v.replace(/[^\d]/g, "");
+  if (limpio.length === 11 && /^\d{3}-\d{7}-\d$/.test(`${limpio.slice(0, 3)}-${limpio.slice(3, 10)}-${limpio.slice(10)}`)) {
+    return { ok: true, msg: "Formato correcto (XXX-XXXXXXX-X, 11 dígitos)." };
+  }
+  if (limpio.length !== 11) {
+    return { ok: false, msg: "La cédula tiene 11 dígitos (XXX-XXXXXXX-X)." };
+  }
+  return { ok: false, msg: "Formato inválido: debe ser XXX-XXXXXXX-X." };
+}
+
+/** Validación de FORMATO de RNC (XXX-XXXX-XX, 9 dígitos). */
+export function validarRnc(v: string): { ok: boolean; msg: string } {
+  const limpio = v.replace(/[^\d]/g, "");
+  if (limpio.length === 9 && /^\d{3}-\d{4}-\d{2}$/.test(`${limpio.slice(0, 3)}-${limpio.slice(3, 7)}-${limpio.slice(7)}`)) {
+    return { ok: true, msg: "Formato correcto (XXX-XXXX-XX, 9 dígitos)." };
+  }
+  if (limpio.length !== 9) {
+    return { ok: false, msg: "El RNC tiene 9 dígitos (XXX-XXXX-XX)." };
+  }
+  return { ok: false, msg: "Formato inválido: debe ser XXX-XXXX-XX." };
+}
