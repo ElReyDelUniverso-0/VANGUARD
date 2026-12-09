@@ -1415,3 +1415,13 @@ Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); vers
   no `force-dynamic`, HTML liviano, español, fotos reales, música original, cero externos.
 - Vercel descartado (402 DEPLOYMENT_DISABLED — cuota Hobby agotada, no se arregla con código).
 - QA: tsc acotado = 0. Build/prueba de curl pendientes del despliegue en Actions.
+
+## v447.0 · la sala abierta y el peso que mata la cuota
+
+- **Medir antes de incrustar.** Lo que rompió el despliegue no fue el código: fueron 4,03 MB por visita.
+  Regla nueva propuesta: ninguna página que se sirva desde el Worker por encima de 500 KB de HTML.
+  Si hace falta más, las imágenes van a `public/` con caché, nunca en base64 dentro del documento.
+- **WebP por defecto** para lo que se genere o se comprima aquí: mismo aspecto, 40 % menos. Las que ya
+  existían en `/imagenes-reales` siguen como están; no se ha tocado nada ajeno.
+- **La sala abierta** (`/sala-abierta`) puede servir de plantilla para cualquier documento largo que no
+  necesite React: se construye una vez, Cloudflare lo sirve como archivo y no gasta CPU.

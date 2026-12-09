@@ -44,6 +44,17 @@ export const BITACORA: EntradaBitacora[] = [
     ],
   },
   {
+    version: "v447.0",
+    nombre: "LA SALA ABIERTA — el cuerpo, la guerra y el miedo en un solo archivo",
+    tipo: "nav",
+    hitos: [
+      "NUEVA PUERTA /sala-abierta: la sala entera como página estática. No hay page.tsx ni renderizado en el Worker — Cloudflare sirve 447 KB de HTML y 29 WebP como assets, así que el límite de 10 ms del plan gratis no se toca y el error 1102 no puede aparecer en esta ruta.",
+      "EL PESO, MEDIDO: 4,03 MB → 1,71 MB. Las imágenes pasan de JPEG incrustado en base64 a WebP en archivos aparte (3,47 MB → 1,27 MB) y el HTML baja de 4,03 MB a 447 KB. La segunda visita cuesta alrededor de 100 KB en lugar de 4 MB.",
+      "EL CONTENIDO: 22 secciones con sus cifras fechadas y firmadas; el atlas anatómico real con 4 capas y 30 vistas por capa (Z-Anatomy / BodyParts3D, CC BY-SA 4.0); 11 estados de herida y enfermedad sobre un modelo de distancia con signo; una cinemática de 16 s con trueno, clic y zumbido sintetizados con WebAudio; cinco portadas con la marca quemada y un índice general que se construye leyendo la propia página.",
+      "LO QUE NO SE HIZO: no se tocó ninguna ruta existente, ni version.ts, ni next.config.ts, ni la base. El cambio es contenido estático en public/ — no puede romper tsc ni el build.",
+    ],
+  },
+  {
     version: "v446.0",
     nombre: "LAS PUERTAS QUE FALTABAN — cinco salas que existían y dos puertas que mentían",
     tipo: "nav",
