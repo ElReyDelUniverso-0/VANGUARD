@@ -7716,8 +7716,69 @@
 //   ⑤ GALERÍA CON FOTOS REALES: seis razas, imágenes reales (no IA).
 //   ⑥ INTEGRACIÓN: módulo «Los aliens» en el menú (modulos.ts) y ficha en el
 //      atlas de portadas.
-export const APP_VERSION = "v458.0";
-export const APP_CODENAME = "EL UNIVERSO ALIEN";
+// v459.0 · EL ECOSISTEMA 3D — mandato del Dueño: que Vanguard supere a lo
+//   moderno: módulos de información en 3D, animaciones bien hechas y una
+//   sección «Vanguard ecosistema» con un CÍRCULO 3D donde sacar módulos,
+//   mapas, explorar y crear archivos, relacionarlos y verlos sobre una MESA
+//   PERSONAL estilo Zona Cero.
+//   ① /ecosistema pasa de página plana a CÍRCULO 3D INTERACTIVO (three.js):
+//      toro orbital, núcleo pulsante, partículas ambientales y las diez
+//      familias como nodos orbitales con labels en pantalla.
+//   ② CLIC PARA SACAR: al tocar un nodo, la familia sale del círculo (pull-
+//      out animado) y se desuera su módulo de información — módulos, mapas
+//      y archivos clasificados automáticamente por su ruta (mod/mapa/archivo).
+//   ③ MESA PERSONAL (Zona Cero): lo que se saca cae sobre la mesa; se pueden
+//      CREAR ARCHIVOS propios (nota personal) y RELACIONAR dos items con un
+//      motivo. La mesa vive en el aparato (localStorage), no en la base.
+//   ④ PAGINA LÍVIANA: cliente «use client» con render propio (WebGLRenderer,
+//      IntersectionObserver para pausar la escena), revalidate = false, nada
+//      de force-dynamic, cero dependencias nuevas (reusa three@0.185.1).
+//   ⑤ INDICE DESDE EL REGISTRO: el índice de las experiencias sigue saliendo
+//      del mismo registro que la portada — la lista no se escribe dos veces.
+// v459.1 · EL ECOSISTEMA 3D — PULIDO (mandato del Dueño: seguir puliendo
+//   Vanguard en todo). Ronda de calidad sobre el círculo 3D, sin cambiar
+//   el contrato: la misma capa de datos, la misma página liviana.
+//   ① ANIMACIÓN DE CALIDAD: núcleo con halo y anillo pulsante, el toro
+//      wobbla al girar, los nodos orbitan con leve flotación vertical y
+//      el pull-out se suaviza con un bob (suave, no un salto).
+//   ② INTERACCIÓN RESALTAR: hover con raycast — el nodo crece y se
+//      enciende; el cursor cambia a puntero; la rotación frena al hacer
+//      foco (hover o nodo sacado) y vuelve a su ritmo al soltar.
+//   ③ ACCESIBILIDAD: RAIL de las diez familias bajo el círculo — la
+//      selección funciona sin el 3D (teclado, móvil, WebGL ausente).
+//   ④ PREFER-REDUCED-MOVE: la animación se reduce cuando el sistema
+//      lo pide; la escena sigue siendo interactiva y fija.
+//   ⑤ MESA PERSONAL: items con «✕ quitar» y relaciones con «✕» para
+//      desvincular; estado vacío con guía de cómo empezar.
+// v459.2 · GOBIERNO — mandato del Dueño: Vanguard debe ser lo que
+//   prometió — TODO lo del gobierno (herramientas, información, lo que
+//   necesitamos, la información que NO es fácil de encontrar) — y
+//   aprovechar al máximo las mecánicas que ya tiene la casa.
+//   ① MÓDULO GOBIERNO (/gobierno): herramientas calculadas en el
+//      navegador (plazos y fechas, edad, salario por horas, formato de
+//      cédula/RNC), la guía de acceso a la información pública (Ley
+//      200-04), directorio de instituciones, glosario y tipos de normas.
+//      Cero red, cero BD: todo se calcula y se explica en el cliente.
+//   ② INTEGRACIÓN TOTAL (las mecánicas exploitadas al máximo): módulo
+//      en el menú, ficha en el atlas de portadas, registro en el Núcleo
+//      y familia 11 del ecosistema 3D — sacable a la mesa personal.
+// v459.3 · GOBIERNO (II) Y LO MORBOS — mandato del Dueño: seguir
+//   añadiendo a Vanguard — las cosas aburridas y las cosas de morbo.
+//   ① GOBIERNO (II): dos herramientas fiscales más calculadas en el
+//      navegador — ITBIS (18% general, 16% reducida, 0% exportación,
+//      y extracción del impuesto desde un precio final) e ITB de
+//      bienes raíces (3%). Y más contenido aburrido que se necesita:
+//      8 trámites comunes con su documentación y 8 tipos de
+//      documentos oficiales.
+//   ② LO MORBOS (/morbo): el módulo de curiosidades morbosas —
+//      cementerios famosos, la ciencia forense de la hora de la muerte,
+//      catástrofes en cifras, curiosidades de lo que se conserva y
+//      mitos vs realidad. Verdad, sin morbo gratuito.
+//   ③ MECÁNICAS EXPLOTADAS AL MÁXIMO: módulo morbo en el menú, ficha
+//      en el atlas, registro en el Núcleo y familia 12 del ecosistema
+//      3D — sacable a la mesa personal.
+export const APP_VERSION = "v459.3";
+export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";

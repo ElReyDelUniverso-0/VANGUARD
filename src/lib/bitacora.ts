@@ -21,6 +21,26 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v459.3",
+    nombre: "GOBIERNO (II) Y LO MORBOS: más herramientas, trámites y el módulo de curiosidades macabras",
+    tipo: "nav",
+    hitos: [
+      "GOBIERNO (II): más herramientas fiscales calculadas en el navegador (ITBIS con 18%/16%/0% y extracción del impuesto desde precio final; ITB de bienes raíces al 3%), más contenido 'aburrido' que se necesita (8 trámites comunes con su documentación y 8 tipos de documentos oficiales).",
+      "LO MORBOS (/morbo): el módulo de las curiosidades morbosas — 5 cementerios famosos, la ciencia forense de la hora de la muerte, 6 catástrofes en cifras (declaradas como estimaciones), curiosidades de lo que se conserva y mitos vs realidad. Verdad, sin morbo gratuito.",
+      "MECÁNICAS EXPLOTADAS AL MÁXIMO: el módulo morbo entra al menú, al atlas, al Núcleo y como familia 12 del ecosistema 3D — sacable a la mesa personal, igual que los demás.",
+    ],
+  },
+  {
+    version: "v459.2",
+    nombre: "GOBIERNO: el módulo prometido — herramientas e información pública",
+    tipo: "nav",
+    hitos: [
+      "MANDATO DEL DUEÑO: Vanguard debe ser lo que prometió — TODO lo del gobierno (herramientas, información, lo que necesitamos, la información que NO es fácil de encontrar) — y aprovechar al máximo las mecánicas que ya tiene.",
+      "MÓDULO GOBIERNO (/gobierno): herramientas calculadas en el navegador (plazos y fechas, edad, salario por horas, formato de cédula y RNC), la guía práctica de acceso a la información pública (Ley 200-04: 15 días hábiles, prórroga +10, OAI, SAIP, gratuito), directorio de instituciones, glosario de siglas y tipos de normas.",
+      "MECÁNICAS EXPLOTADAS AL MÁXIMO: módulo en el menú, ficha en el atlas de portadas, registro en el NÚCLEO (mod:gobierno) y familia 11 del ecosistema 3D — sacable a la mesa personal, igual que los demás módulos de la casa.",
+    ],
+  },
+  {
     version: "v458.0",
     nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
     tipo: "ia",

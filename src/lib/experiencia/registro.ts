@@ -32,6 +32,8 @@ import { MODELOS } from "@/lib/labs/registro";
 import { CURSOS_ACADEMIA } from "@/lib/academia/datos-cursos";
 import { PAISES_GEO } from "@/lib/geo-paises";
 import { MODULOS_PUBLICOS } from "@/components/portada/modulos";
+import { INSTITUCIONES, GLOSARIO } from "@/lib/gobierno/gobierno-lib";
+import { CATASTROFES, CENTROS_DEPAZ } from "@/lib/morbo/morbo-lib";
 
 export type ClaveEje =
   | "actualidad"
@@ -43,7 +45,9 @@ export type ClaveEje =
   | "simulacion"
   | "narrativa"
   | "investigacion"
-  | "mundos";
+  | "mundos"
+  | "gobierno"
+  | "morbo";
 
 /** Una experiencia concreta dentro de un eje: siempre una ruta que existe. */
 export type ExperienciaEje = {
@@ -303,6 +307,57 @@ export const EJES: Eje[] = [
       // v436.1 · EL MÓDULO EN LA FAMILIA — el módulo La casa (mi universo,
       // objetivos, perfil, estado) entra en la familia de los nuevos mundos.
       { nombre: "La casa", href: "/modulo/casa", detalle: "El módulo: tu expediente y el estado del sistema, con su portada.", img: "/imagenes-reales/kremlin.jpg" },
+    ],
+  },
+  {
+    // v459.2 · GOBIERNO — la familia 11 del ecosistema: el módulo de
+    // gobierno prometido. Sacable a la mesa personal, igual que los
+    // demás módulos de la casa.
+    id: "gobierno",
+    numero: "11",
+    nombre: "Gobierno",
+    lema: "Lo que el Estado hace, y cómo pedirlo",
+    promesa:
+      "Herramientas que se calculan en el navegador, la guía de acceso a la información pública (Ley 200-04), el directorio de instituciones y el glosario de las siglas que nadie explica.",
+    puerta: "/gobierno",
+    img: "/imagenes-reales/onu.jpg",
+    color: "#4ade80",
+    espacio: "crear",
+    cifras: [
+      { valor: `${INSTITUCIONES.length}`, etiqueta: "instituciones en el directorio" },
+      { valor: `${GLOSARIO.length}`, etiqueta: "siglas explicadas" },
+    ],
+    experiencias: [
+      { nombre: "Gobierno", href: "/gobierno", detalle: "Herramientas, información pública, directorio y glosario de gobierno.", img: "/imagenes-reales/onu.jpg" },
+      { nombre: "Herramientas", href: "/gobierno/herramientas", detalle: "Plazos, fechas, edad, salario y formatos, calculados en el navegador.", img: "/imagenes-reales/onu.jpg" },
+      // v459.2 · EL MÓDULO EN LA FAMILIA — el módulo de gobierno entra a su
+      // familia con su portada real, igual que los demás módulos de la casa.
+      { nombre: "Gobierno", href: "/modulo/gobierno", detalle: "El módulo: herramientas, información pública y directorio, con su portada.", img: "/imagenes-reales/onu.jpg" },
+    ],
+  },
+  {
+    // v459.3 · LO MORBOS — la familia 12 del ecosistema: el módulo de las
+    // curiosidades morbosas. Sacable a la mesa personal, igual que los
+    // demás módulos de la casa.
+    id: "morbo",
+    numero: "12",
+    nombre: "Lo morboso",
+    lema: "Lo macabro que de verdad interesa",
+    promesa:
+      "Cementerios famosos, la ciencia forense de la hora de la muerte, las catástrofes en cifras, las curiosidades de lo que se conserva y los mitos sobre los muertos.",
+    puerta: "/morbo",
+    img: "/imagenes-reales/chernobyl.jpg",
+    color: "#94a3b8",
+    espacio: "leer",
+    cifras: [
+      { valor: `${CENTROS_DEPAZ.length}`, etiqueta: "cementerios de fama" },
+      { valor: `${CATASTROFES.length}`, etiqueta: "catástrofes en cifras" },
+    ],
+    experiencias: [
+      { nombre: "Lo morboso", href: "/morbo", detalle: "Cementerios, forense, catástrofes, curiosidades y mitos, con verdad.", img: "/imagenes-reales/chernobyl.jpg" },
+      // v459.3 · EL MÓDULO EN LA FAMILIA — el módulo de lo morbo entra a su
+      // familia con su portada real, igual que los demás módulos de la casa.
+      { nombre: "Lo morboso", href: "/modulo/morbo", detalle: "El módulo: cementerios, la hora de la muerte y las catástrofes, con su portada.", img: "/imagenes-reales/chernobyl.jpg" },
     ],
   },
 ];

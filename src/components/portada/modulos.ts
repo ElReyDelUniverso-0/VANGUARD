@@ -236,6 +236,38 @@ export const MODULOS: Modulo[] = [
             { href: "/aliens", label: "El universo aliens", img: "/imagenes-reales/satelite.jpg", txt: "El universo completo: mundos, civilizaciones, personajes, recursos y noticias, con sus diecisiete vistas." },
     ],
   },
+  {
+    // v459.2 · GOBIERNO — el módulo prometido: herramientas, información
+    // pública que no es fácil de encontrar, directorio y glosario.
+    id: "gobierno",
+    nombre: "Gobierno",
+    corto: "Gobierno",
+    lema: "Herramientas, información pública, directorio y glosario: todo lo del Estado que no es fácil de encontrar",
+    nav: "/gobierno",
+    img: "/imagenes-reales/onu.jpg",
+    gancho: "El módulo de gobierno de Vanguard: herramientas que se calculan en el navegador (plazos y fechas, edad, salario por horas, formato de cédula y RNC), la guía práctica de acceso a la información pública (Ley 200-04), el directorio de instituciones con lo que se les puede pedir, el glosario de siglas y los tipos de normas. La información difícil de encontrar, acomodada.",
+    destacadas: ["/gobierno", "/gobierno/herramientas"],
+    pestanas: [
+            { href: "/gobierno", label: "Gobierno", img: "/imagenes-reales/onu.jpg", txt: "Herramientas, acceso a la información pública, directorio, glosario y normas." },
+            { href: "/gobierno/herramientas", label: "Herramientas", txt: "Plazos, fechas, edad, salario y formatos: calculados en el navegador." },
+    ],
+  },
+  {
+    // v459.3 · LO MORBOS — el módulo de las curiosidades morbosas:
+    // cementerios famosos, la ciencia forense de la hora de la muerte,
+    // catástrofes en cifras, curiosidades y mitos. Verdad, sin morbo.
+    id: "morbo",
+    nombre: "Lo morboso",
+    corto: "Morbo",
+    lema: "Lo macabro que de verdad interesa: cementerios, forense, catástrofes y mitos, con verdad",
+    nav: "/morbo",
+    img: "/imagenes-reales/chernobyl.jpg",
+    gancho: "El módulo de lo morboso de Vanguard: cementerios que son obras de arte, la ciencia forense que fija la hora de la muerte, las catástrofes en cifras (como estimaciones que son), las curiosidades de lo que se conserva y los mitos sobre los muertos. Todo real, sin morbo gratuito.",
+    destacadas: ["/morbo"],
+    pestanas: [
+            { href: "/morbo", label: "Lo morboso", img: "/imagenes-reales/chernobyl.jpg", txt: "Cementerios, la hora de la muerte, catástrofes, curiosidades y mitos: todo de verdad." },
+    ],
+  },
 ];
 
 // ── recuperados tal cual del registro anterior (mi reemplazo se los había
