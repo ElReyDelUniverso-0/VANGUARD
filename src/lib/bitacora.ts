@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v457.2",
+    nombre: "EL RÓTULO VUELVE A COINCIDIR CON EL CÓDIGO",
+    tipo: "nav",
+    hitos: [
+      "MEDIDO EN EL SITIO PUBLICADO: /api/health respondía «v446.0» mientras el código servido era el de v457.2. El rótulo se quedó atrás al encadenarse cuatro versiones encima sin volver a tocarlo.",
+      "EL RÓTULO SE PONE AL DÍA: v457.2 · LA PUERTA MUERTA VUELVE. No cambia ni una línea de comportamiento; sólo la versión que la casa declara de sí misma.",
+      "POR QUÉ IMPORTA: la versión es lo primero que se mira para saber si un despliegue entró. Un rótulo viejo hace creer que el trabajo no está publicado cuando sí lo está.",
+    ],
+  },
+  {
     version: "v446.0",
     nombre: "LAS PUERTAS QUE FALTABAN — cinco salas que existían y dos puertas que mentían",
     tipo: "nav",
