@@ -1406,3 +1406,12 @@ Notas: integración con Google Search Console por API (sin credenciales todavía
 Acceso Git confirmado por el propietario. Rebase sobre ce83c8c preservando Cámara de Inteligencia y ambos enlaces de país. Resolución de versión: v419.2, sin sustituir el registro v419.1 previo. Despliegue y validación pública pendientes de resultado. No se guarda la credencial en archivos del proyecto.
 
 Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); versión final v420.2. Enlaces recíprocos de la biblioteca /memoria y sitemap de las fichas. Se corrigió el normalizador del censo para prefijos con varios segmentos dinámicos consecutivos: /memoria/documento/[fuente]/[id] generaba barras dobles y un falso huérfano pese a enlaces reales en TarjetaDocumento. No se suprimió la prueba.
+
+## v446.0 · EL UNIVERSO ALIEN (publicación)
+- Se publica el módulo aliens local al repo remoto `main` (v445.0 → v446.0) vía workflow
+  Cloudflare. Capa de datos (`aliens-lib.ts` + re-exports), `almacen.ts`, `hermano.ts`,
+  `divino.ts`, cliente de 13 vistas, página con `revalidate = false`, fotos reales.
+- Integrado al menú (modulos.ts) y al atlas de portadas. Ley respetada: `revalidate = false`,
+  no `force-dynamic`, HTML liviano, español, fotos reales, música original, cero externos.
+- Vercel descartado (402 DEPLOYMENT_DISABLED — cuota Hobby agotada, no se arregla con código).
+- QA: tsc acotado = 0. Build/prueba de curl pendientes del despliegue en Actions.

@@ -7696,15 +7696,29 @@
 //   v457.2 LA PUERTA MUERTA VUELVE. Medido en el sitio publicado: /api/health
 //   decía «v446.0» con el código de v457.2 dentro — la casa no puede mentir
 //   sobre su propia versión. Aquí se pone al día; ninguna otra línea cambia.
-export const APP_VERSION = "v457.2";
-export const APP_CODENAME = "LA PUERTA MUERTA VUELVE";
-export const APP_VERSION_ANTERIOR = "v457.0"; // EL NEXO + EL DIOS DE LA GUERRA
-// (anterior) export const APP_VERSION = "v446.0";
-// (anterior) export const APP_CODENAME = "LAS PUERTAS QUE FALTABAN";
-// (anterior) export const APP_VERSION_ANTERIOR = "v445.0"; // LOS MÓDULOS AL MENÚ
-// (anterior) export const APP_VERSION = "v445.0";
-// (anterior) export const APP_CODENAME = "LOS MÓDULOS AL MENÚ";
-// (anterior) export const APP_VERSION_ANTERIOR = "v444.0"; // EL MUNDO MUERTO
+// v458.0 · EL UNIVERSO ALIEN — mandato del Dueño: «publícalo ¡YA» (trabajo
+//   local del módulo aliens transferido a producción por el workflow
+//   Cloudflare; Vercel fuera de cuota).
+//   ① EL MÓDULO (/aliens): un universo alienígena completo en el navegador —
+//      mundos generados con biomas fractal, seis civilizaciones con razas,
+//      personajes, recursos, noticias y eventos — sin red: todo se genera y
+//      se guarda en localStorage.
+//   ② LA ZONA CERRO: la cápsula con energía, piezas, motores,
+//      automatización, claves, tecnologías y el agujero negro que erradica o
+//      aisla. Datos dinámicos por el cliente: la página se construye una vez
+//      (`revalidate = false`), nada de force-dynamic, cero CPU en el Worker.
+//   ③ EL HERMANO LEGENDARIO: golpe al jugador como EVENTO ALEATORIO —
+//      el Hermano que vendrá nunca se sabe ni cuándo; su leyenda solo se
+//      revela al impactar, y el jugador puede resistir el golpe.
+//   ④ EL HERMANO DIVINO: blanco brillante y dorado; habla del mundo, los
+//      tiempos, Enoc, el diluvio y las religiones, con cada emoción como una
+//      ENERGÍA (8 emoquias con su discurso).
+//   ⑤ GALERÍA CON FOTOS REALES: seis razas, imágenes reales (no IA).
+//   ⑥ INTEGRACIÓN: módulo «Los aliens» en el menú (modulos.ts) y ficha en el
+//      atlas de portadas.
+export const APP_VERSION = "v458.0";
+export const APP_CODENAME = "EL UNIVERSO ALIEN";
+export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";
 // (anterior) export const APP_VERSION = "v442.4";

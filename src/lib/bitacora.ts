@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v458.0",
+    nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
+    tipo: "ia",
+    hitos: [
+      "MANDATO DEL DUEÑO: «publica todo tu trabajo que está en local, publicalo ¡YA». Canal único: push a main → workflow Cloudflare (Vercel fuera de cuota: 402 DEPLOYMENT_DISABLED).",
+      "NUEVO MÓDULO (/aliens): un universo alienígena completo en el navegador — mundos con biomas fractal, seis civilizaciones con razas, personajes, recursos, noticias y eventos — sin red: todo se genera y se guarda en localStorage.",
+      "LA ZONA CERRO: cápsula con energía, piezas, motores, automatización, claves, tecnologías y agujero negro (erradicar/aislar). La página se construye una vez (revalidate = false), nada de force-dynamic: cero CPU en el Worker.",
+      "EL HERMANO LEGENDARIO: golpe al jugador como evento aleatorio — nunca se sabe qué Hermano vendrá ni cuándo; su leyenda solo se revela al impactar y el jugador puede resistir el golpe.",
+      "EL HERMANO DIVINO: blanco brillante y dorado; habla del mundo, los tiempos, Enoc, el diluvio y las religiones, con cada emoción como una ENERGÍA (8 emoquias con su discurso).",
+      "GALERÍA CON FOTOS REALES (no IA) de las seis razas. Módulo registrado en el menú y ficha en el atlas de portadas.",
     version: "v457.2",
     nombre: "EL RÓTULO VUELVE A COINCIDIR CON EL CÓDIGO",
     tipo: "nav",
@@ -40,7 +50,7 @@ export const BITACORA: EntradaBitacora[] = [
       "LA CASA gana La votación del mundo (una pregunta al día, el mismo tablero para todos por fecha, tu voto suma uno real), La sala de los símbolos (los signos y su vida) y El tráiler (80 segundos para quien no conoce la casa).",
       "SIN DUPLICAR: cero repetidas; ninguna sala vive en dos módulos a la vez y las destacadas siguen en seis por módulo, que es lo que cabe en la barra.",
       "DOS PUERTAS QUE MENTÍAN, medidas contra el sitio publicado: /vertigo era un 308 a /en-vivo desde v436.6 (y /en-vivo ya tiene puerta) y /ciencia/buscar era un 308 a /buscar desde v434.1. Se retiran las dos; los filtros que prometía la segunda se escriben en la puerta «Centro» de /ciencia, que es donde se cumplen.",
-      "MEDIDO EN PÚBLICO: las puertas probadas una por una contra vanguard.vanguard-casa.workers.dev. Las que quedan responden 200; ninguna manda a otra sala y ninguna repite a otra.",
+      "MEDIDO EN PÚBLICO: las puertas probadas una por una contra vanguard.vanguard-casa.workers.dev. Las que quedan responden 200; ninguna manda a otra sala y ninguna repite a otra.", 35870c5 (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
     ],
   },
   {
