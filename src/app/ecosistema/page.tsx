@@ -1,19 +1,22 @@
 // ═══════════════════════════════════════════════════════════════════
-// v422.1 REBIRTH · /ecosistema — la misma composición de la portada, con
-// URL propia.
+// v459.0 · /ecosistema — el CÍRCULO 3D de Vanguard.
 //
 // POR QUÉ EXISTE: la portada enseña las diez familias, pero una sección de
 // portada no se puede enlazar desde fuera ni aparece como puerta propia. Esta
-// página monta EL MISMO COMPONENTE (`Ecosistema`) — no una copia — y añade lo
-// que solo tiene sentido en una página suelta: un índice de las cuarenta
-// experiencias y la explicación de cómo se mantiene la lista.
+// página monta el CÍRCULO 3D INTERACTIVO —diez familias orbitando un núcleo
+// pulsante, clic para sacar cada familia y desurar módulos, mapas y archivos
+// sobre una MESA PERSONAL— y añade lo que solo tiene sentido en una página
+// suelta: un índice de las cuarenta experiencias y la explicación de cómo se
+// mantiene la lista.
 // ═══════════════════════════════════════════════════════════════════
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import "@/components/experiencia/experiencia.css";
-import { Ecosistema } from "@/components/experiencia/ecosistema";
+import Ecosistema3DCliente from "@/components/ecosistema/ecosistema-3d-cliente";
 import { EJES, EXPERIENCIAS, cifrasEcosistema } from "@/lib/experiencia/registro";
+
+export const revalidate = false;
 
 export const metadata: Metadata = {
   title: "El ecosistema · las diez familias de Vanguard",
@@ -39,7 +42,7 @@ export default function PaginaEcosistema() {
         </p>
       </header>
 
-      <Ecosistema />
+      <Ecosistema3DCliente />
 
       <section className="vxe-pagina-indice" aria-labelledby="vxe-indice-titulo">
         <h2 id="vxe-indice-titulo" className="vxe-viva-titulo">

@@ -7716,8 +7716,27 @@
 //   ⑤ GALERÍA CON FOTOS REALES: seis razas, imágenes reales (no IA).
 //   ⑥ INTEGRACIÓN: módulo «Los aliens» en el menú (modulos.ts) y ficha en el
 //      atlas de portadas.
-export const APP_VERSION = "v458.0";
-export const APP_CODENAME = "EL UNIVERSO ALIEN";
+// v459.0 · EL ECOSISTEMA 3D — mandato del Dueño: que Vanguard supere a lo
+//   moderno: módulos de información en 3D, animaciones bien hechas y una
+//   sección «Vanguard ecosistema» con un CÍRCULO 3D donde sacar módulos,
+//   mapas, explorar y crear archivos, relacionarlos y verlos sobre una MESA
+//   PERSONAL estilo Zona Cero.
+//   ① /ecosistema pasa de página plana a CÍRCULO 3D INTERACTIVO (three.js):
+//      toro orbital, núcleo pulsante, partículas ambientales y las diez
+//      familias como nodos orbitales con labels en pantalla.
+//   ② CLIC PARA SACAR: al tocar un nodo, la familia sale del círculo (pull-
+//      out animado) y se desuera su módulo de información — módulos, mapas
+//      y archivos clasificados automáticamente por su ruta (mod/mapa/archivo).
+//   ③ MESA PERSONAL (Zona Cero): lo que se saca cae sobre la mesa; se pueden
+//      CREAR ARCHIVOS propios (nota personal) y RELACIONAR dos items con un
+//      motivo. La mesa vive en el aparato (localStorage), no en la base.
+//   ④ PAGINA LÍVIANA: cliente «use client» con render propio (WebGLRenderer,
+//      IntersectionObserver para pausar la escena), revalidate = false, nada
+//      de force-dynamic, cero dependencias nuevas (reusa three@0.185.1).
+//   ⑤ INDICE DESDE EL REGISTRO: el índice de las experiencias sigue saliendo
+//      del mismo registro que la portada — la lista no se escribe dos veces.
+export const APP_VERSION = "v459.0";
+export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";
