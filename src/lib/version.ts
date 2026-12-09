@@ -7716,9 +7716,9 @@
 //   ⑤ GALERÍA CON FOTOS REALES: seis razas, imágenes reales (no IA).
 //   ⑥ INTEGRACIÓN: módulo «Los aliens» en el menú (modulos.ts) y ficha en el
 //      atlas de portadas.
-export const APP_VERSION = "v458.0";
-export const APP_CODENAME = "EL UNIVERSO ALIEN";
-export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
+export const APP_VERSION = "v459.0";
+export const APP_CODENAME = "LA PUERTA DE LA SALA ABIERTA";
+export const APP_VERSION_ANTERIOR = "v458.0"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";
 // (anterior) export const APP_VERSION = "v442.4";

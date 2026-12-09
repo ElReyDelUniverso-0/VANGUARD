@@ -174,6 +174,10 @@ export const MODULOS: Modulo[] = [
             // v436.9 · SALAS QUE ESTABAN ENTERRADAS (misión de reorganización).
             { href: "/labs", label: "Laboratorio de sistemas", img: "/imagenes-reales/haarp.jpg", txt: "Quince simuladores de sistemas: se tocan la física, la economía y la red sin salir de la casa." },
             { href: "/memoria", label: "Archivo de la memoria", img: "/imagenes-reales/enigma.jpg", txt: "Documentos, fotografías y mapas históricos: la memoria que sostiene lo que se cuenta." },
+            // v459.0 · LA PUERTA DE LA SALA ABIERTA. La sala existía en /sala-abierta desde
+            // v447.0, pero ninguna pestaña la nombraba: era otra de las salas enterradas
+            // (el mismo mal de v436.9 y v446.0). Ahora tiene puerta en el saber.
+            { href: "/sala-abierta/", label: "La sala abierta", img: "/sala-abierta/img/021-cb61e06f58.webp", txt: "El cuerpo, la guerra y el miedo en un solo documento: 22 secciones con sus cifras fechadas, el atlas anatómico real, las heridas y sus estados. Se abre entera de una vez, sin servidor." },
     ],
   },
   {

@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v459.0",
+    nombre: "LA PUERTA DE LA SALA ABIERTA — la sala existía y ninguna pestaña la nombraba",
+    tipo: "nav",
+    hitos: [
+      "EL HALLAZGO: /sala-abierta está viva desde v447.0 (medido hoy: 200 · 458 KB · 0,12 s), pero no aparecía en ninguna pestaña de ningún módulo. Era otra de las salas enterradas — el mismo mal que v436.9 y v446.0 arreglaron para otras ocho. Ahora abre desde El saber.",
+      "LA SALA: el cuerpo, la guerra y el miedo en un solo documento. 22 secciones con sus cifras fechadas y firmadas y sus huecos declarados; atlas anatómico real de 4 capas por 30 vistas (Z-Anatomy / BodyParts3D, CC BY-SA 4.0, con crédito); 11 estados de herida y enfermedad; cinemática de 16 s con trueno, clic y zumbido sintetizados con WebAudio; cinco portadas con la marca quemada.",
+      "POR QUÉ ES UN ARCHIVO Y NO UN page.tsx: si el Worker la renderizara, cada visita costaría CPU y con el plan gratis (10 ms) eso es el error 1102. Siendo asset estático no se ejecuta nada: CPU cero, 1102 imposible en esta ruta.",
+      "EL PESO: HTML 458 KB y 29 WebP (1,27 MB) aparte con caché. Antes: 4,03 MB con las imágenes en base64 dentro del documento. Primera visita 1,71 MB; revisita ~0,10 MB.",
+      "LA LECCIÓN PARA LA BITÁCORA: v447.0 declaró esta sala por escrito y la carpeta no llegó a main; durante doce versiones el relato contó una puerta que no existía. Comprobar el árbol (git ls-tree), no sólo el texto.",
+    ],
+  },
+  {
     version: "v458.0",
     nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
     tipo: "ia",

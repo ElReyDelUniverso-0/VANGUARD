@@ -473,3 +473,31 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v459.0 · LA PUERTA DE LA SALA ABIERTA — la sala existía y ninguna pestaña la nombraba
+
+Lo primero fue medir, no escribir. `/sala-abierta` **está viva** desde v447.0:
+
+| petición | resultado (19 nov 2026) |
+|---|---|
+| `GET /sala-abierta/` | 200 · 458.001 B · 0,12 s |
+| `GET /sala-abierta/index.html` | 307 → redirige a la barra final |
+| `GET /` | 200 · 655.700 B · 2,37 s |
+
+Al revés de lo que se supone: **la barra final es la buena** y `index.html` redirige. El `LEEME.md` de la
+carpeta decía lo contrario; queda corregido con las cifras.
+
+Y el problema de verdad: la sala no colgaba de ninguna pestaña. Sólo se llegaba escribiendo la dirección —
+el mismo mal de las ocho salas enterradas de v436.9 y de las cinco de v446.0.
+
+- `src/components/portada/modulos.ts` — pestaña **«La sala abierta»** en el módulo **El saber**, con su
+  miniatura (`/sala-abierta/img/021-…webp`, ya dentro del repo).
+- `public/sala-abierta/LEEME.md` — reescrito con lo medido en producción.
+- `src/lib/bitacora.ts` + `src/lib/version.ts` — v458.1 → **v459.0 LA PUERTA DE LA SALA ABIERTA**.
+
+`tsc --noEmit` sobre `modulos.ts`: **0 errores**. No se toca ninguna ruta, ni `next.config.ts`, ni prisma.
+
+Stage Summary:
+- La sala deja de ser una dirección secreta: entra por el menú de El saber.
+- La lección queda escrita en la bitácora: v447.0 declaró la sala por escrito y la carpeta no llegó a main;
+  hay que comprobar el árbol (`git ls-tree`), no sólo el texto.

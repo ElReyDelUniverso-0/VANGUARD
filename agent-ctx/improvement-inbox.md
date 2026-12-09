@@ -1425,3 +1425,14 @@ Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); vers
   existían en `/imagenes-reales` siguen como están; no se ha tocado nada ajeno.
 - **La sala abierta** (`/sala-abierta`) puede servir de plantilla para cualquier documento largo que no
   necesite React: se construye una vez, Cloudflare lo sirve como archivo y no gasta CPU.
+
+## v459.0 · el peso mata la cuota, y el relato no es la puerta
+
+- **Medir antes de incrustar.** Lo que tumbaba la visita no era el código: eran 4,03 MB por visita.
+  Regla propuesta: ninguna página servida por el Worker por encima de 500 KB de HTML. Si hace falta más,
+  imágenes a `public/` con caché, nunca en base64 dentro del documento.
+- **Un archivo estático no gasta CPU.** Cualquier documento largo que no necesite React puede construirse
+  una vez y servirse como asset: 0 ms de Worker, `1102` imposible. `/sala-abierta` es la plantilla.
+- **La bitácora no sustituye a los archivos.** v447.0 declaró esta sala y la carpeta no llegó a `main`;
+  durante doce versiones la bitácora contó una puerta que no existía. Antes de escribir la entrada,
+  comprobar que el archivo está en el árbol (`git ls-tree`), no sólo que el texto está escrito.
