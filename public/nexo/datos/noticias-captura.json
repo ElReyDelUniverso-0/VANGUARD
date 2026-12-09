@@ -1,1 +1,336 @@
-{"captura":"2026-12-09T20:27:25Z","fuente":"GDELT DOC 2.0 (captura real)","articulos":[]}
+{
+:"captura": "2026-12-09T20:31:59.078Z",
+:"fuente": "ONU News + Al Jazeera (captura real RSS)",
+:"articulos": [
+::{
+:::"t": "El Salvador: La lucha contra las pandillas no puede hacerse a costa de los derechos humanos, advierten expertos de la ONU",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542270",
+:::"s": "news.un.org",
+:::"f": "Wed, 09 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "«Me vi reflejado en esa niña»: Matt Damon se suma al impulso de la ONU para el acceso universal al agua",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542269",
+:::"s": "news.un.org",
+:::"f": "Wed, 09 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Recuperar la costa, cuidar la vida: una comunidad de Tabasco se une para proteger su hogar",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542262",
+:::"s": "news.un.org",
+:::"f": "Wed, 09 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Volver a caminar, volver a sonreír: la lucha contra el hambre infantil en Haití",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542266",
+:::"s": "news.un.org",
+:::"f": "Wed, 09 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Acceso al agua, servicios de salud reproductiva, Siria, Irán… Las noticias del martes",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542264",
+:::"s": "news.un.org",
+:::"f": "Tue, 08 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Tratan a pacientes de ébola bajo fuego de las armas en la República Democrática del Congo",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542265",
+:::"s": "news.un.org",
+:::"f": "Tue, 08 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "El mundo sigue lejos de garantizar el acceso universal al agua potable",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542263",
+:::"s": "news.un.org",
+:::"f": "Tue, 08 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "La Asamblea General reafirma su apoyo a la «insustituible» agencia para los refugiados palestinos UNRWA",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542261",
+:::"s": "news.un.org",
+:::"f": "Mon, 07 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "El océano cubre el 70% del planeta, pero los países destinan menos del 1% de su inversión científica a estudiarlo",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542259",
+:::"s": "news.un.org",
+:::"f": "Mon, 07 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Myanmar, patrimonio de América Latina, Ecuador, Perú… Las noticias del lunes",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542257",
+:::"s": "news.un.org",
+:::"f": "Mon, 07 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "La ONU pide 37.000 millones de dólares para responder a las crisis humanitarias en 2027",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542258",
+:::"s": "news.un.org",
+:::"f": "Mon, 07 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "América Latina, en busca de su patrimonio perdido",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542256",
+:::"s": "news.un.org",
+:::"f": "Mon, 07 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Cada gota cuenta: Por qué el mundo se reúne para hablar del agua",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542234",
+:::"s": "news.un.org",
+:::"f": "Sun, 06 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "La parálisis del Consejo de Seguridad retrasa la elección del próximo Secretario General de la ONU",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542255",
+:::"s": "news.un.org",
+:::"f": "Sat, 05 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "¡Cuidado! Su chocolate puede llevar un metal venenoso: el cadmio",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542253",
+:::"s": "news.un.org",
+:::"f": "Fri, 04 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "La sífilis no frena en las Américas: 3,6 millones de nuevas infecciones en 2025, un 21 % más que en 2022",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542251",
+:::"s": "news.un.org",
+:::"f": "Fri, 04 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Meningitis en Gaza, Honduras, cannabis, precios de los alimentos… Las noticias del viernes",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542249",
+:::"s": "news.un.org",
+:::"f": "Fri, 04 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Somalia: El Niño agrava las inundaciones y se disparan los casos sospechosos de cólera",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542248",
+:::"s": "news.un.org",
+:::"f": "Fri, 04 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Nacido entre las inundaciones de Gaza: la ONU pide eliminar las barreras a la ayuda",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542247",
+:::"s": "news.un.org",
+:::"f": "Fri, 04 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "El reciclaje de baterías: una oportunidad de 32.000 millones de dólares para proteger el planeta",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542246",
+:::"s": "news.un.org",
+:::"f": "Thu, 03 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Del mar Negro al estrecho de Ormuz, los marinos civiles pagan el precio de las guerras",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542245",
+:::"s": "news.un.org",
+:::"f": "Thu, 03 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "El Niño, Cisjordania, Ucrania, baterías… Las noticias del jueves",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542242",
+:::"s": "news.un.org",
+:::"f": "Thu, 03 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Un nuevo plan coloca a las personas con discapacidad en el corazón de la respuesta humanitaria",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542243",
+:::"s": "news.un.org",
+:::"f": "Thu, 03 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "El Niño más fuerte de la historia amenaza con elevar aún más las temperaturas en 2027",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542241",
+:::"s": "news.un.org",
+:::"f": "Thu, 03 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Yemen: la escalada de los combates aboca al país a una catástrofe humanitaria",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542240",
+:::"s": "news.un.org",
+:::"f": "Wed, 02 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Tragedia en el Atlántico, hambruna en África, Cisjordania, conservación marina… Las noticias del miércoles",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542237",
+:::"s": "news.un.org",
+:::"f": "Wed, 02 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Riesgo de una nueva hambruna en el Cuerno de África",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542238",
+:::"s": "news.un.org",
+:::"f": "Wed, 02 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "El lago Baikal, reflejo del convulso estado del clima",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542236",
+:::"s": "news.un.org",
+:::"f": "Wed, 02 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "Una nueva tragedia marítima en África Occidental deja más de 100 muertos",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542235",
+:::"s": "news.un.org",
+:::"f": "Wed, 02 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "El número de desplazados en Haití alcanza un triste récord de un millón y medio de desplazados en Haití",
+:::"u": "https://news.un.org/feed/view/es/story/2026/12/1542233",
+:::"s": "news.un.org",
+:::"f": "Tue, 01 Dec 2026 12:00:00 +0000"
+::},
+::{
+:::"t": "US House passes stopgap funding bill as government shutdown looms",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 20:02:41 +0000"
+::},
+::{
+:::"t": "Nipah virus outbreak kills five people in southern India",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/nipah-virus-outbreak-kills-five-people-in-southern-india?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 19:48:54 +0000"
+::},
+::{
+:::"t": "‘We haven’t lost our compass’: A Palestinian remembers the first Intifada",
+:::"u": "https://www.aljazeera.com/features/2026/12/9/we-havent-lost-our-compass-yet-a-palestinian-remembers-the-first-intifada?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 19:40:20 +0000"
+::},
+::{
+:::"t": "Rubio urges Zelenskyy to show US ‘gratitude’ after Trump remarks",
+:::"u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/rubio-urges-zelenskyy-to-show-us-gratitude-after-trump-remarks?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 19:33:19 +0000"
+::},
+::{
+:::"t": "Israel may strip Smotrich’s West Bank settlement powers; what’s next?",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/israel-may-strip-smotrichs-west-bank-settlement-powers-whats-next?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 19:28:05 +0000"
+::},
+::{
+:::"t": "US Federal Reserve raises interest rates in final meeting of the year",
+:::"u": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 19:07:51 +0000"
+::},
+::{
+:::"t": "Rubio backs Trump’s troop, Ukraine aid threats: ‘Makes all the sense’",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/rubio-backs-trumps-troop-ukraine-aid-threats-makes-all-the?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 18:52:51 +0000"
+::},
+::{
+:::"t": "Why has the far-right won power in Germany?",
+:::"u": "https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 18:48:59 +0000"
+::},
+::{
+:::"t": "Nobel laureate ‘almost’ certain Israeli leaders will face trial over Gaza",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/nobel-laureate-almost-certain-israeli-leaders-will-face-trial-over-gaza?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 18:34:55 +0000"
+::},
+::{
+:::"t": "Sentimental Alex Eala draws huge crowd in Philippines tennis homecoming",
+:::"u": "https://www.aljazeera.com/sports/2026/12/9/sentimental-alex-eala-draws-huge-crowd-in-philippines-tennis-homecoming?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 18:32:24 +0000"
+::},
+::{
+:::"t": "Muslim activist sues Elon Musk’s xAI over deepfakes removing hijab",
+:::"u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/muslim-activist-sues-elon-musks-xai-over-deepfakes-removing-hijab?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 18:02:35 +0000"
+::},
+::{
+:::"t": "Manosphere influencer Andrew Tate faces four new sex-offence charges",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/manosphere-influencer-andrew-tate-faces-4-new-counts-of-sex-offence-charges?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 17:57:44 +0000"
+::},
+::{
+:::"t": "Thunderstorm leaves 11 dead and 800,000 without drinking water in Paraguay",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/thunderstorm-leaves-11-dead-and-800000-without-drinking-water-in-paraguay?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 17:57:24 +0000"
+::},
+::{
+:::"t": "Saudi-led coalition, Yemeni government attack Houthis after Riyadh strike",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/saudi-led-coalition-yemeni-government-attack-houthis-after-riyadh-strike?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 17:40:01 +0000"
+::},
+::{
+:::"t": "Child among three killed in Israeli attacks on Gaza",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/israeli-drone-attack-kills-two-in-gaza-as-storm-floods-displacement-camps?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 17:28:18 +0000"
+::},
+::{
+:::"t": "Civilians wounded in strikes on eastern DRC",
+:::"u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/civilians-wounded-in-strikes-on-eastern-drc?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 17:18:52 +0000"
+::},
+::{
+:::"t": "The 1980s in the Arab World: Politics, Economy and Society",
+:::"u": "https://www.aljazeera.com/video/al-jazeera-world/2026/12/9/the-1980s-in-the-arab-world-politics-economy-and-society?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 17:00:00 +0000"
+::},
+::{
+:::"t": "Arsenal vs Real Madrid LIVE: UEFA Champions League",
+:::"u": "https://www.aljazeera.com/sports/liveblog/2026/12/9/arsenal-vs-real-madrid-live-uefa-champions-league?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 16:59:56 +0000"
+::},
+::{
+:::"t": "UN rights chief renews call for tighter AI regulation",
+:::"u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/un-rights-chief-renews-call-for-tighter-ai-regulation?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 16:59:44 +0000"
+::},
+::{
+:::"t": "Lawmakers strip US-Israel integration section from Pentagon funding package",
+:::"u": "https://www.aljazeera.com/news/2026/12/9/lawmakers-strip-us-israel-integration-section-from-pentagon-funding-package?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 16:30:45 +0000"
+::},
+::{
+:::"t": "Qatar sculpture sets Guinness World Record with 21,689 participants",
+:::"u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/qatar-sculpture-sets-guinness-world-record-with-21689-participants?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 16:13:32 +0000"
+::},
+::{
+:::"t": "Does the world still need OPEC?",
+:::"u": "https://www.aljazeera.com/video/counting-the-cost/2026/12/9/does-the-world-still-need-opec?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 15:41:33 +0000"
+::},
+::{
+:::"t": "Sweden voted left. So why does the far right still hold the keys?",
+:::"u": "https://www.aljazeera.com/features/2026/12/9/sweden-voted-left-so-why-does-the-far-right-still-hold-the-keys?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 15:30:53 +0000"
+::},
+::{
+:::"t": "Denmark’s Christian Eriksen retires from professional football at 34",
+:::"u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/9-12-sv-christian-eriksen-retires-professional-football?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 15:27:16 +0000"
+::},
+::{
+:::"t": "Activist disrupts defence contractors forum over ‘US war machine’",
+:::"u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/activist-disrupts-defence-contractors-forum-over-us-war?traffic_source=rss",
+:::"s": "www.aljazeera.com",
+:::"f": "Wed, 09 Dec 2026 15:22:45 +0000"
+::}
+:]
+}
