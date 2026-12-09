@@ -73,7 +73,7 @@ export default function NavegacionPage() {
             { valor: a.destinos, etiqueta: "destinos", nota: "con espacio asignado" },
             { valor: ESPACIOS.length, etiqueta: "espacios", nota: "de trabajo" },
             { valor: TOTAL_HERRAMIENTAS, etiqueta: "herramientas", nota: "contextuales" },
-            { valor: a.puertasDuplicadas, etiqueta: "puertas fusionadas", nota: "ninguna cerrada" },
+            { valor: a.puertasDuplicadas, etiqueta: "accesos relacionados", nota: "ninguna cerrada" },
           ]}
           puntos={[
             {
@@ -84,7 +84,7 @@ export default function NavegacionPage() {
             {
               titulo: "FUSIONAR NO ES CERRAR",
               texto:
-                "Donde había tres puertas para el mismo sitio se declara una canónica y las demás siguen funcionando como alias, buscables y enlazables. Nada de lo que había desaparece.",
+                "Las familias reúnen accesos relacionados y recomiendan una entrada. Cada sala conserva su URL y su función: relacionar no significa borrar, duplicar contenido ni redirigir.",
             },
             {
               titulo: "PANELES QUE SON TUYOS",
@@ -103,7 +103,7 @@ export default function NavegacionPage() {
               { k: "navegaciones que convivían", v: "6", n: "cuartel · menú grande · brújula · módulos · constelaciones · puertas" },
               { k: "rutas públicas", v: String(a.rutas), n: `${a.porOrigen.modulos} salas de módulo + ${a.porOrigen.rutasVivas} rutas vivas` },
               { k: "salas del cuartel", v: String(a.salas), n: `${a.constelaciones} constelaciones · generadas de tab-nav.tsx` },
-              { k: "familias con varias puertas", v: String(a.familiasConVariasPuertas), n: `${a.puertasDuplicadas} alias declarados, ninguno cerrado` },
+              { k: "familias con varias puertas", v: String(a.familiasConVariasPuertas), n: `${a.puertasDuplicadas} accesos alternativos, ninguno cerrado` },
             ].map((c) => (
               <article key={c.k} className="rounded-sm border border-zinc-800 bg-zinc-900/40 p-3">
                 <b className="block font-mono text-[22px] leading-none text-slate-200">{c.v}</b>
@@ -161,15 +161,15 @@ export default function NavegacionPage() {
             No es una lista escrita a mano: sale de comparar los destinos derivados de{" "}
             <code className="font-mono text-zinc-300">mapa-salas.ts</code> y{" "}
             <code className="font-mono text-zinc-300">modulos.ts</code> por familia. Una ruta propia gana a
-            una sala del cuartel porque se puede compartir y la rastrea Google; el resto queda como alias.
+            una sala del cuartel; algunas familias tienen una entrada recomendada explícita. Compartir tema no significa duplicar contenido ni redirigir las demás rutas.
           </p>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full border-collapse text-left font-mono text-[10.5px]">
               <thead>
                 <tr className="text-zinc-500">
                   <th className="border-b border-zinc-800 py-1.5 pr-3 uppercase tracking-[0.12em]">familia</th>
-                  <th className="border-b border-zinc-800 py-1.5 pr-3 uppercase tracking-[0.12em]">puerta canónica</th>
-                  <th className="border-b border-zinc-800 py-1.5 pr-3 uppercase tracking-[0.12em]">alias que siguen vivos</th>
+                  <th className="border-b border-zinc-800 py-1.5 pr-3 uppercase tracking-[0.12em]">entrada recomendada</th>
+                  <th className="border-b border-zinc-800 py-1.5 pr-3 uppercase tracking-[0.12em]">otros accesos conservados</th>
                   <th className="border-b border-zinc-800 py-1.5 uppercase tracking-[0.12em]">por qué</th>
                 </tr>
               </thead>
@@ -200,7 +200,7 @@ export default function NavegacionPage() {
         <NavegacionSala />
 
         <FuenteYFecha
-          fuente="Registro de espacios (src/lib/navegacion/espacios.ts) · catálogo de destinos derivado de src/lib/vanguard/mapa-salas.ts (155 salas, generado de tab-nav.tsx), src/components/portada/modulos.ts (los módulos públicos) y las rutas reales del árbol src/app · contexto y ranking: funciones puras de src/lib/navegacion/contexto.ts"
+          fuente="Registro de espacios (src/lib/navegacion/espacios.ts) · catálogo de destinos derivado de src/lib/vanguard/mapa-salas.ts (salas derivadas de tab-nav.tsx), src/components/portada/modulos.ts (los módulos públicos) y las rutas reales del árbol src/app · contexto y ranking: funciones puras de src/lib/navegacion/contexto.ts"
           nota="Ninguna herramienta apunta a un sitio inventado: los scripts de prueba comprueban que cada href es una ruta real del repo o una sala real del cuartel, que ningún prefijo se declara en dos espacios y que ninguna sala del cuartel se queda sin espacio."
         />
 

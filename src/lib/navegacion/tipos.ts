@@ -37,7 +37,7 @@ export type Destino = {
   tipo: "sala" | "ruta" | "constelacion";
   nombre: string;
   corto: string;
-  /** de qué familia es: dos destinos con la misma familia son el mismo sitio */
+  /** familia temática; pertenecer a una familia NO demuestra contenido duplicado */
   familia: string;
   sub: string;
   /** a dónde se va de verdad (href navegable, ya resuelto) */
@@ -83,7 +83,7 @@ export type Espacio = {
   vecinos: ClaveEspacio[];
 };
 
-/** Una familia con más de una puerta: se declara el canónico y por qué. */
+/** Una familia temática con entrada recomendada y otros accesos conservados. */
 export type Fusion = {
   familia: string;
   canonico: Destino;

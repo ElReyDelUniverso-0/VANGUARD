@@ -18,10 +18,11 @@
 // prefers-reduced-motion. El DV (VidaGlobal) se monta UNA vez en el layout.
 // ═══════════════════════════════════════════════════════════════════
 
+import { iniciarSondeoVisible } from "@/lib/actualizaciones/sondeo-visible";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { sigiloDe, FORMA_D, type EstadoVida, type Sigilo } from "@/lib/simbolos-vivos/modelo";
-import { useVidaStore, estadoDeVida, moduloDeMensaje, moduloDelPulso, PULSO_CICLO } from "@/lib/simbolos-vivos/estado";
+import { useVidaStore, estadoDeVida, moduloDeMensaje } from "@/lib/simbolos-vivos/estado";
 import { useGameStore } from "@/lib/game-store";
 import { moduloDe } from "@/components/portada/modulos";
 
@@ -212,28 +213,21 @@ export function VidaGlobal() {
     if (m) t.visitar(m.id);
   }, [ruta]);
 
-  // el reloj de la casa: pulso determinista + eventos de la bitácora
-  useEffect(() => {
-    const latir = () => {
-      const ahora = Date.now();
-      const s = useVidaStore.getState();
-      const ciclo = Math.floor(ahora / PULSO_CICLO);
-      if (Math.floor(s.pulso / PULSO_CICLO) !== ciclo) {
-        useVidaStore.getState().marcarImportante(moduloDelPulso(ciclo), ahora);
-      }
-      const g = useGameStore.getState();
-      const ultimo = g.log?.[0];
-      if (ultimo && ultimo.ts !== s.vistoLog) {
-        useVidaStore.setState({ vistoLog: ultimo.ts });
+  // El reloj solo caduca estados. Una visita o evento real da vida al signo;
+  // el paso del tiempo NO fabrica novedades ni selecciona módulos al azar.
+  useEffect(() => iniciarSondeoVisible(async () => {
+    const ahora = Date.now();
+    const s = useVidaStore.getState();
+    const ultimo = useGameStore.getState().log?.[0];
+    if (ultimo && ultimo.ts > s.vistoLog) {
+      useVidaStore.setState({ vistoLog: ultimo.ts });
+      if (ultimo.ts <= ahora && ahora - ultimo.ts < 25_000) {
         const mod = moduloDeMensaje(ultimo.msg ?? "");
-        if (mod) useVidaStore.getState().marcarImportante(mod, ahora);
+        if (mod) useVidaStore.getState().marcarImportante(mod, ultimo.ts);
       }
-      useVidaStore.setState({ ahora });
-    };
-    latir();
-    const t = setInterval(latir, 5000);
-    return () => clearInterval(t);
-  }, []);
+    }
+    useVidaStore.setState({ ahora });
+  }, 5000), []);
 
   return <EstilosVida />;
 }

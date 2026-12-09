@@ -6,13 +6,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import {
   verifyPassword, createSessionToken, sessionCookieOptions,
-  ensureOwnerAccount, publicAccount,
+  ensureOwnerAccount, publicAccount, authConfigurada, OWNER_PASSWORD,
 } from "@/lib/auth-server";
 import { muro, claveCliente, registrarFalloLogin, limpiarFalloLogin, enLockout, sanitizarLinea } from "@/lib/fortaleza";
 
 const retardo = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function POST(req: NextRequest) {
+  if (!authConfigurada()) return NextResponse.json({ ok: false, error: "Inicio de sesión temporalmente no disponible: falta configuración segura del servidor." }, { status: 503 });
   try {
     // MURO — máximo 8 intentos por IP cada 10 minutos
     const veredicto = muro(`login:${claveCliente(req)}`, 8, 600_000);
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
     }
 
     const account = await db.account.findUnique({ where: { username } });
-    if (!account || !verifyPassword(password, account.passHash)) {
+    if (!account || (account.isOwner && !OWNER_PASSWORD.trim()) || !verifyPassword(password, account.passHash)) {
       const lock = registrarFalloLogin(`cuenta:${username}`);
       await retardo(350); // retardo constante: no revelamos si la cuenta existe
       return NextResponse.json(

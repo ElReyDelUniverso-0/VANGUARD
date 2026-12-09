@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import {
   hashPassword, validateUsername, validatePassword, createSessionToken,
-  sessionCookieOptions, ensureOwnerAccount, publicAccount,
+  sessionCookieOptions, ensureOwnerAccount, publicAccount, authConfigurada,
 } from "@/lib/auth-server";
 import { muro, claveCliente, sanitizarLinea } from "@/lib/fortaleza";
 // v214.0 LA PUERTA — el registro puede nacer CON modo: el ritual de
@@ -13,6 +13,7 @@ import { muro, claveCliente, sanitizarLinea } from "@/lib/fortaleza";
 import { esModoValido } from "@/lib/modos";
 
 export async function POST(req: NextRequest) {
+  if (!authConfigurada()) return NextResponse.json({ ok: false, error: "Registro temporalmente no disponible: falta configuración segura del servidor." }, { status: 503 });
   try {
     // MURO 1 — máximo 6 registros por IP y hora
     const veredicto = muro(`reg:${claveCliente(req)}`, 6, 3600_000);

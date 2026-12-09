@@ -14,18 +14,12 @@ const MotorAgentes = dynamic(
   () => import("@/components/vanguard/motor-agentes").then((m) => m.MotorAgentes),
   { ssr: false }
 );
-const MotorNexus = dynamic(
-  () => import("@/components/vanguard/motor-nexus").then((m) => m.MotorNexus),
-  { ssr: false }
-);
+
 const RetentionLayer = dynamic(
   () => import("@/components/vanguard/retention-layer").then((m) => m.RetentionLayer),
   { ssr: false }
 );
-const PulsoAuto = dynamic(
-  () => import("@/components/vanguard/pulso-auto").then((m) => m.PulsoAuto),
-  { ssr: false }
-);
+
 const RegresoBanner = dynamic(
   () => import("@/components/vanguard/regreso-banner").then((m) => m.RegresoBanner),
   { ssr: false }
@@ -47,12 +41,10 @@ export function CapasGlobales() {
       {/* v133.0: el cuerpo de agentes autónomos — la Casa se pule sola
           en cualquier sala, sin que nadie tenga que visitar su sala */}
       <MotorAgentes />
-      {/* v135.0 NEXUS-HYPNOS: el pulso del planeta viste la Casa entera */}
-      <MotorNexus />
+      {/* La tensión del juego no debe teñir de crisis todas las páginas reales. */}
       {/* v55.0 TEMPORADA CERO: capa global de retención en TODAS las páginas */}
       <RetentionLayer />
-      {/* v99.0 MENTE VIVA: el pulso autónomo — Vanguard se actualiza sola */}
-      <PulsoAuto />
+      {/* La simulación de La Mente sigue accesible en /sala/mente, no como alerta global. */}
       {/* v101.0 EL REGRESO — PILAR 1: el mundo cambió mientras no mirabas */}
       <RegresoBanner />
       {/* v207.0 INFINITO: Vanguard se actualiza sola — aviso opt-in, nada se recarga sin permiso (v190) */}

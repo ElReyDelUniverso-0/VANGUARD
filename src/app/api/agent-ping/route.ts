@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { asegurarTabla } from "@/lib/db-ddl";
-import { chequearDespliegue } from "@/lib/auto-despliegue";
+import { consultarVersionRepositorio } from "@/lib/auto-despliegue";
+import { autorizarCron } from "@/lib/servidor/autorizar-cron";
 
 // v42.2 AGENTE AUTO DE PROMOCIÓN — el agente que el comandante pidió:
 // "cuando termines una tarea, el agente manda el siguiente mensaje solo".
@@ -12,8 +13,8 @@ import { chequearDespliegue } from "@/lib/auto-despliegue";
 // Disparadores:
 //   · Vercel Cron (vercel.json → crons) — 1 vez al día
 //   · Supabase pg_cron + pg_net (schedule SQL cada 12h) si la extensión está
-//   · curl manual (con ?force=1 salta la protección anti-spam)
-// Protección: sin ?force=1 solo corre 1 vez cada 30 min (guard en memoria).
+//   · ejecución manual con Authorization: Bearer (CRON_SECRET).
+// Protección: autenticación obligatoria y 30 min entre corridas por instancia.
 // Cada corrida queda en site_counter: agent:runs (contador) y agent:last (epoch).
 
 export const dynamic = "force-dynamic";
@@ -95,21 +96,20 @@ async function recordRun(results: PingResult[]) {
   }
 }
 
-// GET /api/agent-ping — una corrida completa del agente. ?force=1 salta el guard.
+// GET para compatibilidad con Vercel Cron. No hay bypass mediante ?force=1.
 export async function GET(req: Request) {
-  const force = new URL(req.url).searchParams.get("force") === "1";
-  if (!force && Date.now() - _lastRun < 30 * 60 * 1000) {
+  const permiso = autorizarCron(req);
+  if (!permiso.ok) return NextResponse.json({ ok: false, error: permiso.status === 503 ? "Tarea no configurada." : "No autorizado." }, { status: permiso.status, headers: { "Cache-Control": "no-store" } });
+  if (_lastRun && Date.now() - _lastRun < 30 * 60 * 1000) {
     return NextResponse.json({ ok: true, skipped: true, lastRunAgoMs: Date.now() - _lastRun });
   }
   _lastRun = Date.now();
   const results = await runPings();
   await recordRun(results);
-  // v207.0 INFINITO: la corrida diaria del agente TAMBIÉN mira si hay versión
-  // nueva en el repo y, con VERCEL_DEPLOY_HOOK_URL configurado, lanza el
-  // redeploy sola — Vanguard se actualiza aunque nadie la visite.
+  // Solo inspección del repositorio: este cron tampoco dispara despliegues.
   let despliegue: Record<string, unknown> | null = null;
   try {
-    const estado = await chequearDespliegue();
+    const estado = await consultarVersionRepositorio();
     despliegue = {
       local: estado.local,
       remota: estado.remota,

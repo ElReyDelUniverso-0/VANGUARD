@@ -1425,3 +1425,8 @@ Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); vers
   existían en `/imagenes-reales` siguen como están; no se ha tocado nada ajeno.
 - **La sala abierta** (`/sala-abierta`) puede servir de plantilla para cualquier documento largo que no
   necesite React: se construye una vez, Cloudflare lo sirve como archivo y no gasta CPU.
+
+
+## Arena · rama de integración de menú, estabilidad y permisos
+
+Propuesta en `agente/arena-menu-estabilidad-permisos`; base `cfa2546`. Sin merge ni publicación. Revisar `docs/arena-integracion/LEEME-INTEGRADOR.md`. Antes de fusionar: build y typecheck completos, QA real del conjunto, ocho idiomas, permisos de los consumidores existentes y riesgos de economía/directos/concurrencia. No aplicar db push.

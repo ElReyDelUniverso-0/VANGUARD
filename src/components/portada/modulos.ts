@@ -250,8 +250,17 @@ export function moduloDe(ruta: string | null): Modulo | null {
   if (ruta.startsWith("/modulo/")) return MODULOS.find((m) => ruta === `/modulo/${m.id}`) ?? null;
   if (dentro(ruta, "/conflicto")) return MODULOS[0]; // fichas /conflicto/[tag]
   if (dentro(ruta, "/noticia")) return MODULOS[0];
-  for (const m of MODULOS) if (m.pestanas.some((p) => dentro(ruta, p.href))) return m;
-  return null;
+  // Una sala específica manda sobre el prefijo de otro módulo.
+  // /resiliencia/recursos/do pertenece al Mundo, no al prefijo /resiliencia.
+  let elegido: Modulo | null = null;
+  let longitud = -1;
+  for (const m of MODULOS) for (const p of m.pestanas) {
+    if (dentro(ruta, p.href) && p.href.length > longitud) {
+      elegido = m;
+      longitud = p.href.length;
+    }
+  }
+  return elegido;
 }
 
 /** salas internas: fuera del buscador y del sitemap */

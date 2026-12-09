@@ -6,6 +6,7 @@
 // completos con proyección explicable de cualquier titular que le pongas).
 // Todo con respaldo determinista local: la sala NUNCA queda en silencio.
 
+import { iniciarSondeoVisible } from "@/lib/actualizaciones/sondeo-visible";
 import { useEffect, useMemo, useRef, useState } from "react";
 // v431.0 · LA SALA TIENE PUERTAS — la respuesta de LA MENTE ya trae enlaces
 // reales y artefactos; esta sala los pintaba y los tiraba. Ahora se usan.
@@ -168,11 +169,11 @@ export function MentePanel() {
   const [exp, setExp] = useState<Record<string, unknown> | null>(null);
   const [cargando, setCargando] = useState(false);
 
-  // reloj global: 1 tick/seg (cuenta atrás + pulso)
+  // La cuenta atrás solo trabaja en su pestaña, con el documento visible.
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
+    if (sala !== "pulso") return;
+    return iniciarSondeoVisible(async () => { setNow(Date.now()); }, 1000);
+  }, [sala]);
 
   // chat persistido
   useEffect(() => {
@@ -436,7 +437,7 @@ export function MentePanel() {
     "LA MENTE DE VANGUARD",
     MENTE_ACC,
     sala === "pulso"
-      ? `El cerebro central · pulso nº ${bucket} · riesgo medio ${riesgoMedio}/100`
+      ? `El cerebro central · pulso nº ${bucket} · índice simulado ${riesgoMedio}/100`
       : sala === "charla"
         ? "El cerebro central conversa — habla con la mente que vigila el mundo"
         : "El cerebro central firma expedientes neuronales explicables",
@@ -449,7 +450,7 @@ export function MentePanel() {
 
       <PanelHeader
         title="LA MENTE DE VANGUARD"
-        subtitle="El cerebro central · pulso de 5 minutos · se actualiza sola"
+        subtitle="Pulso: simulación de cinco minutos · charla y análisis en pestañas separadas"
         icon={<Brain className="w-4 h-4" />}
         color="cyan"
         right={
@@ -488,11 +489,11 @@ export function MentePanel() {
           <div className="rounded-xl border border-white/10 bg-black/40 p-4 flex items-center gap-4">
             <CerebroVivo />
             <div className="flex-1 min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Vanguard se actualiza sola</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Simulación determinista · no son noticias</p>
               <p className="font-mono text-2xl font-bold tabular-nums" style={{ color: MENTE_ACC }}>
                 {restanteTxt}
               </p>
-              <p className="text-[10px] text-muted-foreground font-mono">próximo pulso del mundo · eventos nuevos garantizados</p>
+              <p className="text-[10px] text-muted-foreground font-mono">próximo ciclo del ejercicio · escenarios generados, no hechos confirmados</p>
               <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-2">
                 <div className="h-full rounded-full origin-left" style={{ width: "100%", transform: `scaleX(${progreso})`, background: MENTE_ACC, transition: "transform 1s linear" }} />
               </div>

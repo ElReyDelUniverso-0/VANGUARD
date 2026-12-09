@@ -1288,7 +1288,10 @@ export default function Home() {
       const target = (e as CustomEvent).detail as TabKey;
       // v106.0: TODA la navegación programática abre PESTAÑA (dedupe + escena +
       // scroll incluidos en el navegador interno) — nada se salta la franja.
-      if (target) handleTabChange(target);
+      if (target && ALL_TABS.includes(target)) {
+        e.preventDefault(); // confirma que la navegación ya tiene consumidor
+        handleTabChange(target);
+      }
     };
     const openMenu = () => {
       // v154: con el puente vivo, MENÚ = LA CIUDAD 3D (no el panel DOM)

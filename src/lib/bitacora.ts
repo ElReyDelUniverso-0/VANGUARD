@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v458.1-propuesta-arena",
+    nombre: "PROPUESTA EN RAMA — menú, estabilidad y permisos (sin publicar)",
+    tipo: "tecno",
+    hitos: [
+      "Trabajo local entregado para revisión; esta entrada no acredita un despliegue ni cambia APP_VERSION.",
+      "Bandeja privada delimitada por sesión y moderación con autoridad comprobada por el servidor; 40 pruebas aisladas repetidas sobre esta rama.",
+      "Pendientes antes de fusionar: build completo, QA de integración, traducciones y revisión de economía/directos/concurrencia. Detalle en docs/arena-integracion.",
+    ],
+  },
+  {
     version: "v458.0",
     nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
     tipo: "ia",

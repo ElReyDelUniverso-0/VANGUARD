@@ -58,14 +58,12 @@ const FAMILIA: Record<string, string> = {
   inicio: "redaccion",
   centro: "redaccion",
   divisas: "dinero",
-  mercado: "dinero",
   bolsa: "dinero",
   universo: "colecciones",
   "daily-universe": "colecciones",
   archivo: "archivo",
   "archivo-mundial": "archivo",
   historia: "archivo",
-  catalogo: "archivo",
   escenarios: "simulacion",
   simulador: "simulacion",
   "teatro-3d": "teatro",
@@ -73,11 +71,6 @@ const FAMILIA: Record<string, string> = {
   guerra: "conflicto",
   conflictos: "conflicto",
   "guerra-hoy": "conflicto",
-  estado: "la-casa",
-  calidad: "la-casa",
-  torre: "la-casa",
-  escudo: "la-casa",
-  nucleo: "la-casa",
 };
 
 const limpiar = (s: string) =>
@@ -94,7 +87,7 @@ function familiaDe(nombre: string, clave: string): string {
 }
 
 function destinoRuta(href: string, nombre: string, corto: string, sub: string): Destino {
-  const clave = href.replace(/^\//, "").split("/")[0] || "portada";
+  const clave = href.replace(/^\//, "").replace(/\/+$/, "") || "portada";
   return {
     id: `ruta:${href}`,
     tipo: "ruta",
@@ -127,7 +120,7 @@ function destinosDeRutas(): Destino[] {
   return out;
 }
 
-/** ② las 155 salas del cuartel (generadas de tab-nav.tsx) */
+/** ② las 156 salas del cuartel (generadas de tab-nav.tsx) */
 function destinosDeSalas(): Destino[] {
   return SALAS_MAPA.map((s) => ({
     id: `sala:${s.clave}`,
@@ -136,9 +129,9 @@ function destinosDeSalas(): Destino[] {
     corto: s.corto,
     familia: familiaDe(s.corto, s.clave),
     sub: `${s.constelacion} · ${s.nombre}`,
-    href: `/cuartel?sala=${s.clave}`,
+    href: `/sala/${encodeURIComponent(s.clave)}`,
     color: s.color,
-    espacio: espacioDe(`/cuartel?sala=${s.clave}`),
+    espacio: espacioDe(`/sala/${encodeURIComponent(s.clave)}`),
     origen: "mapa-salas" as const,
   }));
 }
@@ -187,28 +180,27 @@ export function destinosDeEspacio(clave: ClaveEspacio): Destino[] {
 
 /** Un destino por familia y espacio (para rellenar los vecinos sin ruido). */
 export function canonicosDeEspacio(clave: ClaveEspacio): Destino[] {
-  const vistos = new Set<string>();
-  const out: Destino[] = [];
-  for (const d of destinosDeEspacio(clave)) {
-    if (vistos.has(d.familia)) continue;
-    vistos.add(d.familia);
-    out.push(d);
-  }
-  return out;
+  const grupos = new Map<string, Destino[]>();
+  for (const d of destinosDeEspacio(clave)) grupos.set(d.familia, [...(grupos.get(d.familia) ?? []), d]);
+  return [...grupos.values()].map((lista) => elegirCanonico(lista[0].familia, lista));
 }
 
-/**
- * LAS FUSIONES, DERIVADAS: una familia con más de una puerta.
- * Regla del canónico (la misma siempre, para que nadie se pregunte por qué):
- *  ① una ruta propia gana a una sala del cuartel (enlace profundo y compartible);
- *  ② entre rutas, la más corta;
- *  ③ entre salas, la primera del mapa de salas (el orden del cuartel).
- * Las demás NO se cierran: siguen siendo alias navegables y buscables.
- */
+// Familias temáticas: una entrada recomendada NO implica contenido idéntico
+// ni redirección HTTP. Las subpáginas conservan su identidad completa.
+const ENTRADAS_PREFERIDAS: Record<string, string> = {
+  mapa: "/mapas", atlas: "/atlas", "indice-de-salas": "/modulos",
+  medios: "/galeria", dinero: "/divisas", archivo: "/historia",
+};
+function elegirCanonico(familia: string, lista: Destino[]): Destino {
+  const preferido = lista.find((d) => d.href === ENTRADAS_PREFERIDAS[familia]);
+  if (preferido) return preferido;
+  return lista.find((d) => d.tipo === "ruta") ?? lista.find((d) => d.tipo === "sala") ?? lista[0];
+}
+
 const MOTIVOS: Record<string, string> = {
   mapa: "El mapa de la casa tiene tres puertas: el globo del mundo (/mundo), la sala histórica del cuartel (mapa) y el centro de mapas nuevo (/mapas). Las tres se quedan; /mapas es la entrada porque es la única que declara capas y fuentes.",
   atlas: "El atlas vive como sala del cuartel y como ruta propia. La ruta gana: se puede compartir y sale en el mapa de Google.",
-  "indice-de-salas": "El índice de las 155 salas tiene cuatro puertas: /modulos, /cuartel, las constelaciones y las puertas /sala/<clave>. La canónica es /modulos, la única pensada para mirar el conjunto.",
+  "indice-de-salas": "El índice de las 156 salas tiene cuatro puertas: /modulos, /cuartel, las constelaciones y las puertas /sala/<clave>. La canónica es /modulos, la única pensada para mirar el conjunto.",
   medios: "Los medios están repartidos entre /galeria y cuatro salas. /galeria manda porque junta imagen, audio y directo en un solo sitio.",
   dinero: "Las divisas, la bolsa y el mercado se pisaban. /divisas es la puerta de los datos; la bolsa y las apuestas siguen en el cuartel, donde se juegan.",
 };
@@ -223,15 +215,14 @@ export function fusiones(): Fusion[] {
   const out: Fusion[] = [];
   for (const [familia, lista] of porFamilia) {
     if (lista.length < 2) continue;
-    const rutas = lista.filter((d) => d.tipo === "ruta").sort((a, b) => a.href.length - b.href.length);
-    const canonico = rutas[0] ?? lista.find((d) => d.tipo === "sala") ?? lista[0];
+    const canonico = elegirCanonico(familia, lista);
     out.push({
       familia,
       canonico,
       alias: lista.filter((d) => d.id !== canonico.id),
       motivo:
         MOTIVOS[familia] ??
-        `«${familia}» tiene ${lista.length} puertas en la casa (${lista.map((d) => d.corto).join(", ")}). Se declara ${canonico.corto} como entrada y las demás siguen funcionando.`,
+        `«${familia}» tiene ${lista.length} puertas en la casa (${lista.map((d) => d.corto).join(", ")}). Se declara ${canonico.corto} como entrada recomendada; los demás accesos se conservan y pueden ofrecer funciones distintas.`,
     });
   }
   return out.sort((a, b) => b.alias.length - a.alias.length || a.familia.localeCompare(b.familia));

@@ -473,3 +473,21 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+
+---
+Task ID: arena-menu-estabilidad-permisos
+Agent: Arena
+Task: Entregar el trabajo local en una rama remota; el integrador decide el merge.
+
+Work Log:
+- Copia pública nueva desde main cfa2546c2f04e4e981f5495563109aa7b38b983b (v458.1).
+- Aplicado el incremento acumulado de menú, estabilidad y permisos sin conflictos, conservando cambios actuales del repositorio.
+- 40 comprobaciones aisladas de permisos ejecutadas nuevamente contra src de esta rama: aprobadas.
+- git diff --check aprobado. Informes, prueba reproducible y evidencia en docs/arena-integracion/.
+
+Stage Summary:
+- Propuesta de integración, NO release: no se cambia APP_VERSION, no se modifica main, no se despliega, no se toca la BD ni secretos ni workflows.
+- Build/typecheck completo, QA de navegador del conjunto y traducciones completas de cadenas nuevas pendientes; no fusionar automáticamente.
+- Persisten hallazgos económicos/directos/concurrencia detallados en INFORME-PERMISOS.md. La autenticación no corrige por sí sola esos flujos.
+- Las pruebas históricas de estabilización no se confunden con pruebas de esta nueva base.

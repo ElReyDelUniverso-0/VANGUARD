@@ -57,11 +57,15 @@ export function MenuVanguardNovedades({
       f.categoria.toLowerCase().includes(q)
   );
 
-  const copiar = (ruta: string) => {
-    const abs =
-      typeof window !== "undefined" ? `${window.location.origin}${ruta}` : ruta;
-    navigator.clipboard?.writeText(abs);
-    toast.success(`Link copiado: ${ruta}`);
+  const copiar = async (ruta: string) => {
+    const abs = `${window.location.origin}${ruta}`;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Portapapeles no disponible");
+      await navigator.clipboard.writeText(abs);
+      toast.success(`Enlace copiado: ${ruta}`);
+    } catch {
+      toast.error("No se pudo copiar. Abre el destino y copia su dirección desde el navegador.");
+    }
   };
 
   return (

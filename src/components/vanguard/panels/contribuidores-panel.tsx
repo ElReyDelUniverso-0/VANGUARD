@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { respuestaJsonComprobada } from "@/lib/respuesta-json";
 import { motion, AnimatePresence } from "framer-motion";
 import { useGameStore } from "@/lib/game-store";
 import { useProfileStore } from "@/lib/profile-store";
@@ -95,6 +96,7 @@ export function ContribuidoresPanel() {
   const [board, setBoard] = useState<LeaderboardData | null>(null);
   const [notifs, setNotifs] = useState<NotifRow[]>([]);
   const [unread, setUnread] = useState(0);
+  const [errorNotifs, setErrorNotifs] = useState("Consultando tu bandeja…");
 
   const me = alias || "Anónimo";
 
@@ -106,10 +108,13 @@ export function ContribuidoresPanel() {
   }, [me]);
 
   const loadNotifs = useCallback(() => {
-    fetch(`/api/notifications?alias=${encodeURIComponent(me)}`)
-      .then((r) => r.json())
-      .then((d) => { setNotifs(d.items ?? []); setUnread(d.unread ?? 0); })
-      .catch(() => {});
+    fetch("/api/notifications", { cache: "no-store" })
+      .then(respuestaJsonComprobada)
+      .then((d) => {
+        if (!Array.isArray(d.items) || !Number.isInteger(d.unread) || d.unread < 0) throw new Error("Bandeja no válida.");
+        setNotifs(d.items); setUnread(d.unread); setErrorNotifs("");
+      })
+      .catch((error) => { setNotifs([]); setUnread(0); setErrorNotifs(error instanceof Error ? error.message : "No se pudo consultar tu bandeja."); });
   }, [me]);
 
   useEffect(() => {
@@ -296,7 +301,7 @@ export function ContribuidoresPanel() {
           {tab === "misenvios" && <MisEnvios alias={me} />}
           {tab === "ranking" && board && <RankingTab board={board} />}
           {tab === "rangos" && <RangosTab />}
-          {tab === "alertas" && <AlertasTab notifs={notifs} alias={me} onRead={loadNotifs} />}
+          {tab === "alertas" && <AlertasTab notifs={notifs} error={errorNotifs} onRead={loadNotifs} />}
           {tab === "admin" && <AdminTab alias={me} onAction={loadBoard} />}
         </motion.div>
       </AnimatePresence>
@@ -639,7 +644,14 @@ function JobModerador({ alias, onModerated }: { alias: string; onModerated: () =
   const [me, setMe] = useState<ProfileRow | null>(null);
   const [done, setDone] = useState({ approved: 0, rejected: 0 });
 
-  const isSenior = !!me && me.approved >= 500;
+  const [puedeModerar, setPuedeModerar] = useState(false);
+  useEffect(() => {
+    let activo = true;
+    fetch("/api/creadores/yo", { cache: "no-store" }).then(respuestaJsonComprobada)
+      .then((d) => { if (activo) setPuedeModerar(d.rol === "dueno" || d.rol === "moderador"); })
+      .catch(() => { if (activo) setPuedeModerar(false); });
+    return () => { activo = false; };
+  }, [alias]);
 
   const load = useCallback(() => {
     fetch("/api/contrib?status=pendiente&take=12").then((r) => r.json()).then((d) => setQueue(d.items ?? [])).catch(() => {});
@@ -648,16 +660,16 @@ function JobModerador({ alias, onModerated }: { alias: string; onModerated: () =
   useEffect(() => { load(); }, [load]);
 
   const act = (id: string, action: "aprobar" | "rechazar", reason = "") => {
-    if (!isSenior) { toast.error("Necesitas ser EDITOR SENIOR (500+ contribuciones aprobadas)"); return; }
-    fetch(`/api/contrib/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, moderator: alias, reason }) })
-      .then((r) => r.json())
+    if (!puedeModerar) { toast.error("Necesitas una sesión con rol de moderación asignado por la administración."); return; }
+    fetch(`/api/contrib/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, reason }) })
+      .then(respuestaJsonComprobada)
       .then((d) => {
         if (d.error) { toast.error(d.error); return; }
         toast.success(action === "aprobar" ? `✅ Aprobada — +${MOD_REWARD} monedas por moderar` : "❌ Rechazada con motivo");
         setDone((x) => ({ ...x, [action === "aprobar" ? "approved" : "rejected"]: x[action === "aprobar" ? "approved" : "rejected"] + 1 }));
         load(); onModerated();
       })
-      .catch(() => {});
+      .catch((error) => toast.error(error instanceof Error ? error.message : "No se pudo moderar."));
   };
 
   const commentsToReview = queue.filter((q) => q.type === "reporte").length;
@@ -673,8 +685,9 @@ function JobModerador({ alias, onModerated }: { alias: string; onModerated: () =
           <div className="p-2 border border-border/50 rounded-sm">Rechazados hoy: <b className="text-red-hud">{done.rejected}</b></div>
         </div>
         <div className="text-[9px] font-mono text-muted-foreground">
-          Requisitos: nivel 5+ · 500+ predicciones correctas · cuenta 30+ días · sin bans. Recompensa: +{MOD_REWARD} monedas por moderación · badge "Moderador Activo" · sala privada.
-          {me && <span className={cn("ml-1", isSenior ? "text-green-hud" : "text-amber")}>{isSenior ? "✅ Eres Editor Senior — puedes moderar" : `Llevas ${me.approved} aprobadas — a 500 desbloqueas la moderación.`}</span>}
+          La moderación requiere una sesión de dueño o un rol asignado por la administración. Las aprobaciones no conceden permisos automáticamente.
+          {me && <span className="ml-1">Contribuciones aprobadas: {me.approved}.</span>}
+          <span className="ml-1">{puedeModerar ? "Rol de moderación reconocido; el servidor verifica cada acción." : "Sin permiso de moderación reconocido."}</span>
         </div>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -1065,11 +1078,12 @@ function RangosTab() {
 }
 
 // ============ ALERTAS (notificaciones) ============
-function AlertasTab({ notifs, alias, onRead }: { notifs: NotifRow[]; alias: string; onRead: () => void }) {
+function AlertasTab({ notifs, error, onRead }: { notifs: NotifRow[]; error: string; onRead: () => void }) {
   const markAll = () => {
-    fetch("/api/notifications", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ alias, action: "read-all" }) })
-      .then(onRead)
-      .catch(() => {});
+    fetch("/api/notifications", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "read-all" }) })
+      .then(respuestaJsonComprobada)
+      .then((d) => { if (d.ok !== true) throw new Error("El servidor no confirmó la lectura."); onRead(); })
+      .catch((error) => toast.error(error instanceof Error ? error.message : "No se pudo marcar la bandeja."));
   };
   return (
     <div className="space-y-2">
@@ -1088,7 +1102,8 @@ function AlertasTab({ notifs, alias, onRead }: { notifs: NotifRow[]; alias: stri
           {!n.read && <span className="w-2 h-2 rounded-full bg-red-hud mt-1.5" />}
         </div>
       ))}
-      {notifs.length === 0 && (
+      {error && <p role="status" className="text-sm text-amber">{error}</p>}
+      {!error && notifs.length === 0 && (
         <div className="hud-panel p-8 text-center">
           <Bell className="w-8 h-8 mx-auto text-muted-foreground/40" />
           <div className="text-[11px] font-mono text-muted-foreground mt-2">Sin notificaciones — contribuye o streamea para recibir alertas de monedas 🎉</div>
@@ -1129,8 +1144,9 @@ function AdminTab({ alias, onAction }: { alias: string; onAction: () => void }) 
       reason = window.prompt("Motivo del rechazo:", "No cumple las normas") || "No cumple las normas";
     }
     const b = action === "aprobar" ? Math.max(0, parseInt(bonus || "0", 10) || 0) : 0;
-    const r = await fetch(`/api/contrib/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, moderator: alias || "Admin", adminKey: key, reason, bonus: b }) }).then((x) => x.json()).catch(() => null);
-    if (r?.error) { toast.error(r.error); return; }
+    const r = await fetch(`/api/contrib/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json", ...(key ? { "X-Vanguard-Admin-Key": key } : {}) }, body: JSON.stringify({ action, reason, bonus: b }) })
+      .then(respuestaJsonComprobada).catch((error) => { toast.error(error instanceof Error ? error.message : "No se pudo moderar."); return null; });
+    if (!r?.item) return;
     toast.success(action === "aprobar" ? `✅ Aprobada${b ? ` con bonus +${b}` : ""} — el autor ya fue notificado` : "❌ Rechazada con motivo");
     load(); onAction();
   };
@@ -1142,8 +1158,8 @@ function AdminTab({ alias, onAction }: { alias: string; onAction: () => void }) 
         <div className="text-[11px] font-mono font-bold text-red-hud">⚙️ PANEL ADMIN DE CONTRIBUCIONES</div>
         <p className="text-[10px] font-mono text-muted-foreground">Cola de aprobación, filtros por tipo/estado, bonus manual, estadísticas y estado del anti-spam.</p>
         <Input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Clave de administrador" className="text-xs text-center" />
-        <Button size="sm" onClick={() => { if (key.trim().length >= 8) { setUnlocked(true); toast.success("Clave en mano — la Ciudadela la verifica en cada acción"); } else toast.error("Escribe la clave de administrador (mínimo 8 caracteres)"); }} className="w-full">ENTRAR</Button>
-        <p className="text-[9px] font-mono text-muted-foreground">Con la sesión del DUEÑO entras directo. Sin sesión, la clave debe coincidir con VANGUARD_ADMIN_KEY del servidor — nunca vive en el navegador.</p>
+        <Button size="sm" onClick={() => { if (key.trim().length >= 32) { setUnlocked(true); toast.success("Clave en mano — la Ciudadela la verifica en cada acción"); } else toast.error("Escribe la clave de administrador (mínimo 32 caracteres)"); }} className="w-full">ENTRAR</Button>
+        <p className="text-[9px] font-mono text-muted-foreground">Con la sesión del DUEÑO entras directo. Sin sesión, la clave debe coincidir con VANGUARD_ADMIN_KEY del servidor (32 caracteres mínimo); se envía solo en la cabecera de cada acción, no se guarda en almacenamiento local.</p>
       </div>
     );
   }

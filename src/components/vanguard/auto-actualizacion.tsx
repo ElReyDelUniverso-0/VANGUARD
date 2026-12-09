@@ -3,7 +3,7 @@
 // Vanguard v207.0 INFINITO — AUTO-ACTUALIZACIÓN A LA VISTA.
 // El Dueño mandó «que Vanguard siempre se actualice sola». Esta capa:
 //   · pregunta a /api/system cada 4 minutos (y al volver a la pestaña),
-//   · si detecta una versión MÁS NUEVA publicada, muestra un aviso fijo,
+//   · si detecta una versión MÁS NUEVA ya servida por el servidor, muestra un aviso fijo,
 //     no bloqueante, con el botón ACTUALIZAR AHORA;
 //   · la recarga SIEMPRE la decide el usuario (ley v190: nada se recarga
 //     solo; ley v189: opt-in que no estorba). DESPUÉS la calla 15 minutos.
@@ -11,8 +11,10 @@
 // invisible — cero ruido, cero px ocupados.
 // Vive en CapasGlobales → baja en diferido, jamás en el arranque crítico.
 
-import { useEffect, useRef, useState } from "react";
-import { APP_VERSION_LABEL } from "@/lib/version";
+import { useEffect, useState } from "react";
+import { iniciarSondeoVisible } from "@/lib/actualizaciones/sondeo-visible";
+import { compararVersiones, esVersion } from "@/lib/actualizaciones/version";
+import { APP_VERSION, APP_VERSION_LABEL } from "@/lib/version";
 
 const CADA_MS = 4 * 60 * 1000;
 const SILENCIO_MS = 15 * 60 * 1000;
@@ -20,44 +22,21 @@ const CLAVE_SILENCIO = "vg-update-silencio";
 
 export function AutoActualizacion() {
   const [nueva, setNueva] = useState<string | null>(null);
-  const ultima = useRef(0);
-  const mirando = useRef(false);
-
+  const [calladoHasta, setCalladoHasta] = useState(0);
   useEffect(() => {
-    let muerta = false;
-    const mirar = () => {
-      if (muerta) return;
-      // el silencio pedido por el usuario manda
-      const calladoHasta = Number(localStorage.getItem(CLAVE_SILENCIO) ?? 0);
-      if (Date.now() < calladoHasta) return;
-      if (mirando.current || Date.now() - ultima.current < 60_000) return;
-      mirando.current = true;
-      ultima.current = Date.now();
-      fetch("/api/system", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d: { hayNueva?: boolean; remota?: string | null } | null) => {
-          if (!muerta && d?.hayNueva && d.remota) setNueva(d.remota);
-        })
-        .catch(() => {})
-        .finally(() => {
-          mirando.current = false;
-        });
-    };
-    mirar(); // primera mirada al montar (la capa nace en diferido, casa ya viva)
-    const alVolver = () => {
-      if (document.visibilityState === "visible") {
-        ultima.current = 0;
-        mirar();
+    return iniciarSondeoVisible(async (signal) => {
+      let silencio = calladoHasta;
+      try { silencio = Math.max(silencio, Number(localStorage.getItem(CLAVE_SILENCIO)) || 0); } catch { /* storage bloqueado: silencio en memoria */ }
+      if (Date.now() < silencio) return;
+      const r = await fetch(`/api/system?cliente=${encodeURIComponent(APP_VERSION)}`, { cache: "no-store", signal });
+      if (!r.ok) return;
+      const d: unknown = await r.json();
+      if (!signal.aborted && d && typeof d === "object" && "version" in d && "origen" in d &&
+          d.origen === "despliegue-actual" && esVersion(d.version) && compararVersiones(d.version, APP_VERSION) > 0) {
+        setNueva(d.version);
       }
-    };
-    document.addEventListener("visibilitychange", alVolver);
-    const t = setInterval(mirar, CADA_MS);
-    return () => {
-      muerta = true;
-      document.removeEventListener("visibilitychange", alVolver);
-      clearInterval(t);
-    };
-  }, []);
+    }, CADA_MS);
+  }, [calladoHasta]);
 
   if (!nueva) return null;
 
@@ -77,8 +56,8 @@ export function AutoActualizacion() {
         </span>
       </div>
       <p className="text-[11px] text-foreground/90 leading-snug mt-1.5">
-        Vanguard se puso al día sola: <span className="text-amber font-bold">{nueva}</span> está
-        lista. Recarga para entrar en la casa nueva.
+        El servidor ya ofrece la versión <span className="text-amber font-bold">{nueva}</span> está
+        disponible. Recarga cuando quieras para cargarla.
       </p>
       <div className="flex items-center gap-2 mt-2.5">
         <button
@@ -94,7 +73,9 @@ export function AutoActualizacion() {
         </button>
         <button
           onClick={() => {
-            localStorage.setItem(CLAVE_SILENCIO, String(Date.now() + SILENCIO_MS));
+            const hasta = Date.now() + SILENCIO_MS;
+            try { localStorage.setItem(CLAVE_SILENCIO, String(hasta)); } catch { /* silencio en memoria */ }
+            setCalladoHasta(hasta);
             setNueva(null);
           }}
           className="px-2 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-sm border border-white/25 text-muted-foreground hover:text-foreground transition"
@@ -103,7 +84,7 @@ export function AutoActualizacion() {
         </button>
       </div>
       <div className="text-[8px] font-mono text-muted-foreground/70 mt-1.5 uppercase tracking-wider">
-        {APP_VERSION_LABEL} → {nueva} · se actualiza sola
+        {APP_VERSION_LABEL} → {nueva} · recarga voluntaria
       </div>
     </div>
   );

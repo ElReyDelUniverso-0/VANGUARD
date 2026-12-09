@@ -1,106 +1,68 @@
-// Vanguard v207.0 INFINITO — EL CORAZÓN QUE SE ACTUALIZA SOLO.
-// El Dueño mandó: «que Vanguard siempre se actualice sola y que sea
-// ilimitado». Este módulo es el pulso de esa orden:
-//
-//   1. MIRA EL REPOSITORIO: descarga la versión declarada en src/lib/version.ts
-//      del repo público (raw.githubusercontent) — la misma fuente de verdad de
-//      cada despliegue. Sin API key, sin dependencias.
-//   2. SE COMPARA: si la versión del repo es MÁS NUEVA que la que corre este
-//      despliegue, significa que hay código nuevo esperando.
-//   3. SE DESPLIEGA SOLA: si existe VERCEL_DEPLOY_HOOK_URL en el entorno, lanza
-//      el redeploy de Vercel ella misma — UNA sola vez por versión (guard en
-//      memoria). Nadie tiene que tocar un botón: push → Vanguard despierta
-//      nueva en ~2 minutos.
-//   4. AVISA A LA CASA: /api/system devuelve { version local, remote } y la
-//      capa AutoActualizacion (cliente) ofrece el botón ACTUALIZAR — la
-//      recarga SIEMPRE es opt-in (ley v190: nada se recarga solo; ley v189:
-//      no bloquea la experiencia).
-//
-// Economía: la mirada al repo se hace COMO MÁXIMO 1 vez cada 5 minutos por
-// instancia (guard en memoria) — da igual cuántos clientes pregunten.
-
+// Consulta de código publicado en el repositorio. SOLO LECTURA.
+// Una versión en Git NO demuestra que un despliegue haya terminado.
+// El despliegue debe hacerlo el pipeline autorizado, nunca una visita pública.
+import { compararVersiones } from "@/lib/actualizaciones/version";
 import { APP_VERSION } from "@/lib/version";
 
-const REPO_RAW =
-  "https://raw.githubusercontent.com/ElReyDelUniverso-0/VANGUARD/main/src/lib/version.ts";
-const MIRADA_MIN_MS = 5 * 60 * 1000; // 1 mirada al repo cada 5 min como máximo
+const REPO_RAW = "https://raw.githubusercontent.com/ElReyDelUniverso-0/VANGUARD/main/src/lib/version.ts";
+const TTL_OK = 5 * 60_000;
+const TTL_ERROR = 60_000;
+let vence = 0;
+let ultimaValida: string | null = null;
+let consultadaEn: number | null = null;
+let fallo = false;
+let pendiente: Promise<void> | null = null;
 
-let ultimaMirada = 0;
-let remotaCache: string | null = null;
-let hookDisparadoPara: string | null = null;
-
-/** «v206.0» → [206, 0]; «v206.1.2» → [206, 1, 2] — comparación numérica segura. */
-export function compararVersiones(a: string, b: string): number {
-  const na = (a.match(/\d+/g) ?? []).map(Number);
-  const nb = (b.match(/\d+/g) ?? []).map(Number);
-  const len = Math.max(na.length, nb.length);
-  for (let i = 0; i < len; i++) {
-    const x = na[i] ?? 0;
-    const y = nb[i] ?? 0;
-    if (x !== y) return x - y;
-  }
-  return 0;
-}
-
-/** Descarga el version.ts del repo con fetch nativo y extrae APP_VERSION. */
-async function leerVersionRemota(): Promise<string | null> {
-  try {
-    const res = await fetch(REPO_RAW, {
-      headers: { Accept: "text/plain" },
-      signal: AbortSignal.timeout(9_000),
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    const stdout = await res.text();
-    const m = stdout.match(/APP_VERSION\s*=\s*"([^"]+)"/);
-    return m ? m[1] : null;
-  } catch {
-    return null;
-  }
-}
+export { compararVersiones } from "@/lib/actualizaciones/version";
 
 export interface EstadoDespliegue {
   local: string;
   remota: string | null;
+  /** Solo indica código más reciente en Git, NO un despliegue listo. */
   hayNueva: boolean;
-  hookDisparado: boolean;
-  hookConfigurado: boolean;
+  hookDisparado: false;
+  hookConfigurado: false;
+  verificacion: "correcta" | "ultima-valida" | "no-disponible";
+  consultadaEn: number | null;
 }
 
-/** Mira el repo (como mucho 1 vez / 5 min) y, si hay versión nueva y hay hook
- *  de despliegue configurado, SE DESPLIEGA SOLA (una vez por versión). */
-export async function chequearDespliegue(): Promise<EstadoDespliegue> {
-  const ahora = Date.now();
-  if (ahora - ultimaMirada > MIRADA_MIN_MS || remotaCache === null) {
-    ultimaMirada = ahora;
-    remotaCache = await leerVersionRemota();
+async function refrescar(): Promise<void> {
+  try {
+    const res = await fetch(REPO_RAW, {
+      headers: { Accept: "text/plain" }, signal: AbortSignal.timeout(9_000), cache: "no-store",
+    });
+    if (!res.ok) throw new Error("No se pudo consultar la versión");
+    const texto = await res.text();
+    const version = texto.match(/^\s*(?:export\s+)?const\s+APP_VERSION\s*=\s*["'](v?\d+(?:\.\d+){1,3})["']/m)?.[1];
+    if (!version) throw new Error("Formato de versión no válido");
+    ultimaValida = version;
+    consultadaEn = Date.now();
+    fallo = false;
+    vence = Date.now() + TTL_OK;
+  } catch {
+    // Conservar dato válido y fecharlo. El fallo TAMBIÉN tiene caché.
+    fallo = true;
+    vence = Date.now() + TTL_ERROR;
   }
+}
 
-  const remota = remotaCache;
-  const hayNueva = !!remota && compararVersiones(remota, APP_VERSION) > 0;
-
-  let hookDisparado = false;
-  const hook = process.env.VERCEL_DEPLOY_HOOK_URL ?? "";
-  if (hayNueva && hook && hookDisparadoPara !== remota) {
-    hookDisparadoPara = remota; // UNA sola vez por versión, aunque fallen las réplicas
-    try {
-      await fetch(hook, {
-        method: "POST",
-        signal: AbortSignal.timeout(10_000),
-      });
-      hookDisparado = true;
-    } catch {
-      // sin internet hacia el hook: la próxima mirada lo reintentará (el guard
-      // solo se consume cuando el POST no explota — lo reseteamos aquí)
-      hookDisparadoPara = null;
-    }
+export async function consultarVersionRepositorio(): Promise<EstadoDespliegue> {
+  if (pendiente) await pendiente;
+  else if (Date.now() >= vence) {
+    const consulta = refrescar();
+    pendiente = consulta;
+    try { await consulta; } finally { if (pendiente === consulta) pendiente = null; }
   }
-
   return {
     local: APP_VERSION,
-    remota,
-    hayNueva,
-    hookDisparado,
-    hookConfigurado: !!hook,
+    remota: ultimaValida,
+    hayNueva: !!ultimaValida && compararVersiones(ultimaValida, APP_VERSION) > 0,
+    hookDisparado: false,
+    hookConfigurado: false,
+    verificacion: fallo ? (ultimaValida ? "ultima-valida" : "no-disponible") : "correcta",
+    consultadaEn,
   };
 }
+
+/** Compatibilidad con consumidores antiguos: ya no ejecuta hooks ni POST. */
+export const chequearDespliegue = consultarVersionRepositorio;

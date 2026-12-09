@@ -17,11 +17,17 @@ function contarUso(tab: TabKey) {
 
 /** Cambia de pestaña desde cualquier componente (page.tsx escucha el evento). */
 export function navigateTo(tab: TabKey) {
+  if (typeof window === "undefined" || !/^[a-z0-9-]+$/.test(tab)) return;
   contarUso(tab);
-  window.dispatchEvent(new CustomEvent("vanguard:navigate", { detail: tab }));
+  const evento = new CustomEvent("vanguard:navigate", { detail: tab, cancelable: true });
+  // El cuartel cancela el evento si ya lo atiende sin recargar.
+  if (window.dispatchEvent(evento)) window.location.assign(`/sala/${encodeURIComponent(tab)}`);
 }
 
 /** Abre el menú completo a pantalla completa. */
 export function openMainMenu() {
-  window.dispatchEvent(new CustomEvent("vanguard:open-menu"));
+  if (typeof window === "undefined") return;
+  // Preferir el mismo menú de la cabecera, también desde widgets heredados.
+  const evento = new CustomEvent("vanguard:menu-principal", { cancelable: true });
+  if (window.dispatchEvent(evento)) window.dispatchEvent(new CustomEvent("vanguard:open-menu"));
 }
