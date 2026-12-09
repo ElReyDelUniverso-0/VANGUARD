@@ -473,3 +473,47 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v462.0 · LA CORTINA SALE DEL DOCUMENTO — el peso, medido ruta a ruta
+
+### Lo que se buscó
+
+40 rutas al azar en producción. **Ninguna baja de 260 KB de HTML**; /privacidad, la más simple, pesa 306 KB.
+Ese cascarón se paga en cada visita —en el navegador y en la CPU del Worker, que son los mismos 10 ms del 1102.
+
+### El desglose de /privacidad
+
+| parte | peso | % |
+|---|---|---|
+| scripts (RSC + en línea) | 209 KB | 68 % |
+| SVG en línea (41 svg, 87 paths) | 45 KB | 14 % |
+| estilos en línea | 8 KB | 2 % |
+| texto y marcado | 44 KB | 16 % |
+
+Dentro de los scripts, el bloque más gordo: **la cortina, 29 KB de JS en línea** metida en el árbol de React.
+
+### El doble gasto
+
+Al ir por `dangerouslySetInnerHTML` dentro de React, la cortina viajaba **dos veces por página**: una en el
+HTML y otra serializada en el payload RSC. Y el Worker la volvía a serializar en cada render.
+
+### El arreglo
+
+`public/js/cortina.js`: el mismo código, byte por byte, fuera del documento. La versión llega por `data-ver`.
+`next.config.ts` da una semana de caché a `/js/`.
+
+| antes | ahora |
+|---|---|
+| 29 KB dentro del HTML, por página | 29 KB una vez, cacheado |
+| + 29 KB en el payload RSC | 0 |
+| + serialización en el Worker en cada render | 0 |
+| 10 páginas vistas | ~580 KB de cortina |
+| 10 páginas vistas | 29 KB |
+
+### Lo que queda en la misma situación
+
+- **45 KB de SVG en línea**: los sigilos del menú, repetidos en las 203 páginas.
+- **~5 KB de la entrada**: mismo patrón que la cortina.
+- **El payload RSC (168 KB en bruto)**: hay que ver qué datos viajan que la página no usa.
+
+Sintaxis verificada con esbuild en `layout.tsx` y `cortina.js`. El build completo lo valida el workflow.
