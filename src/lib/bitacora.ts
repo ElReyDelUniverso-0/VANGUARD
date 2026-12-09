@@ -31,6 +31,9 @@ export const BITACORA: EntradaBitacora[] = [
       "EL HERMANO LEGENDARIO: golpe al jugador como evento aleatorio — nunca se sabe qué Hermano vendrá ni cuándo; su leyenda solo se revela al impactar y el jugador puede resistir el golpe.",
       "EL HERMANO DIVINO: blanco brillante y dorado; habla del mundo, los tiempos, Enoc, el diluvio y las religiones, con cada emoción como una ENERGÍA (8 emoquias con su discurso).",
       "GALERÍA CON FOTOS REALES (no IA) de las seis razas. Módulo registrado en el menú y ficha en el atlas de portadas.",
+    ],
+  },
+  {
     version: "v457.2",
     nombre: "EL RÓTULO VUELVE A COINCIDIR CON EL CÓDIGO",
     tipo: "nav",
