@@ -25,7 +25,7 @@
 // sigue dando GitHub Actions, que reconstruye cada 2 horas.
 // ═══════════════════════════════════════════════════════════════════
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-import staticAssetsIncrementalCache from "@opennextjs/cloudflare/dist/api/overrides/incremental-cache/static-assets-incremental-cache.js";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
 export default defineCloudflareConfig({
   incrementalCache: staticAssetsIncrementalCache,
