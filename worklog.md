@@ -473,3 +473,51 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v461.0 · LA MEMORIA DEL ISOLATE — el 1102, atacado por donde se pierde el tiempo
+
+### Lo que decían los números
+
+```
+GET /   →  200: 6 · 503: 4      (10 peticiones)
+GET /   →  200: 3 · 503: 5      ( 8 peticiones)
+GET /   →  200: 18 · 503: 0     (en serie, sin navegadores en paralelo)
+```
+
+Depende de la ráfaga. Los 503 mueren en 0,11–0,18 s; los 200 tardan 0,27–1,12 s. Es CPU, no red.
+
+### Lo que había en el camino caliente
+
+`cloudflare/cache-d1.ts` guarda el HTML comprimido con gzip en D1 (tabla `occache`). En **cada**
+petición:
+
+1. `SELECT v, lm FROM occache WHERE k = ?`
+2. `DecompressionStream('gzip')` sobre ~655 KB
+3. `JSON.parse` del documento entero
+
+El paso 2 y el 3 son CPU pura dentro del Worker. Con 10 ms de presupuesto, no hay margen.
+
+### El arreglo
+
+Memoria del isolate: `Map` de 4 entradas con 60 s de vida, el objeto ya deserializado. Cloudflare
+reutiliza el isolate para muchas peticiones seguidas, así que a partir de la primera visita de cada
+isolate el camino caliente es una búsqueda en memoria.
+
+- El `lastModified` se sigue devolviendo igual (OpenNext decide con él).
+- Se respeta `buildId`: un despliegue nuevo no hereda la memoria vieja.
+- Cualquier fallo cae a D1 y, si tampoco, a los assets prerenderizados: el comportamiento anterior.
+- No cambia ninguna firma ni la escritura.
+
+### La entrada
+
+Un toque en cualquier sitio cierra el espectáculo. Antes, durante los 10,8 s, el clic no hacía nada.
+No se tocan tiempos ni audio: van sincronizados frase a frase y acortarlos descuadraría la voz.
+
+### Lo que hay que mirar después del despliegue
+
+```
+for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " https://vanguard.vanguard-casa.workers.dev/; done
+```
+
+Si sigue apareciendo 503, el siguiente paso es el que ya funciona en `/sala-abierta`: que la portada no
+se construya en el Worker, sino que se sirva como documento ya hecho.

@@ -170,6 +170,11 @@ function alClic(e){
   if(c('#vg-intro-salta')){ e.preventDefault(); cerrar(); return; }
   if(c('#vi-mudo')){ e.preventDefault(); if(fase==='puerta'){ fase='a'; go(); } return; }
   if(fase==='puerta'){ e.preventDefault(); entrarConSonido(); return; }
+  // v461.0 · UN TOQUE Y ADENTRO — antes, durante el espectáculo (10,8 s), el
+  // clic no hacía nada y la entrada se sentía como una puerta cerrada. Ahora
+  // cualquier toque fuera del botón la cierra en el acto, como en cualquier
+  // portada del mundo. El botón SALTAR sigue teniendo su propio camino.
+  if(fase==='go'){ e.preventDefault(); cerrar(); return; }
   if(fase==='go'&&a&&!suena){ var s=(ya()-tGo)/1000; if(s<9.6) sonarDesde(s); }
 }
 function alTecla(e){

@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v461.0",
+    nombre: "LA MEMORIA DEL ISOLATE — el 1102 de la portada, atacado por donde se pierde el tiempo",
+    tipo: "tecno",
+    hitos: [
+      "LO MEDIDO: 4 de cada 10 visitas a la portada devolvían 503 con «Worker exceeded CPU». Las buenas tardaban 0,27–1,12 s; las malas morían en 0,11–0,18 s, que es lo que tarda el Worker en llegar a su techo de 10 ms de CPU.",
+      "LA CAUSA NO ERA EL RENDER: era volver a sacar el documento de D1, descomprimir 655 KB con DecompressionStream y pasarlos por JSON.parse EN CADA PETICIÓN. Ese trabajo solo ya se come el presupuesto entero del plan gratis.",
+      "EL ARREGLO (cloudflare/cache-d1.ts): Cloudflare reutiliza el isolate para muchas peticiones seguidas, así que el objeto ya deserializado se guarda en memoria — 4 entradas, 60 s, con el lastModified respetado. El primero de cada isolate paga la cuenta; los siguientes encuentran la casa abierta. Cualquier fallo sigue cayendo a D1 como antes.",
+      "LA ENTRADA SE PUEDE DEJAR: durante el espectáculo (10,8 s) el clic no hacía nada y la entrada se sentía como una puerta cerrada. Ahora un toque en cualquier sitio la cierra en el acto; el botón SALTAR conserva su camino y Escape sigue funcionando.",
+      "LO QUE NO SE TOCÓ: los tiempos del espectáculo ni el audio (van sincronizados frase a frase; acortarlos descuadraría la voz). La duración se arregla dejando salir, no cortando.",
+    ],
+  },
+  {
     version: "v458.0",
     nombre: "EL UNIVERSO ALIEN: el módulo aliens publicado en producción por el workflow Cloudflare",
     tipo: "ia",
