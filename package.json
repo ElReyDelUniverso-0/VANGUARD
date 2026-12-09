@@ -118,5 +118,14 @@
     "@prisma/client": true,
     "@prisma/engines@6.12.0": true,
     "@swc/core@1.16.20": true
-  }
+  },
+  "browserslist": [
+    "chrome >= 105",
+    "edge >= 105",
+    "firefox >= 102",
+    "safari >= 15.6",
+    "ios_saf >= 15.6",
+    "samsung >= 20",
+    "not dead"
+  ]
 }
