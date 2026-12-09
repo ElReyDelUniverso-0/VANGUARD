@@ -1425,3 +1425,12 @@ Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); vers
   existían en `/imagenes-reales` siguen como están; no se ha tocado nada ajeno.
 - **La sala abierta** (`/sala-abierta`) puede servir de plantilla para cualquier documento largo que no
   necesite React: se construye una vez, Cloudflare lo sirve como archivo y no gasta CPU.
+
+
+## Arena · El Taller · propuesta de integración
+
+- Rama `agente/arena-taller-creacion`: sección `/taller`, no quinto módulo principal. Editor funcional de proyectos mixtos y puente real hacia el editor de juegos existente.
+- Ver `docs/taller/INFORME-TALLER.md` y `LEEME.md` antes de integrar. Hay 101 claves en ocho idiomas y pruebas reproducibles.
+- No fusionar como si el build global estuviera aprobado: pasó la sección integrada y build aislado; typecheck global no terminó en esta caja. Faltan CI global, QA del layout/Worker y flujo autenticado de publicación.
+- No ejecutar db push, no cambiar claves ni workflow por este incremento. Los pendientes económicos de editores anteriores no se declaran resueltos.
+- La creación generativa de películas, 3D arbitrario, código libre y transferencia universal entre editores no está implementada. Las seis capacidades entregadas están acotadas y señaladas en UI.

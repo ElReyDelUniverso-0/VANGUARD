@@ -184,11 +184,12 @@ export const MODULOS: Modulo[] = [
     nav: "/mi-universo",
     img: "/imagenes-reales/pentagono.jpg",
     gancho: "Tu perfil, tu memoria de aparato, las misiones vividas, lo que mide el latido y el orden de batalla con las 156 salas. Aquí no hay noticias: aquí está lo tuyo y el estado de la máquina.",
-    destacadas: ["/mi-universo", "/perfil", "/estado", "/objetivos", "/creadores", "/orden"],
+    destacadas: ["/mi-universo", "/perfil", "/estado", "/objetivos", "/taller", "/orden"],
     pestanas: [
             { href: "/mi-universo", label: "Mi universo", img: "/imagenes-reales/satelite.jpg", txt: "Tus puertas repartidas en grupos, con tu memoria de aparato: lo que ya viste, lo que marcaste y lo que aprendió de ti." },
             { href: "/objetivos", label: "Objetivos", img: "/imagenes-reales/pentagono.jpg", txt: "Misiones, retos y torneos: lo que hay que hacer hoy." },
             { href: "/universo", label: "El universo diario", img: "/imagenes-reales/dubai.jpg", txt: "Créditos, colecciones y tu base personal." },
+            { href: "/taller", label: "El Taller", img: "/imagenes-reales/control.jpg", txt: "Crea proyectos con portadas, personajes, herramientas, juegos y secuencias de vídeo. Prueba y exporta; no publica automáticamente." },
             { href: "/creadores", label: "La Forja", img: "/imagenes-reales/control.jpg", txt: "Publica mapas, escenarios, investigaciones, simulaciones y proyectos con tu nombre." },
             { href: "/mision", label: "Misión 100", img: "/imagenes-reales/pentagono.jpg", txt: "Reparte Vanguard y suma reclutas." },
             { href: "/perfil", label: "Mi perfil", img: "/imagenes-reales/control.jpg", txt: "Tu carnet de agente, tu código y tus permisos." },

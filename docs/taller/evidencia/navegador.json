@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "total": 24,
+  "checks": [
+    "Entrada ofrece seis creaciones sin selector de archivo decorativo ni proyectos ficticios",
+    "Juego creado se puede jugar: comprueba respuesta correcta e incorrecta",
+    "Guardar, recargar y reabrir recupera contenido real",
+    "Deshacer y rehacer restauran datos del editor",
+    "Herramienta creada calcula dentro de la previsualización aislada",
+    "Cambiar operación modifica realmente el cálculo",
+    "Un proyecto mezcla juego, herramienta y personaje; duplicar y quitar funcionan",
+    "Ordenar cambia la secuencia real",
+    "Ruta externa inválida bloquea guardado y exportación, no ejecuta HTML",
+    "Texto con apariencia de código se guarda como datos, no como ejecución",
+    "JSON descargado contiene el proyecto completo",
+    "SVG descargado escapa código y conserva el diseño",
+    "PNG real exportado a 1280 × 720",
+    "HTML descargado funciona fuera del editor, con calculadora interactiva",
+    "Importar crea copia editable sin sobrescribir el proyecto original",
+    "Importación inválida no destruye ni reemplaza el proyecto abierto",
+    "Grabación WebM real descarga un contenedor de vídeo, no una simulación",
+    "Cancelar grabación descarta el vídeo parcial",
+    "axe: cero infracciones automáticas WCAG A/AA en el editor examinado",
+    "Las ocho versiones del Taller se pueden representar sin error",
+    "Sin desbordamiento horizontal a 320, 390, 768 y 1440 px",
+    "Flujo de creación sin errores JS ni solicitudes de red externas",
+    "Datos locales corruptos se conservan con recuperación visible",
+    "Cuota agotada no anuncia guardado y conserva la edición para exportar"
+  ],
+  "alcance": "Componente real del Taller en laboratorio React aislado; no aplicación completa ni producción."
+}

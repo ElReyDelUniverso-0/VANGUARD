@@ -24,6 +24,7 @@ const RAIZ = process.cwd();
 
 /** Los escopos conocidos. Uno nuevo se añade aquí, no en un script suelto. */
 const ESCOPOS = {
+  taller: ["src/lib/taller/**/*.ts", "src/components/taller/**/*.tsx", "src/app/taller/**/*.tsx", "src/components/vanguard/panels/taller-juegos-panel.tsx", "src/components/portada/modulos.ts", "src/app/creadores/page.tsx"],
   resiliencia: [
     "src/lib/resiliencia/**/*.ts",
     "src/components/resiliencia/**/*.tsx",

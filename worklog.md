@@ -473,3 +473,24 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+
+---
+Task ID: arena-taller-creacion
+Agent: Arena
+Task: Crear una sección común para crear cosas simples y compuestas dentro de Vanguard, conservando y mejorando los editores existentes.
+
+Work Log:
+- Rama agente/arena-taller-creacion; base inspeccionada c333b5d9a7c7d93903602bc619d180c6a44c39c1.
+- Auditoría de fuentes de juegos, estudio de vídeo, creador comunitario, Forja, mapas y Arquitecto. Alcance concreto y límites en docs/taller/INFORME-TALLER.md.
+- Nueva /taller estática, dentro de La casa y accesible desde Forja; cuatro módulos principales conservados.
+- Editor de proyectos mixtos (24 piezas; 12 proyectos locales), guardado verificable, recuperación ante datos corruptos, deshacer/rehacer y exportaciones reales.
+- Adaptador validado con lib/juegos y recepción en el editor existente; preguntas transferidas sin atribución inventada, publicación ni pago automático. Original guardado y conservado.
+- 101 claves completas en ocho idiomas; sin servicios, claves, BD o dependencias nuevas del producto.
+
+Stage Summary:
+- 29 comprobaciones de modelo + 24 navegador + 5 puente + 4 humo Next aprobadas. Tipos integrados de sección y build Next aislado aprobados. HTML del envoltorio 8.901 bytes; no es el peso global.
+- tsc global excedió el plazo y saturó la caja de 2 GB; se detuvo y recuperó el entorno. No se marca aprobado ni se ejecuta el build global como si cupiera.
+- Pendiente antes de merge: CI global/OpenNext, layout completo y QA autenticada del flujo de publicación/Worker. No es un generador universal de IA: capacidades reales y límites visibles.
+- Main avanzó a 8d3acf2 durante el trabajo; los cambios detectados son layout/cortina y no se sobrescriben. No se publica producción ni se cambia APP_VERSION.
+- Instrucciones y pruebas reproducibles en tools/taller y docs/taller. Copias previas conservadas en la entrega local.
