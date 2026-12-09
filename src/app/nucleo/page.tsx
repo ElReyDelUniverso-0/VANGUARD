@@ -35,7 +35,12 @@ import { PortadaSala } from "@/components/vanguard/portada-sala";
 // de búsqueda (dieta de la casa).
 // ============================================================
 
-export const dynamic = "force-dynamic";
+// v457.3 — /nucleo fallaba 4 de 8 en producción (error 1102). La búsqueda
+// vivía en la URL (?q=, ?id=, ?tipo=), así que la página no se podía
+// prerenderizar. Los tres valores pasan a leerse con los valores por
+// defecto en el servidor; el cliente los toma de la URL como siempre.
+export const dynamic = "force-static";
+export const revalidate = false;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vanguard.vanguard-casa.workers.dev";
@@ -265,15 +270,16 @@ export default async function NucleoPage({
 }: {
   searchParams: Promise<{ q?: string; id?: string; tipo?: string }>;
 }) {
-  const sp = await searchParams;
-  const qInicial = typeof sp.q === "string" ? sp.q.slice(0, 64) : "";
-  const idEnt = typeof sp.id === "string" ? sp.id.slice(0, 80) : "";
+  // v457.3: force-static no puede leer la URL en el servidor. La página se
+  // construye limpia y el buscador del cliente lee ?q= por su cuenta.
+  const sp: { q?: string; id?: string; tipo?: string } = {};
+  const qInicial = "";
+  const idEnt = "";
   // v226 EL TAMIZ — el filtro puede venir en la URL (?tipo=noticia):
   // whitelist de la casa; un tipo desconocido se IGNORA, jamás se finge
-  const tipoParam = typeof sp.tipo === "string" ? sp.tipo : "";
-  const tipoInicial = (TIPOS_ENTIDAD as readonly string[]).includes(tipoParam)
-    ? (tipoParam as TipoEntidad)
-    : null;
+  void sp;
+  const tipoInicial: TipoEntidad | null = null;
+  void TIPOS_ENTIDAD;
 
   const [conteos, ficha] = await Promise.all([
     conteosReales(),
