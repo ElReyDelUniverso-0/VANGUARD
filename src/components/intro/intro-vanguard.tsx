@@ -104,6 +104,12 @@ var H=document.documentElement, K='vg-intro:v2';
 function no(){H.setAttribute('data-vi','visto');}
 var q=location.search||'', p=location.pathname||'/', ua=navigator.userAgent||'';
 var forzar=/[?&]intro(=|&|$)/.test(q);
+// v458.3 · LA ENTRADA YA NO TAPA LA CASA — se entra directo.
+// Medido: quien llegaba de fuera o recargaba la portada esperaba 10,8 s
+// (tope 22 s) mirando una cortina con sonido antes de ver una sola noticia.
+// La entrada no se borra: queda entera y se pide con ?intro. Lo que cambia
+// es el DEFECTO — sin pedirla, no hay espera. La casa pinta en cuanto llega.
+if(!forzar){ no(); return; }
 try{
   if(!forzar){
     if(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|bingpreview|facebookexternalhit|whatsapp|telegrambot|embedly|pagespeed|preview/i.test(ua)||q.indexOf('sin-intro')>=0||p.indexOf('/embed')===0||window.top!==window.self||H.getAttribute('data-vg-anim')==='desactivadas'){no();return;}
