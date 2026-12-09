@@ -1,0 +1,13 @@
+--- a/.github/workflows/cloudflare.yml
++++ b/.github/workflows/cloudflare.yml
+@@ -14,6 +14,9 @@
+ on:
+   push:
+     branches: [main]
++  schedule:
++    # v447.2 · el reloj de la casa: reconstruye cada 2 horas para que las
++    # páginas estáticas no envejezcan. El repo es público: no se cobra.
++    - cron: "0 */2 * * *"
+   workflow_dispatch: {}
+ 
+ concurrency:
