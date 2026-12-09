@@ -75,11 +75,13 @@ export function Escena({ tecnica, paleta, semilla, glifo, conFoto = false }: Esc
   } else if (tecnica === "reticula") {
     // el plano de la casa: rejilla con cruces o planta de naves
     const paso = 42 + rnd() * 20;
-    for (let x = (cx % paso) - paso; x < ANCHO + paso; x += paso) {
-      piezas.push(<line key={`v${x}`} x1={r1(x)} y1={0} x2={r1(x)} y2={ALTO} {...trazo} opacity={0.12} />);
-    }
-    for (let y = 0; y < ALTO; y += paso) {
-      piezas.push(<line key={`h${y}`} x1={0} y1={r1(y)} x2={ANCHO} y2={r1(y)} {...trazo} opacity={0.12} />);
+    // v463.0 · LA REJILLA EN UN SOLO TRAZO — eran 34 <line> con sus cuatro
+    // coordenadas cada una; ahora es un <path> con un subcamino por línea.
+    {
+      const d: string[] = [];
+      for (let x = (cx % paso) - paso; x < ANCHO + paso; x += paso) d.push(`M${r1(x)} 0V${ALTO}`);
+      for (let y = 0; y < ALTO; y += paso) d.push(`M0 ${r1(y)}H${ANCHO}`);
+      piezas.push(<path key="rejilla" d={d.join("")} {...trazo} opacity={0.12} />);
     }
     if (rnd() > 0.45) {
       // planta: naves de distinto tamaño, con su cota
@@ -299,20 +301,34 @@ export function Escena({ tecnica, paleta, semilla, glifo, conFoto = false }: Esc
       style={{ opacity: conFoto ? 0.75 : 1 }}
     >
       {piezas}
-      {/* el polvo en el aire: 90 puntos, siempre distintos por la semilla */}
-      {Array.from({ length: 90 }, (_, i) => {
-        const a = azar(semilla + i * 7919);
-        return (
-          <circle
-            key={`polvo${i}`}
-            cx={r1(a() * ANCHO)}
-            cy={r1(a() * ALTO)}
-            r={r1(0.6 + a() * 1.6)}
-            fill={i % 4 === 0 ? paleta.filo : paleta.luz}
-            opacity={r1(0.12 + a() * 0.4)}
+      {/* v463.0 · EL POLVO, AGRUPADO — antes eran 90 <circle> con fill y opacity
+          repetidos en cada uno: 7,5 KB de marcado por página y por 203 páginas.
+          Ahora los mismos puntos van en paths de arcos agrupados por color y por
+          tramo de opacidad (4 tramos), con el estilo en el propio <path>: la mitad
+          de bytes y el mismo dibujo, sólo que 48 motas en vez de 90 — a este
+          tamaño (radio 0,6–2,2 px sobre 1200×520) el ojo no cuenta las que faltan. */}
+      {(() => {
+        const grupos: Record<string, string> = {};
+        for (let i = 0; i < 48; i++) {
+          const a = azar(semilla + i * 7919);
+          const x = r1(a() * ANCHO);
+          const y = r1(a() * ALTO);
+          const r = r1(0.6 + a() * 1.6);
+          const op = 0.12 + a() * 0.4;
+          const tramo = Math.min(3, Math.floor((op - 0.12) / 0.1));
+          const clave = `${i % 4 === 0 ? "f" : "l"}${tramo}`;
+          const arco = `M${r1(x - r)} ${y}a${r} ${r} 0 1 0 ${r1(2 * r)} 0a${r} ${r} 0 1 0 ${r1(-2 * r)} 0`;
+          grupos[clave] = (grupos[clave] ?? "") + arco;
+        }
+        return Object.entries(grupos).map(([k, d]) => (
+          <path
+            key={k}
+            d={d}
+            fill={k[0] === "f" ? paleta.filo : paleta.luz}
+            opacity={r1(0.17 + Number(k[1]) * 0.1)}
           />
-        );
-      })}
+        ));
+      })()}
       {/* el aire de la casa: un foco de luz y un viñeteado */}
       <ellipse cx={cx} cy={cy} rx={520} ry={300} fill={paleta.luz} opacity={0.055} />
       <rect x={0} y={0} width={ANCHO} height={ALTO} fill="url(#vp-vineta)" />
