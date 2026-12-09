@@ -1,0 +1,210 @@
+diff --git a/public/nexo/mando/index.html b/public/nexo/mando/index.html
+index b426d55..cea4d46 100644
+--- a/public/nexo/mando/index.html
++++ b/public/nexo/mando/index.html
+@@ -1325,7 +1325,7 @@ const OSARIO=[
+  ["os-ab","EL PECHO VACÍO","Lo que aún no tiene hueso: ranking, quién lucha, OJO DE DIOS, refugiados, salud… y estos dos módulos que estás viendo.",[75,79,81,83,84,85,86]]
+ ];
+ MODS.osario=()=>{
+-  $("#m-cuerpo").innerHTML=`<p class="sub">☠️ EL OSARIO — el esqueleto completo del mando, colgado de una vela que no debería estar encendida. <b>Cada hueso es una familia de módulos</b>: toca un hueso y te muestra su ficha con botones para abrir cada módulo. El corazón late solo si has ganado los SECRETOS. Arrastra para girar · toca un hueso.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><div id="os-caja" style="flex:1;min-width:290px;height:56vh;background:#020204;border:1px solid #1a1a24;border-radius:8px;overflow:hidden"></div><div id="os-ficha" style="flex:1;min-width:250px"><p class="etq">TOCA UN HUESO…</p><p class="sub">12 huesos · los 86 módulos cuelgan de ellos. Nada está inventado: cada ficha abre el módulo real.</p></div></div>`;
++  $("#m-cuerpo").innerHTML=`<p class="sub">☠️ CATÁLOGO OSTEOLÓGICO DEL MANDO — cada hueso que cuelga de esta vela guarda una familia de módulos: toca un hueso y su ficha lista cada módulo con botón para abrirlo. Nada aquí es adorno. El corazón late, pero los SECRETOS no se abren con dedos: <b>se ganan</b>. Arrastra para girar · toca un hueso.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><div id="os-caja" style="flex:1;min-width:290px;height:56vh;background:#020204;border:1px solid #1a1a24;border-radius:8px;overflow:hidden"></div><div id="os-ficha" style="flex:1;min-width:250px"><p class="etq">TOCA UN HUESO…</p><p class="sub">12 huesos · los 86 módulos cuelgan de ellos. Nada está inventado: cada ficha abre el módulo real.</p></div></div>`;
+   const caja=$("#os-caja");const W=Math.max(280,caja.clientWidth),H=Math.max(260,caja.clientHeight);
+   let rnd;try{rnd=new THREE.WebGLRenderer({antialias:true})}catch(e){caja.innerHTML="<p class='etq'>WebGL no disponible aquí.</p>";return}
+   rnd.setSize(W,H);rnd.setClearColor(0x020204);caja.appendChild(rnd.domElement);
+@@ -1341,19 +1341,21 @@ MODS.osario=()=>{
+   const huesos=[];
+   const bone=(id,maker)=>{const gr=new THREE.Group();gr.userData.id=id;maker(gr);g.add(gr);huesos.push(gr);return gr};
+   const pieza=(gr,geo,mat,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,mat||M);m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(ry)m.rotation.y=ry;if(rz)m.rotation.z=rz;gr.add(m);return m};
+-  bone("os-cran",gr=>{pieza(gr,new THREE.SphereGeometry(.72,18,14),null,0,5.55,0).scale.set(1,.86,.92);pieza(gr,new THREE.SphereGeometry(.72,18,14),null,0,5.55,0).scale.set(1,.2,.5);pieza(gr,new THREE.SphereGeometry(.075,8,8),MO,-.26,5.5,.62);pieza(gr,new THREE.SphereGeometry(.075,8,8),MO,.26,5.5,.62)});
++  bone("os-cran",gr=>{pieza(gr,new THREE.SphereGeometry(.72,18,14),null,0,5.55,0).scale.set(1,.86,.92);pieza(gr,new THREE.SphereGeometry(.72,18,14),null,0,5.55,0).scale.set(1,.2,.5);const so=new THREE.MeshBasicMaterial({color:0x000000});pieza(gr,new THREE.SphereGeometry(.17,8,8),so,-.26,5.52,.56);pieza(gr,new THREE.SphereGeometry(.17,8,8),so,.26,5.52,.56);pieza(gr,new THREE.BoxGeometry(.12,.18,.1),so,0,5.36,.6);for(let i=0;i<7;i++)pieza(gr,new THREE.BoxGeometry(.05,.08,.05),null,-.24+i*.08,5.0,.48);pieza(gr,new THREE.SphereGeometry(.075,8,8),MO,-.26,5.52,.66);pieza(gr,new THREE.SphereGeometry(.075,8,8),MO,.26,5.52,.66)});
+   bone("os-ojos",gr=>{gr.visible=false});
+-  bone("os-mand",gr=>{pieza(gr,new THREE.BoxGeometry(.58,.2,.34),null,0,4.9,.22);pieza(gr,new THREE.BoxGeometry(.1,.22,.1),null,-.28,5.05,.2);pieza(gr,new THREE.BoxGeometry(.1,.22,.1),null,.28,5.05,.2)});
++  bone("os-mand",gr=>{pieza(gr,new THREE.BoxGeometry(.58,.18,.3),null,0,4.88,.3);for(let i=0;i<7;i++)pieza(gr,new THREE.BoxGeometry(.05,.08,.05),null,-.24+i*.08,5.0,.4);pieza(gr,new THREE.BoxGeometry(.1,.24,.1),null,-.28,5.0,.24);pieza(gr,new THREE.BoxGeometry(.1,.24,.1),null,.28,5.0,.24)});
+   bone("os-col",gr=>{for(let i=0;i<14;i++)pieza(gr,new THREE.BoxGeometry(.3,.19,.24),null,0,1.15+i*.28,0)});
+-  bone("os-cos",gr=>{for(let i=0;i<6;i++){const r=1.02-i*.075;pieza(gr,new THREE.TorusGeometry(r,.05,8,24),null,0,5.0-i*.34,0,Math.PI/2,0,0)}pieza(gr,new THREE.BoxGeometry(.1,.95,.1),null,0,4.8,.95)});
++  bone("os-cos",gr=>{for(let i=0;i<6;i++){const r=1.02-i*.075;pieza(gr,new THREE.TorusGeometry(r,.05,8,24),null,0,5.0-i*.34,0,Math.PI/2,0,0)}pieza(gr,new THREE.BoxGeometry(.09,1.2,.06),null,0,4.6,.98)});
+   let cor=null;bone("os-cor",gr=>{cor=pieza(gr,new THREE.SphereGeometry(.3,12,10),MC,0,4.5,.34)});
+-  bone("os-bd",gr=>{pieza(gr,new THREE.CylinderGeometry(.075,.075,1.5,8),null,-1.75,4.55,0,0,0,.5);pieza(gr,new THREE.CylinderGeometry(.065,.065,1.4,8),null,-2.5,3.45,0,0,0,1.15);pieza(gr,new THREE.SphereGeometry(.15,8,8),null,-2.95,2.8,0)});
+-  bone("os-bi",gr=>{pieza(gr,new THREE.CylinderGeometry(.075,.075,1.5,8),null,1.75,4.55,0,0,0,-.5);pieza(gr,new THREE.CylinderGeometry(.065,.065,1.4,8),null,2.5,3.45,0,0,0,-1.15);pieza(gr,new THREE.SphereGeometry(.15,8,8),null,2.95,2.8,0)});
++  bone("os-bd",gr=>{pieza(gr,new THREE.BoxGeometry(.42,.5,.05),null,-1.05,5.15,-.42,0,0,.3);pieza(gr,new THREE.CylinderGeometry(.075,.075,1.5,8),null,-1.75,4.55,0,0,0,.5);pieza(gr,new THREE.CylinderGeometry(.065,.065,1.4,8),null,-2.5,3.45,0,0,0,1.15);pieza(gr,new THREE.SphereGeometry(.15,8,8),null,-2.95,2.8,0)});
++  bone("os-bi",gr=>{pieza(gr,new THREE.BoxGeometry(.42,.5,.05),null,1.05,5.15,-.42,0,0,-.3);pieza(gr,new THREE.CylinderGeometry(.075,.075,1.5,8),null,1.75,4.55,0,0,0,-.5);pieza(gr,new THREE.CylinderGeometry(.065,.065,1.4,8),null,2.5,3.45,0,0,0,-1.15);pieza(gr,new THREE.SphereGeometry(.15,8,8),null,2.95,2.8,0)});
+   bone("os-pel",gr=>{pieza(gr,new THREE.BoxGeometry(1,.42,.5),null,0,.95,0);pieza(gr,new THREE.SphereGeometry(.17,8,8),null,-.5,1.05,0);pieza(gr,new THREE.SphereGeometry(.17,8,8),null,.5,1.05,0)});
+   bone("os-pie",gr=>{pieza(gr,new THREE.CylinderGeometry(.1,.085,2.2,8),null,-.5,-.2,0);pieza(gr,new THREE.CylinderGeometry(.1,.085,2.2,8),null,.5,-.2,0);pieza(gr,new THREE.BoxGeometry(.24,.14,.42),null,-.5,-1.3,.1);pieza(gr,new THREE.BoxGeometry(.24,.14,.42),null,.5,-1.3,.1)});
+   bone("os-man",gr=>{gr.visible=false});
+   bone("os-ab",gr=>{gr.visible=false});
+-  g.position.set(0,.4,0);
++  const pivote=new THREE.Group();sc.add(pivote);pivote.position.set(0,5.87,0);g.position.set(0,-5.47,0);pivote.add(g);
++  const cuerd=new THREE.Group();pivote.add(cuerd);
++  for(let i=0;i<5;i++){const rr=new THREE.Mesh(new THREE.TorusGeometry(.05,.014,6,10),new THREE.MeshStandardMaterial({color:0x767680,roughness:.4,metalness:.85}));rr.position.set(0,.85+i*.16,0);rr.rotation.x=Math.PI/2;cuerd.add(rr)}
+   let drag=false,px=0,mov=0,rc=new THREE.Raycaster(),m2=new THREE.Vector2();
+   const cv=rnd.domElement;
+   cv.style.touchAction="none";
+@@ -1369,28 +1371,29 @@ MODS.osario=()=>{
+   pintaFicha(gr?gr.userData.id:"os-cran")}});
+   let t=0,vivo=true;
+   const frame=()=>{if(!caja.isConnected||!vivo){rnd.dispose();return}t+=.016;if(!drag)g.rotation.y+=.0022;
++    pivote.rotation.z=Math.sin(t*.45)*.022;
+     if(cor){const p=1+.13*Math.sin(t*4.4);cor.scale.set(p,p,p);MC.emissiveIntensity=1+.7*Math.sin(t*4.4)}
+     vela.intensity=3.1+Math.sin(t*13)*.35+Math.sin(t*29)*.25;
+     rnd.render(sc,cam);requestAnimationFrame(frame)};
+   frame();
+ };
+-/* ─── 86 LAS VOCES DEL ABISMO ─── */
++/* ─── 86 LAS VOCES DEL ABISMO · simulación conductual (caza, pelea, sangre estilizada) ─── */
+ const ABISMO=[
+- ["Tiburón tigre","Galeocerdo cuvier","inglés","I smelled you three currents ago.","Te olí hace tres corrientes.","hasta ~5,5 m · registrado en el Caribe · FishBase","en-US",1.0,0x2e3d49],
+- ["Cachalote","Physeter macrocephalus","clics (su lengua real)","CLICK. CLICK. CLICK. CLICK.","(sonar vivo: te oí antes de verte)","hasta ~16 m · el sonido animal más fuerte documentado · aguas dominicanas","en-US",.9,0x27313d],
+- ["Tiburón blanco","Carcharodon carcharias","inglés","In the dark, everything is food.","En la oscuridad, todo es comida.","hasta ~6 m · visitante de los mares fríos","en-US",.85,0x394a56],
+- ["Morena verde","Gymnothorax funebris","creole haitiano","Mwen rete nan twou a. Ou pa vle antre.","Vivo en el agujero. No querrás entrar.","hasta ~2,5 m · arrecifes del Caribe","fr-FR",.5,0x2d4033],
+- ["Barracuda","Sphyraena barracuda","español (Cuba)","Lo brillante te delata, amigo.","(tus reflejos la llaman)","hasta ~2 m · ataca a lo que brilla (real)","es-ES",.45,0x47525e],
+- ["Chupare","Dasyatis americana","español (RD)","Yo no busco pelea. Pero me pisa quien quiere.","(enterrada en la arena)","hasta ~2 m de ancho · arenas del Caribe","es-ES",.5,0x3b3528],
+- ["Pez león","Pterois volitans","japonés","この海は、もう私のものだ。","Conquisté este mar.","~45 cm · espinas venenosas · invasor REAL del Caribe","ja-JP",.3,0x4e2b2b],
+- ["Pez espada","Xiphias gladius","árabe","أصل إلى حيث لا يوجد ضوء.","Llego hasta donde no hay luz.","hasta ~4,5 m · caza de noche a profundidad","ar-SA",.7,0x2a3442],
+- ["Beluga (esturión)","Huso huso","ruso","Я старше твоей страны.","Soy más viejo que tu país.","hasta ~6 m · vive más de 100 años · Caspio y Mar Negro","ru-RU",.8,0x32404a],
+- ["Calamar gigante","Architeuthis dux","maorí","Kei roto au. Kāore koe i te kite.","Estoy a tu lado. No me ves.","hasta ~13 m documentados · abismos del Pacífico","mi-NZ",.75,0x402a4a],
+- ["Pez luna","Mola mola","portugués","Sou o peso do silêncio.","Soy el peso del silencio.","hasta ~3 m y 2 toneladas · mares templados","pt-PT",.7,0x3a4048],
+- ["Pez pescador abisal","Melanocetus johnsonii","francés","Je t'attends dans le noir.","Te espero en el negro.","~18 cm la hembra · su luz es bioluminiscencia REAL","fr-FR",.25,0x1e2a34]
++ ["Tiburón tigre","Galeocerdo cuvier","inglés","I smelled you three currents ago.","Te olí hace tres corrientes.","hasta ~5,5 m","en-US",1.0,0x2e3d49,"come de todo: tortugas, rayas e incluso basura — real",1,-1],
++ ["Cachalote","Physeter macrocephalus","clics (su lengua real)","CLICK. CLICK. CLICK. CLICK.","(sonar vivo: te oí antes de verte)","hasta ~16 m · bucea a ~2.000 m","en-US",.9,0x27313d,"caza calamares gigantes en la oscuridad total — real",1,9],
++ ["Tiburón blanco","Carcharodon carcharias","inglés","In the dark, everything is food.","En la oscuridad, todo es comida.","hasta ~6 m","en-US",.85,0x394a56,"embosca desde abajo: come peces luna y focas — real",1,10],
++ ["Morena verde","Gymnothorax funebris","creole haitiano","Mwen rete nan twou a. Ou pa vle antre.","Vivo en el agujero. No querrás entrar.","hasta ~2,5 m","fr-FR",.5,0x2d4033,"embosca desde su agujero: agarra y no suelta — real",1,-1],
++ ["Barracuda","Sphyraena barracuda","español (Cuba)","Lo brillante te delata, amigo.","(tus reflejos la llaman)","hasta ~2 m","es-ES",.45,0x47525e,"ataca a lo brillante y a bancos de peces — real",1,-1],
++ ["Chupare","Dasyatis americana","español (RD)","Yo no busco pelea. Pero me pisa quien quiere.","(enterrada en la arena)","hasta ~2 m de ancho","es-ES",.5,0x3b3528,"se entierra en la arena y pica si la pisan (accidente real en playas)",0,-1],
++ ["Pez león","Pterois volitans","japonés","この海は、もう私のものだ。","Conquisté este mar.","~45 cm · invasor REAL del Caribe","ja-JP",.3,0x4e2b2b,"devora peces de arrecife nativos: invasión documentada",1,-1],
++ ["Pez espada","Xiphias gladius","árabe","أصل إلى حيث لا يوجد ضوء.","Llego hasta donde no hay luz.","hasta ~4,5 m","ar-SA",.7,0x2a3442,"golpea bancos de peces con la espada para aturdirlos — real",1,-1],
++ ["Beluga (esturión)","Huso huso","ruso","Я старше твоей страны.","Soy más viejo que tu país.","hasta ~6 m · +100 años","ru-RU",.8,0x32404a,"filtra el fondo buscando peces; no persigue — real",0,-1],
++ ["Calamar gigante","Architeuthis dux","maorí","Kei roto au. Kāore koe i te kite.","Estoy a tu lado. No me ves.","hasta ~13 m documentados","mi-NZ",.75,0x402a4a,"se defiende del cachalote: sus ventosas dejan cicatrices documentadas",0,-1],
++ ["Pez luna","Mola mola","portugués","Sou o peso do silêncio.","Soy el peso del silencio.","hasta ~3 m y 2 t","pt-PT",.7,0x3a4048,"come medusas; casi no nada: presa fácil del blanco — real",0,-1],
++ ["Pez pescador abisal","Melanocetus johnsonii","francés","Je t'attends dans le noir.","Te espero en el negro.","~18 cm la hembra","fr-FR",.25,0x1e2a34,"su luz atrae presas en la oscuridad absoluta — real",1,-1]
+ ];
+ MODS.abisal=()=>{
+-  $("#m-cuerpo").innerHTML=`<p class="sub">🦈 LAS VOCES DEL ABISMO — buceo nocturno. Tu linterna es el círculo tenue: 12 especies <b>REALES</b> nadan en la oscuridad (solo ves sus ojos hasta que te acercas) y <b>cada una habla su idioma</b>. Enciérralos a todos: +3 CI por voz escuchada. Sonar y linterna son tuyos; la decisión de acercarte, también.</p><div id="ab-caja" style="height:62vh;background:#01020a;border:1px solid #101826;border-radius:8px"></div><div style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap;align-items:center"><button class="btn" id="ab-sonar">📡 SONAR</button><button class="btn" id="ab-voz">🔊 VOZ: OFF</button><span class="etq" id="ab-prog">oyídos: 0 / ${ABISMO.length}</span></div><div id="ab-lista" class="panel"></div><p class="etq" style="margin-top:6px">HONESTO: las FRASES son del juego (traducciones reales al idioma asignado a cada especie) · las ESPECIES y DATOS son reales (FishBase · WoRMS · OBIS) · el pez león es el invasor real del Caribe · 🔊 depende de las voces de tu dispositivo.</p>`;
++  $("#m-cuerpo").innerHTML=`<p class="sub">🦈 LAS VOCES DEL ABISMO — observación nocturna de un ecosistema real. Nadarás con <b>12 especies documentadas</b> que <b>HABLAN SU IDIOMA</b> y verás <b>CÓMO COMEN Y CÓMO PELEAN</b>: emboscadas, cacerías, la pelea del cachalote contra el calamar gigante, la sangre en el agua (estilizada — la depredación es real, el gore no). Sonar y linterna son tuyos; +3 CI por voz escuchada.</p><div id="ab-caja" style="height:60vh;background:#01020a;border:1px solid #101826;border-radius:8px"></div><div style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap;align-items:center"><button class="btn" id="ab-sonar">📡 SONAR</button><button class="btn" id="ab-voz">🔊 VOZ: OFF</button><span class="etq" id="ab-prog">oyídos: 0 / ${ABISMO.length}</span></div><div id="ab-log" class="panel" style="margin-bottom:8px"></div><p class="etq">CATÁLOGO DE LAS 12 ESPECIES (dietas y comportamientos reales rotulados en cada ficha)</p><div id="ab-lista" class="panel"></div><p class="etq" style="margin-top:6px">HONESTO: especies, dietas y comportamientos = REALES (FishBase · WoRMS · literatura) · las FRASES son del juego, traducidas al idioma asignado · la SANGRE es estilizada (sin gore) · 🔊 depende de las voces de tu dispositivo.</p>`;
+   const caja=$("#ab-caja");
+   const oyidos={};window.__abOyidos=oyidos;
+   let voz=false;
+@@ -1398,7 +1401,7 @@ MODS.abisal=()=>{
+   const prog=()=>{const n=Object.keys(oyidos).length;$("#ab-prog").textContent="oyídos: "+n+" / "+ABISMO.length;
+     if(n===ABISMO.length){ganaCI(12,"MAESTRO DEL ABISMO — las 12 voces");toast("🦈 MAESTRO DEL ABISMO: las 12 voces hablaron")}};
+   const lista=()=>{$("#ab-lista").innerHTML=ABISMO.map((f,i)=>{const v=oyidos[i];
+-    return `<div class="doc" style="padding:7px"><b>${v?"🔊":"👀"} ${esc(f[0])}</b> <small class="etq"><i>${esc(f[1])}</i> · habla ${esc(f[2])} · ${esc(f[5])}${v?`<br>«${esc(f[3])}» — ${esc(f[4])}`:""}</small> ${v?`<button class="btn chico" data-vz="${i}">🔊 oír</button>`:""}</div>`}).join("");
++    return `<div class="doc" style="padding:7px"><b>${v?"🔊":"👀"} ${esc(f[0])}</b> <small class="etq"><i>${esc(f[1])}</i> · habla ${esc(f[2])} · ${esc(f[5])}${v?`<br>«${esc(f[3])}» — ${esc(f[4])}`:""}<br> dieta/comportamiento: ${esc(f[9])}</small> ${v?`<button class="btn chico" data-vz="${i}">🔊 oír</button>`:""}</div>`}).join("");
+     $("#ab-lista").querySelectorAll("[data-vz]").forEach(bt=>bt.onclick=()=>hablar(ABISMO[Number(bt.dataset.vz)]))};
+   lista();
+   let au=null,ping=null;
+@@ -1406,12 +1409,13 @@ MODS.abisal=()=>{
+     const o1=au.createOscillator(),o2=au.createOscillator(),ga=au.createGain(),lf=au.createOscillator(),lg=au.createGain();
+     o1.frequency.value=41;o2.frequency.value=47.3;ga.gain.value=.05;lf.frequency.value=.11;lg.gain.value=.025;
+     lf.connect(lg);lg.connect(ga.gain);o1.connect(ga);o2.connect(ga);ga.connect(au.destination);o1.start();o2.start();lf.start();
+-    ping=(f0)=>{const o=au.createOscillator(),g=au.createGain();o.frequency.setValueAtTime(1150,au.currentTime);o.frequency.exponentialRampToValueAtTime(280,au.currentTime+.34);g.gain.setValueAtTime(.11,au.currentTime);g.gain.exponentialRampToValueAtTime(.001,au.currentTime+.36);o.connect(g);g.connect(au.destination);o.start();o.stop(au.currentTime+.38)}}catch(e){}};
++    ping=()=>{const o=au.createOscillator(),g=au.createGain();o.frequency.setValueAtTime(1150,au.currentTime);o.frequency.exponentialRampToValueAtTime(280,au.currentTime+.34);g.gain.setValueAtTime(.11,au.currentTime);g.gain.exponentialRampToValueAtTime(.001,au.currentTime+.36);o.connect(g);g.connect(au.destination);o.start();o.stop(au.currentTime+.38)}}catch(e){}};
+   class AbisEsc extends Phaser.Scene{
+     constructor(){super("abisal")}
+     create(){
+       const s=this;s.__ab=true;window.__abScene=s;
+-      this.sonar=0;
++      this.sonar=0;this.caza=null;this.pelea=0;this.lastBlood=null;this.reap=[];this.scarN=0;this.t=0;
++      window.__abTurbo=1;window.__abErr="";
+       const W=960,H=600;
+       s.add.rectangle(W/2,H/2,W,H,0x01020a);
+       const grad=s.textures.createCanvas("ab-luz",340,340);const cx=grad.getContext();const gr2=cx.createRadialGradient(170,170,10,170,170,168);
+@@ -1422,6 +1426,8 @@ MODS.abisal=()=>{
+       const gg=s.add.graphics();gg.fillStyle(0x9fd8ff,.9);gg.fillCircle(5,5,3);gg.generateTexture("ab-burb",10,10);
+       this.burbs=[];for(let k=0;k<22;k++){const b=s.add.image(Math.random()*W,Math.random()*H,"ab-burb").setAlpha(.12);b.v=.15+Math.random()*.3;this.burbs.push(b)}
+       const go=s.add.graphics();go.fillStyle(0xcfe0ee,1);go.fillEllipse(14,10,20,9);go.fillTriangle(22,10,30,4,30,16);go.fillRect(2,4,5,3);go.generateTexture("ab-buzo",34,20);
++      const gd=s.add.graphics();gd.fillStyle(0x8fa3b8,1);gd.fillEllipse(9,4,14,6);gd.fillTriangle(16,4,22,1,22,7);gd.generateTexture("ab-sard",24,8);
++      const gs2=s.add.graphics();gs2.fillStyle(0x5a0d0d,1);gs2.fillEllipse(32,32,60,40);gs2.generateTexture("ab-sangre",64,64);
+       const buzo=s.add.image(W/2,H/2,"ab-buzo").setDepth(50);this.buzo=buzo;window.__abBuzo=buzo;
+       const luz=s.add.image(0,0,"ab-luz").setDepth(40).setBlendMode(Phaser.BlendModes.ADD);this.luz=luz;
+       const gojo=s.add.graphics();gojo.fillStyle(0xdffcff,1);gojo.fillCircle(3,3,2.4);gojo.generateTexture("ab-ojo",7,7);
+@@ -1439,8 +1445,19 @@ MODS.abisal=()=>{
+         const t2=s.add.text(0,-h-10,f[4]+" · "+f[0]+" ("+f[2]+")",{fontFamily:"monospace",fontSize:"11px",color:"#8fb4d8",backgroundColor:"#03070fcc",padding:{x:6,y:4},wordWrap:{width:300},align:"center"}).setOrigin(.5,1).setAlpha(0);
+         c.add([body,e1,e2,t1,t2]);
+         const dir=Math.random()<.5?-1:1;
+-        peces.push({c,body,e1,e2,t1,t2,w,vx:dir*(.22+Math.random()*.3)*(i===0?.5:1),baseY:60+Math.random()*(H-160),ang:Math.random()*6.28});
++        peces.push({c,body,e1,e2,t1,t2,w,vx:dir*(.22+Math.random()*.3)*(i===0?.5:1),baseY:60+Math.random()*(H-160),ang:Math.random()*6.28,vivo:true});
+       });
++      this.sold=[];for(let k=0;k<9;k++){const so=s.add.image(Math.random()*W,80+Math.random()*(H-140),"ab-sard").setAlpha(.5).setDepth(15);so.fase=Math.random()*6.28;so.viva=true;this.sold.push(so)}
++      this.cds=ABISMO.map((f,i)=>f[10]?6000+i*2400:Infinity);
++      window.__abLog=[];window.__abSangre=0;
++      const pintaLog=()=>{const el=$("#ab-log");if(el)el.innerHTML=window.__abLog.map(x=>`<div class="doc" style="padding:6px">${x}</div>`).join("")};
++      window.__abPinta=pintaLog;
++      this.log=(ic,txt)=>{window.__abLog.unshift(ic+" "+txt);window.__abLog=window.__abLog.slice(0,7);pintaLog()};
++      this.log("🌊","OBSERVACIÓN COMIENZA — ecosistema nocturno. Aquí se come y se pelea.");
++      this.sangre=(x,y,big)=>{window.__abSangre++;const im=s.add.image(x,y,"ab-sangre").setDepth(18).setAlpha(.55).setScale(big?1.1:.55);
++        s.tweens.add({targets:im,scale:big?2.6:1.5,alpha:0,duration:big?3200:2200,ease:"Sine.Out",onComplete:()=>im.destroy()});
++        for(let k=0;k<(big?8:5);k++){const p=s.add.circle(x,y,2.2,0x7a1010).setDepth(19);s.tweens.add({targets:p,x:x+(Math.random()-.5)*90,y:y+(Math.random()-.5)*60,alpha:0,duration:1400+Math.random()*900,onComplete:()=>p.destroy()})}
++        this.lastBlood={x,y,t:this.t};};
+       const oye=i=>{const f=ABISMO[i];if(oyidos[i])return;oyidos[i]=1;
+         ganaCI(3,"voz del abismo: "+f[0]);try{ping()}catch(e){}
+         if(voz)hablar(f);lista();prog()};
+@@ -1448,17 +1465,60 @@ MODS.abisal=()=>{
+       $("#ab-sonar").onclick=()=>{audio();this.sonar=3000;try{ping()}catch(e){}};
+       $("#ab-voz").onclick=()=>{voz=!voz;$("#ab-voz").textContent="🔊 VOZ: "+(voz?"ON":"OFF");if(voz){const h=ABISMO.findIndex((f,i)=>oyidos[i]);if(h>=0)hablar(ABISMO[h])}};
+       window.__abOye=oye;
++      window.__abState=()=>({caza:!!this.caza,pelea:this.pelea>0,sangre:window.__abSangre,scar:this.scarN});
+       this.events.once("shutdown",()=>{try{au&&au.close()}catch(e){}});
+     }
+     update(time,delta){
+       const s=this;if(!caja.isConnected){return}
+-      const d=Math.min(delta,40);
++      try{
++      const d=Math.min(delta,40)*(window.__abTurbo||1);this.t+=d;
+       this.burbs.forEach(b=>{b.y-=b.v*d/16;if(b.y<-10){b.y=610;b.x=Math.random()*960}});
+       const buzo=this.buzo;
+       if(s.input.activePointer.isDown){const p=s.input.activePointer;buzo.x+=Phaser.Math.Clamp(p.worldX-buzo.x,-4.6,4.6)*d/16;buzo.y+=Phaser.Math.Clamp(p.worldY-buzo.y,-4.6,4.6)*d/16}
+       this.luz.x=buzo.x;this.luz.y=buzo.y;
+       if(this.sonar>0)this.sonar-=d;
++      for(let k=this.reap.length-1;k>=0;k--){const r=this.reap[k];r.t-=d;if(r.t<=0){r.fn();this.reap.splice(k,1)}}
++      this.sold.forEach(so=>{if(!so.viva)return;so.fase+=.002*d;so.x+=Math.cos(so.fase*.7)*.5*d/16;so.y+=Math.sin(so.fase)*.3*d/16;
++        if(this.caza&&this.caza.tipo==="soldado"){const pd=this.peces[this.caza.dep].c;const dp=Phaser.Math.Distance.Between(so.x,so.y,pd.x,pd.y);
++          if(dp<170){const an=Phaser.Math.Angle.Between(pd.x,pd.y,so.x,so.y);so.x+=Math.cos(an)*1.5*d/16;so.y+=Math.sin(an)*1.5*d/16}}
++        if(so.x>980)so.x=-20;if(so.x<-20)so.x=980;if(so.y<60)so.y=60;if(so.y>560)so.y=560;so.setFlipX(Math.cos(so.fase*.7)<0)});
++      if(!this.caza&&this.pelea<=0){let pi=-1,pv=Infinity;this.cds.forEach((c,i)=>{if(c<pv){pv=c;pi=i}});
++        if(pi>=0&&pv<=this.t){const f=ABISMO[pi];let tipo=null,obj=-1;
++          if(pi===1&&this.peces[9].vivo){tipo="pez";obj=9}
++          else if(pi===2&&this.peces[10].vivo){tipo="pez";obj=10}
++          else if(pi===0&&this.peces[5].vivo&&Math.random()<.5){tipo="pez";obj=5}
++          else{const viv=this.sold.filter(x=>x.viva);
++            if(viv.length){let mejor=null,md=1e9;viv.forEach(so=>{const dd=Phaser.Math.Distance.Between(so.x,so.y,this.peces[pi].c.x,this.peces[pi].c.y);if(dd<md){md=dd;mejor=so}});tipo="soldado";obj=mejor}}
++          if(tipo){this.caza={dep:pi,tipo,obj,t0:this.t};this.cds[pi]=this.t+16000+Math.random()*8000;
++            this.log("👁️","el "+f[0]+" entra en caza — "+f[9])}
++          else this.cds[pi]=this.t+5000}}
++      if(this.pelea>0){this.pelea-=d;const c1=this.peces[1].c,c2=this.peces[9].c;
++        c1.x+=(c2.x>c1.x?1:-1)*.4*d/16;c1.y+=(c2.y-c1.y)*.01*d/16;c2.x+=(c1.x>c2.x?1:-1)*.3*d/16;
++        if(Math.floor(this.pelea/450)!==Math.floor((this.pelea+d)/450))this.sangre((c1.x+c2.x)/2,(c1.y+c2.y)/2,false);
++        if(this.pelea<=0&&this.peces[9].vivo){const pr=this.peces[9];pr.vivo=false;pr.c.setVisible(false);this.sangre(pr.c.x,pr.c.y,true);
++          this.log("🩸","el cachalote venció al calamar gigante — caza documentada a ~2.000 m de profundidad");
++          this.scarN++;this.peces[1].c.add(s.add.circle(Phaser.Math.Between(-30,25),Phaser.Math.Between(-8,8),3,0x8a1a1a).setAlpha(.9));
++          this.reap.push({t:9000,fn:()=>{pr.vivo=true;pr.c.x=-160;pr.c.y=100+Math.random()*380;pr.c.setVisible(true)}})}}
+       this.peces.forEach((pz,i)=>{
++        const f=ABISMO[i];
++        if(this.caza&&this.caza.dep===i&&this.pelea<=0){
++          const tg=this.caza.tipo==="soldado"?this.caza.obj:this.peces[this.caza.obj].c;
++          const an=Phaser.Math.Angle.Between(pz.c.x,pz.c.y,tg.x,tg.y);
++          pz.c.x+=Math.cos(an)*1.15*d/16;pz.c.y+=Math.sin(an)*1.15*d/16;
++          pz.body.setFlipX(Math.cos(an)<0);pz.e1.x=Math.cos(an)<0?pz.w*.2:-pz.w*.2;pz.e2.x=Math.cos(an)<0?pz.w*.13:-pz.w*.13;
++          if(this.caza.tipo==="soldado"){const so=this.caza.obj;
++            if(!so.viva){this.caza=null}
++            else if(Phaser.Math.Distance.Between(pz.c.x,pz.c.y,so.x,so.y)<26){so.viva=false;so.setVisible(false);this.sangre(so.x,so.y,false);
++              this.log("🩸","el "+f[0]+" cazó un soldado (damisela) — "+f[9]);
++              this.reap.push({t:7000,fn:()=>{so.x=Math.random()*960;so.y=80+Math.random()*380;so.viva=true;so.setVisible(true)}});this.caza=null}}
++          else{const pr=this.peces[this.caza.obj];
++            if(!pr.vivo){this.caza=null}
++            else if(this.caza.dep===1){if(Phaser.Math.Distance.Between(pz.c.x,pz.c.y,pr.c.x,pr.c.y)<64){this.pelea=2600;this.log("⚔️","¡PELEA! cachalote contra calamar gigante — las cicatrices de ventosas en los cachalotes son reales")}}
++            else if(Phaser.Math.Distance.Between(pz.c.x,pz.c.y,pr.c.x,pr.c.y)<34){pr.vivo=false;pr.c.setVisible(false);this.sangre(pr.c.x,pr.c.y,true);
++              this.log("🩸","el "+f[0]+" cazó a la "+ABISMO[this.caza.obj][0]+" — "+f[9]);
++              const oi=this.caza.obj;this.reap.push({t:12000,fn:()=>{this.peces[oi].vivo=true;this.peces[oi].c.x=-160;this.peces[oi].c.y=100+Math.random()*380;this.peces[oi].c.setVisible(true)}});this.caza=null}}
++          if(this.caza&&this.t-this.caza.t0>8000)this.caza=null;
++          return}
+         const dx=buzo.x-pz.c.x,dy=buzo.y-pz.c.y,dt=Math.hypot(dx,dy);
+         if(i===0){pz.ang+=.0011*d;pz.c.x+=(buzo.x+Math.cos(pz.ang)*270-pz.c.x)*.016*d/16;pz.c.y+=(buzo.y+Math.sin(pz.ang)*150-pz.c.y)*.016*d/16}
+         else{if(dt<330){pz.vx=Math.sign(dx)*(Math.min(Math.abs(pz.vx)*.999+.006,.55))}pz.c.x+=pz.vx*d/16;pz.c.y+=(pz.baseY+Math.sin(time*.001+i*1.7)*16-pz.c.y)*.02*d/16;
+@@ -1469,6 +1529,7 @@ MODS.abisal=()=>{
+         const ver=dt<210;pz.t1.setAlpha(ver?1:0);pz.t2.setAlpha(ver?1:0);
+         if(dt<185&&!oyidos[i])window.__abOye(i);
+       });
++      }catch(e){window.__abErr=(window.__abErr||"")+"; "+String(e&&e.stack||e).slice(0,180);this.caza=null;this.pelea=0}
+     }
+   }
+   let game;try{game=new Phaser.Game({type:Phaser.AUTO,parent:caja,width:960,height:600,scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[AbisEsc]});

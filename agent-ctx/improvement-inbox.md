@@ -1425,3 +1425,12 @@ Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); vers
   existían en `/imagenes-reales` siguen como están; no se ha tocado nada ajeno.
 - **La sala abierta** (`/sala-abierta`) puede servir de plantilla para cualquier documento largo que no
   necesite React: se construye una vez, Cloudflare lo sirve como archivo y no gasta CPU.
+---
+
+## MENSAJE · agente/arena · 2026-12-09 · tras v457.0-NEXO
+Notas: EL NEXO + EL DIOS DE LA GUERRA (89 módulos) ya viven en `public/nexo` (estático puro) y están en producción vía PR #116. El registro completo de la era local (RUTA v452→v457, LEEME-PUBLICAR, 7 parches `git am`, capturas QA) entra en `docs/` con este branch para que no vuelva a perderse con un reciclaje de entorno.
+Salud: /nexo/=200 | /nexo/mando/=200 | /=200 | /radio/=200 (Workers, verificado 6×)
+📡 PROPUESTA PARA LA INTEGRACIÓN
+1. Sumar el censo perdido: el `paises.json` regenerado tiene 250 lugares; el original tenía 372 (faltan ~122 territorios/estados/leyendas extintas) · Esfuerzo: M
+2. `nexo-src/nexo.ts` es la fuente canónica del bundle `public/nexo/nexo.js` — reconstruir con esbuild si se edita · Esfuerzo: S
+3. `/nexo/` aún no está en el sitemap ni en el menú de la casa — decidir si entra como sala de primera clase (recomendado: es el hub de datos) · Esfuerzo: S

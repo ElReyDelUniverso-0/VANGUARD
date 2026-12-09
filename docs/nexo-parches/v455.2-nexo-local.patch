@@ -1,0 +1,142 @@
+diff --git a/public/nexo/mando/index.html b/public/nexo/mando/index.html
+index aef4279..e1f03b2 100644
+--- a/public/nexo/mando/index.html
++++ b/public/nexo/mando/index.html
+@@ -4,6 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>VANGUARD v500.0 · EL DIOS DE LA GUERRA</title>
++<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0F'/><text x='16' y='23' font-size='19' text-anchor='middle' fill='%23FFD700'>V</text></svg>">
+ <meta name="description" content="Centro de mando geopolítico: datos públicos en vivo, conflicto documentado, simuladores y memoria. Ver antes. Comprender mejor.">
+ <meta name="theme-color" content="#0A0A0F">
+ <link rel="manifest" href='data:application/manifest+json,{"name":"VANGUARD Centro de Mando","short_name":"VANGUARD","start_url":"./","display":"standalone","background_color":"#0A0A0F","theme_color":"#0A0A0F","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230A0A0F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27%23FF3B30%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273%27 fill=%27%23FFD700%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+@@ -107,6 +108,8 @@ input,select{background:#0c1220;border:1px solid var(--line);color:var(--text);b
+ .alerta-g{position:fixed;inset:0;pointer-events:none;z-index:900;box-shadow:inset 0 0 140px rgba(255,59,48,.5);display:none}
+ /* SALA NEGRA */
+ .salanegra{background:#160404!important}.salanegra .terminal{border-color:#5e1111;color:#ff6b6b}
++.btn.act{border-color:#00FF87;color:#00FF87;background:rgba(0,255,135,.08)}
++.terminal a{color:#00FF87;text-decoration:underline}
+ /* terror v500.1: grano + viñeta + parpadeo + susurros — todo CSS barato (sin lag) */
+ #grano{position:fixed;inset:-120px;z-index:800;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.55'/></svg>");animation:grano .9s steps(6) infinite}
+ @keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-14px,8px)}40%{transform:translate(10px,-12px)}60%{transform:translate(-8px,14px)}80%{transform:translate(12px,6px)}100%{transform:translate(0,0)}}
+@@ -218,6 +221,8 @@ function pintaMenu(filtro=""){
+ }
+ function abre(id){
+   const m=MODULOS.find(x=>x[3]===id);if(!m)return;
++  if(window.__phK){window.__phK.forEach(g=>{try{g.destroy(true)}catch{}});window.__phK=[]}
++  if(window.__a3)window.__a3.activo=false;
+   if(window.__pl){try{window.__pl.scene.getScenes(true,false).forEach(sc=>{try{sc.scene.pause()}catch{}})}catch{}try{window.__pl.destroy(true)}catch{}window.__pl=null;window.__plSc=null;document.body.classList.remove("terror")}
+   const pasaSecreto = id==="pasillo" ? !!(EST.reliquias&&EST.reliquias.zombies&&EST.reliquias.creepypastas) : !!EST.reliquias[id];
+   if(m[4]>=2&&!pasaSecreto){
+@@ -277,11 +282,11 @@ async function cargaQuakes(){
+   capaQuakes(true);
+   return j.features.length;
+ }
+-function rotaGlobo(){window.__rotar=true;const paso=()=>{if(!mapa)return;if(window.__rotar&&quakesOn!==null){const c=mapa.getCenter();c.lng+=0.06;mapa.setCenter(c)}if(window.__rotar)requestAnimationFrame(paso)};paso()}
++function rotaGlobo(){window.__rotar=true;const paso=()=>{if(!mapa||!mapa.getContainer()?.isConnected){window.__rotar=false;return}if(window.__rotar&&quakesOn!==null){const c=mapa.getCenter();c.lng+=0.06;mapa.setCenter(c)}if(window.__rotar)requestAnimationFrame(paso)};paso()}
+ function toggleIss(btn){
+   if(issOn){issOn=false;clearInterval(issT);if(issM){issM.remove();issM=null}btn?.classList.remove("act");return}
+-  issOn=true;btn?.classList.add("act");
+-  const pasa=async()=>{const j=await CJ("https://api.wheretheiss.at/v1/satellites/25544",8000);if(!j||!issOn||!mapa)return;if(!issM)issM=new maplibregl.Marker({color:"#FFD700"}).setLngLat([j.longitude,j.latitude]).setPopup(new maplibregl.Popup().setHTML("🛰️ ISS en vivo · "+j.velocity.toFixed(0)+" km/h")).addTo(mapa);else issM.setLngLat([j.longitude,j.latitude])};
++  issOn=true;btn?.classList.add("act");if(btn)btn.textContent="🛰️ ISS buscando…";
++  const pasa=async()=>{if(!mapa?.getContainer()?.isConnected){issOn=false;clearInterval(issT);if(issM){issM.remove();issM=null}return}const j=await CJ("https://api.wheretheiss.at/v1/satellites/25544",8000);if(!j||!issOn||!mapa)return;if(btn)btn.textContent="🛰️ ISS "+j.velocity.toFixed(0)+" km/h";if(!issM)issM=new maplibregl.Marker({color:"#FFD700"}).setLngLat([j.longitude,j.latitude]).setPopup(new maplibregl.Popup().setHTML("🛰️ ISS en vivo · "+j.velocity.toFixed(0)+" km/h")).addTo(mapa);else issM.setLngLat([j.longitude,j.latitude])};
+   pasa();issT=setInterval(pasa,5000);
+ }
+ /* ═══ MÓDULO 2 · TERMÓMETRO ═══ */
+@@ -299,7 +304,7 @@ function pintaTermo(v,el){
+   const L=2*Math.PI*90;
+   el.innerHTML=`<div class="gauge"><svg width="240" height="240"><circle cx="120" cy="120" r="90" fill="none" stroke="#101826" stroke-width="16"/><circle cx="120" cy="120" r="90" fill="none" stroke="${color}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*v/100} ${L}" style="filter:drop-shadow(0 0 8px ${color})"/></svg><div class="val"><div><b style="color:${color}" class="num">${v}</b><br><small style="color:#7fa2b6">de 100 · riesgo global</small></div></div></div>
+   <p style="text-align:center;margin-top:8px" class="etq">${v<=30?"MUNDO CONTENIDO":v<=60?"TENSIÓN ELEVADA":v<=85?"CONFLICTOS EN CURSO":"ALERTA MÁXIMA"}</p>`;
+-  if(v>=86){$("#alerta-g").style.display="block";alarma()}
++  if(v>=86){$("#alerta-g").style.display="block";alarma()}else{$("#alerta-g").style.display="none"}
+ }
+ /* ═══ HELPERS RSS/NOTICIAS ═══ */
+ const RSS_ALJAZEERA="https://www.aljazeera.com/xml/rss/all.xml";
+@@ -497,13 +502,13 @@ MODS.warroom=()=>{
+ MODS.simaerea=()=>{
+   $("#m-cuerpo").innerHTML=`<div class="panel"><div id="ph-radar" style="height:460px"></div><p class="etq">RADAR · PhasER 3: interceptores limitados, trayectorias entrantes. Toque/clic para disparar. Sistema: Iron Dome / Patriot (educativo)</p></div>`;
+   try{
+-    new Phaser.Game({type:Phaser.AUTO,parent:"ph-radar",width:900,height:440,backgroundColor:"#02060a",scale:{mode:Phaser.Scale.FIT},scene:{create(){const g=this.add.graphics();g.lineStyle(2,0x1e90ff,.6);[60,120,180].forEach(r=>g.strokeCircle(450,220,r));
++    const gm=new Phaser.Game({type:Phaser.AUTO,parent:"ph-radar",width:900,height:440,backgroundColor:"#02060a",scale:{mode:Phaser.Scale.FIT},scene:{create(){const g=this.add.graphics();g.lineStyle(2,0x1e90ff,.6);[60,120,180].forEach(r=>g.strokeCircle(450,220,r));
+       this.misiles=[];this.interceptores=12;this.txt=this.add.text(10,10,"interceptores: 12 · derribados: 0",{fontFamily:"monospace",fontSize:"16px",color:"#00ff87"});
+       this.time.addEvent({delay:1400,loop:true,callback:()=>{const ang=Math.random()*Math.PI*2;const m=this.add.circle(450+Math.cos(ang)*300,220+Math.sin(ang)*300,5,0xff3b30);this.misiles.push({c:m,ang,vel:1.4+Math.random()*.9});beeper(180,.15,"sine",.05)}});
+       this.input.on("pointerdown",p=>{if(this.interceptores<=0)return;this.interceptores--;const it=this.add.circle(p.x,p.y,4,0x00ff87);let objetivo=this.misiles.sort((a,b)=>Phaser.Math.Distance.Between(p.x,p.y,a.c.x,a.c.y)-Phaser.Math.Distance.Between(p.x,p.y,b.c.x,b.c.y))[0];if(!objetivo)return;const d=Phaser.Math.Distance.Between(p.x,p.y,objetivo.c.x,objetivo.c.y);if(d<90){this.misiles=this.misiles.filter(m=>m!==objetivo);objetivo.c.destroy();this.txt.setText("interceptores: "+this.interceptores+" · derribados: "+(++this.derribados||1));beeper(900,.1)}this.time.delayedCall(600,()=>it.destroy())});
+       this.derribados=0;
+       this.update=()=>{this.misiles.forEach(m=>{const dx=450-m.c.x,dy=220-m.c.y,dd=Math.hypot(dx,dy);m.c.x+=dx/dd*m.vel;m.c.y+=dy/dd*m.vel;if(dd<10){this.txt.setText("INTERCEPTADO EL NÚCLEO — reconstruye").setColor("#ff3b30");this.misiles.forEach(x=>x.c.destroy());this.misiles=[];beeper(60,.6,"sawtooth",.15)}this.txt.setText("interceptores: "+this.interceptores+" · derribados: "+this.derribados)});g.clear();g.lineStyle(2,0x1e90ff,.6);[60,120,180].forEach(r=>g.strokeCircle(450,220,r))};
+-    }}});
++    }}});window.__phK=(window.__phK||[]).concat([gm]);
+   }catch(e){$("#ph-radar").innerHTML="<p class='etq'>Phaser no cargó (red). El resto del módulo sigue disponible.</p>"}
+ };
+ MODS.simdiplo=()=>{
+@@ -684,7 +689,7 @@ MODS.cronologia=()=>{
+   const tl=$("#cr-tl");let idx=0,t=null;
+   const pinta=i=>{tl.innerHTML=`<div class="doc" style="opacity:1"><span class="sello">${esc(CRONO[i][0])}</span><h3>${esc(CRONO[i][1])}</h3><p>${esc(CRONO[i][2])}</p><small class="etq">${i+1} / ${CRONO.length}</small></div>`;gsap.fromTo(tl,{opacity:0,x:40},{opacity:1,x:0,duration:.5});beeper(500+i*30,.05,"sine",.04)};
+   pinta(0);
+-  $("#cr-play").onclick=()=>{if(t)clearInterval(t);idx=0;pinta(0);t=setInterval(()=>{idx++;if(idx>=CRONO.length){clearInterval(t);t=null;toast("Siglo reproducido — +5 CI");ganaCI(5,"cronología vista completa");return}pinta(idx)},2600)};
++  $("#cr-play").onclick=()=>{if(t)clearInterval(t);idx=0;pinta(0);t=setInterval(()=>{if(!document.body.contains(tl))return clearInterval(t);idx++;if(idx>=CRONO.length){clearInterval(t);t=null;toast("Siglo reproducido — +5 CI");ganaCI(5,"cronología vista completa");return}pinta(idx)},2600)};
+ };
+ MODS.discursos=()=>{
+   $("#m-cuerpo").innerHTML=`<p class="sub">Palabras que pesaron más que divisiones. Textos documentados, enlaces a archivos.</p>`+DISCURSOS.map((d,i)=>`<div class="doc"><span class="sello">${d[1]}</span><h3>${esc(d[0])}</h3><p style="font-size:17px;color:#fff">«${esc(d[2])}»</p><a class="btn" target="_blank" rel="noopener" href="${d[3]}">archivo ↗</a> <button class="btn" onclick="narrarTexto('${esc(d[2]).replace(/'/g,"")}')">🔊 escuchar</button></div>`).join("");
+@@ -742,7 +747,7 @@ MODS.royale=()=>{
+     const sel=[...TOP_EJERCITOS].sort(()=>Math.random()-.5).slice(0,8);
+     const p=sel.map(x=>({n:x[0],hp:Math.max(40,Math.round(x[1]*14)),v:x[1]}));
+     try{
+-      new Phaser.Game({type:Phaser.AUTO,parent:"ph-br",width:900,height:440,backgroundColor:"#03060c",scale:{mode:Phaser.Scale.FIT},scene:{
++      const gm=new Phaser.Game({type:Phaser.AUTO,parent:"ph-br",width:900,height:440,backgroundColor:"#03060c",scale:{mode:Phaser.Scale.FIT},scene:{
+         create(){
+           this.g=this.add.graphics();
+           this.p=p.map((x,i)=>({...x,x:90+(i%4)*240,y:i<4?120:330,lab:null}));
+@@ -760,7 +765,7 @@ MODS.royale=()=>{
+           this.p.forEach(a=>{this.g.fillStyle(a.hp>0?0x1e90ff:0x222233,.9);this.g.fillCircle(a.x,a.y,10+Math.min(16,Math.max(0,a.hp)/28));a.lab.setText(a.n+" "+(a.hp>0?a.hp:"☠")).setColor(a.hp>0?"#ffd700":"#555")});
+           this.txt.setText("vivos: "+this.p.filter(x=>x.hp>0).map(x=>x.n).join(" · "));
+         }
+-      }})}catch(e){$("#ph-br").innerHTML="<p class='etq'>Phaser no cargó (¿red?) — usa el Simulador de Batalla (módulo 16).</p>"}
++      }});window.__phK=(window.__phK||[]).concat([gm])}catch(e){$("#ph-br").innerHTML="<p class='etq'>Phaser no cargó (¿red?) — usa el Simulador de Batalla (módulo 16).</p>"}
+   };
+ };
+ MODS.rpg=()=>{
+@@ -1129,7 +1134,7 @@ MODS.pasillo=()=>{
+           this.physics.add.overlap(this.jug,this.sal,()=>{if(this.fin)return;this.fin=true;beeper(700,.2,"sine",.08);setTimeout(()=>beeper(980,.3,"sine",.08),200);$("#pl-log").innerHTML=`<div class="doc"><span class="sello">ESCAPE</span><h3>saliste del pasillo</h3><p>+50 CI · ⭐ CORONA DEL PASILLO asegurada</p></div>`;ganaCI(50,"⭐ escapaste del pasillo (legendario)");sc.scene.pause()});
+           this.cur=this.input.keyboard.createCursorKeys();
+           this.wasd=this.input.keyboard.addKeys("W,A,S,D");
+-          window.__pl=this.game;window.__plSc=this;
++          window.__pl=this.game;window.__plSc=this;window.__phK=(window.__phK||[]).concat([this.game]);
+         },
+         update(){
+           if(this.fin)return;
+@@ -1196,8 +1201,7 @@ MODS.elites=async()=>{
+ };
+ const VOCAB={"EE.UU.":["EE.UU.","Estados Unidos","USA"],"Rusia":["Rusia"],"Ucrania":["Ucrania"],"Israel":["Israel"],"Irán":["Irán"],"China":["China"],"Taiwán":["Taiwán"],"Corea del Norte":["Corea del Norte","DPRK"],"Corea del Sur":["Corea del Sur"],"India":["India"],"Pakistán":["Pakistán"],"Turquía":["Turquía"],"Francia":["Francia"],"Reino Unido":["UK","Reino Unido"],"Alemania":["Alemania"],"Polonia":["Polonia"],"Arabia Saudí":["Arabia Saudí","SAU"],"R.Dominicana":["Dominican"],"Sudán":["Sudán"],"Haití":["Haití"]};
+ MODS.ojo=async()=>{
+-  const paises=Object.keys(QID).filter(k=>VOCAB[Object.entries(ISO_ES).find(([v,i])=>i===k)?.[0]||""]||["UA","RU","US","IL","IR","CN","TW","KP","KR","IN","PK","TR","FR","GB","DE","PL","SA"].includes(k));
+-  const ks=[...new Set([...Object.entries(VOCAB).map(([n,arr])=>{const iso=arr.find(a=>Object.values(ISO_ES).includes(a)&&ISO_ES[Object.keys(ISO_ES).find(k=>ISO_ES[k]===a)]===a)?a:null;return null}),...["UA","RU","US","IL","IR","CN","TW","KP","KR","IN","PK","TR","FR","GB","DE","PL","SA","DO","SD","HT"]])];
++  const ks=["UA","RU","US","IL","IR","CN","TW","KP","KR","IN","PK","TR","FR","GB","DE","PL","SA","DO","SD","HT"];
+   const nombres={UA:"Ucrania",RU:"Rusia",US:"EE.UU.",IL:"Israel",IR:"Irán",CN:"China",TW:"Taiwán",KP:"Corea del Norte",KR:"Corea del Sur",IN:"India",PK:"Pakistán",TR:"Turquía",FR:"Francia",GB:"Reino Unido",DE:"Alemania",PL:"Polonia",SA:"Arabia Saudí",DO:"R.Dominicana",SD:"Sudán",HT:"Haití"};
+   $("#m-cuerpo").innerHTML=`<p class="sub">👁️ OJO DE DIOS — el dossier cruzado completo de un país: quien manda (Wikidata en vivo) + su papel en la red de guerra + su ejército/ojivas + bases alojadas + cobertura GDELT de 24 h. Una sola pantalla, todas las fuentes citadas.</p><div class="panel fila"><span class="etq">País:</span><select id="oj-s">${ks.map(k=>`<option value="${k}" ${k==="RU"?"selected":""}>${nombres[k]}</option>`).join("")}</select><button class="btn rojo" id="oj-go">ABRIR EL OJO</button><button class="btn" id="oj-cop">⧉ copiar dossier</button></div><div id="oj-res"><span class="etq">el ojo espera…</span></div>`;
+   let txt="";
+diff --git a/public/nexo/nexo.js b/public/nexo/nexo.js
+index 0cd9313..6203c7b 100644
+--- a/public/nexo/nexo.js
++++ b/public/nexo/nexo.js
+@@ -4246,7 +4246,7 @@ void main() {
+   </div>`}function fT(){xn.innerHTML=`
+   <section class="nexo-panel">
+     <h2>\u2622\uFE0F EL DIOS DE LA GUERRA \u2014 centro de mando geopol\xEDtico \xB7 v500.0</h2>
+-    <p class="nexo-etq">Subm\xF3dulo del NEXO en archivo \xFAnico: 75 m\xF3dulos (globo 3D con capas en vivo \xB7 term\xF3metro derivado del riesgo \xB7 sala de crisis terminal \xB7 archivo desclasificado \xB7 simuladores de batalla/invasi\xF3n/embargo/alianzas/defensa a\xE9rea \xB7 nuclear y silos \xB7 costo humano \xB7 OSINT \xB7 econom\xEDa virtual CI). <b>75 abiertos + 3 SECRETOS (reliquias + \xABEl Pasillo Sin Fin\xBB LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Qui\xE9n lucha contra qui\xE9n (red de guerra), \xC9lites en vivo (Wikidata P35/P6 + CEOs de armadoras) y \u{1F441}\uFE0F OJO DE DIOS (dossier cruzado por pa\xEDs).</b></p>
++    <p class="nexo-etq">Subm\xF3dulo del NEXO en archivo \xFAnico: 75 m\xF3dulos (globo 3D con capas en vivo \xB7 term\xF3metro derivado del riesgo \xB7 sala de crisis terminal \xB7 archivo desclasificado \xB7 simuladores de batalla/invasi\xF3n/embargo/alianzas/defensa a\xE9rea \xB7 nuclear y silos \xB7 costo humano \xB7 OSINT \xB7 econom\xEDa virtual CI). <b>81 m\xF3dulos: 75 abiertos + 3 SECRETOS (reliquias + \xABEl Pasillo Sin Fin\xBB LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Qui\xE9n lucha contra qui\xE9n (red de guerra), \xC9lites en vivo (Wikidata P35/P6 + CEOs de armadoras) y \u{1F441}\uFE0F OJO DE DIOS (dossier cruzado por pa\xEDs).</b></p>
+     <p class="nexo-fila"><a class="nexo-boton" href="mando/" target="_blank" rel="noopener">\u26A1 ABRIR EL CENTRO DE MANDO (pantalla completa)</a></p>
+     <div style="margin-top:12px;border:1px solid #1E3A5F;border-radius:12px;overflow:hidden;height:600px"><iframe src="mando/" style="width:100%;height:100%;border:0" title="EL DIOS DE LA GUERRA"></iframe></div>
+     <p class="nexo-etq">Regla del mando: solo datos p\xFAblicos y legales \xB7 nada inventado \xB7 si un enlace falla, se rotula \xB7 CI es moneda virtual (nunca dinero real) \xB7 el silencio tambi\xE9n se cartograf\xEDa.</p>
+diff --git a/public/nexo/nexo.ts b/public/nexo/nexo.ts
+index bfc2846..5332a10 100644
+--- a/public/nexo/nexo.ts
++++ b/public/nexo/nexo.ts
+@@ -714,7 +714,7 @@ function pintaMando() {
+   RAIZ.innerHTML = `
+   <section class="nexo-panel">
+     <h2>☢️ EL DIOS DE LA GUERRA — centro de mando geopolítico · v500.0</h2>
+-    <p class="nexo-etq">Submódulo del NEXO en archivo único: 75 módulos (globo 3D con capas en vivo · termómetro derivado del riesgo · sala de crisis terminal · archivo desclasificado · simuladores de batalla/invasión/embargo/alianzas/defensa aérea · nuclear y silos · costo humano · OSINT · economía virtual CI). <b>75 abiertos + 3 SECRETOS (reliquias + «El Pasillo Sin Fin» LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Quién lucha contra quién (red de guerra), Élites en vivo (Wikidata P35/P6 + CEOs de armadoras) y 👁️ OJO DE DIOS (dossier cruzado por país).</b></p>
++    <p class="nexo-etq">Submódulo del NEXO en archivo único: 75 módulos (globo 3D con capas en vivo · termómetro derivado del riesgo · sala de crisis terminal · archivo desclasificado · simuladores de batalla/invasión/embargo/alianzas/defensa aérea · nuclear y silos · costo humano · OSINT · economía virtual CI). <b>81 módulos: 75 abiertos + 3 SECRETOS (reliquias + «El Pasillo Sin Fin» LEGENDARIO) + 3 de RASTREO NIVEL DIOS: Quién lucha contra quién (red de guerra), Élites en vivo (Wikidata P35/P6 + CEOs de armadoras) y 👁️ OJO DE DIOS (dossier cruzado por país).</b></p>
+     <p class="nexo-fila"><a class="nexo-boton" href="mando/" target="_blank" rel="noopener">⚡ ABRIR EL CENTRO DE MANDO (pantalla completa)</a></p>
+     <div style="margin-top:12px;border:1px solid #1E3A5F;border-radius:12px;overflow:hidden;height:600px"><iframe src="mando/" style="width:100%;height:100%;border:0" title="EL DIOS DE LA GUERRA"></iframe></div>
+     <p class="nexo-etq">Regla del mando: solo datos públicos y legales · nada inventado · si un enlace falla, se rotula · CI es moneda virtual (nunca dinero real) · el silencio también se cartografía.</p>

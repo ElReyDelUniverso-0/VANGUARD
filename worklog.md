@@ -1,3 +1,10 @@
+### v457.0 · EL NEXO + EL DIOS DE LA GUERRA (89 módulos) — publicado en producción (2026-12-09)
+- **Mandato**: «Publica todo tu trabajo que está en local» — luego, protocolo de rama: empujar la rama y avisar (el que integra fusiona).
+- **Lo publicado** (PR #116, ya en main): `public/nexo/` estático puro — EL NEXO (hub: mapas 250 lugares, noticias, datos, Las 100, pestaña ☢️ El Mando) y `mando/index.html` **UN solo archivo autosuficiente** (v500.0 · **89 módulos**: EL OSARIO — el esqueleto cuyos huesos son familias de módulos; LAS VOCES DEL ABISMO — 12 especies reales que hablan su idioma con motor de caza/pelea y sangre estilizada; lanzamientos LL2 en vivo; ciclones NHC honesto + Wikipedia; órbita militar CelesTrak propagada con SGP4 real; OJO DE DIOS; 3 SECRETOS jugables). Censo `datos/paises.json` REGENERADO (mledoze/countries + población real SP.POP.TOTL del Banco Mundial; campos de juego derivados y ROTULADOS como juego). Fuente TS en `nexo-src/` (excluida del tsc). Rewrites `/nexo` y `/nexo/mando` en next.config.ts (antes del spread de dev).
+- **Ruta real**: rama `ia4/v457.0-nexo` (5c711da) → PR #116 → merge a main (fd8436b) → build `cloudflare.yml` VERDE (7dab684, con cancels de concurrencia entre pushes simultáneos) → producción.
+- **Verificación en producción**: las 7 rutas de la casa 200×6 sin 503/1102 · `/nexo/` `/nexo/mando/` `paises.json` `fuentes.json` 200 · Chromium real contra prod: home «MAPAS · 250 LUGARES», ficha RD, mando 89 módulos, Abismo 12 especies — **0 pageerrors**. Estático en public/: el Worker no gasta CPU (ley v447).
+- **Este branch** (`agente/arena`): el registro que solo existía en la caja local — `docs/NEXO-RUTA-ACTUALIZACIONES.md` (bitácora v452→v457.0), `docs/NEXO-LEEME-PUBLICAR.md`, los **7 parches supervivientes** (`docs/nexo-parches/`, aplicables con `git am`) y 2 capturas QA — para que nada más muera con un reciclaje de entorno.
+- **Versión**: `v457.0` · anterior registrada aquí: v446.0 (la casa pasó por v447–v458.1 en paralelo; el NEXO no colisiona: vive en public/ y nexo-src/).
 
 ### v446.0 · LAS PUERTAS QUE FALTABAN (2026-12-01)
 - **Mandato**: «sigue trabajando en los módulos».
