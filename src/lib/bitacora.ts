@@ -25,8 +25,8 @@ export const BITACORA: EntradaBitacora[] = [
     nombre: "FIX DE BUILD — ssr:false fuera del Server Component",
     tipo: "nav",
     hitos: [
-      "PROBLEMA: el build de producción rota en Next 16 — `next/dynamic` con `ssr: false` en `src/app/layout.tsx` (Server Component), mensaje: "`ssr: false` is not allowed with `next/dynamic` in Server Components". Entró con el commit v458.6.",
-      "FIX: la carga diferida se traslada a dos Client Components cargadores (registrador-cargador / descubrimiento-cargador) que exportan el mismo componente, y el layout los importa de ahí. La carga diferida (chunk aparte, fuera del HTML crítico) se conserva exactamente igual.",
+      "PROBLEMA: el build de producción rota en Next 16 — `next/dynamic` con `ssr: false` en `src/app/layout.tsx` (Server Component), mensaje: '`ssr: false` is not allowed with `next/dynamic` in Server Components'. Entró con el commit v458.6.",
+      "FIX: la carga diferida se traslada a un Client Component (CapasDiferidas, que engloba Registrador y Descubrimiento) y el layout lo importa de ahí. La carga diferida (chunk aparte, fuera del HTML crítico) se conserva exactamente igual.",
       "PUBLICACIÓN: tsc EXIT 0 (check acotado ampliado a layout + travesia + descubrimiento), 195 comprobaciones PASS; integrado a main por merge limpio y desplegado por el workflow Cloudflare.",
     ],
   },
