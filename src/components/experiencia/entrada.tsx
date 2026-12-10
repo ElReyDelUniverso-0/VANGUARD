@@ -45,6 +45,8 @@ const PUERTAS: { n: string; titulo: string; detalle: string; href: string }[] = 
 
 /** La cinta de las que salvan al que se pierde. Rutas que existen todas. */
 const CINTA: { href: string; nombre: string }[] = [
+  { href: "/nexo/mando", nombre: "Centro de Mando" },
+  { href: "/nexo", nombre: "EL NEXO" },
   { href: "/mapas", nombre: "Mapas" },
   { href: "/conocimiento", nombre: "Conocimiento" },
   { href: "/historia", nombre: "Historia" },
@@ -118,6 +120,27 @@ export function Entrada({
             </span>
           </Link>
         ) : null}
+
+        {/* v468.0 LA PUERTA REAL — el Centro de Mando merece puerta propia en la entrada */}
+        <div className="vxe-ent-mando-fila">
+          <Link className="vxe-ent-mando" href="/nexo/mando/">
+            <svg className="vxe-ent-mando-esc" viewBox="0 0 64 64" aria-hidden focusable="false">
+              <path d="M32 3 57 12v19c0 15-10.5 25.5-25 30C17.5 56.5 7 46 7 31V12z" fill="#0A0A0F" stroke="#FFD700" strokeWidth="3" />
+              <path d="M19 19l13 27 13-27" fill="none" stroke="#FFD700" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="32" cy="27" r="4.5" fill="#FF3B30" />
+              <circle cx="32" cy="27" r="1.8" fill="#FFD700" />
+            </svg>
+            <span className="vxe-ent-mando-txt">
+              <span className="vxe-ent-mando-rot">la puerta de la casa</span>
+              <span className="vxe-ent-mando-tit">⚜ EL CENTRO DE MANDO — 100 módulos</span>
+              <span className="vxe-ent-mando-des">El globo 3D en vivo, la FORGE para crear lo tuyo, las tarjetas coleccionables y el salón medieval con antorchas.</span>
+            </span>
+            <span className="vxe-ent-mando-ir" aria-hidden>ABRIR →</span>
+          </Link>
+          <Link className="vxe-ent-nexo" href="/nexo/">
+            🗺 EL NEXO — mapas, 250 países y las 100 fuentes →
+          </Link>
+        </div>
 
         <div className="vxe-ent-acciones">
           {PUERTAS.map((p) => (

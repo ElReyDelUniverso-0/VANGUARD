@@ -998,3 +998,38 @@
   .vxe-ent { padding-left: max(clamp(18px, 5vw, 64px), 86px); }
   .vxe-pagina { padding-left: max(clamp(16px, 4vw, 32px), 74px); }
 }
+
+/* ═══ v468.0 LA PUERTA REAL — la entrada deja de ser mecánica ═══ */
+.vxe-ent-mando-fila{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px;min-width:0}
+.vxe-ent-mando{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(255,215,0,.55);border-radius:14px;background:linear-gradient(135deg,rgba(255,215,0,.10),rgba(255,140,0,.04) 55%,rgba(10,10,15,.2));text-decoration:none;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.vxe-ent-mando::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,215,0,.10) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.vxe-ent-mando:hover{transform:translateY(-2px);border-color:#FFD700;box-shadow:0 10px 30px rgba(255,140,0,.18)}
+.vxe-ent-mando:hover::before{transform:translateX(120%)}
+.vxe-ent-mando-esc{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 8px rgba(255,215,0,.35))}
+.vxe-ent-mando-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.vxe-ent-mando-rot{color:#a8895b;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.vxe-ent-mando-tit{color:#FFD700;font-weight:800;font-size:17px;letter-spacing:.4px}
+.vxe-ent-mando-des{color:#cfe0f2;font-size:13px;line-height:1.45;opacity:.9}
+.vxe-ent-mando-ir{flex:none;color:#04101a;background:#FFD700;border-radius:9px;padding:9px 14px;font-weight:800;font-size:13px;letter-spacing:.5px}
+.vxe-ent-nexo{color:#7fc8ff;font-size:13px;text-decoration:none;padding:4px 2px;min-width:0}
+.vxe-ent-nexo:hover{color:#a8d8ff;text-decoration:underline}
+/* las cuatro puertas: cada una con su color y su vida */
+.vxe-ent-acciones .vxe-puerta{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.vxe-ent-acciones .vxe-puerta:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.vxe-ent-acciones .vxe-puerta:nth-child(1){border-top:2px solid #1E90FF}
+.vxe-ent-acciones .vxe-puerta:nth-child(2){border-top:2px solid #2dd4bf}
+.vxe-ent-acciones .vxe-puerta:nth-child(3){border-top:2px solid #FFD700}
+.vxe-ent-acciones .vxe-puerta:nth-child(4){border-top:2px solid #9B59B6}
+.vxe-puerta-flecha{transition:transform .18s ease}
+.vxe-puerta:hover .vxe-puerta-flecha{transform:translateX(4px)}
+/* móvil: la puerta real respira */
+@media(max-width:600px){
+  .vxe-ent-mando{padding:12px;gap:10px}
+  .vxe-ent-mando-tit{font-size:15px}
+  .vxe-ent-mando-des{font-size:12px}
+  .vxe-ent-mando-ir{padding:7px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vxe-ent-mando,.vxe-ent-acciones .vxe-puerta,.vxe-puerta-flecha{transition:none}
+  .vxe-ent-mando::before{display:none}
+}
