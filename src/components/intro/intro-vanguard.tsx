@@ -1,3 +1,5 @@
+"use client";
+
 // ═══════════════════════════════════════════════════════════════════════════
 // v439.0 · LA GRAN ENTRADA — el logo de VANGUARD antes que todo lo demás
 // (v438.0 la creó; el Dueño: «no he visto nada… mejóralo, púlelo, que diga WOW»)
@@ -29,6 +31,7 @@
 // salir; sólo la elección EXPRESA del aparato (vx435-config) la apaga.
 // Sin JavaScript se retira sola a los 2,5 s: la entrada JAMÁS se queda puesta.
 // ═══════════════════════════════════════════════════════════════════════════
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { APP_VERSION } from "@/lib/version";
 
@@ -195,6 +198,20 @@ setTimeout(cerrar,22000);
 })();`;
 
 export function IntroVanguard() {
+  // v464.0 · EL GUION SE ENCIENDE A MANO. Al montarse desde el cliente (import
+  // dinámico, sólo con ?intro), React inserta el <script> por innerHTML y el
+  // navegador NO lo ejecuta: la entrada aparecería sin motor. Aquí se dispara
+  // una sola vez, con el mismo texto que viajaba en el HTML.
+  useEffect(() => {
+    const w = window as unknown as { __vgIntroGuion?: boolean };
+    if (w.__vgIntroGuion) return;
+    w.__vgIntroGuion = true;
+    try {
+      new Function(GUION)();
+    } catch {
+      // si el navegador lo prohíbe, la entrada se retira sola por su cuenta
+    }
+  }, []);
   const letras = "VANGUARD".split("");
   return (
     <>

@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v464.0",
+    nombre: "LA ENTRADA SÓLO SI SE PIDE — 19 KB que viajaban para nadie",
+    tipo: "tecno",
+    hitos: [
+      "LO QUE APARECIÓ AL ABRIR EL PAYLOAD RSC: de 119 KB por página, el trozo más grande era la ENTRADA (vg-intro): 5 KB + 5 KB + 4 KB de árbol serializado, más 5 KB de guion en línea. Iba montada en el layout de las 203 páginas.",
+      "LA CONTRADICCIÓN: desde v458.3 la entrada ya NO se muestra sola — sólo con ?intro. Es decir: 19 KB por página viajaban en cada visita para algo que casi nadie pide, y el Worker los serializaba en cada render.",
+      "EL ARREGLO: IntroADemanda. Un componente mínimo comprueba ?intro y, sólo entonces, carga la entrada con import dinámico (ssr: false). Sin ?intro no se descarga, no se hidrata y no se serializa nada.",
+      "EL DETALLE QUE CASI SE ESCAPA: al montarse desde el cliente, React inserta el <script> por innerHTML y el navegador NO lo ejecuta. El guion de la entrada se dispara ahora a mano en un useEffect, una sola vez, con el mismo texto. Sin ese ajuste, ?intro habría quedado muerto.",
+      "LA ENTRADA SIGUE ENTERA: mismo dibujo, mismo audio, mismos tiempos, misma salida con un toque. Sólo cambia cuándo se paga: antes en las 203 páginas, ahora sólo en la que la pide.",
+    ],
+  },
+  {
     version: "v459.3",
     nombre: "GOBIERNO (II) Y LO MORBOS: más herramientas, trámites y el módulo de curiosidades macabras",
     tipo: "nav",
