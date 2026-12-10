@@ -60,13 +60,17 @@ import { PortadaRuta } from "@/components/portada/portada-ruta";
 // Se monta una sola vez aquí y aparece en todas las salas que no son inmersivas.
 import { BarraAdaptativa } from "@/components/vanguard/navegacion/barra-adaptativa";
 // v406.0 LA TRAVESÍA — el rastro: cada página deja un paso (solo en el aparato)
-import dynamic from "next/dynamic";
 // v458.6 · LO QUE NO SE VE EN EL PRIMER TRAZO, LLEGA DESPUÉS.
 // Registrador devuelve null (solo apunta la ruta) y Descubrimiento es un
 // cartel que aparece cuando toca: ninguno de los dos hace falta para pintar
 // la casa. Su código (y su CSS) salen del paquete inicial y bajan aparte.
-const Registrador = dynamic(() => import("@/components/travesia/registrador").then((m) => m.Registrador), { ssr: false });
-const Descubrimiento = dynamic(() => import("@/components/descubrimiento/descubrimiento").then((m) => m.Descubrimiento), { ssr: false });
+//
+// v459.5 FIX: la carga diferida con `ssr: false` NUNCA puede vivir aquí —
+// Next 16 lo rechaza en Server Components. Vive en dos Client Components
+// cargadores (registrador-cargador / descubrimiento-cargador), que hacen
+// la misma carga diferida.
+import { Registrador } from "@/components/travesia/registrador-cargador";
+import { Descubrimiento } from "@/components/descubrimiento/descubrimiento-cargador";
 // v431.0 · LA MENTE, EN TODAS PARTES — el panel global del cerebro de la casa.
 // Si el gateway de lenguaje está caído, la propia mente lo dice y pasa a modo
 // casa: no hay simulación de inteligencia en ningún punto.

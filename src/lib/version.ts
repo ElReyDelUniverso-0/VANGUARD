@@ -7777,6 +7777,7 @@
 //   ③ MECÁNICAS EXPLOTADAS AL MÁXIMO: módulo morbo en el menú, ficha
 //      en el atlas, registro en el Núcleo y familia 12 del ecosistema
 //      3D — sacable a la mesa personal.
+// v459.5 · FIX DE BUILD — Next 16 rechaza `ssr:false` en Server Components.
 // v459.4 · GOBIERNO (III) Y LO MORBOS (II) — mandato del Dueño: seguir.
 //   ① GOBIERNO (III): dos herramientas más calculadas en el navegador
 //      — HORAS TRABAJADAS (entre dos horarios, con descanso) e INTERÉS
@@ -7788,7 +7789,7 @@
 //      (etapas de la ciencia forense), 3 cementerios más, una pandemia
 //      en cifras (gripe española 1918), 3 curiosidades más y mitos vs
 //      realidad (segunda ronda). Todo real, sin morbo gratuito.
-export const APP_VERSION = "v459.4";
+export const APP_VERSION = "v459.5";
 export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
