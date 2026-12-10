@@ -473,3 +473,54 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v464.0 · LA ENTRADA SÓLO SI SE PIDE — el trozo más grande del payload RSC
+
+### Lo que dijo el RSC
+
+`/privacidad`, payload decodificado: **119 KB**. Ordenado por líneas:
+
+| línea | peso | qué era |
+|---|---|---|
+| `3e:` | 5 KB | JSON-LD (SEO, se queda) |
+| `57:` | 5 KB | el ojo de la entrada (`vi-svg vi-ojo`) |
+| `1a:` | 5 KB | el contenedor `#vg-intro` |
+| `5e:` | 5 KB | el bloque `vi-info` de la entrada |
+| `4c:` | 4 KB | los rayos de la entrada |
+
+Suma: **~19 KB por página** (árbol + 5 KB de guion en línea) dedicados a la entrada.
+
+### La contradicción
+
+Desde **v458.3** la entrada no se muestra sola: sólo con `?intro`. Y seguía montada en el layout de las
+**203 páginas**. Es decir: 19 KB viajaban en cada visita para algo que casi nadie pide, y el Worker los
+serializaba en cada render — los mismos 10 ms del 1102.
+
+### El arreglo
+
+- `src/components/intro/intro-a-demanda.tsx` (nuevo): comprueba `?intro` y, sólo entonces, carga la entrada
+  con `import` dinámico y `ssr: false`.
+- `layout.tsx`: `<IntroVanguard />` → `<IntroADemanda />`.
+- `intro-vanguard.tsx`: `"use client"` + el guion se dispara a mano en un `useEffect` (ver abajo).
+
+### El detalle que casi se escapa
+
+Al montarse desde el cliente, React inserta el `<script>` por `innerHTML` y **el navegador no lo ejecuta**.
+Sin corregirlo, `?intro` habría quedado muerto: la entrada aparecería sin motor. Ahora el guion se lanza con
+`new Function(GUION)()` dentro de un `useEffect`, una sola vez (bandera `__vgIntroGuion`).
+
+### Cuenta
+
+| | antes | ahora |
+|---|---|---|
+| árbol de la entrada en el RSC | 14 KB × 203 páginas | 0 |
+| guion en línea | 5 KB × 203 páginas | 0 |
+| con `?intro` | ya venía | se descarga el trozo y se ejecuta |
+
+Total acumulado de la campaña de peso: **v462 −29 KB + v463 −7 KB + v464 −19 KB ≈ −55 KB por página**.
+
+### Lo que queda
+
+- El JSON-LD (5 KB) va en el HTML y también en el RSC: duplicado por diseño, se puede inyectar sólo en `<head>`.
+- Los estilos en línea de la cortina (8 KB).
+- El resto del árbol RSC: hay que ver qué componentes cliente llevan props que no usan.

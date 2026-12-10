@@ -98,7 +98,7 @@ import { Progreso } from "@/components/vida/progreso";
 // v421.9 VIDA — aurora, cortina de arranque y órbita (menú vivo)
 import { Aurora } from "@/components/vida/aurora";
 // v438.0 LA ENTRADA: la Cortina v422.3 se jubila — la entrada del logo la sustituye
-import { IntroVanguard } from "@/components/intro/intro-vanguard";
+import { IntroADemanda } from "@/components/intro/intro-a-demanda";
 import { CineVanguard } from "@/components/cine/cine-vanguard";
 import "@/components/intro/intro-vanguard.css";
 import "./oscuridad.css"; // v442.0 — la última hoja de la casa
@@ -335,7 +335,8 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
         {/* v438.0 LA ENTRADA — el logo de VANGUARD, sus símbolos, el ojo y la voz
             «¡VANGUARD!», ANTES de que cargue nada. HTML/CSS de servidor + un
             guion vanilla; una vez por sesión y nunca eterna (ver el archivo). */}
-        <IntroVanguard />
+        {/* v464.0: la entrada pesa 19 KB en cada página y sólo se ve con ?intro */}
+        <IntroADemanda />
         {/* v440.3 VANGUARD CINEMATIC EXPERIENCE — cinco piezas (ojo, V, planeta,
             radar, portales) que aparecen cada una en SU momento mientras se
             explora, nunca durante la entrada. La escena se carga perezosa. */}
