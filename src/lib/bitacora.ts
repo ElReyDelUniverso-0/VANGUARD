@@ -21,6 +21,22 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v470.0",
+    nombre: "LA CASA SE PRESENTA — quién firma, con qué método y qué se corrige",
+    tipo: "nav",
+    hitos: [
+      "EL HUECO QUE NADIE MIRABA: la casa tenía 203 salas, 469 versiones documentadas y NI UNA página que dijera quién la hace. Google Discover lo pide con todas las letras —firmas, fechas, autor, editor, contacto— y un lector serio lo busca antes de creerse una cifra. Las dos cosas apuntaban al mismo agujero.",
+      "/QUIÉNES-SOMOS: la firma dicha como es. Redacción VANGUARD es una firma COLECTIVA y se declara así, sin inventar nombres para parecer un medio con más gente de la que tiene. Tabla honesta de qué es y qué no es, de dónde salen los datos y cómo se contacta.",
+      "/MÉTODO: las seis reglas que el código ya cumplía, escritas para que se puedan exigir — cada cable enlaza a su original, toda cifra lleva fecha y procedencia, lo que no se sabe se declara hueco, dato y análisis separados, ni una imagen de persona herida, y la memoria no se borra.",
+      "/CORRECCIONES: registro público y fechado. Hoy tiene CERO entradas y se publica vacío, con la frase que importa: un registro rellenado con ejemplos para parecer honesto es lo contrario de honesto.",
+      "/PARTE — EL RITUAL QUE FALTABA: una pieza, siempre a la misma hora, siempre con la misma forma. Los cinco cables que importan con su fuente y su hora, dónde se movió (conteo de actividad, nunca de gravedad) y el resto. Si un día la red no devuelve nada, se publica el parte diciendo que no hay parte: el silencio con excusa es peor que el vacío declarado.",
+      "/SITEMAP-NEWS.XML: el formato de Google News —48 horas, publicación, fecha y título—, anunciado junto al índice en robots.txt. Si la base no responde devuelve un sitemap válido y vacío, no un 500.",
+      "LA FIRMA EN CADA CABLE: «Redacción VANGUARD · fecha · Cómo verificamos» visible en el HTML de /noticia/[id], y el JSON-LD del artículo gana author, publishingPrinciples y correctionsPolicy. Antes solo declaraba editor.",
+      "CUATRO PUERTAS NUEVAS EN EL PIE de todas las páginas, para que se puedan rastrear: el parte, quiénes somos, método y correcciones.",
+      "NINGUNA DE LAS CUATRO PÁGINAS NUEVAS AÑADE JAVASCRIPT AL VISITANTE: son componentes de servidor, texto y enlaces. La casa se presenta sin engordar.",
+    ],
+  },
+  {
     version: "v459.7",
     nombre: "PULIDO DE NAVEGACIÓN — EL MAPA DE LA CASA + MÓDULO FINANZAS",
     tipo: "nav",

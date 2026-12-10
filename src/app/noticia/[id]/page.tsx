@@ -338,10 +338,20 @@ export default async function NoticiaPage({
       "@type": "WebPage",
       "@id": `${SITE_URL}/noticia/${it.id}`,
     },
-    publisher: {
+    // v470.0 — el artículo declara QUIÉN lo publica y QUIÉN responde de él.
+    // Google pide autor y editor identificables; antes solo había editor.
+    author: {
       "@type": "Organization",
+      name: "Redacción VANGUARD",
+      url: `${SITE_URL}/quienes-somos`,
+    },
+    publisher: {
+      "@type": "NewsMediaOrganization",
       name: "VANGUARD",
       url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icons/icon-512.png` },
+      publishingPrinciples: `${SITE_URL}/metodo`,
+      correctionsPolicy: `${SITE_URL}/correcciones`,
     },
     sourceOrganization: { "@type": "Organization", name: it.source },
   };
@@ -422,6 +432,22 @@ export default async function NoticiaPage({
         <h1 className="mt-4 text-2xl sm:text-3xl font-bold leading-tight text-zinc-100">
           {it.title}
         </h1>
+
+        {/* v470.0 LA FIRMA — Google lo pide con todas las letras («debe estar
+            claro quién está detrás: firmas, fechas, editor»), y un lector
+            serio lo busca antes de creerse una cifra. Firma colectiva, dicha
+            como es: no inventamos nombres para parecer más medios. */}
+        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+          <span className="text-zinc-300">Redacción VANGUARD</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={fecha.toISOString()} className="text-zinc-400">
+            {fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}
+          </time>
+          <span aria-hidden="true">·</span>
+          <Link href="/metodo" className="text-[#e8c56a]/90 underline underline-offset-2 hover:text-[#e8c56a]">
+            Cómo verificamos
+          </Link>
+        </p>
 
         {it.summary && (
           <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed border-l-2 border-amber-500/50 pl-4">

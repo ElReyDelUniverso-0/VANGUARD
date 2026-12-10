@@ -29,7 +29,9 @@ export default function robots(): MetadataRoute.Robots {
       // escudo, el núcleo).
       { userAgent: "*", allow: "/", disallow: "/api/" },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    // v470.0: el índice de siempre + el sitemap de NOTICIAS (48 h), que es
+    // la puerta por la que Google News y Discover reconocen piezas frescas.
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/sitemap-news.xml`],
     host: SITE_URL,
   };
 }

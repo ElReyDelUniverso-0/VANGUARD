@@ -473,3 +473,43 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v470.0 · LA CASA SE PRESENTA
+
+### El diagnóstico que lo provocó
+
+203 salas, 469 versiones documentadas, **ni una página que dijera quién hace esto**. Google Discover
+pide firmas, fechas, autor, editor y contacto; y sin autoría no hay autoridad temática — lo que la
+actualización de Discover de febrero de 2026 premia por encima de todo.
+
+### Lo que entra
+
+| pieza | qué resuelve |
+|---|---|
+| `/quienes-somos` | la firma, dicha como es: colectiva, sin nombres inventados |
+| `/metodo` | las 6 reglas que el código ya cumplía, escritas para poder exigirlas |
+| `/correcciones` | registro público y fechado; **vacío hoy, y se dice** |
+| `/parte` | el ritual diario: 5 cables con fuente y hora, dónde se movió, y vacío honesto si no hay red |
+| `/sitemap-news.xml` | formato Google News, 48 h; vacío válido si la base falla |
+| firma en `/noticia/[id]` | «Redacción VANGUARD · fecha · Cómo verificamos» + `author` en el JSON-LD |
+| pie | 4 puertas nuevas enlazadas desde todas las páginas |
+| `robots.txt` | anuncia índice **y** sitemap de noticias |
+
+### Lo que ya estaba (y me obligó a corregir el informe)
+
+- `max-image-preview: large` **ya estaba** en la metadata del layout.
+- El JSON-LD `NewsArticle` de cada cable **ya estaba**.
+- El índice de sitemaps por sección **ya estaba** (v421).
+
+No todo era un agujero: faltaba lo que se ve — quién firma, con qué método y qué se corrige.
+
+### Coste para el visitante: 0
+
+Las cuatro páginas son componentes de servidor. Texto, tablas y enlaces. Cero JavaScript nuevo,
+cero CSS nuevo (Tailwind ya viaja), y `/parte` se genera en el build como `/noticia/[id]`.
+
+### Queda pendiente, y no lo puede hacer un agente
+
+- Alta en **Google News Publisher Center** (lo hace el Dueño, con la cuenta).
+- Un **canal de contacto real** (hoy el único es el repositorio público).
+- Las **firmas individuales**, cuando haya personas que firmen lo que escriben.
