@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v468.0-fuentes-propuesta",
+    nombre: "FUENTES DEL MUNDO — mejora de rama, pendiente de integración y despliegue",
+    tipo: "tecno",
+    hitos: [
+      "Explorador dentro de /herramientas: búsqueda, filtros por tema y acceso, requisitos de seis fuentes documentadas y rutas relacionadas internas. 33 claves en ocho idiomas; documentada no significa conectada.",
+      "El recomendador deja de fabricar estancia a partir de vistas y conserva los ceros observados. Se corrigen fichas de acceso ACLED/UCDP/OpenSky y se separa la fecha de página de la antigüedad del dato.",
+      "34 comprobaciones de modelo, 47 del algoritmo existente, 18 de navegador y 17 sobre Next aislado aprobadas. Tipos acotados y build de sección aprobados; CI global, push autenticado, integración y Cloudflare pendientes. Sin BD ni Vercel.",
+    ],
+  },
+  {
     version: "v459.6",
     nombre: "PULIDO — GOBIERNO (IV) Y LO MORBOS (III)",
     tipo: "nav",

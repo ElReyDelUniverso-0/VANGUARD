@@ -163,11 +163,11 @@ export const ESPERAN_LLAVE: Herramienta[] = [
     id: "ucdp",
     nombre: "CONFLICTO ARMADO GEOLOCALIZADO",
     organismo: "UCDP · Universidad de Uppsala",
-    url: "https://ucdpapi.pcr.uu.se/api/gedevents/24.1",
+    url: "https://ucdpapi.pcr.uu.se/api/gedevents/26.1",
     llave: "UCDP_ACCESS_TOKEN",
     queCambia:
       "Cada enfrentamiento con sus muertos, su fecha y su coordenada: la casa podría poner número a los teatros que hoy describe con palabras.",
-    licencia: "Gratuita con registro (UCDP)",
+    licencia: "CC BY 4.0 · UCDP",
     acento: "#ef4444",
   },
   {
@@ -185,11 +185,11 @@ export const ESPERAN_LLAVE: Herramienta[] = [
     id: "acled",
     nombre: "EVENTOS DE VIOLENCIA POLÍTICA",
     organismo: "ACLED · Armed Conflict Location & Event Data",
-    url: "https://api.acleddata.com/acled/read",
-    llave: "ACLED_KEY",
+    url: "https://acleddata.com/api/acled/read",
+    llave: "ACLED_ACCESS_TOKEN",
     queCambia:
       "Protestas, explosiones y represión contadas por país y por día: el mapa de tensión que hoy la casa solo intuye por los cables.",
-    licencia: "Gratuita con registro académico (ACLED)",
+    licencia: "ACLED EULA",
     acento: "#dc2626",
   },
   {
@@ -221,8 +221,8 @@ export const ESPERAN_LLAVE: Herramienta[] = [
     url: "https://opensky-network.org/api/states/all",
     llave: "OPENSKY_CLIENT_SECRET",
     queCambia:
-      "Vuelos en el aire ahora mismo, sin identificarse: la sala en vivo podría dibujar el tráfico real sobre cualquier teatro.",
-    licencia: "Gratuita con cuenta (OpenSky)",
+      "Observaciones de tráfico aéreo con cobertura parcial; su integración requiere revisar acceso OAuth, cuotas y condiciones.",
+    licencia: "OpenSky Network Terms of Use",
     acento: "#22d3ee",
   },
 ];
