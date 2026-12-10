@@ -1425,3 +1425,6 @@ Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); vers
   existían en `/imagenes-reales` siguen como están; no se ha tocado nada ajeno.
 - **La sala abierta** (`/sala-abierta`) puede servir de plantilla para cualquier documento largo que no
   necesite React: se construye una vez, Cloudflare lo sirve como archivo y no gasta CPU.
+
+## Entradas sorpresa · pendiente de revisión
+Prototipo opcional en /entradas-sorpresa/index.html enlazado desde la entrada existente. Completar traducciones en ocho idiomas, probar accesibilidad y rendimiento y decidir con el dueño cómo introducir una apertura aleatoria sin obstruir la portada. No fusionar como terminado sin QA y compilación.

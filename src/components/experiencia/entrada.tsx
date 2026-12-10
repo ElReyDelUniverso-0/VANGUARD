@@ -108,6 +108,9 @@ export function Entrada({
           registrarte para leer.
         </p>
 
+        {/* Entrada opcional: no interrumpe la portada ni sustituye las puertas existentes. */}
+        <p><Link href="/entradas-sorpresa/index.html" style={{ color: "#ffe0a6", textDecoration: "underline", textUnderlineOffset: "4px" }}>✦ Descubre una entrada sorpresa</Link></p>
+
         {titular ? (
           <Link className="vxe-ent-ahora" href={titular.href}>
             <span className="vxe-ent-ahora-rot">

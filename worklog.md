@@ -473,3 +473,8 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+### Trabajo en rama · Entradas sorpresa (pendiente de integración)
+- Se conecta una experiencia opcional a la entrada existente, sin sustituir el contenido ni activar un bloqueo de pantalla. Tres escenas SVG propias, variaciones de cielo, luz y adornos; navegación a rutas reales.
+- Comprobado: sintaxis del script, rutas /mundo, /memoria, /cuaderno y /cuartel responden 200 en una medición pública, y `git diff --check` sin errores. HTML aproximado 13 KB.
+- Pendiente antes de fusionar: ocho idiomas, pruebas de navegador y accesibilidad, medición de rendimiento, tsc y build globales. No es una entrada automática y no se ha desplegado.
