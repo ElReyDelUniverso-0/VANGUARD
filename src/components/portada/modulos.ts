@@ -287,7 +287,7 @@ export const MODULOS: Modulo[] = [
   {
     // v459.7 · EL MAPA DE LA CASA — la respuesta a la confusión:
     // un solo lugar donde está todo, agrupado por tema.
-    id: "mapa",
+    id: "mapa-casa",
     nombre: "El mapa de la casa",
     corto: "Mapa",
     lema: "Dónde está todo: todos los módulos agrupados por tema, con su puerta real",

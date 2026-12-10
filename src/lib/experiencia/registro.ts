@@ -406,7 +406,7 @@ export const EJES: Eje[] = [
       { nombre: "Mapa de la casa", href: "/mapa", detalle: "Todos los módulos por tema, con la puerta real de cada uno.", img: "/imagenes-reales/control.jpg" },
       // v459.7 · EL MÓDULO EN LA FAMILIA — el mapa entra a su familia
       // con su portada real, igual que los demás módulos de la casa.
-      { nombre: "Mapa de la casa", href: "/modulo/mapa", detalle: "El módulo: todos los módulos por tema, con su portada.", img: "/imagenes-reales/control.jpg" },
+      { nombre: "Mapa de la casa", href: "/modulo/mapa-casa", detalle: "El módulo: todos los módulos por tema, con su portada.", img: "/imagenes-reales/control.jpg" },
     ],
   },
 ];
