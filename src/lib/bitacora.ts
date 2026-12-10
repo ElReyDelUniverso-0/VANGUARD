@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v459.7",
+    nombre: "PULIDO DE NAVEGACIÓN — EL MAPA DE LA CASA + MÓDULO FINANZAS",
+    tipo: "nav",
+    hitos: [
+      "EL MAPA DE LA CASA (/mapa): el índice que no deja nadie perdido — todos los módulos agrupados por tema (herramientas, historias, universo, casa) con su descripción, su puerta real y su portada. El mapa deriva del censo de módulos: lo que existe aparece, nada se finge.",
+      "NUEVA FAMILIA 13: FINANZAS (/finanzas) — cinco herramientas de todo el día calculadas en el navegador: vuelto, porcentaje, aumento y descuento, interés compuesto (C·(1+r)^t) y conversor de unidades métrico-imperiales. Cero red, cada resultado dice su convención.",
+      "NAVEGACIÓN: barras de ubicación (Casa · módulo + enlace al mapa) en /gobierno y /morbo, para no perderse; el módulo se registra en el menú, el atlas, el Núcleo y el ecosistema.",
+      "PUBLICACIÓN: tsc EXIT 0, 195 comprobaciones PASS; integrado a main por merge limpio y desplegado por el workflow Cloudflare.",
+    ],
+  },
+  {
     version: "v459.6",
     nombre: "PULIDO — GOBIERNO (IV) Y LO MORBOS (III)",
     tipo: "nav",
