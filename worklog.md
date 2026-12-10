@@ -513,3 +513,32 @@ cero CSS nuevo (Tailwind ya viaja), y `/parte` se genera en el build como `/noti
 - Alta en **Google News Publisher Center** (lo hace el Dueño, con la cuenta).
 - Un **canal de contacto real** (hoy el único es el repositorio público).
 - Las **firmas individuales**, cuando haya personas que firmen lo que escriben.
+
+## v471.0 · LA MARCA SE LEE A 16 PX
+
+### La marca
+
+| | antes | ahora |
+|---|---|---|
+| emblema | V de dos oros + estrella, con 2 degradados lineales | **escudo + V roja en SVG plano** |
+| wordmark | degradado dorado (`bg-clip-text`) | **hueso `#f4efe6`** |
+| sello | azul (`sky-500`) | **rojo `#e4002b`** |
+| filtro | `drop-shadow(0 0 10px rgba(232,197,106,.25))` | ninguno |
+| nodos SVG | ~12 (defs, gradientes, paths) | **2** |
+
+Probada a 64, 32, 24, 16 y 13 px. A 16 px la anterior era una mancha; la nueva es una V.
+
+**Por qué el rojo:** todo el producto es rojo `#e4002b` y el logotipo era lo único dorado. La marca
+ahora usa el acento de la casa en un solo sitio: la V.
+
+### El reparto
+
+- `agentes/` — siete briefs (A1 El Parte → A7 El Panteón) con **dueño de archivos**, criterio de
+  aceptación y rama propia.
+- `PLAN-AGENTES.md` — qué **ya existe** (retención v55.0, cofres, creadores, rankings) para que
+  ningún agente lo construya otra vez.
+
+### Lo que no se toca
+
+`pie.tsx` usa el mismo componente `LogoVanguard`: la marca nueva aparece también en el pie, sin
+tocar una línea más.

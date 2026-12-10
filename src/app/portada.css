@@ -96,11 +96,12 @@ body:has(.vx) { background: #06080c; }
 .vx-cab[data-oculta="1"] { transform: translateY(-100%); }
 .vx-cab-in { display: flex; align-items: center; gap: 22px; height: 78px; }
 .vx-logo { display: flex; align-items: center; gap: 10px; }
-.vx-logo svg { width: 34px; height: 34px; filter: drop-shadow(0 0 10px rgba(232,197,106,.25)); }
+/* v471.0 — sin drop-shadow: la marca entra en SVG plano y el filtro se pagaba en cada pintado */
+.vx-logo svg { width: 34px; height: 34px; }
 .vx-logo-t { display: flex; flex-direction: column; line-height: 1; }
 .vx-logo-t b {
   font-family: var(--vx-marca); font-size: 17px; font-weight: 700; letter-spacing: .28em;
-  background: linear-gradient(180deg, #fff3c4, #e8c56a 55%, #b8862b); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--vx-hueso, #f4efe6);
 }
 .vx-logo-t small { margin-top: 4px; font-family: var(--vx-dato); font-size: 9px; letter-spacing: .22em; color: var(--vx-mut); text-transform: uppercase; }
 /* v439.10 · EL MENÚ ANIMADO CON SÍMBOLOS — cómodo, llamativo, fijo.
