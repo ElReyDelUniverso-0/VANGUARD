@@ -48,11 +48,17 @@ export function BotonMenuAdictivo() {
       <button
         type="button"
         onClick={() => setAbierto(true)}
-        aria-label="Abrir Menú Maestro de Mundos"
+        aria-label="Abrir el índice de la casa: los siete mundos y todas sus salas"
         className="group relative flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-gradient-to-r from-amber-500/20 via-purple-500/20 to-sky-500/20 px-3 py-1 font-mono text-xs font-bold text-amber-200 shadow-[0_0_12px_rgba(245,197,66,0.25)] transition hover:border-amber-400 hover:shadow-[0_0_18px_rgba(245,197,66,0.45)]"
       >
-        <span className="flex h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-        <span className="tracking-widest uppercase">MUNDOS [{MODULOS_PUBLICOS.length}]</span>
+        {/* v468.0 · SE LLAMA POR SU NOMBRE. Se llamaba «MUNDOS [7]» y no era
+            un módulo de mundos: era el índice de TODA la casa. Un botón que
+            abre todas las puertas tiene que llamarse así. */}
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden className="opacity-90">
+          <path d="M2 2h4.6v4.6H2zM9.4 2H14v4.6H9.4zM2 9.4h4.6V14H2zM9.4 9.4H14V14H9.4z"
+            fill="currentColor" opacity="0.9" />
+        </svg>
+        <span className="tracking-widest uppercase">ÍNDICE · {MODULOS_PUBLICOS.length}</span>
       </button>
 
       {abierto && (

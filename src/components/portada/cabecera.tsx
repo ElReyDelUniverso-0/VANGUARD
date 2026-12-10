@@ -41,7 +41,16 @@ import { BotonGuiaVisual } from "@/components/vanguard/guia/GuiaVisualTactivaMod
 // característico + su etiqueta, con animación al pasar y al activarse.
 // El ORDEN del menú es FIJO y determinista: siempre el mismo, para todos,
 // en todos los dispositivos — nunca se reordena ni se reshufflea.
-export const NAV = NAV_PRIMARIO;
+// v468.0 · EL MENÚ QUE SE LEE — el Dueño: «el menú está feo, haz un menú mejor».
+// Medido en Chromium a 1366, 1280 y 1024 px: siete puertas metidas en 350 px
+// dejaban las etiquetas cortadas («ERCADO», «MU») y pisándose unas con otras.
+// La causa no era el diseño, era el censo: de las siete puertas, dos estaban
+// DUPLICADAS en la misma cabecera —«Buscar» convivía con el ⌘K de al lado, y
+// «Orden» es justo lo que abre el ÍNDICE de la derecha—. Fuera las dos: las
+// cinco que quedan son las que se usan a diario y ahora caben enteras.
+// Nada se pierde: Buscar sigue en ⌘K y en la hoja del móvil; Orden, dentro
+// del ÍNDICE, que es su sitio natural.
+export const NAV = NAV_PRIMARIO.filter((n) => n.href !== "/buscar" && n.href !== "/orden");
 
 /** SÍMBOLO característico de cada puerta del menú (clave: href). */
 const SIMBOLOS: Record<string, string> = {
