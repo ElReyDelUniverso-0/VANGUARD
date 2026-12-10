@@ -542,3 +542,21 @@ ahora usa el acento de la casa en un solo sitio: la V.
 
 `pie.tsx` usa el mismo componente `LogoVanguard`: la marca nueva aparece también en el pie, sin
 tocar una línea más.
+
+### v471.1 · cuatro marcas en una línea
+
+El Dueño pidió «cualquiera, todas me gustan». En vez de elegir por él, los cuatro emblemas quedan
+en el mismo componente con un selector de una palabra:
+
+```ts
+export const MARCA_ACTIVA: VarianteMarca = "cuna"; // escudo · cuna · meridiano · frente
+```
+
+| clave | marca |
+|---|---|
+| `escudo` | la V dentro del escudo — institucional |
+| `cuna` | bloque rojo con la V recortada — **la que está puesta**, la que más se lee a 16 px |
+| `meridiano` | el globo con la V — la más geopolítica |
+| `frente` | la V con la línea roja del frente |
+
+Los símbolos del menú no se tocan.

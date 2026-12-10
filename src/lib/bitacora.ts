@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v471.1",
+    nombre: "CUATRO MARCAS EN UNA LÍNEA — el emblema se cambia con una palabra",
+    tipo: "nav",
+    hitos: [
+      "El Dueño: «tiene muchos más símbolos, cambia a cualquiera, todos me gustan». Traducido a algo útil: los cuatro emblemas viven ahora en el mismo componente, dibujados en SVG plano, y una sola constante decide cuál se pinta — `MARCA_ACTIVA`.",
+      "Cambiar de marca ya no es reescribir un SVG: es cambiar una palabra (`escudo` · `cuna` · `meridiano` · `frente`) y hacer commit. Cuando el Dueño se canse de una, la siguiente está a un renglón.",
+      "Queda puesta LA CUÑA: bloque rojo con la V recortada en negro. No es capricho — es la que mejor se lee a 16 px y bajo el sol, que es donde se ve un logotipo de verdad.",
+      "Los símbolos del MENÚ no se tocan: cada puerta conserva el suyo. Esto es la marca, no la señalética de la casa.",
+    ],
+  },
+  {
     version: "v471.0",
     nombre: "LA MARCA SE LEE A 16 PX — el escudo y la V, y el reparto del trabajo entre agentes",
     tipo: "nav",
