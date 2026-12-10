@@ -70,6 +70,19 @@ import { TrailerVanguard } from "@/components/trailer/trailer-vanguard";
 // 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
 export const revalidate = false;
 
+// v468.2 · LA PORTADA SE SIRVE SIN DESPERTAR AL WORKER (el 1102)
+// Medido hoy sobre la casa publicada: de 20 peticiones a «/», SIETE volvían
+// 503 con «error code: 1102» (el Worker se queda sin CPU). La respuesta buena
+// delataba la causa: «x-nextjs-cache: STALE» y «cache-control: s-maxage=2».
+// O sea: aunque «revalidate = false» dice que esta página se construye UNA vez,
+// el borde la daba por caducada cada 2 segundos y lanzaba una regeneración en
+// segundo plano — un render completo de 608 KB de HTML en un Worker de plan
+// gratuito. Cada regeneración es una papeleta para el 1102, y la papeleta sale
+// demasiadas veces.
+// Con force-static la portada sale del build como archivo y se sirve tal cual:
+// no hay nada que regenerar, no hay reloj que mirar, no hay 1102. La frescura
+// la sigue dando el workflow (reconstruye cada 2 horas).
+export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: { absolute: "VANGUARD · El mundo en tiempo real — conflictos, mapa en vivo y última hora" },
   description:
