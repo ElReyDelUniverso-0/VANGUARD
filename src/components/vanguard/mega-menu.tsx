@@ -22,7 +22,8 @@ import { SECTIONS, TOTAL_TABS, accentOfSection, type TabKey } from "@/components
 import { PortadaMundo, VitrinaSala } from "@/components/vanguard/portadas";
 import { Escena3D, hashDe, type VarianteEscena } from "@/components/vanguard/escenas-3d";
 import { sfx } from "@/lib/sound";
-import { useT, TAB_SHORTS } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { TAB_SHORTS } from "@/lib/i18n-tabs-etiquetas";
 import { useGameStore } from "@/lib/game-store";
 
 // v111: mundo → escena holográfica (semilla por clave para variedades)

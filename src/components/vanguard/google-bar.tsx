@@ -19,7 +19,8 @@ import { VanguardMarkSvg } from "@/components/vanguard/vanguard-mark-svg";
 import { SECTIONS, type TabKey } from "@/components/vanguard/tab-nav";
 import { sugerenciasGoogles } from "@/lib/googles";
 import { buscarImagenes } from "@/lib/imagenes-data";
-import { tabLabel, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { tabLabel } from "@/lib/i18n-tabs-etiquetas";
 import { sfx } from "@/lib/sound";
 
 // paleta atardecer de Vanguard para las letras vivas
