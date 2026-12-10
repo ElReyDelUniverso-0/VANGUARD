@@ -7777,7 +7777,18 @@
 //   ③ MECÁNICAS EXPLOTADAS AL MÁXIMO: módulo morbo en el menú, ficha
 //      en el atlas, registro en el Núcleo y familia 12 del ecosistema
 //      3D — sacable a la mesa personal.
-export const APP_VERSION = "v459.3";
+// v459.4 · GOBIERNO (III) Y LO MORBOS (II) — mandato del Dueño: seguir.
+//   ① GOBIERNO (III): dos herramientas más calculadas en el navegador
+//      — HORAS TRABAJADAS (entre dos horarios, con descanso) e INTERÉS
+//      SIMPLE (capital, tasa anual, plazo). Y la sección de LEYES QUE SE
+//      MENCIONAN SIEMPRE: Constitución, 200-04, Código de Trabajo
+//      (16-92), Tránsito (241-91), Protección al Consumidor (363-08) y
+//      Código Civil, en una línea cada una.
+//   ② LO MORBOS (II): la DESPUESTA de la descomposición paso a paso
+//      (etapas de la ciencia forense), 3 cementerios más, una pandemia
+//      en cifras (gripe española 1918), 3 curiosidades más y mitos vs
+//      realidad (segunda ronda). Todo real, sin morbo gratuito.
+export const APP_VERSION = "v459.4";
 export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";

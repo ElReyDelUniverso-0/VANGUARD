@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v459.4",
+    nombre: "GOBIERNO (III) Y LO MORBOS (II): horas, interés, leyes y más morbo",
+    tipo: "nav",
+    hitos: [
+      "GOBIERNO (III): dos herramientas más calculadas en el navegador — HORAS TRABAJADAS (entre dos horarios, con descanso) e INTERÉS SIMPLE (capital, tasa anual, plazo). Y la sección de LEYES QUE SE MENCIONAN SIEMPRE: Constitución, Ley 200-04, Código de Trabajo (16-92), Ley de Tránsito (241-91), Ley de Protección al Consumidor (363-08) y Código Civil.",
+      "LO MORBOS (II): la descomposición paso a paso (etapas de la ciencia forense), 3 cementerios más (Novodevichy, Glasnevin, Woodland), una pandemia en cifras (gripe española 1918, como estimación), 3 curiosidades más y mitos vs realidad (segunda ronda).",
+      "PUBLICACIÓN: integrado a main por PR (merge limpio) y desplegado por el workflow Cloudflare.",
+    ],
+  },
+  {
     version: "v459.3",
     nombre: "GOBIERNO (II) Y LO MORBOS: más herramientas, trámites y el módulo de curiosidades macabras",
     tipo: "nav",

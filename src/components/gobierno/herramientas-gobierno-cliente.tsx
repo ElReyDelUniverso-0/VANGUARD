@@ -14,6 +14,8 @@ import {
   diasEntre,
   edadPartes,
   fechaMasDias,
+  horasTrabajadas,
+  interesSimple,
   ivaPartes,
   itbPartes,
   salarioPartes,
@@ -150,6 +152,24 @@ export default function HerramientasGobierno() {
   const [itbRes, setItbRes] = useState<ReturnType<typeof itbPartes> | null>(null);
   const calcularItb = () => {
     setItbRes(itbPartes(Number(itbValor) || 0));
+  };
+
+  // ── 7. Horas trabajadas ───────────────────────────────────────
+  const [entrada, setEntrada] = useState("");
+  const [salida, setSalida] = useState("");
+  const [descanso, setDescanso] = useState(0);
+  const [horasRes, setHorasRes] = useState<ReturnType<typeof horasTrabajadas> | null>(null);
+  const calcularHoras = () => {
+    setHorasRes(horasTrabajadas(entrada, salida, Number(descanso) || 0));
+  };
+
+  // ── 8. Interés simple ────────────────────────────────────────
+  const [capital, setCapital] = useState("");
+  const [tasa, setTasa] = useState(10);
+  const [diasInt, setDiasInt] = useState(30);
+  const [intRes, setIntRes] = useState<ReturnType<typeof interesSimple> | null>(null);
+  const calcularInteres = () => {
+    setIntRes(interesSimple(Number(capital) || 0, Number(tasa) || 0, Number(diasInt) || 0));
   };
 
   return (
@@ -327,6 +347,53 @@ export default function HerramientasGobierno() {
           <div style={resStyle}>
             ITB: {itbRes.impuesto.toFixed(2)} · total con impuesto: {itbRes.total.toFixed(2)}
             <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{itbRes.nota}</div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* 7. Horas trabajadas */}
+      <div style={cardStyle}>
+        <div style={labelStyle}>Horas trabajadas</div>
+        <p style={{ color: "#a5b4fc", fontSize: 12, margin: "6px 0 10px" }}>
+          Cuántas horas hay entre dos horarios, descontando el descanso.
+        </p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <input type="time" style={{ ...inputStyle, width: 120 }} value={entrada} onChange={(e) => setEntrada(e.target.value)} />
+            <input type="time" style={{ ...inputStyle, width: 120 }} value={salida} onChange={(e) => setSalida(e.target.value)} />
+          </div>
+          <label style={{ color: "#c4b5fd", fontSize: 12, display: "flex", alignItems: "center", gap: 6 }}>
+             Descanso (minutos)
+            <input type="number" style={{ ...inputStyle, width: 90 }} value={descanso} onChange={(e) => setDescanso(Number(e.target.value) || 0)} />
+          </label>
+          <div>
+            <button style={btnStyle} onClick={calcularHoras}>Calcular</button>
+          </div>
+        </div>
+        {horasRes ? (
+          <div style={resStyle}>
+            {horasRes.horas.toFixed(2)} horas trabajadas
+            <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{horasRes.nota}</div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* 8. Interés simple */}
+      <div style={cardStyle}>
+        <div style={labelStyle}>Interés simple</div>
+        <p style={{ color: "#a5b4fc", fontSize: 12, margin: "6px 0 10px" }}>
+          Cálculo orientativo del interés sobre un capital, a una tasa anual y un plazo.
+        </p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input type="number" style={{ ...inputStyle, width: 120 }} value={capital} onChange={(e) => setCapital(e.target.value)} placeholder="Capital" />
+          <input type="number" style={{ ...inputStyle, width: 100 }} value={tasa} onChange={(e) => setTasa(Number(e.target.value) || 0)} placeholder="Tasa %" />
+          <input type="number" style={{ ...inputStyle, width: 100 }} value={diasInt} onChange={(e) => setDiasInt(Number(e.target.value) || 0)} placeholder="Días" />
+          <button style={btnStyle} onClick={calcularInteres}>Calcular</button>
+        </div>
+        {intRes ? (
+          <div style={resStyle}>
+            Interés: {intRes.interes.toFixed(2)} · total: {intRes.total.toFixed(2)}
+            <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{intRes.nota}</div>
           </div>
         ) : null}
       </div>
