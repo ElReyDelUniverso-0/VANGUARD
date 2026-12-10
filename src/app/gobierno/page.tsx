@@ -105,6 +105,13 @@ export default function PaginaGobierno() {
         <a href="#leyes" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Leyes</a>
       </nav>
 
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 clamp(14px, 4vw, 40px)" }}>
+          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "#818cf8" }}>
+            <Link href="/mapa" style={{ color: "#7dd3fc", textDecoration: "none" }}>🧭 Mapa de la casa</Link>
+            <span>·</span>
+            <span>Casa · <b style={{ color: "#c4b5fd" }}>GOBIERNO</b></span>
+          </div>
+        </div>
       {/* ── HERMANDAS ─────────────────────────────────────────────── */}
       id="herramientas"
       <section style={{ maxWidth: 1180, margin: "24px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>

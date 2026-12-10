@@ -34,6 +34,7 @@ import { PAISES_GEO } from "@/lib/geo-paises";
 import { MODULOS_PUBLICOS } from "@/components/portada/modulos";
 import { INSTITUCIONES, GLOSARIO } from "@/lib/gobierno/gobierno-lib";
 import { CATASTROFES, CENTROS_DEPAZ } from "@/lib/morbo/morbo-lib";
+import { CANT_HERRAMIENTAS } from "@/lib/finanzas/finanzas-lib";
 
 export type ClaveEje =
   | "actualidad"
@@ -47,7 +48,9 @@ export type ClaveEje =
   | "investigacion"
   | "mundos"
   | "gobierno"
-  | "morbo";
+  | "morbo"
+  | "finanzas"
+  | "mapa";
 
 /** Una experiencia concreta dentro de un eje: siempre una ruta que existe. */
 export type ExperienciaEje = {
@@ -358,6 +361,52 @@ export const EJES: Eje[] = [
       // v459.3 · EL MÓDULO EN LA FAMILIA — el módulo de lo morbo entra a su
       // familia con su portada real, igual que los demás módulos de la casa.
       { nombre: "Lo morboso", href: "/modulo/morbo", detalle: "El módulo: cementerios, la hora de la muerte y las catástrofes, con su portada.", img: "/imagenes-reales/chernobyl.jpg" },
+    ],
+  },
+  {
+    // v459.7 · FINANZAS — la familia 13 del ecosistema: las cuentas de
+    // todo el día. Sacable a la mesa personal, igual que los demás.
+    id: "finanzas",
+    numero: "13",
+    nombre: "Finanzas",
+    lema: "Las cuentas de todo el día, calculadas en el navegador",
+    promesa:
+      "Vuelto al pagar, porcentajes, aumento y descuento, el interés compuesto y el conversor de unidades: las cuentas que todos hacemos a mano, calculadas aquí.",
+    puerta: "/finanzas",
+    img: "/imagenes-reales/shanghai.jpg",
+    color: "#fbbf24",
+    espacio: "mercado",
+    cifras: [
+      { valor: `${CANT_HERRAMIENTAS}`, etiqueta: "herramientas en el navegador" },
+    ],
+    experiencias: [
+      { nombre: "Finanzas", href: "/finanzas", detalle: "Vuelto, porcentaje, aumento y descuento, interés compuesto y conversor: calculados en el navegador.", img: "/imagenes-reales/shanghai.jpg" },
+      // v459.7 · EL MÓDULO EN LA FAMILIA — el módulo de finanzas entra a su
+      // familia con su portada real, igual que los demás módulos de la casa.
+      { nombre: "Finanzas", href: "/modulo/finanzas", detalle: "El módulo: las cinco herramientas de todo el día, con su portada.", img: "/imagenes-reales/shanghai.jpg" },
+    ],
+  },
+  {
+    // v459.7 · EL MAPA DE LA CASA — la familia 14 del ecosistema: el
+    // índice que no deja nadie perdido. Sacable a la mesa personal.
+    id: "mapa",
+    numero: "14",
+    nombre: "El mapa de la casa",
+    lema: "Dónde está todo: todos los módulos agrupados por tema",
+    promesa:
+      "Todas las salas de la casa agrupadas por tema, con su descripción y su puerta real: el mapa que responde a la confusión de por dónde empezar.",
+    puerta: "/mapa",
+    img: "/imagenes-reales/control.jpg",
+    color: "#38bdf8",
+    espacio: "sistema",
+    cifras: [
+      { valor: `${MODULOS_PUBLICOS.length}`, etiqueta: "módulos en el mapa" },
+    ],
+    experiencias: [
+      { nombre: "Mapa de la casa", href: "/mapa", detalle: "Todos los módulos por tema, con la puerta real de cada uno.", img: "/imagenes-reales/control.jpg" },
+      // v459.7 · EL MÓDULO EN LA FAMILIA — el mapa entra a su familia
+      // con su portada real, igual que los demás módulos de la casa.
+      { nombre: "Mapa de la casa", href: "/modulo/mapa", detalle: "El módulo: todos los módulos por tema, con su portada.", img: "/imagenes-reales/control.jpg" },
     ],
   },
 ];

@@ -268,6 +268,37 @@ export const MODULOS: Modulo[] = [
             { href: "/morbo", label: "Lo morboso", img: "/imagenes-reales/chernobyl.jpg", txt: "Cementerios, la hora de la muerte, catástrofes, curiosidades y mitos: todo de verdad." },
     ],
   },
+  {
+    // v459.7 · FINANZAS — el módulo de las cuentas de todo el día:
+    // vuelto, porcentaje, aumento y descuento, interés compuesto y
+    // conversor de unidades. Todo calculado en el navegador.
+    id: "finanzas",
+    nombre: "Finanzas",
+    corto: "Finanzas",
+    lema: "Las cuentas de todo el día, calculadas en el navegador: vuelto, porcentajes y unidades",
+    nav: "/finanzas",
+    img: "/imagenes-reales/shanghai.jpg",
+    gancho: "El módulo de finanzas de Vanguard: vuelto al pagar, porcentajes, lo que sube y lo que baja, el interés compuesto y el conversor de unidades entre el sistema métrico y el imperial. Cero red, cero base, y cada resultado dice su convención.",
+    destacadas: ["/finanzas"],
+    pestanas: [
+      { href: "/finanzas", label: "Finanzas", img: "/imagenes-reales/shanghai.jpg", txt: "Vuelto, porcentaje, aumento y descuento, interés compuesto y conversor: calculados en el navegador." },
+    ],
+  },
+  {
+    // v459.7 · EL MAPA DE LA CASA — la respuesta a la confusión:
+    // un solo lugar donde está todo, agrupado por tema.
+    id: "mapa",
+    nombre: "El mapa de la casa",
+    corto: "Mapa",
+    lema: "Dónde está todo: todos los módulos agrupados por tema, con su puerta real",
+    nav: "/mapa",
+    img: "/imagenes-reales/control.jpg",
+    gancho: "El mapa de Vanguard: todas las salas de la casa agrupadas por tema, con su descripción y su puerta real. Para no perderse: si no sabes por dónde empezar, empieza aquí.",
+    destacadas: ["/mapa"],
+    pestanas: [
+      { href: "/mapa", label: "Mapa de la casa", img: "/imagenes-reales/control.jpg", txt: "Todos los módulos por tema, con la puerta real de cada uno." },
+    ],
+  },
 ];
 
 // ── recuperados tal cual del registro anterior (mi reemplazo se los había

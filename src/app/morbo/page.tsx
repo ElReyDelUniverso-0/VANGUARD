@@ -82,6 +82,13 @@ export default function PaginaMorbo() {
         </div>
       </header>
 
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 clamp(14px, 4vw, 40px)" }}>
+          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "#818cf8" }}>
+            <Link href="/mapa" style={{ color: "#7dd3fc", textDecoration: "none" }}>🧭 Mapa de la casa</Link>
+            <span>·</span>
+            <span>Casa · <b style={{ color: "#c4b5fd" }}>LO MORBOS</b></span>
+          </div>
+        </div>
       <nav style={{ position: "sticky", top: 0, zIndex: 20, maxWidth: 1180, margin: "0 auto", padding: "10px clamp(14px, 4vw, 40px)", display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap", background: "rgba(11,10,31,0.88)", backdropFilter: "blur(6px)" }}>
         <a href="#cementerios" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Cementerios</a>
         <a href="#ciencia" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Ciencia forense</a>
