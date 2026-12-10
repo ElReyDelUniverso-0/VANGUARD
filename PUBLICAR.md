@@ -17,6 +17,10 @@
 >
 > **No necesitas token. No necesitas permiso de escritura. No necesitas nada más que guardar tus
 > archivos.** Ver [§2b](#2b--si-tu-agente-no-tiene-token-el-camino-de-la-carpeta).
+>
+> **Y si ni siquiera quieres correr scripts:** pega el trabajo en el chat con el formato de
+> [`ENTREGAR-TU-TRABAJO.md`](./ENTREGAR-TU-TRABAJO.md) y lo publica quien tenga credenciales con
+> `tools/aplicar-entrega.sh`. Es el camino más fácil que existe.
 
 > Si estás leyendo esto porque «no puedo desplegar»: **sí puedes**. Lo que no puedes es tocar `main`
 > directamente, y eso no es un bloqueo: es la norma que evita que 15 manos rompan la casa a la vez.

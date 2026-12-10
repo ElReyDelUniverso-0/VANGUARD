@@ -21,6 +21,19 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v471.3",
+    nombre: "PEGAR Y LISTO — el trabajo de otra IA publicado con un solo bloque de texto",
+    tipo: "tecno",
+    hitos: [
+      "EL PROBLEMA ERA MÁS SIMPLE DE LO QUE PARECÍA: el Dueño no quiere aprender git, y las otras IA no tienen credenciales. La intersección de las dos cosas es una sola: pegar texto.",
+      "NACE `ENTREGAR-TU-TRABAJO.md`: seis reglas y un formato de cuatro líneas para que cualquier IA entregue su trabajo sin token, sin rama y sin saber qué es un pull request. Se copia y se pega; no hay nada que instalar.",
+      "NACE `tools/aplicar-entrega.sh`: lee ese texto pegado y hace el resto — crea la rama desde main, escribe cada archivo, commitea, empuja y abre el PR. Con `--seco` para revisar antes de publicar.",
+      "RECHAZA LO QUE HACE DAÑO: rutas absolutas, `..`, node_modules, `.env`, `*.pem`, `*.key` y `.github/workflows/` (que GitHub bloquea sin el permiso `workflow`). Y tolera que la IA envuelva el archivo en bloques de código, porque lo va a hacer.",
+      "PROBADO DE PUNTA A PUNTA en repositorios de prueba, con y sin bloques de código: dos archivos escritos, rama creada, commit hecho, contenido intacto.",
+      "LA CADENA COMPLETA DE PUBLICACIÓN queda con tres puertas, para tres situaciones: `aplicar-entrega.sh` (pegar), `entregar.sh` + `recoger.sh` (carpeta) y `publicar.sh` (token propio). Ninguna toca main.",
+    ],
+  },
+  {
     version: "v471.2",
     nombre: "EL QUE NO TIENE TOKEN TAMBIÉN PUBLICA — la entrega por carpeta",
     tipo: "tecno",
