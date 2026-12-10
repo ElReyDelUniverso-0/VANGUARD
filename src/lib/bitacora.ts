@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v465.0",
+    nombre: "LO QUE VIAJA ES LO QUE SE PINTA — menos bytes en el camino de la portada",
+    tipo: "tecno",
+    hitos: [
+      "DOS BOLSAS DE PESO MUERTO, MEDIDAS: el CSS crítico de la cortina viajaba en línea en las 203 páginas sin minificar y con sus comentarios dentro (4,6 KB, de los cuales 1,8 KB eran explicaciones para humanos). Y en la portada, el componente de historias recibía cada nota con su resumen entero cuando en pantalla sólo se leen 170 letras.",
+      "EL CSS CRÍTICO: 4.623 B → 2.538 B por página (−2,1 KB). Los comentarios no se pierden: se quedan en el código fuente, que es donde sirven. Se conserva en línea a propósito — tiene que aplicarse antes de que se pinte nada para que la cortina no parpadee.",
+      "LOS RESÚMENES: se recortan a 170 letras ANTES de cruzar al componente cliente. −2,5 KB de JSON en la página que más pesa de la casa (294 KB de payload RSC, 578 KB de documento).",
+      "LA REGLA QUE QUEDA ESCRITA: un componente cliente cuesta lo que cuesta su árbol en el payload. Lo que no se pinta, no viaja. Lo que se pinta recortado, viaja recortado.",
+      "ACUMULADO DE LA CAMPAÑA DE PESO: v462 −29 KB · v463 −7 KB · v464 −19 KB · v465 −2,1 KB ≈ 57 KB menos por página, en las 203.",
+    ],
+  },
+  {
     version: "v459.3",
     nombre: "GOBIERNO (II) Y LO MORBOS: más herramientas, trámites y el módulo de curiosidades macabras",
     tipo: "nav",

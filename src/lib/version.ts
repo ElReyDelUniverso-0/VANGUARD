@@ -7777,8 +7777,8 @@
 //   ③ MECÁNICAS EXPLOTADAS AL MÁXIMO: módulo morbo en el menú, ficha
 //      en el atlas, registro en el Núcleo y familia 12 del ecosistema
 //      3D — sacable a la mesa personal.
-export const APP_VERSION = "v459.3";
-export const APP_CODENAME = "EL ECOSISTEMA";
+export const APP_VERSION = "v465.0";
+export const APP_CODENAME = "LO QUE VIAJA ES LO QUE SE PINTA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";

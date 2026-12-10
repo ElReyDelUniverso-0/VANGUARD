@@ -441,52 +441,13 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
               sana). Lo crea el guión vanilla de abajo en document.head, fuera
               del árbol de React: nadie puede resucitarlo salvo el navegador
               con la cortina muerta. */}
-          <style dangerouslySetInnerHTML={{ __html: `
-            #vg-cortina{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(120% 90% at 50% 110%,#14100a 0%,#070606 55%,#050404 100%);transition:opacity .65s ease;font-family:var(--font-orbitron),system-ui,sans-serif}
-            #vg-cortina.vg-off{opacity:0;pointer-events:none}
-            /* v213.1 LA CORTINA VIVA — mitad que faltaba del zombi v212.1: apagar()
-               mutaba className y style.opacity/style.display, atributos que REACT
-               SÍ renderiza en este div (el layout es su dueño desde v212.1) → en
-               rutas de hidratación pesada (/en-vivo, /vertigo: 60 cables) el
-               mismatch recreaba el div y la cortina renacía eterna (apagar() ya
-               corrió sobre un nodo muerto, ni el tope de 20s la mataba: QA vivo
-               lo cazó con cronómetro: VIVO@26s). Cura: el guión SOLO toca
-               atributos que React no conoce — data-vg-off / data-vg-gone — y el
-               CSS hace el resto. Un atributo extra jamás es mismatch: la
-               hidratación reutiliza el nodo, el guión y React comparten casa. */
-            #vg-cortina[data-vg-off="1"]{opacity:0;pointer-events:none}
-            #vg-cortina[data-vg-gone="1"]{display:none}
-            /* v184.0 LA CORTINA DE PIEDRA — la ley contra la cortina CONGELADA.
-               El Dueño la vio de nuevo (captura real 2026-10-27: «se queda así
-               y ya no termina», cortina viva SIN botón y SIN mensaje = los
-               timers del ojo NUNCA corrieron: el aparato congeló/mató la
-               pestaña a mitad de carga y Chrome pintó el último fotograma =
-               la cortina, eterna). Ni el meta refresh ni los timers pueden
-               salvar un renderer muerto… pero la OPACIDAD la anima el hilo
-               DEL COMPOSITOR, que sigue vivo aunque el hilo principal esté
-               muerto o congelado: a los 75s la cortina se funde SOLA, sin
-               JS, sin timers, sin React — y deja ver la casa prerenderizada
-               detrás. En un arranque sano esto jamás se ve: apagar() retira
-               el nodo entero en ≤1s. pointer-events:none garantiza que una
-               cortina invisible jamás tape un toque. */
-            #vg-cortina{animation:vgCortinaPiedra 1.2s ease 75s forwards}
-            @keyframes vgCortinaPiedra{to{opacity:0;visibility:hidden;pointer-events:none}}
-            #vg-cortina .vg-faro{width:9px;height:9px;border-radius:50%;background:#e8c476;box-shadow:0 0 0 0 rgba(232,196,118,.55);animation:vgFaro 1.6s ease-out infinite}
-            #vg-cortina .vg-marca{font-size:clamp(30px,9vw,60px);font-weight:800;letter-spacing:.4em;color:#e8c476;text-shadow:0 0 26px rgba(232,196,118,.28);margin-right:-.4em}
-            #vg-cortina .vg-estado{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.32em;color:rgba(232,196,118,.72);text-transform:uppercase;text-align:center;padding:0 18px}
-            #vg-cortina .vg-estado::after{content:'';animation:vgPuntos 1.2s steps(4,end) infinite}
-            #vg-cortina .vg-barra{width:170px;height:2px;overflow:hidden;border-radius:2px;background:rgba(232,196,118,.14)}
-            #vg-cortina .vg-barra i{display:block;width:40%;height:100%;background:linear-gradient(90deg,transparent,#e8c476,transparent);animation:vgBrillo 1.15s linear infinite}
-            #vg-cortina-btn{display:none;margin-top:6px;border:1px solid #e8c476;color:#e8c476;background:rgba(232,196,118,.07);padding:15px 24px;letter-spacing:.24em;font-size:12px;font-weight:600;border-radius:2px;text-transform:uppercase;font-family:inherit}
-            #vg-cortina-btn[data-on="1"]{display:inline-block;animation:vgAparecer .5s ease-out}
-            #vg-cortina .vg-nojs{color:rgba(232,196,118,.8);font-size:12px;letter-spacing:.2em;text-align:center;padding:0 24px}
-            #vg-cortina .vg-ver{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.3em;color:rgba(232,196,118,.42);text-transform:uppercase}
-            @keyframes vgFaro{0%{box-shadow:0 0 0 0 rgba(232,196,118,.5)}100%{box-shadow:0 0 0 18px rgba(232,196,118,0)}}
-            @keyframes vgBrillo{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
-            @keyframes vgPuntos{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}}
-            @keyframes vgAparecer{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-            @media (prefers-reduced-motion:reduce){#vg-cortina *{animation:none !important}}
-          `}} />
+          {/* v465.0 · EL CSS CRÍTICO, SIN COMENTARIOS EN EL CAMINO — este bloque viaja
+            en línea en las 203 páginas (tiene que estar antes que nada para que la
+            cortina no parpadee). Los comentarios eran 1,8 KB de los 4,6 KB: se quedan
+            aquí, en el código, que es donde sirven. */}
+                  //   v213.1 LA CORTINA VIVA — mitad que faltaba del zombi v212.1: apagar()                mutaba className y style.opacity/style.display, atributos que REACT        
+        //   v184.0 LA CORTINA DE PIEDRA — la ley contra la cortina CONGELADA.                El Dueño la vio de nuevo (captura real 2026-10-27: «se queda así               
+          <style dangerouslySetInnerHTML={{ __html: `#vg-cortina{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(120% 90% at 50% 110%,#14100a 0%,#070606 55%,#050404 100%);transition:opacity .65s ease;font-family:var(--font-orbitron),system-ui,sans-serif} #vg-cortina.vg-off{opacity:0;pointer-events:none} #vg-cortina[data-vg-off="1"]{opacity:0;pointer-events:none} #vg-cortina[data-vg-gone="1"]{display:none} #vg-cortina{animation:vgCortinaPiedra 1.2s ease 75s forwards} @keyframes vgCortinaPiedra{to{opacity:0;visibility:hidden;pointer-events:none}} #vg-cortina .vg-faro{width:9px;height:9px;border-radius:50%;background:#e8c476;box-shadow:0 0 0 0 rgba(232,196,118,.55);animation:vgFaro 1.6s ease-out infinite} #vg-cortina .vg-marca{font-size:clamp(30px,9vw,60px);font-weight:800;letter-spacing:.4em;color:#e8c476;text-shadow:0 0 26px rgba(232,196,118,.28);margin-right:-.4em} #vg-cortina .vg-estado{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.32em;color:rgba(232,196,118,.72);text-transform:uppercase;text-align:center;padding:0 18px} #vg-cortina .vg-estado::after{content:'';animation:vgPuntos 1.2s steps(4,end) infinite} #vg-cortina .vg-barra{width:170px;height:2px;overflow:hidden;border-radius:2px;background:rgba(232,196,118,.14)} #vg-cortina .vg-barra i{display:block;width:40%;height:100%;background:linear-gradient(90deg,transparent,#e8c476,transparent);animation:vgBrillo 1.15s linear infinite} #vg-cortina-btn{display:none;margin-top:6px;border:1px solid #e8c476;color:#e8c476;background:rgba(232,196,118,.07);padding:15px 24px;letter-spacing:.24em;font-size:12px;font-weight:600;border-radius:2px;text-transform:uppercase;font-family:inherit} #vg-cortina-btn[data-on="1"]{display:inline-block;animation:vgAparecer .5s ease-out} #vg-cortina .vg-nojs{color:rgba(232,196,118,.8);font-size:12px;letter-spacing:.2em;text-align:center;padding:0 24px} #vg-cortina .vg-ver{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.3em;color:rgba(232,196,118,.42);text-transform:uppercase} @keyframes vgFaro{0%{box-shadow:0 0 0 0 rgba(232,196,118,.5)}100%{box-shadow:0 0 0 18px rgba(232,196,118,0)}} @keyframes vgBrillo{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}} @keyframes vgPuntos{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}} @keyframes vgAparecer{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}} @media (prefers-reduced-motion:reduce){#vg-cortina *{animation:none !important}}` }} />
           <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <rect x="2" y="2" width="60" height="60" rx="14" fill="#120E08" stroke="#e8c476" strokeWidth="1.5" strokeOpacity="0.8" />
             <ellipse cx="32" cy="34" rx="22.5" ry="9.2" transform="rotate(-24 32 34)" stroke="#38BDF8" strokeOpacity="0.55" strokeWidth="1.2" />

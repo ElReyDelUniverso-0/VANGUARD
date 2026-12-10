@@ -123,7 +123,18 @@ const SALAS = [
 export default async function Portada() {
   const notas = await obtenerNotas();
   const { heroe, ultima, destacadas, usadas } = elegirPortada(notas);
-  const historias = gruposHistorias(notas);
+  // v465.0 · LO QUE SE PINTA ES LO QUE VIAJA — `Historias` es un componente
+  // cliente: todo lo que recibe se serializa en el payload RSC de la portada.
+  // Y de cada nota sólo usa seis campos, con el resumen recortado a 170 letras
+  // en pantalla. Se recorta AQUÍ, antes de cruzar: 2,5 KB menos de JSON en la
+  // página que más pesa de la casa.
+  const historias = gruposHistorias(notas).map((g) => ({
+    ...g,
+    notas: g.notas.map((n) => ({
+      ...n,
+      resumen: n.resumen && n.resumen.length > 170 ? n.resumen.slice(0, 167) + "…" : n.resumen,
+    })),
+  }));
 
   const regiones = (["europa", "oriente", "americas", "africa", "asia"] as Region[])
     .map((r) => {
