@@ -1,3 +1,10 @@
+> ⚠️ **ESTE DOCUMENTO ESTÁ OBSOLETO (v466.0).** Describe Vercel y un VPS: Vercel está bloqueado
+> (`402 · DEPLOYMENT_DISABLED`) y el servidor propio no es el camino de la casa.
+
+> **La guía vigente es [`PUBLICAR.md`](./PUBLICAR.md).**
+
+---
+
 # 🚀 CÓMO PUBLICAR VANGUARD — GUÍA PASO A PASO
 ### v29.0 · LISTO PARA EL MUNDO — explicada para alguien que nunca ha publicado una web
 

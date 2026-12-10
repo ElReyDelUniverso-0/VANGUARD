@@ -21,6 +21,19 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v466.0",
+    nombre: "PUBLICAR SIN BLOQUEOS — la puerta para los agentes que decían «no puedo desplegar»",
+    tipo: "nav",
+    hitos: [
+      "EL PROBLEMA REAL: varios agentes se quedan parados con «no puedo desplegar». No están bloqueados: sólo main publica, y ellos empujan ramas. Faltaba el camino escrito y faltaba la prueba automática de que su rama vale. Ahora existen las dos.",
+      "PUBLICAR.md: la guía corta. Lo que NO funciona (Vercel 402, force-dynamic con 10 ms, wrangler sin token, push --force a main), el camino completo (rama → validación → PR → merge → main publica en ~10 min), los comandos exactos y los siete errores que se ven siempre con su remedio.",
+      "VALIDAR RAMA (nuevo workflow): cada push a una rama agente/** compila la casa entera en un runner de 16 GB — npm ci, tsc --noEmit, opennext build — sin publicar nada y sin gastar CPU del Worker. Verde significa publicable; rojo significa que el error está en el log y se arregla en la misma rama.",
+      "tools/publicar.sh: un comando hace rama, commit, push y PR por la API. Clona disperso si hace falta (el clon completo son 1,2 GB y /tmp tiene 992 MB), nunca toca main y nunca guarda el token en el repositorio.",
+      "Y EL CAMINO QUE NUNCA DA 1102, escrito donde se ve: un trabajo que tenga que estar vivo YA puede entrar como archivo estático en public/ (medido: 200 · 458 KB · 0,12 s, sin arrancar el Worker). Sigue pasando por el PR: el merge es lo que publica.",
+      "LEEME-COMO-PUBLICAR.md queda marcado como obsoleto: mandaba a Vercel y a un VPS, dos caminos que la casa ya no usa.",
+    ],
+  },
+  {
     version: "v459.3",
     nombre: "GOBIERNO (II) Y LO MORBOS: más herramientas, trámites y el módulo de curiosidades macabras",
     tipo: "nav",

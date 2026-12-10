@@ -473,3 +473,46 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v466.0 · PUBLICAR SIN BLOQUEOS — para los agentes que decían «no puedo desplegar»
+
+### El diagnóstico
+
+No estaban bloqueados. `main` es el único que publica y ellos empujan ramas; lo que faltaba era
+**el camino escrito** y **la prueba automática** de que su rama vale.
+
+### Lo que se entrega
+
+| archivo | qué es |
+|---|---|
+| `PUBLICAR.md` | la guía corta: lo que no funciona, el camino, los comandos, los siete errores |
+| `.github/workflows/validar-rama.yml` | compila `agente/**` sin publicar (npm ci → tsc → opennext build) |
+| `tools/publicar.sh` | un comando: rama, commit, push y PR por la API |
+| `LEEME-COMO-PUBLICAR.md` | marcado obsoleto (mandaba a Vercel, que está bloqueado) |
+
+### Lo que NO funciona, escrito para que nadie lo reintente
+
+| camino | por qué |
+|---|---|
+| Vercel | `402 · DEPLOYMENT_DISABLED`, cuenta bloqueada |
+| `force-dynamic` en página pesada | 10 ms dan para poco; sale `1102` |
+| `wrangler deploy` local | el token vive en los Secrets de GitHub |
+| `push --force` a `main` | borra el trabajo de los demás |
+
+### El camino que nunca da 1102
+
+Un trabajo que tenga que estar vivo ya puede entrar como **archivo estático** en `public/`
+(medido: 200 · 458 KB · 0,12 s, sin arrancar el Worker). Y sigue pasando por el PR: **el merge es lo que
+publica**, no el push.
+
+### Cómo lo usa un agente
+
+```bash
+GH_TOKEN=... tools/publicar.sh "v467.0 · lo que hice" agente/mi-nombre
+```
+
+Verde en *Validar rama* = publicable; rojo = el error está en el log.
+
+### Cómo lo usa el Dueño
+
+PR → verde → **Merge** → `cloudflare.yml` publica en ~10 min → barrido de 20 peticiones.
