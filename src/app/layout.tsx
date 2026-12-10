@@ -318,6 +318,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" data-vg-ver={APP_VERSION} suppressHydrationWarning className="dark">
+      {/* ════════════════════════════════════════════════════════════
+          v458.9 · LAS MANOS TENDIDAS A LOS MEDIOS (móvil primero)
+          La portada trae 37 fotos de 8 medios ajenos y el HTML no tendía
+          ni una conexión: el teléfono gastaba DNS + TCP + TLS (tres viajes
+          de ida y vuelta) antes de pedir el primer píxel. Con 150 ms de
+          latencia —4G de pueblo, medido con Chromium emulando un Nokia
+          1.4— eso son ~0,5 s perdidos justo en la imagen más grande.
+          Las cuatro casas que más pesan abren conexión; las demás, solo DNS
+          (barato, sin ocupar socket: en un teléfono los sockets son oro).
+          React 19 eleva estos <link> al <head> por su cuenta. */}
+      <link rel="preconnect" href="https://s.france24.com" />
+      <link rel="preconnect" href="https://e00-elmundo.uecdn.es" />
+      <link rel="preconnect" href="https://imagenes.elpais.com" />
+      <link rel="preconnect" href="https://ichef.bbci.co.uk" />
+      <link rel="dns-prefetch" href="https://s1.abcstatics.com" />
+      <link rel="dns-prefetch" href="https://www.lavanguardia.com" />
+      <link rel="dns-prefetch" href="https://imagenes.20minutos.es" />
+      <link rel="dns-prefetch" href="https://img.europapress.es" />
       <body
         className={`${orbitron.variable} ${inter.variable} antialiased bg-background text-foreground min-h-screen`}
       >
