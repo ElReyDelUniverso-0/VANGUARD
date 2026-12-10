@@ -473,3 +473,30 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v468.0 · LA CASA PAGA SÓLO LO QUE USA
+
+Medido con el grafo de importaciones de la portada: **1.096.436 B de fuente** llegaban al navegador.
+
+| pieza | fuente | brotli | cómo llegaba | ahora |
+|---|---|---|---|---|
+| `lib/conflict-music.ts` | 78.178 B | ≈18,2 KB | `sound.ts` lo importaba entero para una línea dentro del primer gesto | `import()` diferido al gesto |
+| `lib/i18n-tabs.ts` | 92.966 B | ≈24,8 KB | `i18n.ts` lo importaba entero; lo usaba cualquiera con `useT()` | vive en `i18n-tabs-etiquetas.ts`; sólo lo importan los 9 que pintan pestañas |
+
+**Comprobado**: `i18n-tabs.ts` y `conflict-music.ts` son **NO ALCANZABLES** desde `src/app/page.tsx`.
+Cierre de fuente del navegador: **1.096.436 → 912.710 B** (−183.726 B).
+
+Con la v467.0 (bitácora), el JavaScript inicial pierde **≈223 KB de los 784 KB** medidos con brotli.
+
+### Los siguientes, ya medidos
+
+| pieza | fuente | brotli | por dónde |
+|---|---|---|---|
+| `lib/game-data.ts` | 146.237 B | ≈31 KB | llega a la portada por una cadena que no lo usa |
+| `lib/voz/idiomas.ts` | 40.520 B | ≈11,7 KB | `muelle-movil` sólo pregunta `idiomaActual()` |
+
+### Regla que se suma a la v467.0
+
+1. Una lib de datos históricos **no** se importa desde un cliente.
+2. Lo que sólo hace falta **después de un gesto** (música, sonido, escenas) entra con `import()`.
+3. Lo que sólo usa **una minoría de componentes** vive en su propio módulo, no en el `i18n` de todos.

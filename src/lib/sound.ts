@@ -10,7 +10,12 @@
 // golpe (velocidad ±8%) y afinación viva (±0.4%) — como dedos, no como
 // máquina. Y nace sfx.himno(): la LLAMADA DE LA CASA (motivo Gloria:
 // raíz·raíz·raíz→octava→5ª) para los permisos de la voz.
-import { resumeMusicIfWanted } from "@/lib/conflict-music";
+// v468.0 · LA MÚSICA NO VIAJA HASTA QUE SUENA.
+// `conflict-music.ts` son 78 KB de fuente (motor de la Radio Vanguard) y este
+// archivo sólo lo necesitaba para una cosa: reanudar la radio si el visitante
+// la había dejado encendida — es decir, DENTRO del primer gesto, que puede no
+// llegar nunca. Con el import estático, todo el mundo pagaba esos 78 KB al
+// abrir la casa; con el import diferido, sólo los paga quien toca la radio.
 
 let ctx: AudioContext | null = null;
 let muted = false;
@@ -328,8 +333,11 @@ export function initSound() {
   const resume = () => {
     const c = getCtx();
     if (c && c.state === "suspended") c.resume();
-    // si el usuario dejó RADIO VANGUARD encendida, suena al primer gesto
-    resumeMusicIfWanted();
+    // si el usuario dejó RADIO VANGUARD encendida, suena al primer gesto.
+    // v468.0: el motor de la radio baja AQUÍ, no con la casa entera.
+    import("@/lib/conflict-music")
+      .then((m) => m.resumeMusicIfWanted())
+      .catch(() => {});
   };
   window.addEventListener("click", resume, { once: true });
   window.addEventListener("keydown", resume, { once: true });

@@ -11,7 +11,8 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Activity, Users, Waves, Radio, ArrowRight, Satellite, RefreshCw } from "lucide-react";
 import { SECTIONS, TABS, accentOfSection, type TabKey } from "@/components/vanguard/tab-nav";
-import { TAB_SHORTS, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { TAB_SHORTS } from "@/lib/i18n-tabs-etiquetas";
 import { sfx } from "@/lib/sound";
 
 const TEAL = "#5EEAD4";

@@ -39,7 +39,8 @@ import {
   TOTAL_TABS,
   type TabKey,
 } from "@/components/vanguard/tab-nav";
-import { tabLabel, TAB_SHORTS, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { tabLabel, TAB_SHORTS } from "@/lib/i18n-tabs-etiquetas";
 import { useGameStore } from "@/lib/game-store";
 import { VitrinaSala } from "@/components/vanguard/portadas";
 

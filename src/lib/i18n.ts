@@ -10,10 +10,8 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { storageBlindado } from "@/lib/storage-blindado";
 import { useMemo, useState, useEffect } from "react";
-import { TAB_LABELS, TAB_SHORTS } from "./i18n-tabs";
 
 // re-export para consumidores de la nav (labels/shorts de los 61 subtemas)
-export { TAB_SHORTS };
 
 // v33 ESCUELA DE GUERRA: + RUSO (8 idiomas)
 export type Lang = "es" | "en" | "pt" | "fr" | "de" | "it" | "ru" | "zh";
@@ -818,10 +816,8 @@ export function translate(lang: Lang, key: string, vars?: Record<string, string 
   return s;
 }
 
-/** Etiqueta del tab (subtema) en el idioma dado — fallback a español */
-export function tabLabel(lang: Lang, key: string, fallback: string): string {
-  return TAB_LABELS[lang]?.[key] ?? TAB_LABELS.es?.[key] ?? fallback;
-}
+// v468.0 · `tabLabel` y las tablas de pestañas se mudaron a
+// `@/lib/i18n-tabs-etiquetas`: 93 KB que ya no viajan en cada página.
 
 /** Hook principal: t(clave, vars) ya vinculado al idioma del store.
  *  Puerta mounted: SSR y primer render usan "es" (sin hydration mismatch),
