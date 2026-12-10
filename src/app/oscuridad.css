@@ -44,6 +44,11 @@ html[data-vg-clima="niebla"] .vg-sombra::after { --vg-tinte: rgba(40, 46, 56, 0.
   inset: 0;
   width: 100vw;
   height: 100vh;
+  /* v458.7 · EL ALTO DE VERDAD — en el teléfono 100vh incluye la barra del
+     navegador, así que la capa se pasaba del borde visible y dejaba una
+     franja muerta abajo. dvh mide la ventana visible; si el navegador no
+     lo entiende, se queda con el 100vh de arriba. */
+  height: 100dvh;
   z-index: 30;
   pointer-events: none;
   opacity: 0;

@@ -29,6 +29,7 @@
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100dvh; /* v458.7: el alto visible del teléfono, no el de la ventana */
   background:
     radial-gradient(110% 55% at 50% -12%, rgba(232, 197, 106, 0.08), transparent 62%),
     linear-gradient(rgba(232, 197, 106, 0.026) 1px, transparent 1px) 0 0 / 48px 48px,
