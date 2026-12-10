@@ -411,6 +411,7 @@ export function BotonGuiaVisual() {
         type="button"
         onClick={abrirYMarcar}
         aria-label="Abrir Guía Visual de Vanguard"
+        data-guia="1"
         className="group relative flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-950/50 px-2.5 py-1 text-xs font-mono text-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.2)] transition hover:border-sky-400 hover:bg-sky-900/50 hover:text-white"
       >
         <span className="flex h-2 w-2 rounded-full bg-sky-400 animate-pulse" />

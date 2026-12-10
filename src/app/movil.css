@@ -657,3 +657,24 @@
   :not(#vx-suelo) .vxs-llama { display: none !important; }
   :not(#vx-suelo) .vxs-sello { display: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v468.1 · LA CABECERA RESPIRA (escritorio)
+   Medido a 1366 y 1280 px con Chromium: las cinco puertas necesitan 404 px
+   y solo tenían 350, así que flex las encogía y las etiquetas se pisaban
+   («REDACCIÓN» encima de «SAB»). Regla dura: una puerta NUNCA se encoge.
+   Y cuando el ancho no da, se retira primero lo que no es navegación.
+   ═══════════════════════════════════════════════════════════════════ */
+@media (min-width: 980px) {
+  .vx-cab .vx-nav a { flex: 0 0 auto; }
+  .vx-cab-der { flex: 0 0 auto; }
+}
+/* la guía es un tutorial, no un destino: cede su sitio al menú */
+@media (min-width: 980px) and (max-width: 1439px) {
+  .vx-cab-der [data-guia="1"] { display: none; }
+}
+/* por debajo de 1200 no caben marca + cinco puertas + seis mandos:
+   el menú pasa a ser el ÍNDICE, que ya está a la derecha */
+@media (min-width: 980px) and (max-width: 1199px) {
+  .vx-cab .vx-nav { display: none; }
+}

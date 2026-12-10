@@ -50,7 +50,13 @@ import { BotonGuiaVisual } from "@/components/vanguard/guia/GuiaVisualTactivaMod
 // cinco que quedan son las que se usan a diario y ahora caben enteras.
 // Nada se pierde: Buscar sigue en ⌘K y en la hoja del móvil; Orden, dentro
 // del ÍNDICE, que es su sitio natural.
-export const NAV = NAV_PRIMARIO.filter((n) => n.href !== "/buscar" && n.href !== "/orden");
+// Y el ORDEN importa: primero lo que se lee, después lo que se consulta.
+// (El orden viejo ponía Mercado —una consulta— delante de Redacción, que es
+// la puerta que se abre todos los días.)
+const ORDEN_CABECERA = ["/guerra-hoy", "/mundos", "/conocimiento", "/mi-universo", "/mercado"];
+export const NAV = ORDEN_CABECERA.map((href) => NAV_PRIMARIO.find((n) => n.href === href)).filter(
+  (n): n is (typeof NAV_PRIMARIO)[number] => Boolean(n),
+);
 
 /** SÍMBOLO característico de cada puerta del menú (clave: href). */
 const SIMBOLOS: Record<string, string> = {
