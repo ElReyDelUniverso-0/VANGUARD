@@ -21,6 +21,19 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v469.0",
+    nombre: "LO QUE YA TIENES NO SE VUELVE A PEDIR — cuarenta y cinco preguntas menos en cada visita",
+    tipo: "tecno",
+    hitos: [
+      "MIRANDO LAS CABECERAS, no el tamaño. Todo archivo estático salía con `Cache-Control: public, max-age=0, must-revalidate`: el navegador guardaba los 32 JavaScript y las 13 hojas de estilo, pero estaba OBLIGADO a preguntar por cada uno en cada visita. Cuarenta y cinco viajes de ida y vuelta antes de pintar nada, en un teléfono con datos malos.",
+      "Nace `public/_headers` — el archivo que Cloudflare lee en la carpeta de assets y que manda sobre sus reglas. Los archivos de `/_next/static/` llevan su hash en el nombre: si el contenido cambia, cambia el nombre. Se guardan UN AÑO sin preguntar. Cero peticiones para volver a entrar.",
+      "Las imágenes de la casa y las fuentes, una semana: suficiente para que no se pidan en cada visita y corto para que un cambio de foto llegue.",
+      "Lo que NO lleva hash —la cortina, los HTML de rescate, los JSON de datos— se queda revalidando siempre a propósito: es barato (304) y garantiza que un arreglo llegue a la primera.",
+      "SIN TOCAR CÓDIGO NI DISEÑO: un archivo de texto. La casa no cambia de forma; deja de repetirse.",
+      "CÓMO SE COMPRUEBA, en una línea: `curl -I https://vanguard.vanguard-casa.workers.dev/_next/static/css/<hash>.css` y leer la cabecera. Si dice `immutable`, está hecho. Si sigue diciendo `must-revalidate`, Cloudflare no está leyendo el archivo y hay que mirar el paso de copia de public/ en .open-next/assets.",
+    ],
+  },
+  {
     version: "v468.0",
     nombre: "LA CASA PAGA SÓLO LO QUE USA — la música y las etiquetas de pestaña dejan de bajar antes de tiempo",
     tipo: "tecno",

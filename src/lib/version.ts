@@ -7790,8 +7790,8 @@
 //      (etapas de la ciencia forense), 3 cementerios más, una pandemia
 //      en cifras (gripe española 1918), 3 curiosidades más y mitos vs
 //      realidad (segunda ronda). Todo real, sin morbo gratuito.
-export const APP_VERSION = "v468.0";
-export const APP_CODENAME = "PAGA SÓLO LO QUE USA";
+export const APP_VERSION = "v469.0";
+export const APP_CODENAME = "LO QUE YA TIENES NO SE VUELVE A PEDIR";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";
