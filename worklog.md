@@ -473,3 +473,44 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v465.0 · LO QUE VIAJA ES LO QUE SE PINTA
+
+### Dos bolsas de peso muerto
+
+**1 · El CSS crítico de la cortina** viajaba en línea en las 203 páginas, sin minificar y con sus comentarios
+dentro: **4,6 KB, de los cuales 1,8 KB eran explicaciones para humanos**.
+
+| | antes | ahora |
+|---|---|---|
+| CSS crítico por página | 4.623 B | **2.538 B** (−2.085 B) |
+
+Los comentarios no se pierden: se han quedado en el código fuente, que es donde sirven. Se mantiene en línea
+a propósito — tiene que aplicarse antes de que se pinte nada, o la cortina parpadea.
+
+**2 · Los resúmenes de las historias**. `Historias` es un componente cliente: todo lo que recibe se serializa
+en el payload RSC. De cada nota sólo usa seis campos y **recorta el resumen a 170 letras en pantalla** — pero
+el resumen entero cruzaba.
+
+Medido en la portada: 41 resúmenes, 8,4 KB; 20 de ellos pasaban de 170 letras. Ahora se recortan antes de
+cruzar: **−2,5 KB** de JSON en la página que más pesa (294 KB de payload, 578 KB de documento).
+
+### La regla que queda
+
+> Un componente cliente cuesta lo que cuesta su árbol en el payload. Lo que no se pinta, no viaja; lo que se
+> pinta recortado, viaja recortado.
+
+### Acumulado de la campaña
+
+| versión | qué quitó | por página |
+|---|---|---|
+| v462 | cortina fuera del documento | −29 KB |
+| v463 | polvo y rejilla agrupados | −7 KB |
+| v464 | entrada a demanda | −19 KB |
+| v465 | CSS crítico sin comentarios + resúmenes recortados | −2,1 KB (−2,5 en portada) |
+| **total** | | **≈ 57 KB × 203 páginas** |
+
+### Verificación
+
+Sintaxis con esbuild en `layout.tsx` y `page.tsx`. Llaves del CSS comprobadas (`{` = `}`), sin `content:`
+con espacios dobles que el colapso pudiera romper.
