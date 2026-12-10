@@ -29,6 +29,7 @@ import {
   DOCUMENTOS,
   GLOSARIO,
   INSTITUCIONES,
+  LEYES,
   NORMAS,
   PASOS_SOLICITUD,
   PLAZOS,
@@ -86,6 +87,9 @@ export default function PaginaGobierno() {
           </span>
           <span style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe" }}>
             {TRAMITES.length} trámites de todo el día
+          </span>
+          <span style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe" }}>
+            {LEYES.length} leyes que se mencionan siempre
           </span>
         </div>
       </header>
@@ -230,6 +234,24 @@ export default function PaginaGobierno() {
             <div key={d.nombre} style={card}>
               <b style={{ color: "#fff", fontSize: 14 }}>{d.nombre}</b>
               <p style={{ color: "#c4b5fd", fontSize: 12, margin: "6px 0 0" }}>{d.queEs}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── LEYES QUE SE MENCIIONAN SIEMPRE ──────────────────────── */}
+      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+        <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Leyes que se mencionan siempre</h2>
+        <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
+          Las normas que todo el mundo cita — y que rara vez se explican. Aquí, en una línea cada una, para saber de qué
+          hablan y no confundirlas.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
+          {LEYES.map((l) => (
+            <div key={l.nombre} style={card}>
+              <b style={{ color: "#fbbf24", fontSize: 14 }}>{l.nombre}</b>
+              <div style={{ color: "#818cf8", fontSize: 11, marginTop: 2 }}>{l.numero}</div>
+              <p style={{ color: "#c4b5fd", fontSize: 12, margin: "6px 0 0" }}>{l.queEs}</p>
             </div>
           ))}
         </div>

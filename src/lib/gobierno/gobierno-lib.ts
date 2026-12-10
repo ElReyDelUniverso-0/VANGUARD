@@ -388,3 +388,68 @@ export function itbPartes(valor: number): { impuesto: number; total: number; not
       "la casa no emite asesoría legal ni tributaria).",
   };
 }
+
+/* ── Leyes que todo el mundo menciona ─────────────────────────── */
+
+export type Ley = { nombre: string; numero: string; queEs: string };
+
+export const LEYES: Ley[] = [
+  { nombre: "Constitución de la República", numero: "1844 (reformada)", queEs: "La norma suprema del país: establece los derechos, las instituciones y la organización del Estado. Ninguna otra ley puede contradecirla." },
+  { nombre: "Ley 200-04", numero: "200-04", queEs: "Ley General de Libre Acceso a la Información Pública: el derecho de todo persona a solicitar y recibir información de los órganos del Estado, con plazos y garantías (la guía de arriba explica cómo se ejerce)." },
+  { nombre: "Código de Trabajo", numero: "16-92", queEs: "La norma que regula el contrato de trabajo, las condiciones laborales, los salarios y las disputas entre trabajadores y empleadores." },
+  { nombre: "Ley de Tránsito", numero: "241-91", queEs: "La norma que regula la circulación de personas y vehículos: licencias, normas viales y infracciones." },
+  { nombre: "Ley de Protección al Consumidor", numero: "363-08", queEs: "La norma que protege al consumidor frente a prácticas abusivas y regula la información sobre productos y servicios." },
+  { nombre: "Código Civil", numero: "Código Civil", queEs: "La norma que regula las relaciones privadas: personas, familia, bienes y contratos entre particulares." },
+];
+
+/* ── Helpers de tiempo y dinero (cero red, cálculo puro) ────────── */
+
+/**
+ * Horas trabajadas entre dos horarios, descontando un descanso.
+ * `descansoMin` se resta del total. Si la salida es más temprana que la
+ * entrada, se suman 24 horas (turno de madrugada).
+ */
+export function horasTrabajadas(
+  entrada: string,
+  salida: string,
+  descansoMin: number
+): { horas: number; nota: string } | null {
+  const hm = (v: string): number | null => {
+    const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(v.trim());
+    if (!m) return null;
+    return Number(m[1]) * 60 + Number(m[2]);
+  };
+  const e = hm(entrada);
+  const s = hm(salida);
+  if (e === null || s === null) return null;
+  let mins = s - e;
+  if (mins <= 0) mins += 24 * 60; // madrugada
+  const minsTrabajados = Math.max(0, mins - Math.max(0, Number(descansoMin) || 0));
+  return {
+    horas: minsTrabajados / 60,
+    nota: "Cálculo de tiempo: si la salida es más temprana que la entrada, se suma 24 h (turno de madrugada). El descanso se resta del total.",
+  };
+}
+
+/**
+ * Interés simple: I = C · t · r / 100.
+ * `dias` se convierte a años con 365 días. Orientativo: las entidades
+ * aplican regímenes y compuebas distintos (compuesto, diarios, etc.).
+ */
+export function interesSimple(
+  capital: number,
+  tasaAnual: number,
+  dias: number
+): { interes: number; total: number; nota: string } | null {
+  if (!capital || capital <= 0) return null;
+  if (!tasaAnual || tasaAnual < 0) return null;
+  if (!dias || dias <= 0) return null;
+  const interes = capital * (dias / 365) * (tasaAnual / 100);
+  return {
+    interes,
+    total: capital + interes,
+    nota:
+      "Interés simple orientativo: I = C · t · r/100, con t en años (365 días). " +
+      "Los préstamos y depósitos aplican regímenes y compuebas distintos: consulta a la institución.",
+  };
+}
