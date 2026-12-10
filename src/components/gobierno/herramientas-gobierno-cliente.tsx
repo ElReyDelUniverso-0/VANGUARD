@@ -18,6 +18,8 @@ import {
   interesSimple,
   ivaPartes,
   itbPartes,
+  aguinaldoPartes,
+  vacacionesPartes,
   salarioPartes,
   validarCedula,
   validarRnc,
@@ -161,6 +163,21 @@ export default function HerramientasGobierno() {
   const [horasRes, setHorasRes] = useState<ReturnType<typeof horasTrabajadas> | null>(null);
   const calcularHoras = () => {
     setHorasRes(horasTrabajadas(entrada, salida, Number(descanso) || 0));
+  };
+
+  // ── 9. Aguinaldo ────────────────────────────────────────────
+  const [sueldoAnual, setSueldoAnual] = useState("");
+  const [meses, setMeses] = useState(12);
+  const [aguiRes, setAguiRes] = useState<ReturnType<typeof aguinaldoPartes> | null>(null);
+  const calcularAguinaldo = () => {
+    setAguiRes(aguinaldoPartes(Number(sueldoAnual) || 0, Number(meses) || 0));
+  };
+
+  // ── 10. Vacaciones ───────────────────────────────────────────
+  const [anosServ, setAnosServ] = useState("");
+  const [vacRes, setVacRes] = useState<ReturnType<typeof vacacionesPartes> | null>(null);
+  const calcularVac = () => {
+    setVacRes(vacacionesPartes(Number(anosServ) || 0));
   };
 
   // ── 8. Interés simple ────────────────────────────────────────
@@ -394,6 +411,43 @@ export default function HerramientasGobierno() {
           <div style={resStyle}>
             Interés: {intRes.interes.toFixed(2)} · total: {intRes.total.toFixed(2)}
             <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{intRes.nota}</div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* 9. Aguinaldo */}
+      <div style={cardStyle}>
+        <div style={labelStyle}>Aguinaldo</div>
+        <p style={{ color: "#a5b4fc", fontSize: 12, margin: "6px 0 10px" }}>
+          Sueldo de Navidad: 1/12 del sueldo por cada mes trabajado en el año.
+        </p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input type="number" style={{ ...inputStyle, width: 130 }} value={sueldoAnual} onChange={(e) => setSueldoAnual(e.target.value)} placeholder="Sueldo mensual" />
+          <input type="number" style={{ ...inputStyle, width: 90 }} value={meses} onChange={(e) => setMeses(Number(e.target.value) || 0)} placeholder="Meses" />
+          <button style={btnStyle} onClick={calcularAguinaldo}>Calcular</button>
+        </div>
+        {aguiRes ? (
+          <div style={resStyle}>
+            Aguinaldo: {aguiRes.aguinaldo.toFixed(2)}
+            <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{aguiRes.nota}</div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* 10. Vacaciones */}
+      <div style={cardStyle}>
+        <div style={labelStyle}>Vacaciones</div>
+        <p style={{ color: "#a5b4fc", fontSize: 12, margin: "6px 0 10px" }}>
+          Vacaciones anuales: 15 días por año de servicios, tras el primer año.
+        </p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input type="number" style={{ ...inputStyle, width: 130 }} value={anosServ} onChange={(e) => setAnosServ(e.target.value)} placeholder="Años de servicios" step="0.1" />
+          <button style={btnStyle} onClick={calcularVac}>Calcular</button>
+        </div>
+        {vacRes ? (
+          <div style={resStyle}>
+            {vacRes.dias} días de vacaciones
+            <div style={{ fontSize: 11, fontWeight: 400, color: "#a5b4fc", marginTop: 4 }}>{vacRes.nota}</div>
           </div>
         ) : null}
       </div>

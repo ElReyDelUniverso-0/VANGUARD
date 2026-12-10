@@ -190,3 +190,42 @@ export const CURIOSIDADES_2: Curiosidad[] = [
     queEs: "La costumbre de abrir un cuerpo para saber la causa de la muerte es antigua: se practicaba ya en el antiguo Egipto, milenios antes de la medicina moderna.",
   },
 ];
+
+/* ── Cementerios (tercera ronda) ────────────────────────────────── */
+
+export const CENTROS_DEPAZ_3: CentroDePaz[] = [
+  {
+    nombre: "Cementerio del Norte",
+    lugar: "Santo Domingo, República Dominicana",
+    queCurioso: "Uno de los cementerios más importantes del país: su entrada monumental y sus avenidas de mausoleos lo convierten en un documento en piedra de la historia dominicana.",
+  },
+  {
+    nombre: "Cementerio Civil de Santiago",
+    lugar: "Santiago de los Caballeros, República Dominicana",
+    queCurioso: "Un camposanto histórico del Cibao: entre sus calles se cuentan personajes de la historia nacional, y el cuidado de sus tumbas es una tradición familiar de la ciudad.",
+  },
+];
+
+/* ── Mitos (tercera ronda) ──────────────────────────────────────── */
+
+export const MITIGOS_3: Mito[] = [
+  { mito: "Que el embalsamamiento detiene la descomposición para siempre.", realidad: "No es una pausa: el proceso se frena y se retarda, pero la naturaleza sigue su curso a su ritmo." },
+  { mito: "Que los cementerios más antiguos están siempre abandonados.", realidad: "No es así: muchos están cuidados y activos, y su mantenimiento sigue dependiendo de las familias y de la comunidad." },
+];
+
+/* ── Curiosidades (tercera ronda) ──────────────────────────────── */
+
+export const CURIOSIDADES_3: Curiosidad[] = [
+  {
+    titulo: "La piedra que habla",
+    queEs: "La lápida es el invento más antiguo de la comunicación post mortem: desde nombres y fechas hasta epitafios, lo que escribimos sobre los muertos es un mensaje dirigido a quienes llegan después.",
+  },
+  {
+    titulo: "Los cementerios como jardín",
+    queEs: "En el siglo XIX, los camposantos se diseñaron como jardines: avenidas de árboles, panteones ordenados y benches, para que visitar a los muertos fuera un paseo, no una pena.",
+  },
+  {
+    titulo: "La hora de la muerte no es exacta",
+    queEs: "La ciencia forense estima la hora del fallecimiento dentro de un rango: el cuerpo no tiene reloj, solo ritmos biológicos que se interpretan con paciencia.",
+  },
+];

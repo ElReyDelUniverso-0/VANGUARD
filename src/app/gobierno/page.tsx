@@ -94,7 +94,19 @@ export default function PaginaGobierno() {
         </div>
       </header>
 
+      <nav style={{ position: "sticky", top: 0, zIndex: 20, maxWidth: 1180, margin: "0 auto", padding: "10px clamp(14px, 4vw, 40px)", display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap", background: "rgba(11,10,31,0.88)", backdropFilter: "blur(6px)" }}>
+        <a href="#herramientas" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Herramientas</a>
+        <a href="#info" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Información pública</a>
+        <a href="#directorio" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Directorio</a>
+        <a href="#glosario" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Glosario</a>
+        <a href="#normas" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Cómo leer una norma</a>
+        <a href="#trámites" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Trámites</a>
+        <a href="#documentos" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Documentos</a>
+        <a href="#leyes" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Leyes</a>
+      </nav>
+
       {/* ── HERMANDAS ─────────────────────────────────────────────── */}
+      id="herramientas"
       <section style={{ maxWidth: 1180, margin: "24px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
           <h2 style={{ color: "#fff", margin: 0, fontSize: 22 }}>Herramientas</h2>
@@ -109,7 +121,7 @@ export default function PaginaGobierno() {
       </section>
 
       {/* ── ACCESO A LA INFORMACIÓN PÚBLICA ────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="info" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Acceso a la información pública</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           La Ley 200-04 reconoce a toda persona el derecho de solicitar y recibir información de los órganos del Estado y de
@@ -154,7 +166,7 @@ export default function PaginaGobierno() {
       </section>
 
       {/* ── DIRECTORIO ────────────────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="directorio" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Directorio de instituciones</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Cada ministerio y organismo con lo que hace y, sobre todo, lo que se le puede PEDIR.
@@ -174,7 +186,7 @@ export default function PaginaGobierno() {
       </section>
 
       {/* ── GLOSARIO ──────────────────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="glosario" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Glosario</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>Las siglas de la administración, explicadas sin adivinar.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 10 }}>
@@ -188,7 +200,7 @@ export default function PaginaGobierno() {
       </section>
 
       {/* ── TIPO DE NORMAS ───────────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="normas" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Cómo leer una norma</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Un documento oficial deja de ser un muro cuando se sabe qué tipo de norma es.
@@ -204,7 +216,7 @@ export default function PaginaGobierno() {
       </section>
 
       {/* ── TRÁMITES COMUNES ────────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="trámites" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Trámites comunes</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Lo aburrido que siempre se necesita: qué documentación y a dónde, sin inventos y sin enlaces.
@@ -224,7 +236,7 @@ export default function PaginaGobierno() {
       </section>
 
       {/* ── TIPO DE DOCUMENTOS OFICIALES ────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="documentos" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Tipos de documentos oficiales</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Cada documento tiene su papel: saber cuál es cuál, sin perderse entre papeles.
@@ -240,7 +252,7 @@ export default function PaginaGobierno() {
       </section>
 
       {/* ── LEYES QUE SE MENCIIONAN SIEMPRE ──────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="leyes" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Leyes que se mencionan siempre</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Las normas que todo el mundo cita — y que rara vez se explican. Aquí, en una línea cada una, para saber de qué

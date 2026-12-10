@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v459.6",
+    nombre: "PULIDO — GOBIERNO (IV) Y LO MORBOS (III)",
+    tipo: "nav",
+    hitos: [
+      "GOBIERNO (IV): dos herramientas más calculadas en el navegador y basadas en el Código de Trabajo (Ley 16-92) — AGUINALDO (1/12 del sueldo por mes trabajado, arts. 219-222) y VACACIONES (15 días por año de servicios, arts. 225 y siguientes). Las herramientas suman 10.",
+      "LO MORBOS (III): 2 cementerios más de la República (Cementerio del Norte y Cementerio Civil de Santiago), 3 curiosidades nuevas (la lápida como mensaje, los cementerios-jardín, la hora de la muerte como rango) y 2 mitos vs realidad de tercera ronda (el embalsamamiento, los cementerios abandonados).",
+      "PULIDO DE PÁGINAS: nav fija (sticky) de secciones en /gobierno y /morbo — las páginas crecieron y ahora cada sección tiene su ancla; el conteo de cementerios suma las tres rondas.",
+      "PUBLICACIÓN: tsc EXIT 0, 195 comprobaciones PASS; integrado a main por merge limpio y desplegado por el workflow Cloudflare.",
+    ],
+  },
+  {
     version: "v459.5",
     nombre: "FIX DE BUILD — ssr:false fuera del Server Component",
     tipo: "nav",

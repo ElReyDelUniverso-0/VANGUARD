@@ -453,3 +453,44 @@ export function interesSimple(
       "Los préstamos y depósitos aplican regímenes y compuebas distintos: consulta a la institución.",
   };
 }
+
+/* ── Derechos laborales del Código de Trabajo (16-92) ─────────── */
+
+/**
+ * Aguinaldo (sueldo de Navidad) — Código de Trabajo, arts. 219-222.
+ * Por cada mes trabajado en el año se adeuda 1/12 del salario mensual.
+ * Orientativo: el cálculo supone mes completo trabalhado; consulta tu
+ * convenio o la institución para tu caso concreto.
+ */
+export function aguinaldoPartes(
+  sueldoMensual: number,
+  mesesTrabajados: number
+): { aguinaldo: number; nota: string } | null {
+  if (!sueldoMensual || sueldoMensual <= 0) return null;
+  const meses = Number(mesesTrabajados);
+  if (!meses || meses <= 0 || meses > 12) return null;
+  return {
+    aguinaldo: (sueldoMensual * meses) / 12,
+    nota:
+      "Código de Trabajo (Ley 16-92), arts. 219-222: por cada mes trabajado se adeuda 1/12 del sueldo. " +
+      "Cálculo orientativo: no es asesoría legal ni laboral.",
+  };
+}
+
+/**
+ * Vacaciones anuales remuneradas — Código de Trabajo, arts. 225 y siguientes.
+ * Mínimo legal: 15 días al año, tras el primer año de servicios. El
+ * cálculo es proporcional a los años de servicios.
+ */
+export function vacacionesPartes(
+  anosServicios: number
+): { dias: number; nota: string } | null {
+  const anos = Number(anosServicios);
+  if (!anos || anos <= 0) return null;
+  return {
+    dias: 15 * anos,
+    nota:
+      "Código de Trabajo (Ley 16-92), arts. 225 y siguientes: 15 días de vacaciones por año de servicios, " +
+      "tras el primer año. Orientativo: el convenio puede mejorar estas condiciones.",
+  };
+}
