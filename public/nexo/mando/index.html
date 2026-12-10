@@ -183,27 +183,18 @@ body.terror #grano{opacity:.3}body.terror #vina{background:radial-gradient(ellip
   #termo-mini{display:none}
   #topbar .ver{font-size:10px;padding:1px 5px}
 }
-/* v469.0 EL SALÓN MEDIEVAL — antorchas, estandartes y la procesión */
-#menu{background:radial-gradient(120% 60% at 50% 0%,rgba(255,140,0,.07),transparent 55%),linear-gradient(180deg,#0d1420,#090d14 40%,#0a0f18)}
-.salon{position:relative;padding:14px 8px 8px;text-align:center}
-.salon>b{display:block;font-family:Orbitron;color:#FFD700;letter-spacing:3px;font-size:13px;text-shadow:0 0 12px rgba(255,140,0,.3)}
-.salon>small{color:#a8895b;display:block;margin:2px 0 8px;font-size:10px;letter-spacing:1px}
-.antorcha{position:absolute;top:8px;width:20px;height:46px;pointer-events:none}
-.antorcha.l{left:8px}.antorcha.r{right:8px}
-.antorcha::before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:6px;height:18px;background:linear-gradient(180deg,#6b4a2a,#3d2a16);border-radius:2px;box-shadow:0 0 4px rgba(0,0,0,.6)}
-.antorcha::after{content:"";position:absolute;bottom:16px;left:50%;width:14px;height:22px;background:radial-gradient(circle at 50% 75%,#fff7d6 0 12%,#FFD700 30%,#ff8c00 55%,#FF3B30 78%,transparent 80%);border-radius:50% 50% 40% 40%;filter:blur(.5px);transform:translateX(-50%);transform-origin:50% 100%;animation:llama 1.1s ease-in-out infinite alternate;box-shadow:0 0 14px rgba(255,140,0,.55)}
-@keyframes llama{from{transform:translateX(-50%) scaleY(1) skewX(-3deg)}to{transform:translateX(-50%) scaleY(1.18) skewX(4deg)}}
-#menu .grp{background:linear-gradient(180deg,rgba(139,21,21,.88),rgba(90,10,10,.92));border-top:1px solid rgba(255,215,0,.5);border-bottom:2px solid #5b0f0f;color:#FFD700;letter-spacing:2px;font-family:Orbitron;font-size:10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),92% 100%,8% 100%,0 calc(100% - 6px))}
-#menu button{background:linear-gradient(180deg,rgba(28,21,13,.85),rgba(17,12,8,.9));border-bottom:1px solid rgba(255,215,0,.14);margin:0 6px;border-radius:8px}
-#menu>button{width:calc(100% - 12px)}
-#menu button:hover{background:linear-gradient(180deg,rgba(64,42,16,.92),rgba(32,22,11,.95));box-shadow:0 0 10px rgba(255,140,0,.22)}
-.procesion{overflow:hidden;display:flex;margin:4px 0 6px;border-top:1px solid rgba(255,215,0,.25);border-bottom:1px solid rgba(255,215,0,.25);background:rgba(0,0,0,.28)}
-.pista{display:flex;gap:6px;padding:5px 4px;flex:none;width:max-content;min-width:100%;animation:desfile 90s linear infinite}
-@keyframes desfile{to{transform:translateX(-100%)}}
-.pj{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:linear-gradient(180deg,#241a0f,#150e08);border:1px solid rgba(255,215,0,.3);border-radius:6px;color:#e8d9b0;font-size:11px;padding:4px 9px;cursor:pointer}
-.pj i{font-style:normal}
-.pj:hover{border-color:#FFD700;box-shadow:0 0 8px rgba(255,140,0,.3)}
-.procesion:hover .pista,.procesion:active .pista{animation-play-state:paused}
+/* v470.0 LA CONSOLA — el menú nuevo: limpio, vivo, memorable */
+#menu{background:linear-gradient(180deg,#0b1220,#080c14)}
+.menu-cap{padding:10px 12px 4px;color:#7fa2b6;font-size:10px;letter-spacing:2px;font-family:Orbitron}
+#menu .grp{padding:12px 14px 6px;color:#FFD700;letter-spacing:2px;font-family:Orbitron;font-size:10px;background:none;border-bottom:1px solid rgba(255,215,0,.18)}
+#menu button{margin:0 8px 4px;width:calc(100% - 16px);background:rgba(13,21,34,.72);border:1px solid rgba(30,144,255,.12);border-left:3px solid transparent;border-radius:10px;transition:background .15s,border-color .15s,transform .15s}
+#menu button:hover{background:rgba(30,144,255,.13);border-left-color:#FFD700;transform:translateX(2px)}
+#menu button .si{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(30,144,255,.13);font-size:15px;flex:none}
+#consola-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:2px 8px 8px}
+#consola-grid .cg{display:flex;flex-direction:column;gap:3px;align-items:flex-start;background:linear-gradient(160deg,rgba(30,144,255,.11),rgba(13,21,34,.85));border:1px solid rgba(30,144,255,.22);border-radius:10px;padding:8px;cursor:pointer;color:#e8f2ff;text-align:left;width:auto;margin:0;transition:border-color .15s,box-shadow .15s,transform .15s}
+#consola-grid .cg:hover{border-color:#FFD700;box-shadow:0 0 12px rgba(255,215,0,.16);transform:translateY(-1px)}
+#consola-grid .cg i{font-style:normal;font-size:16px}
+#consola-grid .cg b{font-size:10.5px;line-height:1.25;font-weight:600;color:#cfe0f2}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -221,7 +212,7 @@ body.terror #grano{opacity:.3}body.terror #vina{background:radial-gradient(ellip
 <div id="shell">
   <div id="topbar">
     <button id="btn-menu" aria-label="Abrir el menú de módulos">☰</button>
-    <span class="logo"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 3 57 12v19c0 15-10.5 25.5-25 30C17.5 56.5 7 46 7 31V12z" fill="#0A0A0F" stroke="#FFD700" stroke-width="3"/><path d="M19 19l13 27 13-27" fill="none" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="27" r="4.5" fill="#FF3B30"/><circle cx="32" cy="27" r="1.8" fill="#FFD700"/></svg>VANGUARD</span><span class="ver">v469.0</span>
+    <span class="logo"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 3 57 12v19c0 15-10.5 25.5-25 30C17.5 56.5 7 46 7 31V12z" fill="#0A0A0F" stroke="#FFD700" stroke-width="3"/><path d="M19 19l13 27 13-27" fill="none" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="27" r="4.5" fill="#FF3B30"/><circle cx="32" cy="27" r="1.8" fill="#FFD700"/></svg>VANGUARD</span><span class="ver">v470.0</span>
     <span id="migas">HUB · centro de mando</span>
     <span id="termo-mini" title="Termómetro del Apocalipsis (derivado)">—</span>
     <button id="btn-voz" title="Narrador" aria-label="Activar el narrador">🔊</button>
@@ -238,7 +229,7 @@ body.terror #grano{opacity:.3}body.terror #vina{background:radial-gradient(ellip
 <div id="simbolos"></div>
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
 <script>
-// VANGUARD v469.0 "EL DIOS DE LA GUERRA"
+// VANGUARD v470.0 "EL DIOS DE LA GUERRA"
 // Construido para ver antes. Comprender mejor.
 // Solo fuentes públicas y legales. Nada sin verificar se presenta como hecho.
 "use strict";
@@ -308,8 +299,7 @@ const CURA_TAG={globo:"3D",arsenal3d:"3D",evolucion:"3D",termo:"EN VIVO",crisis:
 const CURA_SETS={vivo:["termo","crisis","orbits","lanz","ciclones","radio","salud"],"3d":["globo","arsenal3d","evolucion"],joya:CURA_JOYAS,sim:["simbat","siminv","simemb","simalia","simdiplo","simaerea","warroom","royale","rpg","escenarios"],sec:["zombies","creepypastas","pasillo","salanegra"],forja:["forja","forja-gal"]};
 const CURA_CHIPS=[["🔥 EN VIVO","#vivo"],["🧊 3D","#3d"],["💎 JOYAS","#joya"],["🎮 SIMULADORES","#sim"],["🕳️ SECRETOS","#sec"],["⚒️ FORJA","#forja"]];
 function curadorPasa(m,f){const q=f.toLowerCase();if(!q)return true;if(q[0]==="#"){const st=CURA_SETS[q.slice(1)];return st?st.indexOf(m[3])>=0:true}return (m[2]+" "+m[1]).toLowerCase().indexOf(q)>=0}
-function salonHTML(){const items=MODULOS.map(m=>`<button class="pj" data-m="${m[3]}"><i>${m[1]}</i>${m[2]}</button>`).join("");
-return `<div class="salon"><i class="antorcha l"></i><i class="antorcha r"></i><b>⚜ EL SALÓN DE LOS MÓDULOS ⚜</b><small>los ${MODULOS.length} desfilan — toca el que te llame</small><div class="procesion"><div class="pista">${items}</div><div class="pista" aria-hidden="true">${items}</div></div></div>`}
+function consolaHTML(){const top=CURA_TOP.filter(x=>MODULOS.find(m=>m[3]===x[0]));return `<div class="menu-cap">◈ CONSOLA · ${MODULOS.length} MÓDULOS</div><div id="consola-grid">`+top.map(x=>{const m=MODULOS.find(mm=>mm[3]===x[0]);return `<button class="cg" data-m="${m[3]}" title="${x[1].replace(/"/g,"")}"><i>${m[1]}</i><b>${m[2]}</b></button>`}).join("")+`</div>`}
 function curadorBarra(f){return `<div id="cura"><input id="cura-b" placeholder="🔍 busca entre ${MODULOS.length} módulos…" value="${f.replace(/"/g,"&quot;")}" autocomplete="off"><div class="chips">${CURA_CHIPS.map(c=>`<button class="chip ${f===c[1]?"on":""}" data-c="${c[1]}">${c[0]}</button>`).join("")}${f?`<button class="chip" data-c="">✖</button>`:""}</div></div>`}
 function curadorHero(f){if(f)return"";const top=CURA_TOP.filter(x=>MODULOS.find(m=>m[3]===x[0]));if(!top.length)return"";const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0).getTime())/864e5);const h=top[doy%top.length];const mm=MODULOS.find(m=>m[3]===h[0]);return `<div id="cura-hero"><small>⭐ MÓDULO DEL DÍA · elige EL CURADOR</small><b>${mm[1]} ${mm[2]}</b><p>${h[1]}</p><button data-m="${mm[3]}">ABRIR AHORA →</button></div>`}
 function curadorTop(f){if(f)return"";return `<div class="grp">📌 DESTACADOS DEL CURADOR</div>`+CURA_TOP.filter(x=>MODULOS.find(m=>m[3]===x[0])).map(x=>{const m=MODULOS.find(mm=>mm[3]===x[0]);return `<button data-m="${m[3]}" class="${modActual===m[3]?"act":""}"><span class="si">${m[1]}</span><span class="tn">${m[2]}<small class="pitch">${x[1]}</small></span></button>`}).join("")}
@@ -317,7 +307,7 @@ function curadorJoyas(f){const js=CURA_JOYAS.filter(id=>MODULOS.find(m=>m[3]===i
 /* ═══ fin EL CURADOR ═══ */
 function pintaMenu(filtro=""){
   const grupos={};MODULOS.forEach(m=>{const g=m[0]<=12?"▸ OJO MUNDIAL":m[0]<=22?"▸ SIMULADORES":m[0]<=32?"▸ GUERRA REAL":m[0]<=42?"▸ ECONOMÍA Y PODER":m[0]<=55?"▸ COSTO HUMANO":m[0]<=64?"▸ ÉPICOS Y OSINT":m[0]<=72?"▸ IDENTIDAD SAGRADA":m[0]<=75?"▸ ECONOMÍA VIRTUAL":m[0]<=78?"▸ SECRETOS Y LEYENDAS":m[0]<=89?"▸ RASTREO NIVEL DIOS":m[0]<=91?"▸ FORJA":"▸ FÓRMULAS DE LA CASA"+(m[0]<=100?"":" · EL LOOP");(grupos[g]=grupos[g]||[]).push(m)});
-  $("#menu").innerHTML=salonHTML()+curadorBarra(filtro)+curadorHero(filtro)+f12Fijos(filtro)+curadorTop(filtro)+Object.entries(grupos).map(([g,ms])=>`<div class="grp">${g}</div>`+ms.filter(m=>curadorPasa(m,filtro)).map(m=>`<button data-m="${m[3]}" class="${modActual===m[3]?"act":""}"><span class="si">${m[1]}</span>${m[2]}${CURA_TAG[m[3]]?`<i class="tag">${CURA_TAG[m[3]]}</i>`:""}<span class="st ${m[4]>=2?(EST.reliquias&&EST.reliquias[m[3]])?"v":"d":m[4]?"v":"d"}">${m[4]===2?((EST.reliquias&&EST.reliquias[m[3]])?"SECRETO ✓":"🔒 SECRETO"):m[4]===3?((EST.reliquias&&EST.reliquias[m[3]])?"⭐ LEGENDARIO":"⭐ ??"):m[4]?"EN LÍNEA":"EN COLA"}</span></button>`).join("")).join("");
+  $("#menu").innerHTML=consolaHTML()+curadorBarra(filtro)+curadorHero(filtro)+f12Fijos(filtro)+curadorTop(filtro)+Object.entries(grupos).map(([g,ms])=>`<div class="grp">${g}</div>`+ms.filter(m=>curadorPasa(m,filtro)).map(m=>`<button data-m="${m[3]}" class="${modActual===m[3]?"act":""}"><span class="si">${m[1]}</span>${m[2]}${CURA_TAG[m[3]]?`<i class="tag">${CURA_TAG[m[3]]}</i>`:""}<span class="st ${m[4]>=2?(EST.reliquias&&EST.reliquias[m[3]])?"v":"d":m[4]?"v":"d"}">${m[4]===2?((EST.reliquias&&EST.reliquias[m[3]])?"SECRETO ✓":"🔒 SECRETO"):m[4]===3?((EST.reliquias&&EST.reliquias[m[3]])?"⭐ LEGENDARIO":"⭐ ??"):m[4]?"EN LÍNEA":"EN COLA"}</span></button>`).join("")).join("");
   if(EST.forja&&EST.forja.mods&&EST.forja.mods.length){const nm=[...EST.forja.mods].sort((x,y)=>y.ts-x.ts);$("#menu").innerHTML+=`<div class="grp">▸ FORJA · RECIÉN FORJADOS</div>`+nm.filter(md=>(md.t+" "+(md.autor||"")).toLowerCase().includes(filtro.toLowerCase())).map(md=>`<button data-m="forja-${md.id}" class="${modActual==="forja-"+String(md.id)?"act":""}"><span class="si">⚒️</span>${esc(md.t)}<span class="st v">${haceHora(md.ts)}</span></button>`).join("")}
   $("#menu").innerHTML+=curadorJoyas(filtro);
   $$("#menu button").forEach(b=>b.addEventListener("click",()=>{$("#menu").classList.remove("abierto");abre(b.dataset.m)}));
@@ -921,7 +911,7 @@ MODS.radio=()=>{
   };
 };
 MODS.terminal=()=>{
-  $("#m-cuerpo").innerHTML=`<div class="panel"><div class="terminal" id="tm-t"><div class="linea">VANGUARD OSINT v469.0 — escribe AYUDA para ver comandos</div></div><div class="fila"><input id="tm-in" style="flex:1" placeholder="> comando…" autocomplete="off"><button class="btn" id="tm-send">ENTER</button></div></div>`;
+  $("#m-cuerpo").innerHTML=`<div class="panel"><div class="terminal" id="tm-t"><div class="linea">VANGUARD OSINT v470.0 — escribe AYUDA para ver comandos</div></div><div class="fila"><input id="tm-in" style="flex:1" placeholder="> comando…" autocomplete="off"><button class="btn" id="tm-send">ENTER</button></div></div>`;
   const t=$("#tm-in");
   const out=l=>{$("#tm-t").insertAdjacentHTML("beforeend",`<div class="linea">${l}</div>`);$("#tm-t").scrollTop=1e9};
   const ejec=async cmd=>{
@@ -1834,7 +1824,7 @@ function pintaForjaVer(nid){
   caja.querySelectorAll("[data-fj-act]").forEach(bt=>bt.onclick=()=>fjAccion(md,bt.dataset.fjAct,()=>pintaForjaVer(nid)));
 }
 
-/* ═══ v469.0 LAS 12 FÓRMULAS DEL ÉXITO — aplicadas honesto (local, rotulado) ═══
+/* ═══ v470.0 LAS 12 FÓRMULAS DEL ÉXITO — aplicadas honesto (local, rotulado) ═══
    Coleccionismo · Competencia · Lore · Escasez · Personalidad · Reactivo ·
    Inteligencia · Construcción · Eventos · Emoción · Loops · Escuadrón-por-archivo */
 const f12Doy=()=>Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0).getTime())/864e5);
@@ -1993,7 +1983,7 @@ MODS["omega-timer"]=()=>{
 };
 /* fórmula 12 + 8 — FAB 📌 fijar módulo actual */
 const f12Pin=()=>{const m=MODULOS.find(x=>x[3]===modActual);if(!m){toast("solo los módulos del mando se fijan");return}EST.fijos=EST.fijos||[];const i=EST.fijos.indexOf(modActual);if(i<0){EST.fijos.push(modActual);toast("⭐ fijado en TU CENTRO DE MANDO")}else{EST.fijos.splice(i,1);toast("soltado")}guardar();pintaMenu();const b=$("#btn-fij");if(b)b.textContent="📌"};
-/* ═══ v469.0 EL BRIEFING — el loop diario completo (spec de las 6 necesidades) ═══ */
+/* ═══ v470.0 EL BRIEFING — el loop diario completo (spec de las 6 necesidades) ═══ */
 const f12Nivel=()=>{const v=Object.keys(EST.vistos||{}).length,col=Object.keys(EST.col||{}).filter(k=>k.indexOf("mom-")!==0&&k.indexOf("temp-")!==0).length,eg=Object.keys(EST.eggs||{}).length;return Math.max(1,Math.min(50,1+Math.floor(v*0.45+col*0.35+(EST.rango-1)*1.6+eg*2.5)))};
 const f12Log=()=>{const h=f12Hoy();EST.mision=EST.mision&&EST.mision.h===h?EST.mision:{h,d:{vistos:0,card:0,share:0},dada:false};return EST.mision};
 function f12Registra(k){const m=f12Log();if(!m.d[k]){m.d[k]=1;guardar();if(m.d.vistos&&m.d.card&&m.d.share&&!m.dada){m.dada=true;guardar();setTimeout(()=>{ganaCI(150,"🎯 misión del día COMPLETA");toast("🎯 MISIÓN DEL DÍA COMPLETA — +150 CI")},600)}}}
@@ -2049,7 +2039,7 @@ function arrancaBoot(re){
   if(!re)setTimeout(fin,9000);else setTimeout(fin,7500);
 }
 function pintaHub(){
-  vista(`<div class="mod"><h2 style="color:#FFD700">EL DIOS DE LA GUERRA</h2><p class="sub">CENTRO DE MANDO GEOPOLÍTICO · v469.0 · 101 módulos · 3 secretos · NIVEL DIOS</p>
+  vista(`<div class="mod"><h2 style="color:#FFD700">EL DIOS DE LA GUERRA</h2><p class="sub">CENTRO DE MANDO GEOPOLÍTICO · v470.0 · 101 módulos · 3 secretos · NIVEL DIOS</p>
   <div class="grid3" style="margin-top:14px">${[["🌍","OJO MUNDIAL","globo"],["🌡️","TERMÓMETRO","termo"],["🖥️","SALA DE CRISIS","crisis"],["⚔️","SIMULADORES","simbat"],["☢️","NUCLEAR","nuclear"],["🧮","COSTO REAL","costo"]].map(h=>`<div class="panel" style="cursor:pointer" onclick="abre('${h[2]}')"><div style="font-size:34px">${h[0]}</div><h3>${h[1]}</h3><p class="etq">tocar para abrir</p></div>`).join("")}</div>
   <div class="panel"><p class="etq">REGLA DEL MANDO: solo datos públicos y legales · nada inventado · si un enlace falla, se rotula · moneda virtual CI (nunca dinero real) · el silencio también se cartografía.</p><p class="etq">atajos: Ctrl+K buscador · ⌂ vuelve aquí · 🔊 narrador</p></div></div>`);
 }
