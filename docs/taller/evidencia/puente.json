@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "total": 5,
+  "checks": [
+    "El traspaso no está habilitado hasta guardar el proyecto original",
+    "El editor de juegos existente recibe título y cuatro preguntas desde El Taller, sin copia manual",
+    "El paquete se consume una sola vez tras validarse",
+    "El proyecto original queda conservado en la biblioteca local",
+    "El nuevo Taller y el editor nativo comparten preguntas reales, no una simulación de recepción"
+  ],
+  "alcance": "Ambos componentes reales en laboratorio; listado de juegos simulado vacío en QA; sin publicación, cuenta ni BD real."
+}

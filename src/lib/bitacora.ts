@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v458.4-taller-propuesta",
+    nombre: "EL TALLER — sección de creación en rama, pendiente de integración",
+    tipo: "tecno",
+    hitos: [
+      "Una sección dentro de La casa, no un quinto módulo: proyectos mixtos con piezas de portada, personaje vectorial, experiencia HTML, calculadora, juego de preguntas y secuencia de vídeo.",
+      "Guardado local verificable, deshacer/rehacer, importación segura y exportaciones JSON, HTML, SVG, PNG y WebM sin audio. Puente real con el editor de juegos existente, sin publicación automática.",
+      "Imágenes propias locales conservadas en JSON/HTML/SVG/PNG/WebM, con límites de tamaño y validación antes de reemplazar. 109 claves en ocho idiomas. 37 pruebas de modelo, 24 de navegador, cinco del puente, cuatro de humo y 16 de imágenes; tipos de sección y build aislado aprobados. Typecheck/build global y despliegue de producción pendientes.",
+    ],
+  },
+  {
     version: "v468.0-fuentes-propuesta",
     nombre: "FUENTES DEL MUNDO — mejora de rama, pendiente de integración y despliegue",
     tipo: "tecno",

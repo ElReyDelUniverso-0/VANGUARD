@@ -20,6 +20,9 @@ import {
   ChevronLeft, ShieldCheck, Sparkles, Wrench, ListOrdered, HelpCircle, Scale,
 } from "lucide-react";
 import { MOTORES, validarJuego, type MotorJuego, type JuegoDef, type PreguntaQuiz } from "@/lib/juegos";
+import { CLAVE_PUENTE, leerEntregaJuego } from "@/lib/taller/puente-juegos";
+import { TEXTOS } from "@/lib/taller/idiomas";
+import { useLangStore } from "@/lib/i18n";
 import { GameRuntime } from "@/components/vanguard/game-runtime";
 import { Countryball } from "@/components/vanguard/countryball";
 import { useSala3DContenido, type FilaContenido3D } from "@/components/vanguard/use-sala3d-contenido";
@@ -44,6 +47,7 @@ interface JuegoItem {
 const INICIO_QUIZ: PreguntaQuiz = { q: "", o: ["", "", "", ""], a: 0 };
 
 export function TallerJuegosPanel() {
+  const idiomaTaller = useLangStore((s) => s.lang);
   const account = useGameStore((s) => s.account);
   const addCoins = useGameStore((s) => s.addCoins);
   const addXp = useGameStore((s) => s.addXp);
@@ -120,6 +124,23 @@ export function TallerJuegosPanel() {
       toast(`REMIX del juego de @${r.autor || "creador"} — el Taller está listo: ajusta y publica tu versión`, { duration: 4200, icon: "🔧" });
     } catch { /* remix corrupto: se ignora en silencio */ }
   }, []);
+
+  // Puente explícito desde El Taller: datos normalizados, nunca HTML ejecutable.
+  // Se consume una vez. No publica ni concede recompensas automáticamente.
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(CLAVE_PUENTE);
+      if (!raw) return;
+      const entrega = leerEntregaJuego(raw);
+      sessionStorage.removeItem(CLAVE_PUENTE);
+      setPreguntas(entrega.def.data.quiz!.preguntas.map((p) => ({ ...p, o: [...p.o] })));
+      setMotor("quiz"); setTitulo(entrega.titulo); setResumen(entrega.resumen); setModo("crear");
+      toast(TEXTOS[idiomaTaller].received);
+    } catch {
+      // El original sigue en El Taller; no borramos un paquete ilegible en silencio.
+      toast.error(TEXTOS[idiomaTaller].invalidGame);
+    }
+  }, [idiomaTaller]);
 
   const pedirPasaporte = (motivo: string) => {
     window.dispatchEvent(new CustomEvent("vanguard:pasaporte", { detail: { motivo } }));
@@ -307,6 +328,7 @@ export function TallerJuegosPanel() {
 
   return (
     <div className="space-y-4 v101-panel">
+      <a href="/taller" className="inline-block rounded-sm border border-amber-hud/40 px-3 py-2 text-xs text-amber">← {TEXTOS[idiomaTaller].title}</a>
       {/* ===== CABECERA ===== */}
       <div className="hud-panel border-amber-hud/50 p-4 relative overflow-hidden">
         <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-amber-hud/10 blur-2xl pointer-events-none" aria-hidden />
