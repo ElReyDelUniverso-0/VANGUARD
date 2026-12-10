@@ -32,7 +32,7 @@ jobs:
       - name: Instalar desde lockfile
         run: npm ci --no-audit --no-fund
       - name: Instalar solo la herramienta de pruebas fuera del producto
-        run: npm install --prefix "$RUNNER_TEMP/fuentes-qa" --no-audit --no-fund esbuild
+        run: npm install --prefix "$RUNNER_TEMP/fuentes-qa" --no-audit --no-fund esbuild playwright @axe-core/playwright
       - name: Pruebas de modelo, fuentes, recomendador y catálogo
         env:
           NODE_PATH: ${{ runner.temp }}/fuentes-qa/node_modules
@@ -45,6 +45,12 @@ jobs:
           node scripts/pruebas-experiencia.mjs
       - name: Build global con typecheck y empaquetado OpenNext
         run: npx opennextjs-cloudflare build
+      - name: Instalar Chromium para QA de rutas reales
+        run: node "$RUNNER_TEMP/fuentes-qa/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: QA funcional con el layout completo y rutas reales
+        env:
+          NODE_PATH: ${{ runner.temp }}/fuentes-qa/node_modules
+        run: node tools/fuentes/qa-aplicacion.cjs
       - name: Conservar resultados de modelos
         if: always()
         uses: actions/upload-artifact@v4
@@ -53,4 +59,9 @@ jobs:
           path: |
             docs/fuentes/evidencia/modelo.json
             docs/taller/evidencia/modelo.json
+            docs/fuentes/evidencia/navegador-next.json
+            docs/fuentes/evidencia/next-1440.png
+            docs/taller/evidencia/imagenes.json
+            docs/taller/evidencia/imagenes-editor.png
+            docs/publicacion-integrada/qa-aplicacion.json
           retention-days: 7
