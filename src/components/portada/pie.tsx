@@ -45,6 +45,12 @@ export function Pie() {
               <li><Link href="/cuartel">Cuartel y juego</Link></li>
               <li><Link href="/perfil">Mi perfil</Link></li>
               <li><Link href="/estado">Estado</Link></li>
+              {/* v470.0 LA CASA SE PRESENTA — quién firma, con qué método y
+                  qué se corrigió. Google lo pide; un lector serio lo busca. */}
+              <li><Link href="/parte">El parte del día</Link></li>
+              <li><Link href="/quienes-somos">Quiénes somos</Link></li>
+              <li><Link href="/metodo">Método</Link></li>
+              <li><Link href="/correcciones">Correcciones</Link></li>
               <li><Link href="/privacidad">Privacidad</Link></li>
             </ul>
           </div>
