@@ -25,6 +25,9 @@ import {
   HORA_MUERTE,
   MITIGOS,
   MITIGOS_2,
+  CENTROS_DEPAZ_3,
+  MITIGOS_3,
+  CURIOSIDADES_3,
   PANDEMIAS,
 } from "@/lib/morbo/morbo-lib";
 
@@ -74,13 +77,23 @@ export default function PaginaMorbo() {
             {HORA_MUERTE.length} piezas de la ciencia forense
           </span>
           <span style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe" }}>
-            {CENTROS_DEPAZ.length + CENTROS_DEPAZ_2.length} cementerios de fama
+            {CENTROS_DEPAZ.length + CENTROS_DEPAZ_2.length + CENTROS_DEPAZ_3.length} cementerios de fama
           </span>
         </div>
       </header>
 
+      <nav style={{ position: "sticky", top: 0, zIndex: 20, maxWidth: 1180, margin: "0 auto", padding: "10px clamp(14px, 4vw, 40px)", display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap", background: "rgba(11,10,31,0.88)", backdropFilter: "blur(6px)" }}>
+        <a href="#cementerios" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Cementerios</a>
+        <a href="#ciencia" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Ciencia forense</a>
+        <a href="#catastrofes" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Catástrofes</a>
+        <a href="#curiosidades" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Curiosidades</a>
+        <a href="#mitos" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Mitos</a>
+        <a href="#descomposicion" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Descomposición</a>
+        <a href="#panderias" style={{ background: "rgba(124,58,237,0.18)", border: "1px solid rgba(167,139,250,0.5)", borderRadius: 999, padding: "6px 14px", fontSize: 12, color: "#ddd6fe", textDecoration: "none" }}>Pandemia</a>
+      </nav>
+
       {/* ── CEMENTERIOS FAMOSOS ───────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "24px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="cementerios" style={{ maxWidth: 1180, margin: "24px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Cementerios que son obras de arte</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Los cementerios no son solo lugares de descanso: algunos son museos al aire libre, y sus nombres lo explican.
@@ -97,7 +110,7 @@ export default function PaginaMorbo() {
       </section>
 
       {/* ── LA HORA DE LA MUERTE ─────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="ciencia" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>La hora de la muerte, contada por la ciencia</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           La medicina forense no adivina: lee signos en el cuerpo, en el ambiente y en los insectos. Así es como fija
@@ -114,7 +127,7 @@ export default function PaginaMorbo() {
       </section>
 
       {/* ── CATÁSTROFES EN CIFRAS ────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="catastrofes" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Catástrofes en cifras</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Las cifras de las grandes catástrofes son estimaciones de las fuentes históricas: aquí se dicen como
@@ -135,7 +148,7 @@ export default function PaginaMorbo() {
       </section>
 
       {/* ── CURIOSIDADES ──────────────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="curiosidades" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Curiosidades morbosas</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Lo que parece invento y es realidad — y lo que parece realidad y es mito.
@@ -151,7 +164,7 @@ export default function PaginaMorbo() {
       </section>
 
       {/* ── MITOS VS REALIDAD ──────────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="mitos" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Mitos vs realidad</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Sobre los muertos se repiten muchas historias. La casa separa lo que se ha observado de lo que no.
@@ -169,7 +182,7 @@ export default function PaginaMorbo() {
       </section>
 
       {/* ── DESCOMPOSICION EN EL TIEMPO ───────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="descomposicion" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>La descomposición, paso a paso</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           La medicina forense describe etapas en la descomposición: sin gráfica, solo ciencia. Así es como el cuerpo,
@@ -200,7 +213,7 @@ export default function PaginaMorbo() {
       </section>
 
       {/* ── PANDEMIAS EN CIFRAS ───────────────────────────────────── */}
-      <section style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+      <section id="panderias" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Pandemia en cifras</h2>
         <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
           Lo macabro también incluye las cifras de las grandes pandemias: como las catástrofes, se dicen como
@@ -238,6 +251,48 @@ export default function PaginaMorbo() {
         <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Mitos vs realidad (segunda ronda)</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
           {MITIGOS_2.map((m) => (
+            <div key={m.mito} style={{ ...card, borderColor: "rgba(239,68,68,0.35)" }}>
+              <div style={{ ...label, color: "#fca5a5" }}>El mito</div>
+              <p style={{ color: "#e5e7eb", fontSize: 13, margin: "6px 0 8px" }}>{m.mito}</p>
+              <div style={{ ...label, color: "#86efac" }}>La realidad</div>
+              <p style={{ color: "#c4b5fd", fontSize: 12, margin: "4px 0 0" }}>{m.realidad}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="cementerios3" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+        <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Más cementerios que son obras de arte</h2>
+        <p style={{ color: "#a5b4fc", fontSize: 13, margin: "0 0 14px" }}>
+          Sigue la serie: en la República también hay camposantos con historia, y cada uno guarda su propio relato.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
+          {CENTROS_DEPAZ_3.map((c) => (
+            <div key={c.nombre} style={card}>
+              <b style={{ color: "#fff", fontSize: 14 }}>{c.nombre}</b>
+              <div style={{ color: "#818cf8", fontSize: 11, marginTop: 2 }}>{c.lugar}</div>
+              <p style={{ color: "#c4b5fd", fontSize: 12, margin: "8px 0 0" }}>{c.queCurioso}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="curiosidades3" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+        <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Más curiosidades morbosas</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
+          {CURIOSIDADES_3.map((c) => (
+            <div key={c.titulo} style={card}>
+              <div style={label}>{c.titulo}</div>
+              <p style={{ color: "#c4b5fd", fontSize: 12, margin: "6px 0 0" }}>{c.queEs}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="mitos3" style={{ maxWidth: 1180, margin: "40px auto 0", padding: "0 clamp(14px, 4vw, 40px)" }}>
+        <h2 style={{ color: "#fff", margin: "0 0 6px", fontSize: 22 }}>Mitos vs realidad (tercera ronda)</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
+          {MITIGOS_3.map((m) => (
             <div key={m.mito} style={{ ...card, borderColor: "rgba(239,68,68,0.35)" }}>
               <div style={{ ...label, color: "#fca5a5" }}>El mito</div>
               <p style={{ color: "#e5e7eb", fontSize: 13, margin: "6px 0 8px" }}>{m.mito}</p>
