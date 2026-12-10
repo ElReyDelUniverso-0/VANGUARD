@@ -624,3 +624,36 @@
     padding-bottom: calc(var(--vg-muelle) + var(--vg-sa) + 14px);
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v458.8 · EL TELÉFONO PEQUEÑO, SIN NADA CORTADO
+   Medido en Chromium con un Nokia 1.4 emulado a 320×568 sobre la casa
+   publicada (v459.5). Tres cosas se salían de la pantalla:
+
+   1 · EL MUELLE. La barra medía 58 px (--vg-muelle) y llevaba 6 px de
+       relleno DENTRO, así que sus hijos —que no bajan de 58 px— acababan
+       en y=575 con la pantalla terminando en 568: las etiquetas INICIO,
+       REDACCIÓN, MUNDO y MÁS salían cortadas por abajo. Medido, no
+       supuesto: getBoundingClientRect() de cada enlace daba bottom=575.
+       Con height:auto la barra crece hacia arriba y todo cabe (bottom=568).
+
+   2 · EL GLOBO. .vxs-llama (250×69, fixed) caía justo encima del titular
+       «EL MUNDO EN DIRECTO» y del párrafo de bienvenida. En el bolsillo no
+       hay sitio para un cartel que señale a otro cartel: se retira. La
+       acción sigue en el propio sello y en la cabecera.
+
+   3 · EL SELLO SALIR. 58×58 fijos en el borde derecho: a 320 px tapaba el
+       final del titular, la tarjeta de AHORA y el rótulo de los paneles al
+       bajar. Se retira en el bolsillo; para salir de un módulo queda el
+       escudo de la cabecera (enlaza a la portada) y el gesto de atrás del
+       sistema, que es lo que la gente usa en el teléfono.
+   ═══════════════════════════════════════════════════════════════════ */
+:not(#vx-suelo) .vx-tabbar {
+  height: auto;
+  min-height: calc(var(--vg-muelle) + var(--vg-sa, 0px));
+}
+
+@media (max-width: 430px) {
+  :not(#vx-suelo) .vxs-llama { display: none !important; }
+  :not(#vx-suelo) .vxs-sello { display: none !important; }
+}
