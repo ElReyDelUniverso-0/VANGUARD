@@ -180,7 +180,10 @@ export function estanciaDe(c: Candidato, memoria: Memoria): number {
   const s = c.senales ?? {};
   const vistas = Math.max(0, s.vistas ?? 0);
   const dur = c.duracionMs && c.duracionMs > 0 ? c.duracionMs : 20_000;
-  const medido = vistas > 0 ? Math.min(1, Math.max(0, (s.estanciaMs ?? 0) / (vistas * dur))) : 0.35;
+  // Sin estancia observada se conserva el prior; cero explícito sí es una medida.
+  const hayMedida = typeof s.estanciaMs === "number" && Number.isFinite(s.estanciaMs) && s.estanciaMs >= 0;
+  const medido = vistas > 0 && Number.isFinite(vistas) && hayMedida
+    ? Math.min(1, Math.max(0, s.estanciaMs! / (vistas * dur))) : 0.35;
 
   const vistos = Object.values(memoria.vistos);
   const tuMedia = vistos.length

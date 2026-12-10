@@ -473,3 +473,22 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+---
+Task ID: arena-fuentes-convergencia-2026-11-18
+Agent: Arena
+Task: Sigue, mejora y despliega — convertir la investigación de fuentes en cambios reales respetando entrega en rama propia.
+
+Work Log:
+- Nueva rama agente/arena-fuentes-convergencia sobre main d11f8a53. No se altera la rama del Taller ni se fusionan sus commits locales pendientes.
+- /herramientas sustituye el bloque estático de fuentes pendientes por búsqueda y filtros combinables, requisitos accesibles y puertas relacionadas internas. Reutiliza el catálogo; 33 claves ×8 idiomas con el store real. No activa APIs ni recoge secretos.
+- Fichas de ACLED/UCDP/OpenSky actualizadas según documentación. Endpoints de fuentes abiertas inspeccionables sin salir de Vanguard.
+- Algoritmo existente: se elimina estancia ficticia vistas×9000; ausente e inválido no son cero; ceros observados prevalecen sobre alias. Motor conserva un prior declarado cuando no hay medida.
+- Fecha de generación de página separada de fecha del dato. Se elimina promesa de reconstrucción cada dos horas; caché existente sin cambios. Build aislado muestra ruta estática con revalidate 15m por fetch compartidos: no se promete CPU cero ni actualidad en vivo.
+- QA: 34 comprobaciones puras +47 regresiones algoritmo +18 navegador +17 Next aislado =116 ejecuciones entre suites, con repetición lab/Next. Tipos de sección y build optimizado aislado aprobados. axe cero infracciones automáticas en el explorador; anchos 320/390/768/1440.
+- Se corrigieron etiquetas select y un HTML inválido que causaba hidratación React #418; suite compilada final sin errores JS.
+
+Stage Summary:
+- Código local listo para revisión; docs/fuentes/ENTREGA.md y evidencia reproducible. No se certifica typecheck/build global ni layout completo con el QA aislado.
+- Push de comprobación bloqueado por falta de autenticación GitHub. No se cambian main, workflow, next.config, mapas, permisos/BD ni versión global. No Vercel.
+- El integrador debe aprobar CI global, fusionar y verificar Actions y las rutas del Worker antes de declarar publicado. Esta entrega no simula nuevas fuentes conectadas ni un algoritmo superior a TikTok.
