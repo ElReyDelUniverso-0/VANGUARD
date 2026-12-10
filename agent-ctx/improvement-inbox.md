@@ -1471,3 +1471,18 @@ Stage Summary:
 - Informes: docs/taller/INFORME-TALLER.md y LEEME.md. Evidencias: docs/taller/evidencia/imagenes.json y artefactos imagen-*.
 
 **Estado remoto de esta mejora:** el intento de `git push` fue rechazado por falta de autenticación (`could not read Username`). El commit de imágenes es local; no está en GitHub ni en producción. La última entrega remota verificada sigue siendo `2935f9bb01c5e0db84ed0b5a6c54e0cd5802001a`. Reintentar únicamente el push de la rama propia con autenticación segura; no forzar main.
+
+---
+Task ID: arena-publicacion-integrada-2026-11-18
+Agent: Arena
+Task: Publicar en Cloudflare con credenciales autorizadas y permiso expreso adicional para integrar main sin force-push.
+
+Work Log:
+- Credenciales comprobadas en memoria, sin archivos ni URLs con secretos. Push de fuentes f051ccdd y Taller cdbf01ab completados; hashes remotos verificados. El antiguo bloqueo de autenticación queda superado.
+- Nueva rama de integración sobre d6b934eb; merges explícitos de ambas ramas. Conflictos de bitácora y registros resueltos conservando ambas contribuciones y el contenido concurrente de main. No se sustituye main por un snapshot antiguo.
+- Usuario confirmó autorización para merge normal y despliegue solo tras validar. Sin Vercel, force-push, migraciones o cambios en BD, mapas, caché o next.config.
+- 219 comprobaciones del ecosistema, modelos del Taller y de fuentes aprobados localmente sobre integración. Nuevo workflow sin secretos de despliegue ejecuta regresión y build global OpenNext antes de integrar producción.
+
+Stage Summary:
+- Versión candidata v471.0 · EL TALLER Y LAS FUENTES. Pruebas globales y despliegue se verifican por el workflow; no se afirman completados en este registro previo.
+- La autorización de publicación no activa ACLED/UCDP/ReliefWeb ni autoriza reutilización sin licencia. Credenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.

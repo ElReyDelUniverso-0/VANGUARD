@@ -1,0 +1,56 @@
+name: Validar integración — Taller y fuentes
+
+on:
+  push:
+    branches: [agente/arena-publicacion-integrada]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-integracion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VANGUARD_CF: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=12288"
+      NEXT_PUBLIC_SITE_URL: "https://vanguard.vanguard-casa.workers.dev"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Usar el lockfile npm del despliegue
+        run: rm -f bun.lock bun.lockb
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar desde lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Instalar solo la herramienta de pruebas fuera del producto
+        run: npm install --prefix "$RUNNER_TEMP/fuentes-qa" --no-audit --no-fund esbuild
+      - name: Pruebas de modelo, fuentes, recomendador y catálogo
+        env:
+          NODE_PATH: ${{ runner.temp }}/fuentes-qa/node_modules
+        run: |
+          set -euo pipefail
+          node tools/taller/qa-modelo.cjs
+          node tools/fuentes/probar.cjs
+          node -e "require('esbuild').buildSync({entryPoints:['tools/para-ti/probar.mts'],bundle:true,platform:'node',format:'cjs',outfile:process.env.RUNNER_TEMP+'/algoritmo-qa.cjs',tsconfig:'tsconfig.json'})"
+          node "$RUNNER_TEMP/algoritmo-qa.cjs"
+          node scripts/pruebas-experiencia.mjs
+      - name: Build global con typecheck y empaquetado OpenNext
+        run: npx opennextjs-cloudflare build
+      - name: Conservar resultados de modelos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelos-integrados
+          path: |
+            docs/fuentes/evidencia/modelo.json
+            docs/taller/evidencia/modelo.json
+          retention-days: 7

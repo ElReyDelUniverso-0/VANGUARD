@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v471.0",
+    nombre: "EL TALLER Y LAS FUENTES — integración de las entregas de Arena",
+    tipo: "tecno",
+    hitos: [
+      "El Taller se integra como sección de La casa: proyectos locales multipieza, juegos de preguntas, calculadoras, portadas, personajes y secuencias WebM sin audio. Imágenes propias conservadas en JSON/HTML/SVG/PNG/WebM, sin publicación automática de creaciones.",
+      "El centro /herramientas incorpora búsqueda y filtros en ocho idiomas para fuentes documentadas. Documentada no significa conectada: no se activan proveedores privados ni se inventan datos. El recomendador deja de fabricar permanencia a partir de vistas y conserva los ceros observados.",
+      "Integración sobre main con conservación de las entradas y cambios concurrentes. Workflow de validación independiente del despliegue: modelos, regresión del algoritmo, catálogo, typecheck y build global OpenNext. El resultado de Actions y las pruebas del Worker se documentan por separado, no se dan por aprobados antes de ejecutarse.",
+    ],
+  },
+  {
     version: "v458.4-taller-propuesta",
     nombre: "EL TALLER — sección de creación en rama, pendiente de integración",
     tipo: "tecno",
