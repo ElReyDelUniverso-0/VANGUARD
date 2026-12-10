@@ -60,13 +60,7 @@ import { PortadaRuta } from "@/components/portada/portada-ruta";
 // Se monta una sola vez aquí y aparece en todas las salas que no son inmersivas.
 import { BarraAdaptativa } from "@/components/vanguard/navegacion/barra-adaptativa";
 // v406.0 LA TRAVESÍA — el rastro: cada página deja un paso (solo en el aparato)
-import dynamic from "next/dynamic";
-// v458.6 · LO QUE NO SE VE EN EL PRIMER TRAZO, LLEGA DESPUÉS.
-// Registrador devuelve null (solo apunta la ruta) y Descubrimiento es un
-// cartel que aparece cuando toca: ninguno de los dos hace falta para pintar
-// la casa. Su código (y su CSS) salen del paquete inicial y bajan aparte.
-const Registrador = dynamic(() => import("@/components/travesia/registrador").then((m) => m.Registrador), { ssr: false });
-const Descubrimiento = dynamic(() => import("@/components/descubrimiento/descubrimiento").then((m) => m.Descubrimiento), { ssr: false });
+import { CapasDiferidas } from "@/components/vanguard/capas-diferidas";
 // v431.0 · LA MENTE, EN TODAS PARTES — el panel global del cerebro de la casa.
 // Si el gateway de lenguaje está caído, la propia mente lo dice y pasa a modo
 // casa: no hay simulación de inteligencia en ningún punto.
@@ -529,7 +523,6 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
         <RescateNavegacion />
         {/* v405.10: el muelle contextual — se adapta a la sala en la que estás */}
         <BarraAdaptativa />
-        <Registrador />
         {/* v442.0 · LOS SÍMBOLOS VIVOS — el corazón de los signos de la casa:
             visita lo que pisas, late con el pulso determinista y enciende el
             módulo que tiene algo que decir. Monta, además, su hoja de vida. */}
@@ -543,7 +536,7 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
         <PuertaMundos />
         {/* v435.2: el descubrimiento — un lanzador discreto con la ficha de cada
             sala, las guías y el progreso. No tapa: vive abajo a la izquierda. */}
-        <Descubrimiento />
+        <CapasDiferidas />
         {/* v436.2: el pulso — despierta el audio en el primer gesto y escribe
             las perillas de sonido/movimiento en <html> para toda la casa. */}
         <Vivo />
