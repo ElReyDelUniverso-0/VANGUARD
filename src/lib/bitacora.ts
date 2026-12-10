@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v459.8",
+    nombre: "LA CRÍTICA — EL DESTRUCTOR Y EL CONSTRUCTOR",
+    tipo: "nav",
+    hitos: [
+      "EL DESTRUCTOR (verificador de afirmaciones): toma una afirmación y la desmenuza con método — falencias (10 patrones: generalización absoluta, falso dilema, autoridad, miedo, ira, petición de principio, falsa causa, distorsión de cifras, silencio, hombre de paja), absolutismos, carga emocional y marcas verificables — y emití un veredicto honesto: CONSTRUIBLE, DESTRUIBLE o NO SE PUEDE VERIFICAR.",
+      "EL CONSTRUCTOR (argumientero): arma el esquema de un argumento (premisas → conclusión) y declara, con honestidad, qué le falta (sin premises, sin conclusión, puente suelto, una sola premisa).",
+      "CONTENIDO MÉTODO: los 4 pasos (desmenuzar, dudar, contrastar, reconstruir), las 10 falencias con definición y ejemplo, y las 6 preguntas del crítico. Todo calculado en el navegador, cero red, cero modelo, con la honestidad del sistema declarada en cada resultado.",
+      "PUBLICACIÓN: tsc EXIT 0, 211+ comprobaciones PASS; integrado a main por merge limpio y desplegado por el workflow Cloudflare.",
+    ],
+  },
+  {
     version: "v459.7",
     nombre: "PULIDO DE NAVEGACIÓN — EL MAPA DE LA CASA + MÓDULO FINANZAS",
     tipo: "nav",

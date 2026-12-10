@@ -299,6 +299,21 @@ export const MODULOS: Modulo[] = [
       { href: "/mapa", label: "Mapa de la casa", img: "/imagenes-reales/control.jpg", txt: "Todos los módulos por tema, con la puerta real de cada uno." },
     ],
   },
+  {
+    // v459.8 · LA CRÍTICA — el módulo crítico y honesto: destructor de
+    // afirmaciones y constructor de argumentos, con método.
+    id: "critica",
+    nombre: "La crítica",
+    corto: "Crítica",
+    lema: "Destruye lo falso y construye lo verdadero, con método y sin cortina",
+    nav: "/critica",
+    img: "/imagenes-reales/area51.jpg",
+    gancho: "El módulo crítico y honesto de Vanguard: el destructor de afirmaciones (falencias, absolutismos, carga emocional, lo que le falta para sostenerse) y el constructor de argumentos (premisas → conclusión, con lo que le falta dicho en voz alta). Método puro en el navegador, límites declarados.",
+    destacadas: ["/critica"],
+    pestanas: [
+      { href: "/critica", label: "La crítica", img: "/imagenes-reales/area51.jpg", txt: "Destructor y constructor, el método y las falencias: todo de verdad." },
+    ],
+  },
 ];
 
 // ── recuperados tal cual del registro anterior (mi reemplazo se los había

@@ -132,6 +132,7 @@ export const PORTADAS: FichaPortada[] = [
   { ruta: "morbo", nombre: "Lo morboso", lema: "Lo macabro que de verdad interesa", tono: 286, tecnica: "constelacion", glifo: "ojo", auto: false },
   { ruta: "finanzas", nombre: "Finanzas", lema: "Las cuentas de todo el día, calculadas en el navegador", tono: 44, tecnica: "barras", glifo: "dado", auto: false },
   { ruta: "mapa", nombre: "El mapa de la casa", lema: "Dónde está todo: todos los módulos por tema", tono: 205, tecnica: "reticula", glifo: "brújula", auto: false },
+  { ruta: "critica", nombre: "La crítica", lema: "Destruye lo falso y construye lo verdadero", tono: 2, tecnica: "diana", glifo: "balanza", auto: false },
   { ruta: "guerra-hoy", nombre: "Hoy", lema: "El parte de todos los frentes abiertos", tono: 0, tecnica: "curvas", glifo: "escudo", auto: false },
   { ruta: "herramientas", nombre: "Herramientas", lema: "Instrumentos de la casa para trabajar un dato", tono: 200, tecnica: "reticula", glifo: "rayo", auto: false },
   { ruta: "historia", nombre: "Historia", lema: "De dónde viene lo que pasa hoy", tono: 36, tecnica: "curvas", glifo: "sello", auto: false },
