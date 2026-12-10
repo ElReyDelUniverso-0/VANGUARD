@@ -35,6 +35,7 @@ import { MODULOS_PUBLICOS } from "@/components/portada/modulos";
 import { INSTITUCIONES, GLOSARIO } from "@/lib/gobierno/gobierno-lib";
 import { CATASTROFES, CENTROS_DEPAZ } from "@/lib/morbo/morbo-lib";
 import { CANT_HERRAMIENTAS } from "@/lib/finanzas/finanzas-lib";
+import { FALENCIAS } from "@/lib/critica/critica-lib";
 
 export type ClaveEje =
   | "actualidad"
@@ -50,7 +51,8 @@ export type ClaveEje =
   | "gobierno"
   | "morbo"
   | "finanzas"
-  | "mapa";
+  | "mapa"
+  | "critica";
 
 /** Una experiencia concreta dentro de un eje: siempre una ruta que existe. */
 export type ExperienciaEje = {
@@ -407,6 +409,29 @@ export const EJES: Eje[] = [
       // v459.7 · EL MÓDULO EN LA FAMILIA — el mapa entra a su familia
       // con su portada real, igual que los demás módulos de la casa.
       { nombre: "Mapa de la casa", href: "/modulo/mapa", detalle: "El módulo: todos los módulos por tema, con su portada.", img: "/imagenes-reales/control.jpg" },
+    ],
+  },
+  {
+    // v459.8 · LA CRÍTICA — la familia 15 del ecosistema: el destructor
+    // y el constructor. Sacable a la mesa personal, igual que los demás.
+    id: "critica",
+    numero: "15",
+    nombre: "La crítica",
+    lema: "Destruye lo falso y construye lo verdadero, con método",
+    promesa:
+      "El destructor de afirmaciones (falencias, absolutismos, carga emocional, lo que le falta) y el constructor de argumentos (premisas → conclusión), calculados en el navegador. Método puro, con sus límites declarados.",
+    puerta: "/critica",
+    img: "/imagenes-reales/area51.jpg",
+    color: "#fca5a5",
+    espacio: "leer",
+    cifras: [
+      { valor: `${FALENCIAS.length}`, etiqueta: "falencias que busca el destructor" },
+    ],
+    experiencias: [
+      { nombre: "La crítica", href: "/critica", detalle: "Destructor y constructor, el método, las falencias y las preguntas del crítico.", img: "/imagenes-reales/area51.jpg" },
+      // v459.8 · EL MÓDULO EN LA FAMILIA — entra con su portada real,
+      // igual que los demás módulos de la casa.
+      { nombre: "La crítica", href: "/modulo/critica", detalle: "El módulo: el destructor, el constructor y el método, con su portada.", img: "/imagenes-reales/area51.jpg" },
     ],
   },
 ];

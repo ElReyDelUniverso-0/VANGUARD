@@ -40,6 +40,11 @@ const GRUPOS: { titulo: string; descripcion: string; ids: string[] }[] = [
     descripcion: "El expediente, el censo de la casa, la enciclopedia y las diez familias del ecosistema.",
     ids: ["casa", "saber"],
   },
+  {
+    titulo: "Método y verdad",
+    descripcion: "La crítica honesta: destruye lo falso y construye argumentos, con método y límites declarados.",
+    ids: ["critica"],
+  },
 ];
 
 const card: React.CSSProperties = {
