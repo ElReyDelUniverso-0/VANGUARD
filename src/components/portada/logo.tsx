@@ -31,50 +31,43 @@ export function LogoVanguard({
       <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
         {/* Resplandor: solo al acercarse. En reposo la marca no brilla,
             porque un icono que brilla siempre no señala nada. */}
-        <span className="pointer-events-none absolute inset-0 rounded-lg bg-amber-400/0 blur-md transition-all duration-500 group-hover:bg-amber-400/25 group-hover:scale-110" />
+        <span className="pointer-events-none absolute inset-0 rounded-lg bg-[#e4002b]/0 blur-md transition-all duration-500 group-hover:bg-[#e4002b]/25 group-hover:scale-110" />
 
+        {/* v471.0 · EL ESCUDO Y LA V — la marca de la casa en SVG PLANO.
+            Sin <defs>, sin degradados, sin filtros: dos trazos y ninguna capa
+            que se coma el filo a 16 px. La silueta a tamaño de teléfono es UNA
+            sola cosa —la V— y el escudo sólo la sostiene. El rojo de la casa
+            (#e4002b) entra por primera vez en la marca: era el color de todo
+            el producto menos del logotipo. */}
         <svg
           viewBox="0 0 64 64"
           fill="none"
           className="relative h-10 w-10 transition-transform duration-300 group-hover:scale-105"
           aria-hidden="true"
         >
-          <defs>
-            <linearGradient id="vgm-l" x1="8" y1="10" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF6D0" />
-              <stop offset="38%" stopColor="#F7C948" />
-              <stop offset="100%" stopColor="#A9700A" />
-            </linearGradient>
-            <linearGradient id="vgm-r" x1="56" y1="10" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFE79A" />
-              <stop offset="42%" stopColor="#E2A81C" />
-              <stop offset="100%" stopColor="#8A5A06" />
-            </linearGradient>
-          </defs>
-          {/* Ala izquierda */}
-          <path d="M8 10 H24 L32 46 V56 Z" fill="url(#vgm-l)" />
-          {/* Ala derecha */}
-          <path d="M56 10 H40 L32 46 V56 Z" fill="url(#vgm-r)" />
-          {/* La estrella en la boca: el único detalle, y en el centro */}
           <path
-            d="M32 15 L33.4 20.6 L39 22 L33.4 23.4 L32 29 L30.6 23.4 L25 22 L30.6 20.6 Z"
-            fill="#FFFFFF"
+            d="M32 4.5 L57 12.5 V33.5 C57 46.5 46.5 55.5 32 60.5 C17.5 55.5 7 46.5 7 33.5 V12.5 Z"
+            fill="#0a0a0c"
+            stroke="#f4efe6"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
           />
+          <path d="M20 19 H27.5 L32 31 L36.5 19 H44 L35.5 45 H28.5 Z" fill="#e4002b" />
         </svg>
       </span>
 
       {conTexto && (
         <span className="vx-logo-texto flex flex-col text-left">
           <span className="flex items-center gap-1.5">
-            <b className="vx-logo-nombre font-sans text-base font-black tracking-[0.24em] text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300">
+            <b className="vx-logo-nombre font-sans text-base font-black tracking-[0.24em] text-[#f4efe6]">
               VANGUARD
             </b>
-            <span className="vx-logo-sello rounded bg-sky-500/20 px-1 py-0.2 font-mono text-[8px] font-bold text-sky-300 tracking-wider uppercase border border-sky-500/40">
+            <span className="vx-logo-sello rounded bg-[#e4002b]/15 px-1 py-0.2 font-mono text-[8px] font-bold text-[#ff5a76] tracking-wider uppercase border border-[#e4002b]/45">
               2100
             </span>
           </span>
           {lema && (
-            <small className="vx-logo-lema font-mono text-[8.5px] uppercase tracking-[0.18em] text-zinc-400 transition-colors group-hover:text-amber-300/80">
+            <small className="vx-logo-lema font-mono text-[8.5px] uppercase tracking-[0.18em] text-zinc-400 transition-colors group-hover:text-[#f4efe6]">
               {lema}
             </small>
           )}

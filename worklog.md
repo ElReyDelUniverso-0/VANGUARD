@@ -473,3 +473,72 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v470.0 · LA CASA SE PRESENTA
+
+### El diagnóstico que lo provocó
+
+203 salas, 469 versiones documentadas, **ni una página que dijera quién hace esto**. Google Discover
+pide firmas, fechas, autor, editor y contacto; y sin autoría no hay autoridad temática — lo que la
+actualización de Discover de febrero de 2026 premia por encima de todo.
+
+### Lo que entra
+
+| pieza | qué resuelve |
+|---|---|
+| `/quienes-somos` | la firma, dicha como es: colectiva, sin nombres inventados |
+| `/metodo` | las 6 reglas que el código ya cumplía, escritas para poder exigirlas |
+| `/correcciones` | registro público y fechado; **vacío hoy, y se dice** |
+| `/parte` | el ritual diario: 5 cables con fuente y hora, dónde se movió, y vacío honesto si no hay red |
+| `/sitemap-news.xml` | formato Google News, 48 h; vacío válido si la base falla |
+| firma en `/noticia/[id]` | «Redacción VANGUARD · fecha · Cómo verificamos» + `author` en el JSON-LD |
+| pie | 4 puertas nuevas enlazadas desde todas las páginas |
+| `robots.txt` | anuncia índice **y** sitemap de noticias |
+
+### Lo que ya estaba (y me obligó a corregir el informe)
+
+- `max-image-preview: large` **ya estaba** en la metadata del layout.
+- El JSON-LD `NewsArticle` de cada cable **ya estaba**.
+- El índice de sitemaps por sección **ya estaba** (v421).
+
+No todo era un agujero: faltaba lo que se ve — quién firma, con qué método y qué se corrige.
+
+### Coste para el visitante: 0
+
+Las cuatro páginas son componentes de servidor. Texto, tablas y enlaces. Cero JavaScript nuevo,
+cero CSS nuevo (Tailwind ya viaja), y `/parte` se genera en el build como `/noticia/[id]`.
+
+### Queda pendiente, y no lo puede hacer un agente
+
+- Alta en **Google News Publisher Center** (lo hace el Dueño, con la cuenta).
+- Un **canal de contacto real** (hoy el único es el repositorio público).
+- Las **firmas individuales**, cuando haya personas que firmen lo que escriben.
+
+## v471.0 · LA MARCA SE LEE A 16 PX
+
+### La marca
+
+| | antes | ahora |
+|---|---|---|
+| emblema | V de dos oros + estrella, con 2 degradados lineales | **escudo + V roja en SVG plano** |
+| wordmark | degradado dorado (`bg-clip-text`) | **hueso `#f4efe6`** |
+| sello | azul (`sky-500`) | **rojo `#e4002b`** |
+| filtro | `drop-shadow(0 0 10px rgba(232,197,106,.25))` | ninguno |
+| nodos SVG | ~12 (defs, gradientes, paths) | **2** |
+
+Probada a 64, 32, 24, 16 y 13 px. A 16 px la anterior era una mancha; la nueva es una V.
+
+**Por qué el rojo:** todo el producto es rojo `#e4002b` y el logotipo era lo único dorado. La marca
+ahora usa el acento de la casa en un solo sitio: la V.
+
+### El reparto
+
+- `agentes/` — siete briefs (A1 El Parte → A7 El Panteón) con **dueño de archivos**, criterio de
+  aceptación y rama propia.
+- `PLAN-AGENTES.md` — qué **ya existe** (retención v55.0, cofres, creadores, rankings) para que
+  ningún agente lo construya otra vez.
+
+### Lo que no se toca
+
+`pie.tsx` usa el mismo componente `LogoVanguard`: la marca nueva aparece también en el pie, sin
+tocar una línea más.

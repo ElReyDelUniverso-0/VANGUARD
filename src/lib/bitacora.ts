@@ -21,6 +21,35 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v471.0",
+    nombre: "LA MARCA SE LEE A 16 PX — el escudo y la V, y el reparto del trabajo entre agentes",
+    tipo: "nav",
+    hitos: [
+      "LA MARCA NUEVA: el emblema vuelve a ser UN escudo y UNA V, en SVG plano —sin <defs>, sin degradados, sin drop-shadow—. Se probó a 64, 32, 24, 16 y 13 px: en las dos últimas cajas la marca anterior (la V de dos oros con la estrella) se leía como una mancha; ahora la silueta es la V entera.",
+      "EL ROJO ENTRA EN EL LOGOTIPO: la casa es roja (#e4002b) en todo el producto y era dorada justo en su escudo. La V pasa a rojo y el wordmark de degradado dorado pasa a hueso (#f4efe6). El sello 2100, de azul a rojo. Un solo acento, como manda el manual de la casa.",
+      "LO QUE SE AHORRA SIN QUERER: dos degradados lineales y un filtro de sombra menos en la cabecera de TODAS las páginas. La marca pesa menos y pinta más rápido, que es exactamente lo que se pedía esta semana.",
+      "MULTIAGENTE EN EL REPOSITORIO: nace la carpeta `agentes/` con siete briefs —El Parte, El Pulso, El Feed, La Racha, El Escuadrón, El Wrapped y El Panteón— cada uno con su dueño de archivos, su criterio de aceptación y su rama. Y `PLAN-AGENTES.md` con la verdad incómoda: la mitad de la capa de retención (temporada, cofres, combo, creadores, rankings) YA existía desde la v55.0 y repartirla otra vez habría sido el mayor desperdicio posible.",
+      "CADA AGENTE TIENE SU DUEÑO DE ARCHIVOS. Lo que no es suyo, no se toca: así no hay merges imposibles entre siete manos trabajando a la vez.",
+      "Y LA REGLA QUE ORDENA TODO: antes de repartir trabajo hay que poder medir si alguien vuelve. Sin medición propia, siete agentes producen siete funciones bonitas y ninguna razón para volver.",
+    ],
+  },
+  {
+    version: "v470.0",
+    nombre: "LA CASA SE PRESENTA — quién firma, con qué método y qué se corrige",
+    tipo: "nav",
+    hitos: [
+      "EL HUECO QUE NADIE MIRABA: la casa tenía 203 salas, 469 versiones documentadas y NI UNA página que dijera quién la hace. Google Discover lo pide con todas las letras —firmas, fechas, autor, editor, contacto— y un lector serio lo busca antes de creerse una cifra. Las dos cosas apuntaban al mismo agujero.",
+      "/QUIÉNES-SOMOS: la firma dicha como es. Redacción VANGUARD es una firma COLECTIVA y se declara así, sin inventar nombres para parecer un medio con más gente de la que tiene. Tabla honesta de qué es y qué no es, de dónde salen los datos y cómo se contacta.",
+      "/MÉTODO: las seis reglas que el código ya cumplía, escritas para que se puedan exigir — cada cable enlaza a su original, toda cifra lleva fecha y procedencia, lo que no se sabe se declara hueco, dato y análisis separados, ni una imagen de persona herida, y la memoria no se borra.",
+      "/CORRECCIONES: registro público y fechado. Hoy tiene CERO entradas y se publica vacío, con la frase que importa: un registro rellenado con ejemplos para parecer honesto es lo contrario de honesto.",
+      "/PARTE — EL RITUAL QUE FALTABA: una pieza, siempre a la misma hora, siempre con la misma forma. Los cinco cables que importan con su fuente y su hora, dónde se movió (conteo de actividad, nunca de gravedad) y el resto. Si un día la red no devuelve nada, se publica el parte diciendo que no hay parte: el silencio con excusa es peor que el vacío declarado.",
+      "/SITEMAP-NEWS.XML: el formato de Google News —48 horas, publicación, fecha y título—, anunciado junto al índice en robots.txt. Si la base no responde devuelve un sitemap válido y vacío, no un 500.",
+      "LA FIRMA EN CADA CABLE: «Redacción VANGUARD · fecha · Cómo verificamos» visible en el HTML de /noticia/[id], y el JSON-LD del artículo gana author, publishingPrinciples y correctionsPolicy. Antes solo declaraba editor.",
+      "CUATRO PUERTAS NUEVAS EN EL PIE de todas las páginas, para que se puedan rastrear: el parte, quiénes somos, método y correcciones.",
+      "NINGUNA DE LAS CUATRO PÁGINAS NUEVAS AÑADE JAVASCRIPT AL VISITANTE: son componentes de servidor, texto y enlaces. La casa se presenta sin engordar.",
+    ],
+  },
+  {
     version: "v459.7",
     nombre: "PULIDO DE NAVEGACIÓN — EL MAPA DE LA CASA + MÓDULO FINANZAS",
     tipo: "nav",
