@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v459.9",
+    nombre: "GUIA-PUBLICAR-AGENTES — KIT DE PUBLICACIÓN PARA LAS OTRAS AGENTES",
+    tipo: "nav",
+    hitos: [
+      "Nodo `GUIA-PUBLICAR-AGENTES.md` en la raíz: la receta exacta de publicación (add → commit → push rama → merge local → push main → workflow → verify), las reglas de la casa (no tocar main, no usar Vercel, workflow cancelado = concurrencia), los 3 fallos de build más comunes (ssr:false en Server Components, tsc OOM → check acotado, npx tsc falso) y la lista de pruebas obligatorias antes del merge.",
+      "MOTIVO: otras agentes no podían publicar su trabajo. Con el kit, cualquier agente puede terminar: pasos copiar-pegar verificados en producción, con los gotchas del entorno (git stripeado entre turnos, node_modules, push rechazado).",
+      "PUBLICACIÓN: doc de raíz + bitacora; integrado a main por merge limpio y desplegado por el workflow Cloudflare.",
+    ],
+  },
+  {
     version: "v459.8",
     nombre: "LA CRÍTICA — EL DESTRUCTOR Y EL CONSTRUCTOR",
     tipo: "nav",

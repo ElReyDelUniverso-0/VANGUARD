@@ -7777,6 +7777,7 @@
 //   ③ MECÁNICAS EXPLOTADAS AL MÁXIMO: módulo morbo en el menú, ficha
 //      en el atlas, registro en el Núcleo y familia 12 del ecosistema
 //      3D — sacable a la mesa personal.
+// v459.9 · GUIA-PUBLICAR-AGENTES — kit de publicación para las otras agentes.
 // v459.8 · LA CRÍTICA — EL DESTRUCTOR Y EL CONSTRUCTOR.
 // v459.7 · PULIDO DE NAVEGACIÓN — EL MAPA DE LA CASA + FINANZAS.
 // v459.6 · PULIDO — GOBIERNO (IV) Y LO MORBOS (III).
@@ -7792,7 +7793,7 @@
 //      (etapas de la ciencia forense), 3 cementerios más, una pandemia
 //      en cifras (gripe española 1918), 3 curiosidades más y mitos vs
 //      realidad (segunda ronda). Todo real, sin morbo gratuito.
-export const APP_VERSION = "v459.8";
+export const APP_VERSION = "v459.9";
 export const APP_CODENAME = "EL ECOSISTEMA";
 export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
