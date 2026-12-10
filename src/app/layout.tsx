@@ -30,7 +30,6 @@ import "./animaciones-generadas.css";
 // v420.1 ARCHIVO DE LA MEMORIA — la hoja vx-mem-* entra una sola vez, aquí,
 // como el resto de hojas de la casa (nunca por página: una ruta profunda
 // rompía la resolución del módulo).
-import "./memoria/memoria.css";
 import "./movil.css";
 // v432.0 UN SOLO MUNDO: el Cuartel bajo la misma carcasa y piel (ver el archivo)
 import "./un-solo-mundo.css";
@@ -61,7 +60,13 @@ import { PortadaRuta } from "@/components/portada/portada-ruta";
 // Se monta una sola vez aquí y aparece en todas las salas que no son inmersivas.
 import { BarraAdaptativa } from "@/components/vanguard/navegacion/barra-adaptativa";
 // v406.0 LA TRAVESÍA — el rastro: cada página deja un paso (solo en el aparato)
-import { Registrador } from "@/components/travesia/registrador";
+import dynamic from "next/dynamic";
+// v458.6 · LO QUE NO SE VE EN EL PRIMER TRAZO, LLEGA DESPUÉS.
+// Registrador devuelve null (solo apunta la ruta) y Descubrimiento es un
+// cartel que aparece cuando toca: ninguno de los dos hace falta para pintar
+// la casa. Su código (y su CSS) salen del paquete inicial y bajan aparte.
+const Registrador = dynamic(() => import("@/components/travesia/registrador").then((m) => m.Registrador), { ssr: false });
+const Descubrimiento = dynamic(() => import("@/components/descubrimiento/descubrimiento").then((m) => m.Descubrimiento), { ssr: false });
 // v431.0 · LA MENTE, EN TODAS PARTES — el panel global del cerebro de la casa.
 // Si el gateway de lenguaje está caído, la propia mente lo dice y pasa a modo
 // casa: no hay simulación de inteligencia en ningún punto.
@@ -71,7 +76,7 @@ import { Registrador } from "@/components/travesia/registrador";
 import { Caras } from "@/components/vanguard/caras";
 import { PuertaMundos } from "@/components/mundos/puerta-mundos";
 // v435.2 · VANGUARD DISCOVERY SYSTEM — la guía acompaña en toda la casa
-import { Descubrimiento } from "@/components/descubrimiento/descubrimiento";
+
 // v436.2 · LA CASA VIVA — color, movimiento y el despertar del sonido
 import { Vivo } from "@/components/interfaz/vivo";
 import "./vivo.css";
