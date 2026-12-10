@@ -473,3 +473,51 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v467.0 · LA HISTORIA NO VIAJA — el monstruo estaba en el JavaScript
+
+### Medición (portada en vivo, v459.3, con brotli)
+
+| bloque | bruto | con brotli |
+|---|---|---|
+| documento HTML+RSC | 610 KB | 100 KB |
+| **JavaScript (33 chunks)** | — | **784 KB** |
+| CSS (15 hojas) | — | 182 KB |
+| **total en el cable** | — | **≈ 1,07 MB** |
+
+El documento era **una novena parte** del peso. La campaña anterior peleaba por kilobytes de HTML.
+
+### El culpable, identificado
+
+| chunk | bruto | brotli | qué era |
+|---|---|---|---|
+| `27458-*.js` | **484 KB** | **180 KB** | la **bitácora entera** (492 KB de fuente) |
+
+Cadena encontrada: `layout.tsx` → `Rehidratador` (cliente) → `lib/agentes-autonomos` → `lib/bitacora`.
+El **ARCHIVISTA** leía `bitacoraViva()[0]` — la última entrega — para escribir **una línea** de detalle.
+Un archivo de 492 KB bajaba en todas las salas. Comprobado: `/privacidad` también lo pedía.
+
+### La cura
+
+| pieza | qué se hizo |
+|---|---|
+| `src/lib/bitacora-ultima.ts` | **nuevo**: `ULTIMA_ENTREGA` desde `version.ts`. Pesa nada. |
+| `src/lib/agentes-autonomos.ts` | deja de importar la bitácora; lee `ULTIMA_ENTREGA` |
+| `src/lib/bitacora.ts` | **intacta** — la historia se queda en el servidor y en `/api/sistema/novedades` |
+
+Efecto medido en el grafo de importaciones: **ningún componente cliente del layout alcanza
+`src/lib/bitacora.ts`**. Sólo la alcanzan `cambios-panel` y `atelier-panel`, que *son* la bitácora y
+se cargan en diferido al abrir su pestaña en `/cuartel`.
+
+**−180 KB con brotli por página** en todo lo que no sea estático. La mayor de toda la campaña.
+
+### Regla nueva
+
+Una librería de datos históricos **no se importa desde un componente cliente**. Si el cliente necesita
+un dato suyo: por props desde el servidor, o por `/api`.
+
+### Siguiente, por peso real
+
+1. `atelier-panel` y `cambios-panel`: sólo necesitan el **número de entregas** y la lista corta → `/api/sistema/novedades`.
+2. `src/lib/version.ts` = **653 KB de fuente** (comentarios de changelog). No viaja al navegador, pero engorda cada build y cada `tsc`.
+3. Los 40 KB de `polyfills-*.js`: el `browserslist` ya es moderno (Chrome 105+, Safari 15.6+); revisar si Next los sigue emitiendo por defecto.

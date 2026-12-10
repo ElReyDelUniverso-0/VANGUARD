@@ -17,7 +17,9 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 // v133: la cerradura del storage (v132) — nada escribe antes de rehidratar
 import { storageBlindado } from "@/lib/storage-blindado";
-import { bitacoraViva } from "@/lib/bitacora";
+// v467.0: la bitácora completa (492 KB) NO entra al navegador. El archivista
+// sólo necesita la última entrega — la dice bitacora-ultima, que pesa nada.
+import { ULTIMA_ENTREGA } from "@/lib/bitacora-ultima";
 import { edicionVigente } from "@/lib/luxe";
 import { pedirNoticias, noticiasEnCache } from "@/lib/noticias-cache";
 import { esSalaNoticias } from "@/lib/semaforo-sala";
@@ -286,10 +288,14 @@ export function instalarMotorAgentes(): MotorDetener {
       } else if (a.id === "cartografo") {
         detalle = "34 pines sobre sus sedes reales";
       } else if (a.id === "archivista") {
-        // v133: el detalle ya no se declara — se LEE de la bitácora real
+        // v133: el detalle ya no se declara — se LEE de la entrega real.
+        // v467.0: se lee de la ÚLTIMA (la versión en marcha), no del archivo
+        // entero: el archivo pesa 492 KB y el navegador no tiene por qué bajarlo
+        // para pintar una línea. El archivo completo sigue vivo en el servidor
+        // y en /api/sistema/novedades.
         try {
-          const ultima = bitacoraViva()[0];
-          detalle = ultima
+          const ultima = ULTIMA_ENTREGA;
+          detalle = ultima.version
             ? `bitácora al día · ${ultima.version} «${ultima.nombre}»`
             : "bitácora en silencio — esperando el primer hito";
         } catch {

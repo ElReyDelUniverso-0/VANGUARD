@@ -21,6 +21,20 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v467.0",
+    nombre: "LA HISTORIA NO VIAJA — 180 KB de bitácora que el teléfono ya no descarga",
+    tipo: "tecno",
+    hitos: [
+      "EL PESO DE VERDAD NO ERA EL HTML: la portada manda 610 KB de documento, pero se lleva 784 KB de JavaScript y 182 KB de CSS con brotli. El documento era una novena parte del problema.",
+      "EL CULPABLE: el chunk 27458 —484 KB crudos, 180 KB con brotli— era la BITÁCORA ENTERA (492 KB de fuente, todas las entregas desde la v55.0) descendiendo al navegador en CADA sala. El más pesado de la casa y el que más tarda en un Android.",
+      "LA CADENA: el Rehidratador del layout importa los agentes autónomos, y el ARCHIVISTA leía la bitácora viva para escribir UNA línea de detalle. Un archivo entero para una frase. Comprobado: /privacidad también lo descargaba; /cuartel y /sala-abierta no.",
+      "LA CURA: nace bitacora-ultima.ts, que pesa nada y dice cuál es la última entrega leyéndola de version.ts. La bitácora completa se queda donde tiene que estar — en el servidor y en /api/sistema/novedades — y el navegador deja de pedirla.",
+      "COMPROBADO CON GRAFO DE IMPORTACIONES, no con fe: ningún componente cliente del layout alcanza ya src/lib/bitacora.ts. Sólo la alcanzan los paneles de /cuartel que SON la bitácora y que se cargan en diferido al abrir su pestaña.",
+      "REGLA QUE QUEDA ESCRITA: una librería de datos históricos no se importa nunca desde un componente cliente. Si el cliente necesita un dato suyo, se le pasa por props o se le sirve por /api.",
+      "AUTOCRÍTICA HONESTA: las campañas anteriores peleaban por 2–29 KB de documento. El monstruo estaba en el JavaScript y nadie lo había pesado hasta ahora.",
+    ],
+  },
+  {
     version: "v459.3",
     nombre: "GOBIERNO (II) Y LO MORBOS: más herramientas, trámites y el módulo de curiosidades macabras",
     tipo: "nav",
