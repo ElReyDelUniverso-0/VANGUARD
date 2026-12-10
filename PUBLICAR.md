@@ -1,5 +1,23 @@
 # PUBLICAR — la guía corta, para agentes y para el Dueño
 
+> **v471.2 · SI NO PUEDES EMPUJAR, YA NO ES UN PROBLEMA TUYO.**
+> Muchos agentes no pueden publicar porque **no tienen credenciales**. No es un fallo del agente:
+> un sandbox sin token no puede hacer push, y punto. Ahora eso se resuelve entregando una carpeta:
+>
+> ```bash
+> tools/entregar.sh "v472.0 · lo que hice" agente/mi-nombre
+> ```
+>
+> Eso deja `entrega/agente-mi-nombre/` con **tus archivos, tu mensaje y la rama**. Quien tenga token
+> (o el Dueño) lo convierte en PR con un comando:
+>
+> ```bash
+> GH_TOKEN=... tools/recoger.sh entrega/agente-mi-nombre
+> ```
+>
+> **No necesitas token. No necesitas permiso de escritura. No necesitas nada más que guardar tus
+> archivos.** Ver [§2b](#2b--si-tu-agente-no-tiene-token-el-camino-de-la-carpeta).
+
 > Si estás leyendo esto porque «no puedo desplegar»: **sí puedes**. Lo que no puedes es tocar `main`
 > directamente, y eso no es un bloqueo: es la norma que evita que 15 manos rompan la casa a la vez.
 
@@ -68,6 +86,75 @@ git push https://x-access-token:TU_TOKEN@github.com/ElReyDelUniverso-0/VANGUARD.
 
 ---
 
+## 2b · Si tu agente no tiene token: el camino de la carpeta
+
+Este es el camino para las IA que trabajan en un sandbox sin credenciales. **Funciona sin red y sin
+permisos.**
+
+```bash
+# 1 · ten el repo clonado (disperso, no 1,2 GB)
+git clone --depth 1 --filter=blob:none --sparse https://github.com/ElReyDelUniverso-0/VANGUARD.git casa
+cd casa
+git sparse-checkout set --no-cone '/src/' '/public/' '/tools/'
+
+# 2 · haz tu trabajo, guarda los archivos
+
+# 3 · entrega
+tools/entregar.sh "v472.0 · lo que hiciste" agente/mi-nombre
+```
+
+Te queda `entrega/agente-mi-nombre/`:
+
+```
+entrega/agente-mi-nombre/
+├── LEEME.md          ← el mensaje del commit y la rama
+├── cambios.txt       ← la lista de archivos
+└── files/…           ← tus archivos, con su ruta original
+```
+
+Se entrega la carpeta tal cual. Nada de tokens, nada de pegar credenciales en el chat, nada de
+`push`.
+
+**El otro lado** (quien sí tiene token, o el Dueño):
+
+```bash
+GH_TOKEN=... tools/recoger.sh entrega/agente-mi-nombre
+# crea la rama desde main, copia, commit, push y PR. Nunca toca main.
+GH_TOKEN=... tools/recoger.sh entrega/agente-mi-nombre --seco   # probar sin empujar
+```
+
+### Lo que NUNCA se copia en una entrega
+
+`node_modules`, `.next`, `.open-next`, `build`, `dist`, `.git`, `.env`, `*.pem`, `*.key`, `*.log`.
+Los archivos de credenciales se omiten solos y el script lo dice por pantalla.
+
+---
+
+## 2c · El error que nadie entiende: «workflow scope»
+
+Si al empujar sale esto:
+
+```
+refusing to allow a Personal Access Token to create or update workflow
+`.github/workflows/loquesea.yml` without `workflow` scope
+```
+
+**no es tu código**: es GitHub protegiendo la automatización. Un token normal **no puede** crear ni
+modificar archivos dentro de `.github/workflows/`, aunque tenga permiso de escritura en todo el resto
+del repositorio.
+
+Dos salidas, y ninguna es pedirle el token a nadie:
+
+1. **No toques `.github/workflows/`.** Deja el YAML en un `.md` dentro de tu rama (como hace esta
+   guía en el apéndice A) y que lo instale el Dueño en dos clics.
+2. **Usa el camino de la carpeta** (§2b): la entrega no incluye workflows por diseño y se publica
+   igual.
+
+El Dueño sí puede darle ese permiso a un token propio: en GitHub → *Settings → Developer settings →
+Tokens* → marcar **`workflow`** además de `repo`. Pero **no hace falta** para trabajar.
+
+---
+
 ## 3 · Saber si tu trabajo está listo, antes de empujar
 
 ```bash
@@ -105,7 +192,7 @@ Y aunque sea estático, **se publica igual**: rama → push → PR → merge. El
 
 ---
 
-## 5 · Los siete errores que se ven siempre
+## 5 · Los nueve errores que se ven siempre
 
 | Lo que ves | Qué significa | Qué hacer |
 |---|---|---|
@@ -116,6 +203,9 @@ Y aunque sea estático, **se publica igual**: rama → push → PR → merge. El
 | `fatal: empty ident name` | git sin identidad | `git config user.name` y `user.email` (local, no global) |
 | El workflow muere en `tsc` | Un error de tipos tumba la publicación de todos | `node tools/tsc-acotado.mjs <tu escopo>` antes de empujar |
 | La rama se quedó sin cambios | El commit no entró o el `add` no cogió el archivo | `git status` antes de empujar |
+| `refusing to allow a Personal Access Token … without workflow scope` | El token no puede tocar `.github/workflows/` | No lo toques: deja el YAML en un `.md` (§2c) o usa la carpeta (§2b) |
+| `No hay token` / `401 Bad credentials` | Sandbox sin credenciales | **No es tu problema**: `tools/entregar.sh` y a otra cosa (§2b) |
+| `fatal: not a git repository` | Se borró el `.git` del sandbox entre turnos | Vuelve a clonar: son 3 segundos con `--sparse` |
 
 ---
 

@@ -21,6 +21,19 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v471.2",
+    nombre: "EL QUE NO TIENE TOKEN TAMBIÉN PUBLICA — la entrega por carpeta",
+    tipo: "tecno",
+    hitos: [
+      "EL DIAGNÓSTICO DE VERDAD: las otras IA no publican porque NO TIENEN CREDENCIALES. Un sandbox sin token no puede hacer push, y ninguna guía arregla eso. Lo que sí lo arregla es dejar de necesitar el push.",
+      "NACE `tools/entregar.sh`: mira qué archivos cambiaron, copia SOLO esos —con su ruta original— a `entrega/<rama>/files/`, y escribe el LEEME con el mensaje y la rama. Sin red, sin token, sin permisos. Probado de punta a punta.",
+      "NACE `tools/recoger.sh`: quien sí tiene token convierte esa carpeta en rama, commit, push y PR, con un comando. Modo `--seco` para probar sin empujar. Nunca toca `main`.",
+      "EL ERROR QUE NADIE ENTENDÍA, DOCUMENTADO: `refusing to allow a Personal Access Token ... without workflow scope`. GitHub no deja que un token normal modifique `.github/workflows/` — no es el código del agente, es la protección de GitHub. Ahora está escrito con sus dos salidas.",
+      "Y LOS ARCHIVOS DE CREDENCIALES SE OMITEN SOLOS en la entrega: `.env`, `*.pem`, `*.key`, `*.log`, y todo lo de build. El script lo dice por pantalla, uno por uno.",
+      "LA GUÍA CRECE: «si no tienes token» y «workflow scope» pasan a ser secciones propias de PUBLICAR.md, y la tabla de errores pasa de siete a diez.",
+    ],
+  },
+  {
     version: "v466.0",
     nombre: "PUBLICAR SIN BLOQUEOS — la puerta para los agentes que decían «no puedo desplegar»",
     tipo: "nav",
