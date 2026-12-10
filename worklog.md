@@ -478,3 +478,5 @@ Stage Summary:
 - Se conecta una experiencia opcional a la entrada existente, sin sustituir el contenido ni activar un bloqueo de pantalla. Tres escenas SVG propias, variaciones de cielo, luz y adornos; navegación a rutas reales.
 - Comprobado: sintaxis del script, rutas /mundo, /memoria, /cuaderno y /cuartel responden 200 en una medición pública, y `git diff --check` sin errores. HTML aproximado 13 KB.
 - Pendiente antes de fusionar: ocho idiomas, pruebas de navegador y accesibilidad, medición de rendimiento, tsc y build globales. No es una entrada automática y no se ha desplegado.
+- Pulido posterior: se evita repetir el escenario previo dentro de la misma sesión, el botón de salto mantiene desactivado el movimiento incluso al cambiar de escena, hay foco visible y contenido básico sin JavaScript. Pruebas de DOM con jsdom: escena, cuatro destinos, cambio de escenario, hallazgo y salto, correctos. jsdom no sustituye una prueba visual en un navegador real.
+- Se identificó `src/components/intro/intro-vanguard.tsx`, una intro existente en el layout, actualmente opcional con `?intro`. No se ha duplicado ni modificado.
