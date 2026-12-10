@@ -128,7 +128,7 @@ export function BarraAdaptativa() {
   return (
     <>
       <aside
-        className="vx-nav"
+        className="vx-muelle-adapt"
         data-plegada={plegada ? "1" : "0"}
         data-densidad={config.densidad}
         style={{ "--esp": def.color } as React.CSSProperties}
