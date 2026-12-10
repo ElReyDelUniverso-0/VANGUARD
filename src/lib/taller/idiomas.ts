@@ -101,7 +101,15 @@ export const TEXTOS = {
     "invalidGame": "Para transferir: 4–12 preguntas con título de al menos 6 caracteres y cuatro respuestas completas de hasta 90 caracteres.",
     "received": "Proyecto recibido: revisa el juego antes de publicarlo.",
     "back": "Volver a Vanguard",
-    "emptyTitle": "Sin título"
+    "emptyTitle": "Sin título",
+    "imageLabel": "Imagen propia de esta pieza",
+    "addImage": "Elegir imagen",
+    "removeImage": "Quitar imagen",
+    "imageProcessing": "Preparando imagen… tu trabajo anterior se conserva.",
+    "invalidImage": "Imagen no válida o demasiado grande. Usa PNG, JPEG o WebP fijo, hasta 5 MB, 16 megapíxeles y 8192 píxeles por lado.",
+    "imageHelp": "Se convierte a JPEG de hasta 960 × 540, sin transparencia. Imagen incluida en JSON, HTML, SVG, PNG y vídeo. Todo el proyecto debe caber en 300 KB.",
+    "imageRights": "Usa imágenes propias o con permiso. Se procesan en este navegador, sin subirlas al servidor.",
+    "projectSize": "Tamaño del proyecto editable"
   },
   "en": {
     "title": "The Workshop",
@@ -204,7 +212,15 @@ export const TEXTOS = {
     "invalidGame": "To transfer: 4–12 questions with titles of at least 6 characters and four complete answers up to 90 characters.",
     "received": "Project received: review the game before publishing.",
     "back": "Back to Vanguard",
-    "emptyTitle": "Untitled"
+    "emptyTitle": "Untitled",
+    "imageLabel": "Your image for this piece",
+    "addImage": "Choose image",
+    "removeImage": "Remove image",
+    "imageProcessing": "Preparing image… your previous work is preserved.",
+    "invalidImage": "Invalid or oversized image. Use a still PNG, JPEG or WebP, up to 5 MB, 16 megapixels and 8192 pixels per side.",
+    "imageHelp": "Converted to JPEG up to 960 × 540, without transparency. Included in JSON, HTML, SVG, PNG and video. The entire project must fit within 300 KB.",
+    "imageRights": "Use your own or authorized images. Processed in this browser, without server upload.",
+    "projectSize": "Editable project size"
   },
   "pt": {
     "title": "A Oficina",
@@ -307,7 +323,15 @@ export const TEXTOS = {
     "invalidGame": "Para transferir: 4–12 perguntas com títulos de pelo menos 6 caracteres e quatro respostas completas de até 90 caracteres.",
     "received": "Projeto recebido: revise o jogo antes de publicar.",
     "back": "Voltar ao Vanguard",
-    "emptyTitle": "Sem título"
+    "emptyTitle": "Sem título",
+    "imageLabel": "Sua imagem para esta peça",
+    "addImage": "Escolher imagem",
+    "removeImage": "Remover imagem",
+    "imageProcessing": "Preparando imagem… seu trabalho anterior é preservado.",
+    "invalidImage": "Imagem inválida ou grande demais. Use PNG, JPEG ou WebP estático, até 5 MB, 16 megapixels e 8192 pixels por lado.",
+    "imageHelp": "Convertida para JPEG até 960 × 540, sem transparência. Incluída em JSON, HTML, SVG, PNG e vídeo. O projeto inteiro deve caber em 300 KB.",
+    "imageRights": "Use imagens próprias ou autorizadas. Processadas neste navegador, sem envio ao servidor.",
+    "projectSize": "Tamanho do projeto editável"
   },
   "fr": {
     "title": "L’Atelier",
@@ -410,7 +434,15 @@ export const TEXTOS = {
     "invalidGame": "Pour transférer : 4 à 12 questions, titres d’au moins 6 caractères et quatre réponses de 90 caractères maximum.",
     "received": "Projet reçu : vérifiez le jeu avant publication.",
     "back": "Retour à Vanguard",
-    "emptyTitle": "Sans titre"
+    "emptyTitle": "Sans titre",
+    "imageLabel": "Votre image pour cette pièce",
+    "addImage": "Choisir une image",
+    "removeImage": "Retirer l’image",
+    "imageProcessing": "Préparation de l’image… votre travail précédent est conservé.",
+    "invalidImage": "Image invalide ou trop grande. Utilisez PNG, JPEG ou WebP fixe, jusqu’à 5 Mo, 16 mégapixels et 8192 pixels par côté.",
+    "imageHelp": "Convertie en JPEG jusqu’à 960 × 540, sans transparence. Incluse dans JSON, HTML, SVG, PNG et vidéo. Projet complet limité à 300 Ko.",
+    "imageRights": "Utilisez vos images ou des images autorisées. Traitement dans ce navigateur, sans envoi au serveur.",
+    "projectSize": "Taille du projet modifiable"
   },
   "de": {
     "title": "Die Werkstatt",
@@ -513,7 +545,15 @@ export const TEXTOS = {
     "invalidGame": "Zum Übertragen: 4–12 Fragen mit mindestens 6 Zeichen im Titel und vier vollständigen Antworten bis 90 Zeichen.",
     "received": "Projekt empfangen: Spiel vor Veröffentlichung prüfen.",
     "back": "Zurück zu Vanguard",
-    "emptyTitle": "Ohne Titel"
+    "emptyTitle": "Ohne Titel",
+    "imageLabel": "Eigenes Bild für diesen Baustein",
+    "addImage": "Bild auswählen",
+    "removeImage": "Bild entfernen",
+    "imageProcessing": "Bild wird vorbereitet… die bisherige Arbeit bleibt erhalten.",
+    "invalidImage": "Ungültiges oder zu großes Bild. Statisches PNG, JPEG oder WebP bis 5 MB, 16 Megapixel und 8192 Pixel pro Seite verwenden.",
+    "imageHelp": "Umwandlung in JPEG bis 960 × 540 ohne Transparenz. In JSON, HTML, SVG, PNG und Video enthalten. Gesamtprojekt höchstens 300 KB.",
+    "imageRights": "Nur eigene oder erlaubte Bilder verwenden. Verarbeitung in diesem Browser, kein Server-Upload.",
+    "projectSize": "Größe des bearbeitbaren Projekts"
   },
   "it": {
     "title": "Il Laboratorio",
@@ -616,7 +656,15 @@ export const TEXTOS = {
     "invalidGame": "Per trasferire: 4–12 domande con titoli di almeno 6 caratteri e quattro risposte complete fino a 90 caratteri.",
     "received": "Progetto ricevuto: controlla il gioco prima di pubblicarlo.",
     "back": "Torna a Vanguard",
-    "emptyTitle": "Senza titolo"
+    "emptyTitle": "Senza titolo",
+    "imageLabel": "La tua immagine per questo elemento",
+    "addImage": "Scegli immagine",
+    "removeImage": "Rimuovi immagine",
+    "imageProcessing": "Preparazione immagine… il lavoro precedente viene conservato.",
+    "invalidImage": "Immagine non valida o troppo grande. Usa PNG, JPEG o WebP statico, fino a 5 MB, 16 megapixel e 8192 pixel per lato.",
+    "imageHelp": "Convertita in JPEG fino a 960 × 540, senza trasparenza. Inclusa in JSON, HTML, SVG, PNG e video. L’intero progetto deve rientrare in 300 KB.",
+    "imageRights": "Usa immagini tue o autorizzate. Elaborate in questo browser, senza invio al server.",
+    "projectSize": "Dimensione del progetto modificabile"
   },
   "ru": {
     "title": "Мастерская",
@@ -719,7 +767,15 @@ export const TEXTOS = {
     "invalidGame": "Для переноса: 4–12 вопросов с заголовками от 6 символов и четырьмя полными ответами до 90 символов.",
     "received": "Проект получен: проверьте игру перед публикацией.",
     "back": "Вернуться в Vanguard",
-    "emptyTitle": "Без названия"
+    "emptyTitle": "Без названия",
+    "imageLabel": "Ваше изображение для элемента",
+    "addImage": "Выбрать изображение",
+    "removeImage": "Убрать изображение",
+    "imageProcessing": "Подготовка изображения… предыдущая работа сохранена.",
+    "invalidImage": "Недопустимое или слишком большое изображение. Используйте статичный PNG, JPEG или WebP до 5 МБ, 16 мегапикселей и 8192 пикселей на сторону.",
+    "imageHelp": "Преобразуется в JPEG до 960 × 540 без прозрачности. Включается в JSON, HTML, SVG, PNG и видео. Весь проект должен уложиться в 300 КБ.",
+    "imageRights": "Используйте свои изображения или разрешённые. Обработка в браузере, без загрузки на сервер.",
+    "projectSize": "Размер редактируемого проекта"
   },
   "zh": {
     "title": "创作工坊",
@@ -822,7 +878,15 @@ export const TEXTOS = {
     "invalidGame": "转移要求：4–12 道问题，标题至少 6 个字符，四个完整答案各不超过 90 个字符。",
     "received": "已接收项目，请在发布前检查游戏。",
     "back": "返回 Vanguard",
-    "emptyTitle": "未命名"
+    "emptyTitle": "未命名",
+    "imageLabel": "此作品的自有图片",
+    "addImage": "选择图片",
+    "removeImage": "移除图片",
+    "imageProcessing": "正在处理图片…原有作品会被保留。",
+    "invalidImage": "图片无效或过大。请使用静态 PNG、JPEG 或 WebP，最大 5 MB、1600 万像素，每边不超过 8192 像素。",
+    "imageHelp": "转换为不透明 JPEG，最大 960 × 540，包含在 JSON、HTML、SVG、PNG 和视频中。整个项目不得超过 300 KB。",
+    "imageRights": "请使用自有或获授权的图片。图片仅在此浏览器中处理，不会上传服务器。",
+    "projectSize": "可编辑项目大小"
   }
 } as const;
 export type IdiomaTaller = keyof typeof TEXTOS;

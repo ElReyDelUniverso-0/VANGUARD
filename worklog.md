@@ -494,3 +494,21 @@ Stage Summary:
 - Pendiente antes de merge: CI global/OpenNext, layout completo y QA autenticada del flujo de publicación/Worker. No es un generador universal de IA: capacidades reales y límites visibles.
 - Main avanzó a 8d3acf2 durante el trabajo; los cambios detectados son layout/cortina y no se sobrescriben. No se publica producción ni se cambia APP_VERSION.
 - Instrucciones y pruebas reproducibles en tools/taller y docs/taller. Copias previas conservadas en la entrega local.
+
+---
+Task ID: arena-taller-imagenes-2026-11-18
+Agent: Arena
+Task: Mejora y publica — ampliar El Taller y entregar en rama propia al integrador.
+
+Work Log:
+- Imágenes propias locales PNG/JPEG/WebP estático: cabeceras y presupuesto antes de decodificar; hasta 5 MB, 8192 px/lado y 16 MP. Normalización JPEG opaco <=960×540 y <=90000 caracteres; proyecto completo <=300000 bytes UTF-8.
+- Imagen opcional por pieza, contador, quitar/deshacer y rechazo sin reemplazo para entradas inválidas. JSON, HTML, SVG, PNG y WebM incorporan el raster; precarga cancelable del vídeo. 109 claves en ocho idiomas.
+- Repetidas 37 pruebas modelo +24 navegador +5 puente +4 humo Next +16 imágenes =86 comprobaciones distintas; imágenes repetidas sobre Next compilado. Typecheck acotado con bitácora y build optimizado aislado aprobados.
+- El primer muestreo de WebM fallaba por pintar antes de presentar el fotograma: se corrigió la prueba esperando requestVideoFrameCallback; verificado también con FFmpeg. No se ocultó un fallo del producto.
+
+Stage Summary:
+- Se conserva La casa, sus cuatro módulos, los editores previos y la versión global. Sin BD, APIs, Vercel, main ni publicación automática de creaciones.
+- Entrega preparada en agente/arena-taller-creacion. Subida verificable por hash se informa por separado; no equivale a producción. Integrador debe ejecutar CI global/OpenNext, revisar layout real, fusionar y validar Actions y Worker antes de anunciar despliegue.
+- Informes: docs/taller/INFORME-TALLER.md y LEEME.md. Evidencias: docs/taller/evidencia/imagenes.json y artefactos imagen-*.
+
+**Estado remoto de esta mejora:** el intento de `git push` fue rechazado por falta de autenticación (`could not read Username`). El commit de imágenes es local; no está en GitHub ni en producción. La última entrega remota verificada sigue siendo `2935f9bb01c5e0db84ed0b5a6c54e0cd5802001a`. Reintentar únicamente el push de la rama propia con autenticación segura; no forzar main.

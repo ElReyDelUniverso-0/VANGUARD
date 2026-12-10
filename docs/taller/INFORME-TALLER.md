@@ -10,8 +10,8 @@ No es un catálogo de botones: incluye un editor funcional de proyectos mixtos. 
 
 | Creación | Qué produce ahora | Límite declarado en la interfaz |
 |---|---|---|
-| Portada | Composición tipográfica con título, texto y color; SVG y PNG 1280 × 720 | No generación fotográfica por IA ni editor vectorial libre |
-| Personaje | Ficha con descripción y avatar vectorial, editable en color y texto | No modelo 3D, rig ni personaje con inteligencia autónoma |
+| Portada | Composición tipográfica con título, texto, color e imagen propia opcional; SVG y PNG 1280 × 720 | No generación fotográfica por IA ni editor vectorial libre |
+| Personaje | Ficha con descripción y avatar vectorial o retrato propio, editable en color y texto | No modelo 3D, rig ni personaje con inteligencia autónoma |
 | Módulo / experiencia | Proyecto multipieza navegable en HTML, con vínculos internos definidos por el autor | No instala rutas o código en producción; valida sintaxis de rutas, no su existencia |
 | Herramienta | Calculadora de dos entradas: suma, media o producto; funciona en la vista de prueba y HTML exportado | No ejecuta fórmulas o código arbitrario |
 | Videojuego | Preguntas de cuatro opciones con verificación de respuesta, combinables en un proyecto | No editor de videojuegos 3D ni motor de física; no sustituye otros motores existentes |
@@ -45,6 +45,14 @@ Esto es una revisión de los flujos necesarios para integrar la sección, **no u
 
 **Vídeo, mapas, Arquitecto y Forja son accesos al editor correspondiente, no transferencias automáticas de proyecto.** No se afirma una integración universal que todavía no existe.
 
+## Mejora: imágenes propias locales
+
+El autor puede añadir o quitar una imagen por pieza (incluidos retratos y escenas), con deshacer/rehacer. Se acepta PNG, JPEG y WebP estático de hasta **5 MB**, **8.192 px por lado** y **16 megapíxeles**; se comprueba la cabecera antes de decodificar. Se normaliza en el navegador a JPEG opaco de hasta **960 × 540**, con fondo oscuro para transparencia y un máximo de **90.000 caracteres** por imagen. No es almacenamiento de originales: exporta el original aparte si quieres conservar toda su calidad o transparencia. No se añaden imágenes externas a la interfaz ni se suben archivos al servidor.
+
+El proyecto completo, incluido su JSON indentado, tiene un presupuesto de **300.000 bytes UTF-8**. Hay contador visible y rechazo antes de sustituir una imagen o duplicar una pieza que exceda ese presupuesto. El número efectivo de imágenes depende de su compresión; no se prometen 24 imágenes máximas simultáneas. Una importación con imagen corrupta o no decodificable no reemplaza el proyecto abierto. Los proyectos antiguos sin imágenes siguen siendo válidos.
+
+JSON, HTML autónomo, SVG, PNG y WebM conservan las imágenes. El WebM precarga y decodifica las imágenes antes de empezar; cancelar también interrumpe esa preparación. Los ocho diccionarios contienen **109 claves**. No hay generación fotográfica por IA ni publicación automática de imágenes del usuario.
+
 ## Protección del trabajo y seguridad
 
 - Guardado explícito: éxito solo después de que el navegador confirme la escritura. Datos locales: no se sincronizan entre dispositivos ni quedan protegidos por una cuenta.
@@ -68,12 +76,13 @@ La nueva página usa `revalidate = false`. Los proyectos se leen únicamente en 
 
 ## Pruebas ejecutadas
 
-- **29 comprobaciones de modelo/exportadores**: validación, límites, importación, cálculo, secuencias, almacenamiento y recuperación, conflicto de revisión, escape de código, ocho diccionarios y puente nativo.
+- **37 comprobaciones de modelo/exportadores**: validación, límites, importación, cálculo, secuencias, almacenamiento y recuperación, conflicto de revisión, escape de código, ocho diccionarios y puente nativo.
 - **24 comprobaciones de navegador** sobre el componente real: creación, juego correcto/incorrecto, cálculo, edición, deshacer/rehacer, piezas mixtas, guardado/recarga, importación, JSON/SVG/PNG/HTML y WebM reales, cancelación, almacenamiento corrupto/lleno y ocho idiomas.
+- **16 comprobaciones nuevas de imágenes**, ejecutadas tanto en el laboratorio como sobre el build aislado de Next: PNG/JPEG/WebP reales, guardado/recarga, JSON de ida y vuelta, HTML, SVG, píxeles reales de PNG y WebM, deshacer, archivos activos/sobredimensionados y JSON con JPEG no decodificable. El muestreo de vídeo espera un fotograma decodificado; FFmpeg confirmó además la imagen en el WebM.
 - **5 comprobaciones de integración del puente**: ambos editores reales; recepción de cuatro preguntas, consumo único y conservación del original. Solo el listado de juegos se simula vacío en el laboratorio; no se publica ni toca BD.
 - **4 comprobaciones de humo del build aislado de Next**: seis GET 200; hidratación de componentes/idioma reales sin errores JS; calculadora y guardado funcionales.
 - **Typecheck acotado integrado aprobado**, incluyendo página, componentes, modelo, exportadores, adaptador, editor de juegos existente, catálogo y entrada de Forja: `node tools/tsc-acotado.mjs taller`.
-- **Build optimizado aislado aprobado** con Next 16.4.6 y la página/componentes reales. Resultado estático. HTML del envoltorio aislado: **8.901 bytes**, igual en seis lecturas; no es el peso de la página con todo el layout de producción.
+- **Build optimizado aislado aprobado** con Next 16.4.6 y la página/componentes reales. Resultado estático. No equivale al build de todo Vanguard ni incluye el layout global de producción.
 - **axe: cero infracciones automáticas A/AA** en el editor examinado; no equivale a certificación manual completa de accesibilidad.
 - Sin desbordamiento horizontal en las vistas comprobadas a **320, 390, 768 y 1440 px**.
 - El WebM se descargó realmente y se decodificó un fotograma mediante FFmpeg: **VP9, 1280 × 720**. No contiene audio.
@@ -93,8 +102,16 @@ Faltan antes de un merge de producción: CI con recursos suficientes para typech
 
 No se resuelven aquí los pendientes económicos/de permisos de los editores anteriores. No hay generación de IA de imágenes, vídeo, modelos 3D, cualquier código o cualquier herramienta imaginable. Son seis capacidades acotadas, funcionales y ampliables, con sus límites visibles.
 
+## Validación de esta mejora
+
+Se repitieron **86 comprobaciones distintas**: 37 modelo + 24 navegador + 5 puente + 4 humo Next + 16 imágenes. La suite de imágenes se repitió además sobre el Next compilado (no se cuenta dos veces). Typecheck acotado incluyendo bitácora y build aislado optimizado aprobados. Evidencias y scripts quedan en esta rama; los límites globales del siguiente apartado siguen vigentes. No se afirma Actions verde ni despliegue en Cloudflare.
+
 ## Entrega al integrador
 
 Rama de trabajo: `agente/arena-taller-creacion`. Reaplicada sobre `8d3acf22e1f915ef74221940b34dc30f1a7f3903` (v458.4) al finalizar; sus cambios de layout/cortina no se sobrescribieron y no había solapamiento con los archivos del Taller. Las pruebas de sección no certifican ese layout global. `main` y producción no se modifican desde esta entrega. La subida de rama, cuando se confirme por hash remoto, no equivale a un despliegue.
 
 La versión global no se incrementa para fingir que el Taller ya está publicado. Se añade un registro de propuesta en bitácora, worklog e inbox. Los informes y pruebas son parte del cambio para que el integrador pueda revisarlo, no solo una captura en esta caja.
+
+Al preparar esta mejora se observó `main` en `bc236ff60690f9a2b06fc6fadd2335b9e14ddcac`, posterior a la base de esta rama. No se reescribe una rama ya entregada ni se sobrescriben sus cambios de catálogo/bitácora. El integrador deberá conservar ambos conjuntos al fusionar; esta entrega no afirma estar validada sobre ese main más reciente.
+
+**Estado remoto de esta mejora:** el intento de `git push` fue rechazado por falta de autenticación (`could not read Username`). El commit de imágenes es local; no está en GitHub ni en producción. La última entrega remota verificada sigue siendo `2935f9bb01c5e0db84ed0b5a6c54e0cd5802001a`. Reintentar únicamente el push de la rama propia con autenticación segura; no forzar main.

@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "total": 29,
+  "total": 37,
   "checks": [
     "Seis tipos de pieza disponibles sin depender de red",
     "Proyecto mixto de seis tipos valida y vuelve desde JSON",
@@ -25,12 +25,20 @@
     "HTML exportado tiene CSP sin red ni formularios externos",
     "HTML escapa títulos y contenido; no permite cerrar script",
     "Vista previa muestra la pieza seleccionada sin navegación activa",
-    "Ocho diccionarios completos, mismas 101 claves sin valores vacíos",
+    "Ocho diccionarios completos, mismas 109 claves sin valores vacíos",
     "Nombres de archivos no contienen barras ni rutas",
     "Puente usa el validador nativo y exige al menos cuatro preguntas completas",
     "Puente no transfiere ni borra piezas que no sean juegos",
     "Puente rechaza respuestas largas en vez de truncarlas en silencio",
-    "Paquete nativo malformado, sobredimensionado o de motor desconocido no se consume"
+    "Paquete nativo malformado, sobredimensionado o de motor desconocido no se consume",
+    "Lee dimensiones PNG antes de decodificar",
+    "Lee JPEG y rechaza dimensiones fuera del presupuesto",
+    "Lee WebP fijo y rechaza su indicador de animación",
+    "Formato portable admite solo JPEG local acotado, no URLs ni SVG",
+    "JPEG con cabecera gigante o truncada no es imagen portable válida",
+    "Imagen opcional conserva compatibilidad y viaja dentro del proyecto",
+    "Presupuesto total limita también guardar, sin tocar el original",
+    "HTML y SVG incluyen imagen local sin abrir la red"
   ],
   "alcance": "Modelos, validadores y exportadores reales; sin BD ni servicios externos."
 }
