@@ -1,0 +1,38 @@
+# v469.0 · LO QUE YA TIENES NO SE VUELVE A PEDIR
+#
+# Cloudflare sirve todo archivo estático con esta cabecera por defecto:
+#     Cache-Control: public, max-age=0, must-revalidate
+# O sea: el navegador SÍ guarda el archivo, pero está obligado a preguntar
+# por él en CADA visita. La portada carga 32 archivos de JavaScript y 13 de
+# CSS -> 45 preguntas antes de poder pintar, y cada una es un viaje de ida y
+# vuelta. En un Android con 3G/4G malo eso no es «un poco lento»: es la
+# diferencia entre abrir y trabarse.
+#
+# Los archivos de /_next/static/ llevan su propio hash en el nombre
+# (27458-39a6c174e9a90829.js): si el contenido cambia, cambia el nombre. Por
+# eso se pueden guardar un año sin preguntar nada — nunca van a quedar viejos.
+#
+# Este archivo lo lee Cloudflare en la carpeta de assets del Worker
+# (.open-next/assets, a donde se copia public/), NO se sirve como archivo, y
+# sus reglas mandan sobre las de Cloudflare. Verificado en la documentación:
+# developers.cloudflare.com/workers/static-assets/headers/
+
+# ── Lo que ya tiene hash: un año, sin preguntar ──────────────────────────────
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ── Imágenes y fuentes de la casa: nombre estable, contenido estable ─────────
+# Una semana es suficiente para que no se pidan en cada visita, y corto como
+# para que un cambio de foto llegue sin esperar meses.
+/imagenes-reales/*
+  Cache-Control: public, max-age=604800
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+# ── Lo que NO lleva hash (cortina.js, los .html de rescate, los JSON de
+#    datos) se queda como está a propósito: se revalida siempre. Es barato
+#    (304) y garantiza que un arreglo llegue a la primera.

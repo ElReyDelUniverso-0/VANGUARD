@@ -21,6 +21,32 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v469.0",
+    nombre: "LO QUE YA TIENES NO SE VUELVE A PEDIR — cuarenta y cinco preguntas menos en cada visita",
+    tipo: "tecno",
+    hitos: [
+      "MIRANDO LAS CABECERAS, no el tamaño. Todo archivo estático salía con `Cache-Control: public, max-age=0, must-revalidate`: el navegador guardaba los 32 JavaScript y las 13 hojas de estilo, pero estaba OBLIGADO a preguntar por cada uno en cada visita. Cuarenta y cinco viajes de ida y vuelta antes de pintar nada, en un teléfono con datos malos.",
+      "Nace `public/_headers` — el archivo que Cloudflare lee en la carpeta de assets y que manda sobre sus reglas. Los archivos de `/_next/static/` llevan su hash en el nombre: si el contenido cambia, cambia el nombre. Se guardan UN AÑO sin preguntar. Cero peticiones para volver a entrar.",
+      "Las imágenes de la casa y las fuentes, una semana: suficiente para que no se pidan en cada visita y corto para que un cambio de foto llegue.",
+      "Lo que NO lleva hash —la cortina, los HTML de rescate, los JSON de datos— se queda revalidando siempre a propósito: es barato (304) y garantiza que un arreglo llegue a la primera.",
+      "SIN TOCAR CÓDIGO NI DISEÑO: un archivo de texto. La casa no cambia de forma; deja de repetirse.",
+      "CÓMO SE COMPRUEBA, en una línea: `curl -I https://vanguard.vanguard-casa.workers.dev/_next/static/css/<hash>.css` y leer la cabecera. Si dice `immutable`, está hecho. Si sigue diciendo `must-revalidate`, Cloudflare no está leyendo el archivo y hay que mirar el paso de copia de public/ en .open-next/assets.",
+    ],
+  },
+  {
+    version: "v468.0",
+    nombre: "LA CASA PAGA SÓLO LO QUE USA — la música y las etiquetas de pestaña dejan de bajar antes de tiempo",
+    tipo: "tecno",
+    hitos: [
+      "SEGUNDO ASALTO AL JAVASCRIPT. Medido con el grafo de importaciones de la portada: 1.096.436 B de fuente llegaban al navegador sin que nadie los pidiera. De ahí salieron dos pesos muertos.",
+      "LA MÚSICA ESPERABA EN LA PUERTA: `conflict-music.ts` —78 KB de fuente, el motor entero de la Radio Vanguard— entraba en todas las páginas por un import estático de `sound.ts`. ¿Para qué? Para UNA línea: reanudar la radio si el visitante la había dejado encendida, y eso sólo ocurre dentro del primer gesto. Ahora baja en ese momento, con import diferido. Quien no toca la radio, no la descarga.",
+      "LAS ETIQUETAS DE TODAS LAS PESTAÑAS VIAJABAN SIEMPRE: `i18n-tabs.ts` —93 KB de fuente, los nombres de pestaña de la casa en ocho idiomas— colgaba del import estático de `i18n.ts`. Como medio país usa `useT()` para una frase suelta, todos pagaban el vocabulario completo de pestañas aunque no abrieran ninguna. Nace `i18n-tabs-etiquetas.ts` con `tabLabel` y las dos tablas: los nueve componentes que SÍ pintan pestañas importan de ahí; `i18n.ts` queda limpio.",
+      "COMPROBADO, NO SUPUESTO: tras el cambio, `src/lib/i18n-tabs.ts` y `src/lib/conflict-music.ts` son NO ALCANZABLES desde la portada. El cierre de fuente del navegador bajó de 1.096.436 a 912.710 B.",
+      "PESO ESTIMADO FUERA DEL CABLE: ≈24,8 KB (etiquetas) + ≈18,2 KB (música) con brotli. Con la v467.0, el JavaScript inicial pierde unos 223 KB de los 784 KB medidos.",
+      "LO QUE SIGUE EN LA MIRA, medido y anotado: `game-data.ts` (146 KB de fuente, ≈31 KB br) llega a la portada por una cadena que no lo necesita, y `voz/idiomas.ts` (40 KB, ≈11,7 KB br) viaja porque el muelle móvil pregunta `idiomaActual()`. Los dos son los siguientes.",
+    ],
+  },
+  {
     version: "v459.6",
     nombre: "PULIDO — GOBIERNO (IV) Y LO MORBOS (III)",
     tipo: "nav",

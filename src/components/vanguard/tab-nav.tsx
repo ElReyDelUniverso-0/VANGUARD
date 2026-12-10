@@ -3,7 +3,8 @@
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect, useMemo } from "react";
-import { useT, tabLabel, TAB_SHORTS } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { tabLabel, TAB_SHORTS } from "@/lib/i18n-tabs-etiquetas";
 import {
   Map, Target, Newspaper, Images, Brain, ShoppingBag, Trophy, BarChart3, Layers,
   FileText, Award, Gamepad2, ScrollText, Zap, ChevronLeft, ChevronRight, Users,

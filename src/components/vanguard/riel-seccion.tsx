@@ -29,7 +29,8 @@ import {
   accentOfSection,
   type TabKey,
 } from "@/components/vanguard/tab-nav";
-import { tabLabel, TAB_SHORTS, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { tabLabel, TAB_SHORTS } from "@/lib/i18n-tabs-etiquetas";
 import { useCama } from "@/lib/cama-store";
 import { useFavoritos } from "@/lib/favoritos-store";
 

@@ -473,3 +473,77 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+## v468.0 · LA CASA PAGA SÓLO LO QUE USA
+
+Medido con el grafo de importaciones de la portada: **1.096.436 B de fuente** llegaban al navegador.
+
+| pieza | fuente | brotli | cómo llegaba | ahora |
+|---|---|---|---|---|
+| `lib/conflict-music.ts` | 78.178 B | ≈18,2 KB | `sound.ts` lo importaba entero para una línea dentro del primer gesto | `import()` diferido al gesto |
+| `lib/i18n-tabs.ts` | 92.966 B | ≈24,8 KB | `i18n.ts` lo importaba entero; lo usaba cualquiera con `useT()` | vive en `i18n-tabs-etiquetas.ts`; sólo lo importan los 9 que pintan pestañas |
+
+**Comprobado**: `i18n-tabs.ts` y `conflict-music.ts` son **NO ALCANZABLES** desde `src/app/page.tsx`.
+Cierre de fuente del navegador: **1.096.436 → 912.710 B** (−183.726 B).
+
+Con la v467.0 (bitácora), el JavaScript inicial pierde **≈223 KB de los 784 KB** medidos con brotli.
+
+### Los siguientes, ya medidos
+
+| pieza | fuente | brotli | por dónde |
+|---|---|---|---|
+| `lib/game-data.ts` | 146.237 B | ≈31 KB | llega a la portada por una cadena que no lo usa |
+| `lib/voz/idiomas.ts` | 40.520 B | ≈11,7 KB | `muelle-movil` sólo pregunta `idiomaActual()` |
+
+### Regla que se suma a la v467.0
+
+1. Una lib de datos históricos **no** se importa desde un cliente.
+2. Lo que sólo hace falta **después de un gesto** (música, sonido, escenas) entra con `import()`.
+3. Lo que sólo usa **una minoría de componentes** vive en su propio módulo, no en el `i18n` de todos.
+
+## v469.0 · LO QUE YA TIENES NO SE VUELVE A PEDIR
+
+### Lo que se miró, y no era el tamaño
+
+Cabeceras reales de la casa en vivo:
+
+```
+/_next/static/css/<hash>.css   cache-control: public, max-age=0, must-revalidate
+/_next/static/chunks/<hash>.js cache-control: public, max-age=0, must-revalidate
+```
+
+Cloudflare manda esa cabecera por defecto en los assets. Significa: el navegador **sí** guarda los
+archivos, pero **tiene que preguntar por cada uno en cada visita**.
+
+La portada carga **32 JavaScript + 13 hojas de estilo = 45 archivos**. En una primera visita son 45
+descargas; a partir de la segunda eran **45 viajes de ida y vuelta** antes de poder pintar. En un Android
+con datos flojos, eso es la diferencia entre abrir y trabarse. Y no se ve en ninguna medición de peso.
+
+### La cura
+
+`public/_headers` — el archivo que Cloudflare lee en la carpeta de assets y que **manda sobre sus reglas**.
+
+| ruta | cabecera | por qué |
+|---|---|---|
+| `/_next/static/*` | `max-age=31536000, immutable` | llevan su hash en el nombre: si cambian, cambian de nombre |
+| `/imagenes-reales/*`, `/icons/*`, `/fonts/*` | `max-age=604800` | nombre estable, contenido estable |
+| el resto | se queda revalidando | 304 barato, y los arreglos llegan a la primera |
+
+Sin tocar código ni diseño. Un archivo de texto.
+
+### Cómo se comprueba el día que se fusione
+
+```bash
+curl -sI https://vanguard.vanguard-casa.workers.dev/_next/static/css/<hash>.css | grep -i cache-control
+```
+
+`immutable` = hecho. Si sigue en `must-revalidate`, Cloudflare no está leyendo el archivo: mirar que
+`public/` llegue a `.open-next/assets/` en el build.
+
+### Estado de la campaña entera (pendiente de merge)
+
+| versión | PR | qué quita | peso |
+|---|---|---|---|
+| v467.0 | #134 | la bitácora del chunk de cada página | −180 KB br |
+| v468.0 | #141 | música y etiquetas de pestaña, bajo demanda | −43 KB br |
+| v469.0 | este | 45 revalidaciones por visita | 45 → 0 |

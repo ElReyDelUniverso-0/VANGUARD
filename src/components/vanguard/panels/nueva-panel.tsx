@@ -20,7 +20,8 @@ import {
   accentOfSection,
   type TabKey,
 } from "@/components/vanguard/tab-nav";
-import { tabLabel, TAB_SHORTS, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
+import { tabLabel, TAB_SHORTS } from "@/lib/i18n-tabs-etiquetas";
 import { useGameStore } from "@/lib/game-store";
 import { sfx } from "@/lib/sound";
 import { APP_VERSION_LABEL } from "@/lib/version";
