@@ -1505,3 +1505,4 @@ Stage Summary:
 Stage Summary:
 - Versión v473.0 · LOS DEPARTAMENTOS EN PIE. Despliegue vía CI estándar; producción se verifica con /api/health antes de declararla.
 - Crédenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.
+- HALLAZGO v473.0 (preexistente, sin tocar — para el departamento Redacción): en producción, /api/news devuelve cables con id en base64 de la URL fuente, pero /noticia/[id] no resuelve ese id («Cable no disponible»), la ficha vg:region:ukraine proyecta cables: [] y el índice de búsqueda devuelve 0 entidades tipo noticia para todo término. El flujo de lectura por /lectura/<url-b64> sí vive. Causa probable: la tabla NewsItem de D1 vacía o con otra convención de claves que la ingesta/archivo. No bloquea las piezas nuevas (la ficha de autoría vive en el mismo render que el h1) pero deja la verificación con cable vivo pendiente; es justo el campo «siguiente» de Redacción.
