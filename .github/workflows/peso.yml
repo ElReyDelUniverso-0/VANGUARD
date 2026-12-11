@@ -1,0 +1,64 @@
+name: Peso — auditoría del bundle (NO publica)
+
+# Instrumento de medida, no de despliegue. Constrúyelo cuando quieras saber
+# cuánto pesa la casa frente al límite de Cloudflare: 64 MiB SIN comprimir
+# (único límite de tamaño desde el 2026-09-04; el gzip ya no es puerta).
+#
+# No toca `wrangler deploy`, no usa el token de Cloudflare y no escribe en D1:
+# solo construye, mide y publica los números en el log.
+# El informe de la última medición vive en docs/PESO-DEL-WORKER.md.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VANGUARD_CF: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=12288"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Usar npm (no bun)
+        run: rm -f bun.lock bun.lockb
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npx opennextjs-cloudflare build
+
+      - name: Estáticos (límite 20.000 archivos / 25 MiB por archivo)
+        run: |
+          echo "MITADES DEL BUILD:"
+          du -sh .open-next/assets .open-next/server-functions 2>/dev/null || true
+          echo "FICHEROS ESTÁTICOS: $(find .open-next/assets -type f | wc -l)  (límite 20.000)"
+          echo "LOS 10 MÁS PESADOS (límite 25 MiB cada uno):"
+          find .open-next/assets -type f -printf "%s\t%p\n" | sort -rn | head -10 | awk -F'\t' '{printf "%8.2f MB  %s\n",$1/1048576,$2}'
+
+      - name: TOTAL UPLOAD — lo que cuenta contra los 64 MiB
+        run: npx wrangler deploy --dry-run --outdir /tmp/dry 2>&1 | tee /tmp/peso.log | grep -iE "Total Upload|gzip" || true
+
+      - name: MANIFIESTO — qué se sube de verdad
+        run: |
+          echo "PAQUETE COMPLETO: $(du -sh /tmp/dry | cut -f1) en $(find /tmp/dry -type f | wc -l) ficheros"
+          echo "(el .map no viaja: se genera aquí y Cloudflare no lo recibe)"
+          echo "PIEZAS DEL PAQUETE:"
+          find /tmp/dry -type f -printf "%s\t%p\n" | sort -rn | head -20 | awk -F'\t' '{printf "%8.2f MB  %s\n",$1/1048576,$2}'
+          echo "SUMA REAL: $(find /tmp/dry -type f ! -name '*.map' -printf '%s\n' | awk '{s+=$1} END {printf "%.2f MB = %.2f MiB\n", s/1048576, s/1073741824}')"
+          echo "(ese número es el Total Upload; el techo son 64 MiB)"
+
+      - name: RESUMEN
+        run: |
+          echo "=============== VEREDICTO ==============="
+          grep -iE "Total Upload" /tmp/peso.log || true
+          echo "Techo actual: 65.536 KiB (64 MiB sin comprimir)"
+          echo "Margen = 65.536 − Total Upload (en KiB)"
