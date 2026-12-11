@@ -1429,3 +1429,4 @@ Publicación: se incorporó main c97ef5a (Cámara, Lingua, Memory Archive); vers
 ## Entradas sorpresa · pendiente de revisión
 Prototipo opcional en /entradas-sorpresa/index.html enlazado desde la entrada existente. Completar traducciones en ocho idiomas, probar accesibilidad y rendimiento y decidir con el dueño cómo introducir una apertura aleatoria sin obstruir la portada. No fusionar como terminado sin QA y compilación.
 La entrada cinematográfica existente está en `src/components/intro/intro-vanguard.tsx`; estudiar integración con ella antes de activar reproducción automática. Pruebas jsdom añadidas en `tests/entradas-sorpresa/interaccion.cjs` (precisan jsdom externo); pendientes navegador real y traducciones.
+Pruebas visuales reales Chromium pasaron en móvil y escritorio (ver worklog); sigue pendiente traducción ocho idiomas, tsc y build. Node 22 disponible durante la sesión, pero `npm ci` quedó incompleto por descargas lentas.
