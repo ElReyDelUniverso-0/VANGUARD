@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "total": 17,
+  "checks": [
+    "Seis fuentes reales del catálogo, sin inventar contenido",
+    "Documentada no aparece como conectada",
+    "Filtro de conflictos muestra UCDP y ACLED",
+    "Combinación de tema y acceso filtra por intersección",
+    "Restablecer recupera todas las fuentes",
+    "Búsqueda ignora tildes en el idioma activo",
+    "Vacío explícito, sin tarjetas de relleno",
+    "Búsqueda de HTML se trata como texto",
+    "Detalles muestran requisitos y endpoint, sin pedir claves",
+    "Fecha de generación separada de frescura de datos",
+    "Puertas relacionadas internas, sin saltos al proveedor",
+    "Explorador sin desbordamiento horizontal a 320/390/768/1440 px",
+    "axe no detecta infracciones A/AA en el explorador",
+    "Campos etiquetados y navegación de teclado funcional",
+    "Sin errores JavaScript durante el flujo",
+    "Buscar, filtrar y abrir detalles no consulta proveedores ni envía secretos",
+    "Seis GET 200 de la página real compilada con el explorador incluido"
+  ],
+  "axeViolations": 0,
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "alcance": "Página real /herramientas en Next aislado; no layout global ni Worker"
+}

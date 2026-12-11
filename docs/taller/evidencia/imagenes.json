@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "total": 16,
+  "checks": [
+    "Archivo PNG se normaliza y aparece como imagen real en la pieza",
+    "Imagen portable JPEG acotada, sin URL externa",
+    "Guardar y recargar conserva la imagen exacta, sin servidor",
+    "JSON editable incluye la imagen y respeta el presupuesto de importación",
+    "Importar el JSON recupera la imagen y deja el original guardado intacto",
+    "SVG incorpora el raster local y sigue siendo portable",
+    "PNG rasterizado contiene los píxeles de la imagen propia, no un hueco",
+    "HTML descargado abre con imagen sin depender de la red",
+    "WebM decodificado conserva los píxeles de la imagen propia",
+    "Quitar imagen y deshacer son reversibles",
+    "SVG activo y archivo mayor de 5 MB se rechazan sin reemplazar la imagen anterior",
+    "Dimensiones desmesuradas se rechazan por cabecera antes de decodificar",
+    "JSON con imagen no decodificable no reemplaza el proyecto abierto",
+    "Importación real de image/jpeg se convierte a JPEG portable",
+    "Importación real de image/webp se convierte a JPEG portable",
+    "Flujo de imágenes sin errores JavaScript"
+  ],
+  "alcance": "Fixture de imagen propia generada en Canvas para QA; componente y exportadores reales en Chromium. Sin publicación ni servidor de archivos del usuario."
+}

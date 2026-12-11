@@ -1,0 +1,51 @@
+── RASGOS DEL CONTENIDO ──
+ ✓ temas acotados: 4
+ ✓ las palabras vacías no son temas
+ ✓ temas útiles: conflicto, divisas, negro, mundo
+ ✓ el tipo va primero
+ ✓ el autor va en minúscula y sin acentos
+ ✓ limpia acentos y signos
+
+── MEMORIA DEL ESPECTADOR ──
+ ✓ sin evidencia, ni gusto ni disgusto (0.5)
+ ✓ tres likes suben el tema: 0.82
+ ✓ y sube la certeza
+ ✓ cuatro saltos bajan el tema: 0.17
+ ✓ «no me interesa» pega más que saltar
+ ✓ dos segundos no es interés (se cuenta como salto)
+ ✓ verlo entero suma más
+ ✓ nunca llega al 100 %: 0.995
+ ✓ a los 30 días la evidencia se ha diluido
+ ✓ pero no se borra de golpe
+ ✓ sabe decir sus gustos: tipo:video, tema:divisas, tema:negro
+
+── PUNTUACIÓN ──
+ ✓ la frescura decae con la edad
+ ✓ lo nuevo gana: 4.05 > 2.45
+ ✓ lo que te gusta puntúa más: 0.76 > 0.50
+ ✓ visto hace medio minuto, castigado: -1.88
+ ✓ a las 26 horas vuelve a tener derecho
+ ✓ el enganche medido pesa (y está suavizado)
+ ✓ el enganche nunca se sale de 0..1
+ ✓ un canal EN VIVO lleva empuje declarado
+ ✓ y lo dice: «EN VIVO AHORA MISMO»
+
+── ORDEN DEL FEED ──
+ ✓ no se pierde ninguna tarjeta: 22/22
+ ✓ ni se repite ninguna
+ ✓ no inventa contenido
+ ✓ no apila tres del mismo tipo si queda variedad (malos: 0)
+ ✓ con 3 tipos surtidos, cero triples (0)
+ ✓ cada tarjeta explica por qué, en cristiano
+ ✓ explora: hay hueco para lo desconocido
+ ✓ cuando ya lo sabe, deja de explorar ahí: 0.07
+ ✓ misma semilla, mismo feed (reproducible)
+ ✓ sin candidatos no devuelve nada (nada inventado)
+ ✓ el termómetro cuenta 22 tarjetas
+
+── PUENTE CON LAS TARJETAS DE LA CASA ──
+ ✓ la mesa (tu partida) entra con empuje declarado
+ ✓ el puente devuelve las mismas tarjetas
+ ✓ y todas traen desglose y explicación
+
+RESULTADO: 47 comprobaciones, 0 fallos

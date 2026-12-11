@@ -21,6 +21,36 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v471.0",
+    nombre: "EL TALLER Y LAS FUENTES — integración de las entregas de Arena",
+    tipo: "tecno",
+    hitos: [
+      "El Taller se integra como sección de La casa: proyectos locales multipieza, juegos de preguntas, calculadoras, portadas, personajes y secuencias WebM sin audio. Imágenes propias conservadas en JSON/HTML/SVG/PNG/WebM, sin publicación automática de creaciones.",
+      "El centro /herramientas incorpora búsqueda y filtros en ocho idiomas para fuentes documentadas. Documentada no significa conectada: no se activan proveedores privados ni se inventan datos. El recomendador deja de fabricar permanencia a partir de vistas y conserva los ceros observados.",
+      "Integración sobre main con conservación de las entradas y cambios concurrentes. Workflow de validación independiente del despliegue: modelos, regresión del algoritmo, catálogo, typecheck y build global OpenNext. El resultado de Actions y las pruebas del Worker se documentan por separado, no se dan por aprobados antes de ejecutarse.",
+    ],
+  },
+  {
+    version: "v458.4-taller-propuesta",
+    nombre: "EL TALLER — sección de creación en rama, pendiente de integración",
+    tipo: "tecno",
+    hitos: [
+      "Una sección dentro de La casa, no un quinto módulo: proyectos mixtos con piezas de portada, personaje vectorial, experiencia HTML, calculadora, juego de preguntas y secuencia de vídeo.",
+      "Guardado local verificable, deshacer/rehacer, importación segura y exportaciones JSON, HTML, SVG, PNG y WebM sin audio. Puente real con el editor de juegos existente, sin publicación automática.",
+      "Imágenes propias locales conservadas en JSON/HTML/SVG/PNG/WebM, con límites de tamaño y validación antes de reemplazar. 109 claves en ocho idiomas. 37 pruebas de modelo, 24 de navegador, cinco del puente, cuatro de humo y 16 de imágenes; tipos de sección y build aislado aprobados. Typecheck/build global y despliegue de producción pendientes.",
+    ],
+  },
+  {
+    version: "v468.0-fuentes-propuesta",
+    nombre: "FUENTES DEL MUNDO — mejora de rama, pendiente de integración y despliegue",
+    tipo: "tecno",
+    hitos: [
+      "Explorador dentro de /herramientas: búsqueda, filtros por tema y acceso, requisitos de seis fuentes documentadas y rutas relacionadas internas. 33 claves en ocho idiomas; documentada no significa conectada.",
+      "El recomendador deja de fabricar estancia a partir de vistas y conserva los ceros observados. Se corrigen fichas de acceso ACLED/UCDP/OpenSky y se separa la fecha de página de la antigüedad del dato.",
+      "34 comprobaciones de modelo, 47 del algoritmo existente, 18 de navegador y 17 sobre Next aislado aprobadas. Tipos acotados y build de sección aprobados; CI global, push autenticado, integración y Cloudflare pendientes. Sin BD ni Vercel.",
+    ],
+  },
+  {
     version: "v459.9",
     nombre: "GUIA-PUBLICAR-AGENTES — KIT DE PUBLICACIÓN PARA LAS OTRAS AGENTES",
     tipo: "nav",

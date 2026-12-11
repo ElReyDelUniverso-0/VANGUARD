@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "Seis GET de la página compilada devuelven 200",
+    "Componente e identidad de idioma reales se hidratan sin errores JS",
+    "Calculadora funciona dentro del sandbox",
+    "Guardado local confirmado"
+  ],
+  "htmlBytes": [
+    8901,
+    8901,
+    8901,
+    8901,
+    8901,
+    8901
+  ],
+  "alcance": "Next 16.4.6 en laboratorio de página aislada; no build global ni Worker Cloudflare."
+}

@@ -77,10 +77,12 @@ export function leerPerfil(): PerfilFeed {
 
 // ── traducir una tarjeta a candidato del motor ─────────────────────────────
 
-function numero(v: unknown): number {
+function medido(v: unknown): number | undefined {
+  if (typeof v !== "number" && (typeof v !== "string" || !v.trim())) return undefined;
   const n = Number(v);
-  return Number.isFinite(n) ? Math.max(0, n) : 0;
+  return Number.isFinite(n) && n >= 0 ? n : undefined;
 }
+function numero(v: unknown): number { return medido(v) ?? 0; }
 
 export function aCandidato(t: TarjetaFeed): Candidato {
   const d = t.datos ?? {};
@@ -94,11 +96,12 @@ export function aCandidato(t: TarjetaFeed): Candidato {
     temas: etiquetas,
     duracionMs: numero(d.duracionMs) || undefined,
     senales: {
-      vistas: numero(d.vistas) || numero(d.views),
-      likes: t.likes,
-      compartidos: numero(d.compartidos) || numero(d.shares),
-      guardados: numero(d.guardados) || numero(d.saves),
-      estanciaMs: numero(d.estanciaMs) || numero(d.vistas) * 9_000,
+      vistas: medido(d.vistas) ?? medido(d.views),
+      likes: numero(t.likes),
+      compartidos: medido(d.compartidos) ?? medido(d.shares),
+      guardados: medido(d.guardados) ?? medido(d.saves),
+      // Ausente no es cero ni una estancia inventada a partir de las vistas.
+      estanciaMs: medido(d.estanciaMs),
     },
     // empuje legítimo: lo que ahora mismo está pasando, y lo que la casa
     // produjo para ti (pulsos del Productor, tu partida de la escuela)

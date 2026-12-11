@@ -473,3 +473,76 @@ fechadas y firmadas, y sus huecos declarados.
 Stage Summary:
 - Ninguna ruta existente tocada. No se toca `version.ts`, ni `next.config.ts`, ni prisma, ni la base.
 - Cambio aditivo: sólo contenido estático + una entrada de bitácora.
+
+---
+Task ID: arena-fuentes-convergencia-2026-11-18
+Agent: Arena
+Task: Sigue, mejora y despliega — convertir la investigación de fuentes en cambios reales respetando entrega en rama propia.
+
+Work Log:
+- Nueva rama agente/arena-fuentes-convergencia sobre main d11f8a53. No se altera la rama del Taller ni se fusionan sus commits locales pendientes.
+- /herramientas sustituye el bloque estático de fuentes pendientes por búsqueda y filtros combinables, requisitos accesibles y puertas relacionadas internas. Reutiliza el catálogo; 33 claves ×8 idiomas con el store real. No activa APIs ni recoge secretos.
+- Fichas de ACLED/UCDP/OpenSky actualizadas según documentación. Endpoints de fuentes abiertas inspeccionables sin salir de Vanguard.
+- Algoritmo existente: se elimina estancia ficticia vistas×9000; ausente e inválido no son cero; ceros observados prevalecen sobre alias. Motor conserva un prior declarado cuando no hay medida.
+- Fecha de generación de página separada de fecha del dato. Se elimina promesa de reconstrucción cada dos horas; caché existente sin cambios. Build aislado muestra ruta estática con revalidate 15m por fetch compartidos: no se promete CPU cero ni actualidad en vivo.
+- QA: 34 comprobaciones puras +47 regresiones algoritmo +18 navegador +17 Next aislado =116 ejecuciones entre suites, con repetición lab/Next. Tipos de sección y build optimizado aislado aprobados. axe cero infracciones automáticas en el explorador; anchos 320/390/768/1440.
+- Se corrigieron etiquetas select y un HTML inválido que causaba hidratación React #418; suite compilada final sin errores JS.
+
+Stage Summary:
+- Código local listo para revisión; docs/fuentes/ENTREGA.md y evidencia reproducible. No se certifica typecheck/build global ni layout completo con el QA aislado.
+- Push de comprobación bloqueado por falta de autenticación GitHub. No se cambian main, workflow, next.config, mapas, permisos/BD ni versión global. No Vercel.
+- El integrador debe aprobar CI global, fusionar y verificar Actions y las rutas del Worker antes de declarar publicado. Esta entrega no simula nuevas fuentes conectadas ni un algoritmo superior a TikTok.
+
+
+---
+Task ID: arena-taller-creacion
+Agent: Arena
+Task: Crear una sección común para crear cosas simples y compuestas dentro de Vanguard, conservando y mejorando los editores existentes.
+
+Work Log:
+- Rama agente/arena-taller-creacion; base inspeccionada c333b5d9a7c7d93903602bc619d180c6a44c39c1.
+- Auditoría de fuentes de juegos, estudio de vídeo, creador comunitario, Forja, mapas y Arquitecto. Alcance concreto y límites en docs/taller/INFORME-TALLER.md.
+- Nueva /taller estática, dentro de La casa y accesible desde Forja; cuatro módulos principales conservados.
+- Editor de proyectos mixtos (24 piezas; 12 proyectos locales), guardado verificable, recuperación ante datos corruptos, deshacer/rehacer y exportaciones reales.
+- Adaptador validado con lib/juegos y recepción en el editor existente; preguntas transferidas sin atribución inventada, publicación ni pago automático. Original guardado y conservado.
+- 101 claves completas en ocho idiomas; sin servicios, claves, BD o dependencias nuevas del producto.
+
+Stage Summary:
+- 29 comprobaciones de modelo + 24 navegador + 5 puente + 4 humo Next aprobadas. Tipos integrados de sección y build Next aislado aprobados. HTML del envoltorio 8.901 bytes; no es el peso global.
+- tsc global excedió el plazo y saturó la caja de 2 GB; se detuvo y recuperó el entorno. No se marca aprobado ni se ejecuta el build global como si cupiera.
+- Pendiente antes de merge: CI global/OpenNext, layout completo y QA autenticada del flujo de publicación/Worker. No es un generador universal de IA: capacidades reales y límites visibles.
+- Main avanzó a 8d3acf2 durante el trabajo; los cambios detectados son layout/cortina y no se sobrescriben. No se publica producción ni se cambia APP_VERSION.
+- Instrucciones y pruebas reproducibles en tools/taller y docs/taller. Copias previas conservadas en la entrega local.
+
+---
+Task ID: arena-taller-imagenes-2026-11-18
+Agent: Arena
+Task: Mejora y publica — ampliar El Taller y entregar en rama propia al integrador.
+
+Work Log:
+- Imágenes propias locales PNG/JPEG/WebP estático: cabeceras y presupuesto antes de decodificar; hasta 5 MB, 8192 px/lado y 16 MP. Normalización JPEG opaco <=960×540 y <=90000 caracteres; proyecto completo <=300000 bytes UTF-8.
+- Imagen opcional por pieza, contador, quitar/deshacer y rechazo sin reemplazo para entradas inválidas. JSON, HTML, SVG, PNG y WebM incorporan el raster; precarga cancelable del vídeo. 109 claves en ocho idiomas.
+- Repetidas 37 pruebas modelo +24 navegador +5 puente +4 humo Next +16 imágenes =86 comprobaciones distintas; imágenes repetidas sobre Next compilado. Typecheck acotado con bitácora y build optimizado aislado aprobados.
+- El primer muestreo de WebM fallaba por pintar antes de presentar el fotograma: se corrigió la prueba esperando requestVideoFrameCallback; verificado también con FFmpeg. No se ocultó un fallo del producto.
+
+Stage Summary:
+- Se conserva La casa, sus cuatro módulos, los editores previos y la versión global. Sin BD, APIs, Vercel, main ni publicación automática de creaciones.
+- Entrega preparada en agente/arena-taller-creacion. Subida verificable por hash se informa por separado; no equivale a producción. Integrador debe ejecutar CI global/OpenNext, revisar layout real, fusionar y validar Actions y Worker antes de anunciar despliegue.
+- Informes: docs/taller/INFORME-TALLER.md y LEEME.md. Evidencias: docs/taller/evidencia/imagenes.json y artefactos imagen-*.
+
+**Estado remoto de esta mejora:** el intento de `git push` fue rechazado por falta de autenticación (`could not read Username`). El commit de imágenes es local; no está en GitHub ni en producción. La última entrega remota verificada sigue siendo `2935f9bb01c5e0db84ed0b5a6c54e0cd5802001a`. Reintentar únicamente el push de la rama propia con autenticación segura; no forzar main.
+
+---
+Task ID: arena-publicacion-integrada-2026-11-18
+Agent: Arena
+Task: Publicar en Cloudflare con credenciales autorizadas y permiso expreso adicional para integrar main sin force-push.
+
+Work Log:
+- Credenciales comprobadas en memoria, sin archivos ni URLs con secretos. Push de fuentes f051ccdd y Taller cdbf01ab completados; hashes remotos verificados. El antiguo bloqueo de autenticación queda superado.
+- Nueva rama de integración sobre d6b934eb; merges explícitos de ambas ramas. Conflictos de bitácora y registros resueltos conservando ambas contribuciones y el contenido concurrente de main. No se sustituye main por un snapshot antiguo.
+- Usuario confirmó autorización para merge normal y despliegue solo tras validar. Sin Vercel, force-push, migraciones o cambios en BD, mapas, caché o next.config.
+- 219 comprobaciones del ecosistema, modelos del Taller y de fuentes aprobados localmente sobre integración. Nuevo workflow sin secretos de despliegue ejecuta regresión y build global OpenNext antes de integrar producción.
+
+Stage Summary:
+- Versión candidata v471.0 · EL TALLER Y LAS FUENTES. Pruebas globales y despliegue se verifican por el workflow; no se afirman completados en este registro previo.
+- La autorización de publicación no activa ACLED/UCDP/ReliefWeb ni autoriza reutilización sin licencia. Credenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.

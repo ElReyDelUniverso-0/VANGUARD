@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AccesoTaller } from "@/components/taller/acceso";
 import { Vitrina } from "@/components/creadores/vitrina";
 
 // v406.1 LA FORJA — el ecosistema de creadores de VANGUARD.
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function CreadoresPage() {
   return (
     <main className="min-h-screen bg-[#06080c]">
+      <AccesoTaller />
       <Vitrina />
     </main>
   );
