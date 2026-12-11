@@ -11,6 +11,8 @@ name: Peso — auditoría del bundle (NO publica)
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: [auditoria/peso]
 
 jobs:
   medir:
