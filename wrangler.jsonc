@@ -18,5 +18,11 @@
   "services": [
     { "binding": "WORKER_SELF_REFERENCE", "service": "vanguard" }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // v473.0 EL TECHO DEL MAPA — Cloudflare rechaza sourcemaps de más de 60 MiB
+  // (error 10021) y la casa pesa 61,7 MiB de mapa: la observabilidad sigue
+  // ACTIVA, pero sin sourcemap embebido (las trazas pierden posiciones de
+  // origen, no la funcionalidad). Alternativa habría sido borrar código — y la
+  // casa no borra funcionalidades.
+  "upload_source_maps": false
 }
