@@ -1,0 +1,94 @@
+name: Peso — auditoría del bundle (NO publica)
+
+# Instrumento de medida, no de despliegue: construye la casa dos veces y dice
+# cuánto pesa de verdad cada cosa frente al límite de Cloudflare
+# (64 MiB SIN comprimir, único límite de tamaño desde el 2026-09-04).
+#   build A = la casa tal como está en la rama
+#   build B = la misma casa SIN la traza de ./db/**/* (la SQLite, 5,5 MB) en el
+#             bundle del Worker — experimento, no cambio de producción.
+# Corbata: no toca wrangler deploy, no usa el token de Cloudflare, no
+# escribe en D1. Solo mide y enseña los números.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VANGUARD_CF: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=12288"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Usar npm (no bun)
+        run: rm -f bun.lock bun.lockb
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      # ---------- BUILD A — la casa tal como está ----------
+      - name: Build A (actual)
+        run: npx opennextjs-cloudflare build
+
+      - name: A · tamaño de las dos mitades
+        run: du -sh .open-next/assets .open-next/server-functions .open-next/worker.js 2>/dev/null || true
+
+      - name: A · archivos estáticos (límite 20.000 / 25 MiB por archivo)
+        run: |
+          echo "FICHEROS: $(find .open-next/assets -type f | wc -l)"
+          find .open-next/assets -type f -printf "%s\t%p\n" | sort -rn | head -12
+
+      - name: A · TOTAL UPLOAD (lo que cuenta contra los 64 MiB)
+        run: npx wrangler deploy --dry-run --outdir /tmp/dryA 2>&1 | tee /tmp/a.log | grep -iE "Total Upload|gzip" || true
+
+      - name: A · 25 piezas más pesadas del servidor
+        run: find .open-next/server-functions -type f -printf "%s\t%p\n" | sort -rn | head -25
+
+      - name: A · ¿viaja la SQLite en el paquete del Worker?
+        run: |
+          echo "--- archivos .db dentro de .open-next ---"
+          find .open-next -name "*.db" -printf "%s\t%p\n" || true
+          echo "--- handler.mjs / worker.js ---"
+          ls -la .open-next/server-functions/default/handler.mjs .open-next/worker.js 2>/dev/null || true
+          echo "--- rutas de servidor más pesadas ---"
+          find .open-next/server-functions/default/.next/server/app -name "*.js" -printf "%s\t%p\n" 2>/dev/null | sort -rn | head -20 || true
+          echo "--- mitades de node_modules traceadas ---"
+          du -sh .open-next/server-functions/default/node_modules/* 2>/dev/null | sort -rh | head -15 || true
+
+      # ---------- BUILD B — sin la traza de la SQLite ----------
+      - name: Quitar la traza de ./db del bundle (solo en CI, experimento)
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("next.config.ts")
+          s = p.read_text()
+          antes = 'outputFileTracingIncludes: {\n    "/api/**/*": ["./db/**/*"],\n    "/*": ["./db/**/*"],\n  },'
+          assert antes in s, "no encontré el bloque de tracing: abortar la medida"
+          p.write_text(s.replace(antes, 'outputFileTracingIncludes: {},'))
+          print("traza de ./db quitada")
+          PY
+          grep -n "outputFileTracingIncludes" -A2 next.config.ts
+
+      - name: Build B (sin la SQLite en el paquete)
+        run: npx opennextjs-cloudflare build
+
+      - name: B · TOTAL UPLOAD
+        run: npx wrangler deploy --dry-run --outdir /tmp/dryB 2>&1 | tee /tmp/b.log | grep -iE "Total Upload|gzip" || true
+
+      - name: B · tamaño de las dos mitades
+        run: du -sh .open-next/assets .open-next/server-functions 2>/dev/null || true
+
+      - name: RESUMEN — A contra B
+        run: |
+          echo "================= RESUMEN ================="
+          echo "A (como está):"; grep -iE "Total Upload" /tmp/a.log || true
+          echo "B (sin ./db):  "; grep -iE "Total Upload" /tmp/b.log || true
+          echo "Límite actual: 65536 KiB (64 MiB sin comprimir)"
