@@ -24,73 +24,26 @@ jobs:
       NODE_OPTIONS: "--max-old-space-size=12288"
     steps:
       - uses: actions/checkout@v4
-
       - name: Usar npm (no bun)
         run: rm -f bun.lock bun.lockb
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - name: Instalar dependencias
         run: npm ci --no-audit --no-fund
-
-      # ---------- BUILD A — la casa tal como está ----------
-      - name: Build A (actual)
+      - name: Build
         run: npx opennextjs-cloudflare build
-
-      - name: A · tamaño de las dos mitades
-        run: du -sh .open-next/assets .open-next/server-functions .open-next/worker.js 2>/dev/null || true
-
-      - name: A · archivos estáticos (límite 20.000 / 25 MiB por archivo)
+      - name: Seco — construir el paquete que Cloudflare recibe
+        run: npx wrangler deploy --dry-run --outdir /tmp/dry 2>&1 | grep -iE "Total Upload|gzip" || true
+      - name: MANIFIESTO — que se sube de verdad
         run: |
-          echo "FICHEROS: $(find .open-next/assets -type f | wc -l)"
-          find .open-next/assets -type f -printf "%s\t%p\n" | sort -rn | head -12
-
-      - name: A · TOTAL UPLOAD (lo que cuenta contra los 64 MiB)
-        run: npx wrangler deploy --dry-run --outdir /tmp/dryA 2>&1 | tee /tmp/a.log | grep -iE "Total Upload|gzip" || true
-
-      - name: A · 25 piezas más pesadas del servidor
-        run: find .open-next/server-functions -type f -printf "%s\t%p\n" | sort -rn | head -25
-
-      - name: A · ¿viaja la SQLite en el paquete del Worker?
-        run: |
-          echo "--- archivos .db dentro de .open-next ---"
-          find .open-next -name "*.db" -printf "%s\t%p\n" || true
-          echo "--- handler.mjs / worker.js ---"
-          ls -la .open-next/server-functions/default/handler.mjs .open-next/worker.js 2>/dev/null || true
-          echo "--- rutas de servidor más pesadas ---"
-          find .open-next/server-functions/default/.next/server/app -name "*.js" -printf "%s\t%p\n" 2>/dev/null | sort -rn | head -20 || true
-          echo "--- mitades de node_modules traceadas ---"
-          du -sh .open-next/server-functions/default/node_modules/* 2>/dev/null | sort -rh | head -15 || true
-
-      # ---------- BUILD B — sin la traza de la SQLite ----------
-      - name: Quitar la traza de ./db del bundle (solo en CI, experimento)
-        run: |
-          python3 - <<'PY'
-          import re, pathlib
-          p = pathlib.Path("next.config.ts")
-          s = p.read_text()
-          antes = 'outputFileTracingIncludes: {\n    "/api/**/*": ["./db/**/*"],\n    "/*": ["./db/**/*"],\n  },'
-          assert antes in s, "no encontré el bloque de tracing: abortar la medida"
-          p.write_text(s.replace(antes, 'outputFileTracingIncludes: {},'))
-          print("traza de ./db quitada")
-          PY
-          grep -n "outputFileTracingIncludes" -A2 next.config.ts
-
-      - name: Build B (sin la SQLite en el paquete)
-        run: npx opennextjs-cloudflare build
-
-      - name: B · TOTAL UPLOAD
-        run: npx wrangler deploy --dry-run --outdir /tmp/dryB 2>&1 | tee /tmp/b.log | grep -iE "Total Upload|gzip" || true
-
-      - name: B · tamaño de las dos mitades
-        run: du -sh .open-next/assets .open-next/server-functions 2>/dev/null || true
-
-      - name: RESUMEN — A contra B
-        run: |
-          echo "================= RESUMEN ================="
-          echo "A (como está):"; grep -iE "Total Upload" /tmp/a.log || true
-          echo "B (sin ./db):  "; grep -iE "Total Upload" /tmp/b.log || true
-          echo "Límite actual: 65536 KiB (64 MiB sin comprimir)"
+          echo "=== TAMAÑO TOTAL DEL PAQUETE ==="
+          du -sh /tmp/dry
+          echo "=== FICHEROS: $(find /tmp/dry -type f | wc -l) ==="
+          echo "=== 30 PIEZAS MAS PESADAS ==="
+          find /tmp/dry -type f -printf "%s\t%p\n" | sort -rn | head -30 | awk -F'\t' '{printf "%8.2f MB  %s\n",$1/1048576,$2}'
+          echo "=== BINARIOS NATIVOS / WASM / SQLITE DENTRO DEL PAQUETE ==="
+          find /tmp/dry -type f \( -name "*.so*" -o -name "*.wasm" -o -name "*.db" -o -name "*.node" \) -printf "%8.2f MB  %s\n" | sort -rn || echo "ninguno"
+          echo "=== COMO ESTA REPARTIDO POR CARPETA ==="
+          du -sh /tmp/dry/* 2>/dev/null | sort -rh | head -10
