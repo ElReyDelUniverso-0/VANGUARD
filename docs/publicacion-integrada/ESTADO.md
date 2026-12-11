@@ -12,3 +12,5 @@ Versión candidata **v471.0 · EL TALLER Y LAS FUENTES**. Este registro se escri
 - No se conservan tokens en archivos del proyecto. Las credenciales pegadas en conversación deben revocarse y sustituirse después de publicar.
 
 Los identificadores de Actions, commits finales y mediciones del sitio se comunicarán únicamente cuando existan y estén verificados.
+
+Primer CI: build global/typecheck/OpenNext y 16 comprobaciones de imágenes del Taller aprobados con layout real. La prueba de fuentes detectó dos imágenes de noticias que ya carga el layout global; la aserción de ausencia de TODA red externa era propia del laboratorio aislado. Se ajusta el contrato del QA completo: ninguna API/fetch/XHR externa y registro explícito de imágenes globales; el laboratorio mantiene la prohibición total de solicitudes externas. No se quita la comprobación de errores JS, funcionamiento o accesibilidad. Se repite CI antes de integrar main.
