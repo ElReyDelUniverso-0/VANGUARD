@@ -8129,7 +8129,14 @@ async function parteB() {
 // ─────────────────────────────────────────────────────────────
 const t0 = Date.now();
 await parteA();
-await parteB();
+// PARTE B es VIVA y necesita servidor: sin URL argumento se OMITE (igual que
+// pruebas-plataforma). Así el arnés cumple su propio contrato —
+// `pruebas-nucleo.mjs <URL>` — y una pasada offline no finge fallos de red.
+if (process.argv[2]) {
+  await parteB();
+} else {
+  console.log("\nPARTE B omitida: pasa la URL del servidor como argumento para probarla en vivo.");
+}
 console.log(`\n════════════════════════════════════════`);
 console.log(`  PASAN ${pasan} · FALLAN ${fallan} · ${Date.now() - t0} ms`);
 if (fallan > 0) {
