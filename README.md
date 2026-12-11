@@ -4,12 +4,16 @@ Plataforma global de conflictos **100% gratis, en español, sin registro**. Entr
 
 ## Enlaces oficiales
 
+> **v473.0 — enlaces sincronizados con la realidad** (MISIÓN 001 §5.1): Vercel está
+> **retirado** (cuenta pausada; ver `LEEME-CLOUDFLARE.md` — «no volver a usar»).
+> La casa vive en **Cloudflare Workers** y se publica con GitHub Actions.
+
 | Canal | URL |
 |---|---|
-| **Cuartel general (jugar ahora)** | https://vanguard-kq9r.vercel.app/ |
-| **Noticias de conflictos de HOY** | https://vanguard-kq9r.vercel.app/guerra-hoy |
-| **Centro de mando de reclutamiento** | https://vanguard-kq9r.vercel.app/mision |
-| Canal RSS | https://vanguard-kq9r.vercel.app/feed.xml |
+| **Casa oficial (jugar ahora)** | https://vanguard.vanguard-casa.workers.dev/ |
+| **Noticias de conflictos de HOY** | https://vanguard.vanguard-casa.workers.dev/guerra-hoy |
+| **Centro de mando de reclutamiento** | https://vanguard.vanguard-casa.workers.dev/mision |
+| Canal RSS | https://vanguard.vanguard-casa.workers.dev/feed.xml |
 
 ## Qué hay dentro
 
@@ -21,7 +25,7 @@ Plataforma global de conflictos **100% gratis, en español, sin registro**. Entr
 
 ## Stack
 
-Next.js 16 · TypeScript · Tailwind 4 · Prisma (PostgreSQL/Supabase) · Socket.io (Render) · globe.gl · Zustand · Vercel.
+Next.js 16 · TypeScript · Tailwind 4 · Prisma (SQLite local / Cloudflare D1 en producción) · globe.gl · three · Zustand · **Cloudflare Workers** (OpenNext; publicación por GitHub Actions).
 
 ## Escudo — buscador de API keys
 
@@ -37,7 +41,7 @@ Vigila **10 familias** (OpenAI/Anthropic · Google · AWS · GitHub · Telegram 
 
 ### La sala del escudo en la web
 
-El mismo escudo tiene sala propia dentro de la casa: **[/escudo](https://vanguard-kq9r.vercel.app/escudo)** documenta qué vigila y cómo, con un botón de «mirada en vivo» que sirve el informe vía `GET /api/escudo`. El endpoint solo responde en desarrollo (o con `ESCUDO_WEB=1` en el entorno): el despliegue serverless no viaja con el árbol de trabajo completo, así que en producción el escudo de verdad corre en el taller y en CI. El catálogo de familias que pinta la sala es el que el propio script declara en su `--json` — una sola fuente de verdad.
+El mismo escudo tiene sala propia dentro de la casa: **[/escudo](https://vanguard.vanguard-casa.workers.dev/escudo)** documenta qué vigila y cómo, con un botón de «mirada en vivo» que sirve el informe vía `GET /api/escudo`. El endpoint solo responde en desarrollo (o con `ESCUDO_WEB=1` en el entorno): el despliegue serverless no viaja con el árbol de trabajo completo, así que en producción el escudo de verdad corre en el taller y en CI. El catálogo de familias que pinta la sala es el que el propio script declara en su `--json` — una sola fuente de verdad.
 
 ### El inventario del aire (`npm run escudo-env`)
 
@@ -57,7 +61,7 @@ El JWT de la gateway Z.ai vivía hardcodeado en tres sitios a la vez (neurona, i
 
 ### El estado de la casa (`/estado`)
 
-**[/estado](https://vanguard-kq9r.vercel.app/estado)** — el latido público, el patrón de página de estado de toda casa seria viviendo DENTRO de Vanguard: un clic consulta `GET /api/health` (v27/v84) y pinta proceso, base de datos (`up`/`slow`/`down`), latencia del eco, memoria, versión y tiempo de vida. Sin intervalos ni sondeos automáticos (ley v335) — el watchdog de la casa ya hace la guardia.
+**[/estado](https://vanguard.vanguard-casa.workers.dev/estado)** — el latido público, el patrón de página de estado de toda casa seria viviendo DENTRO de Vanguard: un clic consulta `GET /api/health` (v27/v84) y pinta proceso, base de datos (`up`/`slow`/`down`), latencia del eco, memoria, versión y tiempo de vida. Sin intervalos ni sondeos automáticos (ley v335) — el watchdog de la casa ya hace la guardia.
 
 ### El mapa y las puertas (`robots.txt`)
 
@@ -69,4 +73,4 @@ El `robots.txt` de la casa (`public/robots.txt`, con sus bloques por bot y el `S
 
 ## Reclutamiento
 
-Cada agente tiene un código VGD-XXXXXX: compartir el enlace trae +50 monedas de bienvenida al invitado y +100 monedas al reclutador por cada 3 invitaciones. La misión de campaña es **100 enlaces y 100 jugadores** — progreso en vivo en [/mision](https://vanguard-kq9r.vercel.app/mision).
+Cada agente tiene un código VGD-XXXXXX: compartir el enlace trae +50 monedas de bienvenida al invitado y +100 monedas al reclutador por cada 3 invitaciones. La misión de campaña es **100 enlaces y 100 jugadores** — progreso en vivo en [/mision](https://vanguard.vanguard-casa.workers.dev/mision).

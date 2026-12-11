@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-11",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-11 · 210 páginas · 145 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-11 · 214 páginas · 146 rutas de API",
     "registro": "122 módulos · 182 dependencias declaradas"
   },
   "areas": [
@@ -10,7 +10,7 @@
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 151,
+      "enlacesSalientes": 153,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -19,7 +19,7 @@
       "id": "lib/api",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 123,
+      "enlacesSalientes": 124,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 113,
+      "enlacesSalientes": 112,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -88,15 +88,6 @@
       "api": 0
     },
     {
-      "id": "lib/catalogo-real.ts",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 37,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/motores",
       "tipo": "ruta",
       "rutas": 7,
@@ -121,6 +112,15 @@
       "enlacesSalientes": 16,
       "enlacesEntrantes": 20,
       "paginas": 5,
+      "api": 0
+    },
+    {
+      "id": "lib/catalogo-real.ts",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 35,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -277,6 +277,15 @@
       "api": 0
     },
     {
+      "id": "app/herramientas",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 9,
+      "enlacesEntrantes": 7,
+      "paginas": 2,
+      "api": 0
+    },
+    {
       "id": "lib/enciclopedia",
       "tipo": "soporte",
       "rutas": 0,
@@ -418,15 +427,6 @@
       "enlacesSalientes": 10,
       "enlacesEntrantes": 0,
       "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "app/herramientas",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 6,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
       "api": 0
     },
     {
@@ -637,6 +637,15 @@
       "api": 0
     },
     {
+      "id": "app/orden",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/historia",
       "tipo": "ruta",
       "rutas": 1,
@@ -647,6 +656,15 @@
     },
     {
       "id": "app/dark-history",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/noticia",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 4,
@@ -745,6 +763,15 @@
       "api": 0
     },
     {
+      "id": "app/crecimiento",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 3,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/conflictos",
       "tipo": "ruta",
       "rutas": 1,
@@ -755,6 +782,15 @@
     },
     {
       "id": "app/constelacion",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/metodologia",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 3,
@@ -853,6 +889,15 @@
       "api": 0
     },
     {
+      "id": "app/config",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/radio",
       "tipo": "ruta",
       "rutas": 1,
@@ -889,25 +934,7 @@
       "api": 0
     },
     {
-      "id": "app/orden",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
       "id": "app/ecosistema",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/noticia",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 2,
@@ -1344,15 +1371,6 @@
       "rutas": 1,
       "enlacesSalientes": 0,
       "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/config",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 1,
-      "enlacesEntrantes": 3,
       "paginas": 1,
       "api": 0
     },
@@ -2122,7 +2140,7 @@
       "api": 1
     },
     {
-      "id": "components/mercado",
+      "id": "components/vida",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 2,
@@ -2131,12 +2149,12 @@
       "api": 0
     },
     {
-      "id": "components/vida",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
+      "id": "app/tecnologia",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 1,
       "api": 0
     },
     {
@@ -2165,6 +2183,15 @@
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
+    },
+    {
+      "id": "api/csp-report",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 1,
+      "paginas": 0,
+      "api": 1
     },
     {
       "id": "lib/productor-vivo.ts",
@@ -2330,6 +2357,15 @@
     },
     {
       "id": "components/memoria",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "components/mercado",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
@@ -2566,6 +2602,11 @@
       "n": 6
     },
     {
+      "desde": "components/vanguard",
+      "hacia": "api/denuncias",
+      "n": 6
+    },
+    {
       "desde": "app/mapas",
       "hacia": "app/mapas",
       "n": 6
@@ -2619,11 +2660,6 @@
       "desde": "components/mundial",
       "hacia": "app/datos-mundiales",
       "n": 5
-    },
-    {
-      "desde": "components/vanguard",
-      "hacia": "api/denuncias",
-      "n": 4
     },
     {
       "desde": "components/vanguard",
@@ -2731,9 +2767,11 @@
       "app/catalogo",
       "app/centinela",
       "app/comparador",
+      "app/config",
       "app/conflicto",
       "app/conflictos",
       "app/conocimiento",
+      "app/crecimiento",
       "app/cronica",
       "app/cruce",
       "app/cuaderno",
@@ -2754,10 +2792,12 @@
       "app/labs",
       "app/lingua",
       "app/mapas",
+      "app/metodologia",
       "app/mundo",
       "app/mundos",
       "app/musica",
       "app/navegacion",
+      "app/noticia",
       "app/nucleo",
       "app/oportunidades",
       "app/orden",
@@ -2778,12 +2818,12 @@
       "app/tierra"
     ],
     [
-      "app/modulo",
-      "app/modulos"
-    ],
-    [
       "app/escudo",
       "app/estado"
+    ],
+    [
+      "app/modulo",
+      "app/modulos"
     ]
   ],
   "registro": {
@@ -2811,7 +2851,7 @@
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 168
+        "consumidores": 169
       },
       {
         "ruta": "/api/news",

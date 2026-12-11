@@ -13,7 +13,7 @@ import {
   rutaPublicacion,
   type FiltrosBusqueda,
 } from "@/lib/ciencia/indice";
-import { fallo, ok } from "@/lib/sistema/contrato";
+import { conManejo, fallo, ok } from "@/lib/sistema/contrato";
 
 export const dynamic = "force-dynamic";
 
@@ -22,8 +22,8 @@ function uno(sp: URLSearchParams, k: string): string | undefined {
   return v && v.trim() ? v.trim() : undefined;
 }
 
-export function GET(request: NextRequest) {
-  const t0 = Date.now();
+export const GET = conManejo("/api/ciencia", async (req, t0) => {
+  const request = req as unknown as NextRequest;
   const sp = request.nextUrl.searchParams;
   const orden = uno(sp, "orden");
   const f: FiltrosBusqueda = {
@@ -85,4 +85,4 @@ export function GET(request: NextRequest) {
     },
     { t0, nota: "Índice capturado el 2026-11-18. El tipo editorial y el nivel de evidencia son campos separados a propósito." }
   );
-}
+});

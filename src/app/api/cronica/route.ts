@@ -8,10 +8,14 @@
 import { NextResponse } from "next/server";
 import { parteDelDia } from "@/lib/cronica";
 import { muro, claveCliente } from "@/lib/fortaleza";
+import { conManejo } from "@/lib/sistema/contrato";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: Request) {
+// v473.0 MISIÓN 002 FASE 4 — migrada a conManejo (una a una). Cuerpo legado
+// intacto (el parte tal cual) y muro 30/min conservado: una crónica vieja es
+// una crónica falsa, aquí NO se cachea nada.
+export const GET = conManejo("/api/cronica", async (req) => {
   const veredicto = muro(`cronica:${claveCliente(req)}`, 30, 60_000);
   if (!veredicto.permitido) {
     return NextResponse.json(
@@ -21,4 +25,4 @@ export async function GET(req: Request) {
   }
   const parte = await parteDelDia();
   return NextResponse.json(parte, { headers: { "Cache-Control": "no-store" } });
-}
+});

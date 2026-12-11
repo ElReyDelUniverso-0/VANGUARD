@@ -41,6 +41,12 @@ export default function ConfigPage() {
             motivo: "los emblemas y figuras de la casa, reunidos y explicados",
             tipoRelacion: "modulo_de",
           },
+          {
+            etiqueta: "AUDITORÍA DE CRECIMIENTO ▸",
+            ruta: "/crecimiento",
+            motivo: "el panel del dueño: métricas con origen y ausencias declaradas",
+            tipoRelacion: "modulo_de",
+          },
         ]} titulo="PUERTAS DE LA CASA" />
         </section>
 </main>

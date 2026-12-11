@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v473.0",
+    nombre: "LOS DEPARTAMENTOS EN PIE — modernización honesta y las seis piezas de los departamentos (MISIÓN 002 · FASES 4+5)",
+    tipo: "tecno",
+    hitos: [
+      "Fase 4, frotamiento sin romper: cinco APIs migradas al contrato conManejo una a una (desastres, health, ciencia, crónica y fama) con sus cuerpos legados intactos; ISR donde el dato lo permite (los desastres se sirven cada 5 minutos, la fama cada 60 segundos) y la CSP entrando en modo revisión — report-only — con /api/csp-report anotando cada violación sin bloquear nada.",
+      "La dualidad D1/SQLite deja de ser una trampa silenciosa: comparar-schema.mjs (prisma contra la base real) corre en cada release como aviso, y el censo y el grafo se re-ejecutan en CI — si el mapa queda desfasado del territorio, el release se detiene. Los cuatro documentos obsoletos (README, HANDOFF, AGENTS y VANGUARD_ARCHITECTURE) quedan sincronizados con la realidad: 210 salas, 138 puertas, Cloudflare.",
+      "Fase 5, los departamentos despiertan con seis piezas reales: la metodología pública (/metodologia), la cronología de los inventos y el comparador de baterías con origen en cada fila (/tecnologia), el panel que declara NO DISPONIBLE lo que la casa no mide (/crecimiento), el guion verificable sin una frase inventada (/herramientas/resumen), la ficha de autoría y metodología en cada cable y el reporte de errores sin salir de la ficha. El estado de sala único de la casa nace con ellas.",
+    ],
+  },
+  {
     version: "v472.0",
     nombre: "LA COBERTURA TOTAL — el universo se declara completo (MISIÓN 002)",
     tipo: "tecno",

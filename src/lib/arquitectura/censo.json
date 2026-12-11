@@ -1,13 +1,13 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-11",
-  "paginas": 210,
-  "rutasApi": 145,
-  "total": 355,
-  "bienConectadas": 199,
+  "paginas": 214,
+  "rutasApi": 146,
+  "total": 360,
+  "bienConectadas": 202,
   "huerfanas": [],
-  "paginasConReferencias": 210,
-  "mediaReferencias": 13.8,
+  "paginasConReferencias": 214,
+  "mediaReferencias": 13.66,
   "rutas": [
     {
       "ruta": "/",
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 168,
+      "referencias": 169,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -542,6 +542,14 @@
       ]
     },
     {
+      "ruta": "/api/csp-report",
+      "tipo": "api",
+      "referencias": 1,
+      "desde": [
+        "lib/api/catalogo.ts"
+      ]
+    },
+    {
       "ruta": "/api/currencies",
       "tipo": "api",
       "referencias": 4,
@@ -608,23 +616,23 @@
     {
       "ruta": "/api/denuncias",
       "tipo": "api",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
         "components/vanguard/panels/abusos-panel.tsx",
         "components/vanguard/panels/forum-panel.tsx",
-        "lib/api/catalogo.ts",
-        "lib/catalogo-real.ts"
+        "components/vanguard/reporte-error.tsx",
+        "lib/api/catalogo.ts"
       ]
     },
     {
       "ruta": "/api/denuncias/[id]",
       "tipo": "api",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
         "components/vanguard/panels/abusos-panel.tsx",
         "components/vanguard/panels/forum-panel.tsx",
-        "lib/api/catalogo.ts",
-        "lib/catalogo-real.ts"
+        "components/vanguard/reporte-error.tsx",
+        "lib/api/catalogo.ts"
       ]
     },
     {
@@ -1597,7 +1605,7 @@
     {
       "ruta": "/ciencia",
       "tipo": "pagina",
-      "referencias": 26,
+      "referencias": 27,
       "desde": [
         "app/ciencia/biblioteca/page.tsx",
         "app/ciencia/buscar/page.tsx",
@@ -1778,8 +1786,9 @@
     {
       "ruta": "/config",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
+        "app/crecimiento/page.tsx",
         "components/config/panel-ajustes.tsx",
         "components/portada/modulos.ts",
         "lib/nucleo/fusiones.ts"
@@ -1980,6 +1989,16 @@
         "app/mapas/taller/page.tsx",
         "components/creadores/obra.tsx",
         "components/creadores/perfil.tsx"
+      ]
+    },
+    {
+      "ruta": "/crecimiento",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "app/config/page.tsx",
+        "app/metodologia/page.tsx",
+        "app/orden/page.tsx"
       ]
     },
     {
@@ -2398,12 +2417,22 @@
     {
       "ruta": "/herramientas",
       "tipo": "pagina",
-      "referencias": 13,
+      "referencias": 16,
       "desde": [
         "app/cruce/page.tsx",
         "app/divisas/page.tsx",
         "app/labs/page.tsx",
-        "components/portada/modulos.ts"
+        "app/metodologia/page.tsx"
+      ]
+    },
+    {
+      "ruta": "/herramientas/resumen",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "app/herramientas/page.tsx",
+        "app/metodologia/page.tsx",
+        "app/noticia/[id]/page.tsx"
       ]
     },
     {
@@ -2508,7 +2537,7 @@
     {
       "ruta": "/labs",
       "tipo": "pagina",
-      "referencias": 18,
+      "referencias": 20,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/escenarios/page.tsx",
@@ -2519,7 +2548,7 @@
     {
       "ruta": "/labs/[modelo]",
       "tipo": "pagina",
-      "referencias": 18,
+      "referencias": 20,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/escenarios/page.tsx",
@@ -2901,6 +2930,17 @@
       ]
     },
     {
+      "ruta": "/metodologia",
+      "tipo": "pagina",
+      "referencias": 5,
+      "desde": [
+        "app/crecimiento/page.tsx",
+        "app/herramientas/page.tsx",
+        "app/noticia/[id]/page.tsx",
+        "app/orden/page.tsx"
+      ]
+    },
+    {
       "ruta": "/mi-universo",
       "tipo": "pagina",
       "referencias": 9,
@@ -3141,7 +3181,7 @@
     {
       "ruta": "/nucleo",
       "tipo": "pagina",
-      "referencias": 51,
+      "referencias": 52,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/audios/page.tsx",
@@ -3185,12 +3225,12 @@
     {
       "ruta": "/orden",
       "tipo": "pagina",
-      "referencias": 18,
+      "referencias": 19,
       "desde": [
+        "app/crecimiento/page.tsx",
         "app/descubrir/descubrir-cliente.tsx",
         "app/nucleo/page.tsx",
-        "components/descubrimiento/descubrimiento.tsx",
-        "components/mercado/mercado-cliente.tsx"
+        "components/descubrimiento/descubrimiento.tsx"
       ]
     },
     {
@@ -3484,6 +3524,15 @@
         "app/mundos/page.tsx",
         "app/navegacion/navegacion-sala.tsx",
         "components/conocimiento/explorador.tsx"
+      ]
+    },
+    {
+      "ruta": "/tecnologia",
+      "tipo": "pagina",
+      "referencias": 2,
+      "desde": [
+        "app/crecimiento/page.tsx",
+        "app/herramientas/page.tsx"
       ]
     },
     {

@@ -12,6 +12,8 @@ import { SiguienteChip } from "@/components/noticia/siguiente-chip";
 import { TraductorChip } from "@/components/noticia/traductor-chip";
 // v252.0 LA SALA QUE HABLA — la voz y la salida de la puerta de lectura
 import { VozCable } from "./voz-cable";
+// v473.0 MISIÓN 002 · FASE 5 — ficha de autoría/metodología + reporte de error
+import { ReporteError } from "@/components/vanguard/reporte-error";
 // v218.0 EL NÚCLEO — enlaces contextuales calculados en el mismo render
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { enlacesDeCable } from "@/lib/nucleo/relaciones";
@@ -428,6 +430,65 @@ export default async function NoticiaPage({
             {it.summary}
           </p>
         )}
+
+        {/* v473.0 · MISIÓN 002 · FASE 5 — FICHA DE AUTORÍA Y METODOLOGÍA
+            (departamento «Redacción global»): quién compila este cable, de qué
+            fuente primaria viene, cuándo entró y dónde están las reglas. La
+            cadena del cable no se reescribe: se declara. */}
+        <aside className="mt-5 rounded-sm border border-zinc-800 bg-zinc-950/40 px-4 py-3">
+          <div className="font-mono text-[9px] uppercase tracking-widest text-zinc-500">
+            FICHA DE AUTORÍA Y METODOLOGÍA
+          </div>
+          <dl className="mt-2 space-y-1 text-[11px] leading-relaxed">
+            <div className="flex gap-2">
+              <dt className="font-mono text-[9px] uppercase tracking-widest text-zinc-600 w-28 shrink-0 pt-0.5">Autoría</dt>
+              <dd className="text-zinc-300">Redacción VANGUARD · Agencia del Universo (compilación y enlace)</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-mono text-[9px] uppercase tracking-widest text-zinc-600 w-28 shrink-0 pt-0.5">Fuente primaria</dt>
+              <dd className="text-zinc-300">
+                {it.source}
+                {it.url && (
+                  <>
+                    {" · "}
+                    <a
+                      href={it.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cyan-400 underline decoration-cyan-900 underline-offset-2"
+                    >
+                      el cable original
+                    </a>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-mono text-[9px] uppercase tracking-widest text-zinc-600 w-28 shrink-0 pt-0.5">Recepción</dt>
+              <dd className="text-zinc-300">
+                {fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })} ·{" "}
+                {fecha.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })} h — los cables no se
+                editan a posteriori; las correcciones se anotan con fecha.
+              </dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-mono text-[9px] uppercase tracking-widest text-zinc-600 w-28 shrink-0 pt-0.5">Reglas</dt>
+              <dd className="text-zinc-300">
+                <Link href="/metodologia" className="text-amber-300 underline decoration-amber-900 underline-offset-2">
+                  Metodología pública de la casa
+                </Link>
+                {" · "}
+                <Link
+                  href={`/herramientas/resumen?t=${encodeURIComponent(it.title)}&f=${encodeURIComponent(it.source)}&d=${fecha.toISOString().slice(0, 10)}`}
+                  className="text-amber-300 underline decoration-amber-900 underline-offset-2"
+                >
+                  Generar guion verificable de este cable
+                </Link>
+              </dd>
+            </div>
+          </dl>
+          <ReporteError ruta={`/noticia/${it.id}`} etiqueta="este cable" />
+        </aside>
 
         {/* v260.0 LA SALA DEL TEATRO — el cable declara cuántos compañeros
             tiene en su teatro y abre la puerta a su sala: UNA count real

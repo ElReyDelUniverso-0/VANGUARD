@@ -42,6 +42,18 @@ export default function OrdenPage() {
             motivo: "los signos vivos con los que la casa se representa",
             tipoRelacion: "modulo_de",
           },
+          {
+            etiqueta: "AUDITORÍA DE CRECIMIENTO ▸",
+            ruta: "/crecimiento",
+            motivo: "lo que la casa mide y lo que declara no medir, con el origen de cada dato",
+            tipoRelacion: "modulo_de",
+          },
+          {
+            etiqueta: "METODOLOGÍA PÚBLICA ▸",
+            ruta: "/metodologia",
+            motivo: "las reglas de verificación de la casa reunidas en una sala",
+            tipoRelacion: "documenta",
+          },
         ]} titulo="PUERTAS DE LA CASA" />
         </section>
 </main>

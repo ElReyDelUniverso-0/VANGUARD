@@ -10,8 +10,16 @@
 
 VANGUARD es una experiencia-web de noticias del futuro (año 2100): periodismo,
 guerra en vivo, mapas, máquina del tiempo, música original y una estética
-técnico-militar única. Todo se genera EN VIVO con código (cero imágenes, cero
-assets externos). El usuario es el dueño y director creativo absoluto.
+técnico-militar única. El usuario es el dueño y director creativo absoluto.
+
+> **v473.0 — corrección de este documento (MISIÓN 001 §5.1)**: las reglas
+> «cero imágenes / cero enlaces externos / SOLO bun» pertenecen a la era v127 y
+> **ya no describen la casa real**: hoy la plataforma tiene fotos e ilustraciones
+> propias y enlaces a FUENTES documentadas (así lo admite
+> `docs/VANGUARD_ARCHITECTURE.md`), y el build de producción usa **npm**
+> (ver `LEEME-CLOUDFLARE.md`; CI elimina `bun.lock` a propósito). Lo que sigue
+> vigente sin cambios: la esencia, la regla de oro, el español primero y las
+> líneas rojas corregidas abajo.
 
 - Repo GitHub: `https://github.com/ElReyDelUniverso-0/VANGUARD.git` (rama `main`)
 - App: Next.js 16 (App Router) + TypeScript + Tailwind 4 + shadcn/ui + Prisma (SQLite)
@@ -29,9 +37,13 @@ assets externos). El usuario es el dueño y director creativo absoluto.
 ## 3. LÍNEAS ROJAS (no negociables)
 
 - **Rendimiento 60 FPS**: nada de animaciones que rompan el hilo principal.
-- **Cero enlaces externos**: Vanguard no manda al usuario a otras páginas;
-  todo se vive DENTRO de Vanguard (navegación por pestañas/paquetes internos).
-- **Cero imágenes**: todo lo visual es código 3D/canvas/CSS en tiempo real.
+- ~~**Cero enlaces externos**~~ → *corregido v473.0*: la casa **sí** cita y enlaza
+  sus FUENTES (BBC, USGS, Banco Mundial…): documentada ≠ conectada — nunca se
+  enlaza por marketing, solo por verificabilidad. La navegación principal sigue
+  siendo interna (paquetes/pestañas del universo).
+- ~~**Cero imágenes**~~ → *corregido v473.0*: hay fotos e ilustraciones propias
+  (`public/imagenes-reales`, `public/ilustraciones`) junto al 3D/canvas/CSS en
+  vivo. Lo inviolable es la identidad visual de Vanguard, no la ausencia de imágenes.
 - **Música 100 % original** (generada por código, sin licencias).
 - **Todo en tiempo real**: datos, relojes, ciclos día/noche, noticias.
 - **3D personalizable**: las escenas 3D aceptan preferencias del usuario.
@@ -39,11 +51,12 @@ assets externos). El usuario es el dueño y director creativo absoluto.
 ## 4. STACK Y COMANDOS
 
 ```bash
-# Gestor: SOLO bun (nunca npm/pnpm/yarn)
-bun install
-bun run dev          # desarrollo en puerto 3000 (mata procesos viejos antes)
-bun run build        # prisma generate && next build (standalone)
-bun run db:push      # sincroniza el esquema Prisma (acepta pérdida de datos)
+# Gestor en producción/CI: npm (corregido v473.0 — la era «SOLO bun» acabó;
+# ver LEEME-CLOUDFLARE.md: CI hace `rm -f bun.lock` y construye con npm).
+npm install
+npm run dev          # desarrollo en puerto 3000 (mata procesos viejos antes)
+npm run build        # prisma generate && next build (standalone)
+npm run db:push      # sincroniza el esquema Prisma (acepta pérdida de datos)
 bun run lint
 
 # ANTES de levantar el dev server:

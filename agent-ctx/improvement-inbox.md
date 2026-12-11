@@ -1496,3 +1496,12 @@ Stage Summary:
 Stage Summary:
 - Versión v472.0 · LA COBERTURA TOTAL. Despliegue en CI (12 GB) mediante el workflow estándar; no se afirma producción hasta verificar /api/health.
 - Crédenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.
+
+=== v473.0 · LOS DEPARTAMENTOS EN PIE (MISIÓN 002 · FASES 4+5 · Arena/Agent Mode) ===
+- Fase 4 completa: 5 APIs a conManejo (cuerpos legados intactos), ISR honesto (desastres 300 s, fama 60 s), comparar-schema.mjs (prisma vs D1) en CI como aviso con self-test verde, censo/grafo re-ejecutados en cada release como gate, pruebas de la casa antes del build, 4 documentos obsoletos sincronizados (README/HANDOFF/AGENTS/ARCHITECTURE), CSP report-only + /api/csp-report.
+- Fase 5 completa (6 piezas, 0 tablas nuevas): /metodologia, /tecnologia (cronología + comparador de baterías con origen por fila), /crecimiento (panel NO DISPONIBLE honesto + hueco de Search Console), /herramientas/resumen (guion verificable determinista), ficha de autoría+metodología en /noticia/[id], reporte de errores por página (reusa /api/denuncias, ERROR_DATO). EstadoSala compartido (Experiencia).
+- Backlog declarado: los 11 `siguiente` restantes del mapa de departamentos; cura de auth-server.ts (paso 1-2 = consola del dueño); fallo preexistente de plataforma (proveedor IA implementado sin cliente — decisión del dueño).
+
+Stage Summary:
+- Versión v473.0 · LOS DEPARTAMENTOS EN PIE. Despliegue vía CI estándar; producción se verifica con /api/health antes de declararla.
+- Crédenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.

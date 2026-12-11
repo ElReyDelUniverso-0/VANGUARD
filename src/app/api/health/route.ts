@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { APP_VERSION } from "@/lib/version";
+import { conManejo } from "@/lib/sistema/contrato";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,10 @@ export const dynamic = "force-dynamic";
 //     como db: "up" | "slow" | "down" para diagnóstico.
 const DB_TIMEOUT_MS = 3500;
 
-export async function GET() {
-  const started = Date.now();
+// v473.0 MISIÓN 002 FASE 4 — migrada a conManejo (una a una). El contrato del
+// latido NO cambia: el watchdog sigue recibiendo siempre 200 con db/memoria.
+export const GET = conManejo("/api/health", async (_req, t0) => {
+  const started = t0;
   let dbStatus: "up" | "slow" | "down" = "down";
   try {
     await Promise.race([
@@ -45,4 +48,4 @@ export async function GET() {
     },
     { headers: { "Cache-Control": "no-store" } }
   );
-}
+});

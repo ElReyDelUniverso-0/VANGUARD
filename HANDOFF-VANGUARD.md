@@ -1,4 +1,18 @@
 # HANDOFF VANGUARD — Paquete de edición para cualquier IA
+
+> ## ⚠️ AVISO v473.0 — ESTE DOCUMENTO ES UN FÓSIL ÚTIL (MISIÓN 001 §5.1)
+> Describe la casa de **v167 (2026-10-25)**, que ya no existe. NO tomes
+> decisiones sobre su inventario: **`mundo-webgl.tsx` (6.400 l.) y
+> `salas-3d.ts` (3.600 l.) ya NO existen**, y **GSAP tiene 0 imports** hoy.
+> Las cifras reales (verificadas 2026-12): **210 páginas · 138 rutas API ·
+> 42 modelos Prisma · i18n 8 idiomas** y el despliegue es **Cloudflare Workers**
+> (no Vercel). Fuentes de verdad actuales: `docs/MISION-001-AUDITORIA-UNIVERSO.md`,
+> `docs/MISION-002-COBERTURA-DEL-UNIVERSO.md`, `docs/VANGUARD_ARCHITECTURE.md`
+> y `LEEME-CLOUDFLARE.md`. Lo SÍ útil de este documento: contexto histórico de
+> decisiones y el protocolo de QA (sesiones cortas, sin OOM).
+>
+> _La historia no se borra: se señala._
+
 _Generado: 2026-10-25 · Estado: v167.0 (git 63e9240) · Próximo incremento: **v168.0**_
 
 ## 1. Qué es Vanguard

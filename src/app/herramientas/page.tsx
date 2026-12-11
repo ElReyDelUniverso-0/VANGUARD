@@ -320,6 +320,24 @@ export default async function HerramientasPage() {
             motivo: "crea dentro de la casa con las herramientas del taller",
             tipoRelacion: "modulo_de",
           },
+          {
+            etiqueta: "EL GUION VERIFICABLE ▸",
+            ruta: "/herramientas/resumen",
+            motivo: "resumen corto de artículo sin una sola frase inventada",
+            tipoRelacion: "modulo_de",
+          },
+          {
+            etiqueta: "TECNOLOGÍA Y FUTURO ▸",
+            ruta: "/tecnologia",
+            motivo: "cronología de los inventos y comparador de baterías con su origen",
+            tipoRelacion: "modulo_de",
+          },
+          {
+            etiqueta: "METODOLOGÍA PÚBLICA ▸",
+            ruta: "/metodologia",
+            motivo: "las reglas con las que las herramientas de la casa trabajan",
+            tipoRelacion: "documenta",
+          },
         ]} titulo="PUERTAS DE LA CASA" />
         </section>
 </main>

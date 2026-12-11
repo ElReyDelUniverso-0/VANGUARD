@@ -7805,9 +7805,28 @@
 // ④ El TAMIZ vuelve a leer ?tipo= de la URL; /api/desastres se cataloga y el
 // fantasma /api/voz se retira del mapa. Pruebas de la casa: arquitectura 15/15,
 // núcleo 30/30 (antes: 2 y 5 fallos).
-export const APP_VERSION = "v472.0";
-export const APP_CODENAME = "LA COBERTURA TOTAL";
-export const APP_VERSION_ANTERIOR = "v471.0"; // EL TALLER Y LAS FUENTES
+// ── v473.0 LOS DEPARTAMENTOS EN PIE — MISIÓN 002 · FASES 4+5 («ejecuta
+// también»). ① FASE 4, frotamiento sin romper: cinco APIs migradas al contrato
+// conManejo una a una (desastres, health, ciencia, cronica, fama — cuerpos
+// legados intactos), ISR honesto donde el dato lo permite (desastres 5 min,
+// fama 60 s), herramienta comparar-schema.mjs (prisma vs D1) con self-test,
+// censo y grafo re-ejecutados EN CADA RELEASE desde CI, los 4 documentos
+// obsoletos sincronizados con la realidad (README, HANDOFF, AGENTS,
+// VANGUARD_ARCHITECTURE) y la CSP entrando en modo REVISIÓN (report-only) con
+// /api/csp-report anotando cada violación. ② FASE 5, los departamentos: seis
+// piezas reales — /metodologia (la metodología pública), /tecnologia
+// (cronología de inventos + comparador de baterías con origen por fila),
+// /crecimiento (el panel que declara NO DISPONIBLE lo que la casa no mide),
+// /herramientas/resumen (el guion verificable), la ficha de autoría y
+// metodología en /noticia/[id] y el reporte de errores por página (reusa
+// /api/denuncias, sin tablas nuevas) — más el estado de sala único del
+// departamento de Experiencia. 214/214 páginas con enlaces, cero huérfanas.
+export const APP_VERSION = "v473.0";
+export const APP_CODENAME = "LOS DEPARTAMENTOS EN PIE";
+export const APP_VERSION_ANTERIOR = "v472.0"; // LA COBERTURA TOTAL
+// (anterior) export const APP_VERSION = "v472.0";
+// (anterior) export const APP_CODENAME = "LA COBERTURA TOTAL";
+// (anterior) export const APP_VERSION_ANTERIOR = "v471.0"; // EL TALLER Y LAS FUENTES
 // (anterior) export const APP_VERSION = "v471.0";
 // (anterior) export const APP_CODENAME = "EL TALLER Y LAS FUENTES";
 // (anterior) export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))

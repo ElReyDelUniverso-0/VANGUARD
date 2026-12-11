@@ -253,3 +253,33 @@ Las Fases 1-3 ("todoABC") quedan **EJECUTADAS**. Resumen del estado frente al pl
 **Correcciones estructurales que la ejecución exigió** (documentadas en worklog v472.0): `registro.ts` con formato `id: "mod:…"`/`ruta: "…"` (lo exigen literalmente los tests) y `nucleo/page.tsx` de `force-static` a `force-dynamic` con lectura real de `?tipo=`/`?q=` — el TAMIZ de v226 volvía a leer la URL, silenciado por el `force-static` de v425.
 
 **Restricción permanente cumplida**: cero rutas borradas, cero módulos eliminados, cero funcionalidades sustituidas. Todo lo nuevo es aditivo; los duplicados se declaran, no se cierran.
+
+---
+
+## ANEXO C — FASES 4+5 EJECUTADAS (2026-12-11 · v473.0 · LOS DEPARTAMENTOS EN PIE)
+
+Autorización del usuario («si entonces ejecuta también»). Las dos fases restantes del plan quedan **EJECUTADAS**:
+
+**Fase 4 — Modernización por frotamiento (sin romper):**
+| Paso del plan | Estado | Resultado |
+|---|---|---|
+| 1 · Migrar APIs a `conManejo` una a una | ✅ ritmo abierto | 5 migradas (desastres, health, ciencia, cronica, fama) + /api/csp-report nativo; cuerpos legados intactos |
+| 2 · `force-dynamic` → `revalidate` + caché donde el dato lo permite | ✅ | desastres 300 s, fama 60 s; cronica/ciencia conservan su no-store deliberado |
+| 3 · `comparar-schema.mjs` (prisma vs D1) en CI | ✅ | herramienta + self-test + paso en cloudflare.yml (aviso) + validar-integracion |
+| 4 · Docs obsoletos + censo/grafo en cada release (CI) | ✅ | README, HANDOFF, AGENTS, VANGUARD_ARCHITECTURE sincronizados; gate de censo/grafo en CI |
+| 5 · Curar auth-server.ts + CSP report-only | ⚠️ parcial honesto | CSP report-only + /api/csp-report ✓; la cura de auth-server exige los pasos 1-2 (revocar/girar) en la CONSOLA DEL DUEÑO antes de borrar literales — no se simula |
+
+**Fase 5 — Departamentos (6 piezas reales, 0 tablas nuevas):**
+| Departamento | Pieza | Dónde |
+|---|---|---|
+| Tecnología y futuro (sin construir) | Cronología de los inventos + comparador de baterías con origen por fila | `/tecnologia` |
+| Contenido social y distribución (sin construir) | El guion verificable (cada frase = un campo declarado) | `/herramientas/resumen` |
+| Auditoría de crecimiento (sin construir) | Panel que declara NO DISPONIBLE lo no medido + hueco de Search Console | `/crecimiento` |
+| Redacción global (parcial) | Ficha de autoría y metodología por artículo | `/noticia/[id]` |
+| Comunidad y participación (parcial) | Reporte de errores por página, sin salir de la ficha | `ReporteError` + `/api/denuncias` |
+| Fuentes y verificación (parcial) | Metodología pública | `/metodologia` |
+| Experiencia e integración (parcial) | Estado de sala único (vacío/error/no-disponible) | `estado-sala.tsx` |
+
+**Backlog declarado** (los 11 `siguiente` restantes del `mision002_departamentos.json`): fronteras por período, recolector Crossref/arXiv, ficha de idioma/patrimonio, serie ambiental en /datos, buscador de lugar en /mapas, simulador de cadena trófica, gráfico SVG compartido, reportaje largo, ejemplos de explicaciones, ficha de contexto por acontecimiento, actividades de academia (exige prueba con estudiantes: requiere humanos).
+
+**Verificación v473.0**: pruebas-arquitectura 15/15 · pruebas-nucleo A 30/30 · pruebas-plataforma 11/12 (fallo preexistente de IA, fuera de alcance) · tsc-acotado SIN ERRORES (4 escopos + 11 piezas) · censo/grafo 214/214 con enlaces, 0 huérfanas · comparar-schema self-test OK.

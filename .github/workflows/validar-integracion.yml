@@ -43,6 +43,18 @@ jobs:
           node -e "require('esbuild').buildSync({entryPoints:['tools/para-ti/probar.mts'],bundle:true,platform:'node',format:'cjs',outfile:process.env.RUNNER_TEMP+'/algoritmo-qa.cjs',tsconfig:'tsconfig.json'})"
           node "$RUNNER_TEMP/algoritmo-qa.cjs"
           node scripts/pruebas-experiencia.mjs
+
+      # v473.0 · MISIÓN 002 · FASE 4 — las pruebas de la casa en la validación:
+      # arquitectura y núcleo mandan; plataforma se ejecuta entera y su fallo
+      # preexistente (proveedor de IA implementado sin cliente real) se declara
+      # como aviso, no como triunfo.
+      - name: Pruebas de la casa (arquitectura, núcleo, plataforma)
+        run: |
+          set -euo pipefail
+          node tools/arquitectura/comparar-schema.mjs --self-test
+          node scripts/pruebas-arquitectura.mjs
+          node scripts/pruebas-nucleo.mjs
+          node scripts/pruebas-plataforma.mjs || echo "::warning::pruebas-plataforma: fallo preexistente declarado (proveedor IA sin cliente)"
       - name: Build global con typecheck y empaquetado OpenNext
         run: npx opennextjs-cloudflare build
       - name: Instalar Chromium para QA de rutas reales

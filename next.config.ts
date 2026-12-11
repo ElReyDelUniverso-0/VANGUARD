@@ -431,6 +431,15 @@ const nextConfig: NextConfig = {
           // NotAllowedError ANTES de tocar el permiso del usuario — la tarjeta
           // PEDIR PERMISO pedía algo que la casa ya le había negado). (self):
           // la casa confía en su propia sala; nadie externo habla con ella.
+          // v473.0 EL FROTAMIENTO (MISIÓN 002 · FASE 4) — la CSP entra en modo
+          // REVISIÓN: report-only, no bloquea nada (así lo ordena SECURITY.md:
+          // primero informes, endurecer después). Cada violación se anota en
+          // /api/csp-report; cuando el informe salga limpio, se endurece.
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value:
+              "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; report-uri /api/csp-report",
+          },
           { key: "Permissions-Policy", value: "geolocation=(self), microphone=(self), payment=()" },
           { key: "X-DNS-Prefetch-Control", value: "on" },
         ],

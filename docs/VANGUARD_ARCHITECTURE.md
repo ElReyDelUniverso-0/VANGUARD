@@ -7,20 +7,24 @@
 - **Next.js 16** (App Router; Turbopack en desarrollo, `next build --webpack` en producción), **React 19**, TypeScript estricto.
 - **Tailwind 4** + hojas propias: `src/app/portada.css` (sistema `vx-*` de la portada y módulos),
   `src/app/piel.css` (uniforme de salas: `vx-ps-*`, barra de pestañas `vx-pest-*`), `src/app/globals.css`.
-- **Prisma 6 + SQLite** (`db/custom.db`, 42 modelos). En Vercel la base es **de solo lectura y congelada**:
+- **Prisma 6 + SQLite** (`db/custom.db`, 42 modelos). En producción la base viva es **Cloudflare D1** (misma forma de esquema; la dualidad exige crear cada tabla a mano — ver `tools/arquitectura/comparar-schema.mjs`, v473.0):
   todo lo vivo se lee de fuentes en tiempo real (RSS, USGS, GDACS, Banco Mundial…).
 - **three 0.185** para el 3D; **zustand** para estado de cliente.
-- Despliegue: **Vercel** desde `main` a 3 proyectos (vanguard, vanguard-u6b9, vanguard-kq9r). Crons en `vercel.json`
-  (`/api/news` 12:00, `/api/agent-ping` 13:30).
+- Despliegue: **Cloudflare Workers** (`vanguard.vanguard-casa.workers.dev`) desde `main` vía GitHub Actions
+  (`.github/workflows/cloudflare.yml`, OpenNext). Vercel está **retirado** (MISIÓN 001 §5.1; `LEEME-CLOUDFLARE.md`). Crons en `cloudflare-cron.yml`
+  (`/api/news` 12:00 UTC, `/api/agent-ping` 13:30 UTC).
 
 ## Tamaño
 
+> **v473.0 — cifras re-verificadas** (MISIÓN 001/MISIÓN 002; las antiguas
+> «55 / 92 / 403 / 222» eran de una era temprana y llevaban años desfasadas).
+
 | Pieza | Cantidad |
 |---|---|
-| Páginas (`page.tsx`) | 55 |
-| Rutas API (`route.ts`) | 92 |
-| Componentes `.tsx` | 403 |
-| Módulos `src/lib` | 222 |
+| Páginas (`page.tsx`) | 210 |
+| Rutas API (`route.ts`) | 138 |
+| Componentes `.tsx` | 640 |
+| Módulos `src/lib` | 531 |
 | Modelos Prisma | 42 |
 
 ## Navegación (fuente única)

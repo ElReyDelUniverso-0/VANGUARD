@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { cacheable, conManejo } from "@/lib/sistema/contrato";
 
 // v104.0 LA VITRINA — PASEO DE LA FAMA DE CREADORES.
 // La obra de la comunidad necesita su vitrina y su fama: aquí se computa el
@@ -10,10 +11,14 @@ import { db } from "@/lib/db";
 // FAMA = me_gusta×3 + jugadas×2 + obras×5 — fórmula explicable, sin magia.
 // Sin cuentas: solo lo que la gente ya hizo con las obras de cada autor.
 // GET ?limit=12 → [{ author, authorBall, obras, likes, plays, fama }]
+//
+// v473.0 MISIÓN 002 FASE 4 — migrada a conManejo (una a una) y con caché
+// honesta de 60 s: el paseo de la fama se computa de acciones REALES y un
+// minuto de frescura no miente a nadie (además libera CPU en el plan gratis).
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
-export async function GET(req: Request) {
+export const GET = conManejo("/api/creadores/fama", async (req) => {
   try {
     const url = new URL(req.url);
     const limit = Math.min(parseInt(url.searchParams.get("limit") || "12", 10) || 12, 24);
@@ -38,9 +43,9 @@ export async function GET(req: Request) {
       .sort((a, b) => b.fama - a.fama)
       .slice(0, limit);
 
-    return NextResponse.json({ creadores: lista });
+    return NextResponse.json({ creadores: lista }, { headers: cacheable(60) });
   } catch (e) {
     console.error("fama GET error", e);
     return NextResponse.json({ creadores: [] }, { status: 200 });
   }
-}
+});
