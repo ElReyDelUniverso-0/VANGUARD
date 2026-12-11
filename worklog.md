@@ -546,3 +546,20 @@ Work Log:
 Stage Summary:
 - Versión candidata v471.0 · EL TALLER Y LAS FUENTES. Pruebas globales y despliegue se verifican por el workflow; no se afirman completados en este registro previo.
 - La autorización de publicación no activa ACLED/UCDP/ReliefWeb ni autoriza reutilización sin licencia. Credenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.
+
+---
+Task ID: mision-001-auditoria-universo-2026-12-11
+Agent: Arena (agente de publicación)
+Task: MISIÓN 001 — Auditoría e Integración del Universo: inventario verificable de módulos, sistemas y dependencias + plan de integración. Solo investigación; sin cambios de producto.
+
+Work Log:
+- Recorrido completo del árbol sobre main (f9deae4, v471.0): 210 páginas, 138 rutas API, 640 componentes, 531 módulos lib, 42 modelos Prisma, 8 idiomas, three 0.185 en 19 ficheros.
+- Verificación en producción: /api/health {ok, db:"up", version:"v471.0"}; /, /nucleo, /ecosistema, /mundo → 200.
+- Inventario del censo: 110 módulos mod: (105 VIVO, 5 BETA) en 5 categorías; 50 endpoints documentados + inventario; 22 departamentos en arquitectura/departamentos.ts; 18 fuentes fnt:.
+- Problemas REALES verificados (sin inventar): documentación obsoleta (README→Vercel muerto; HANDOFF v167 cita mundo-webgl.tsx/salas-3d.ts y GSAP que ya no existen; AGENTS v127; ARCHITECTURE con cifras v407); 3 motores 3D sin converger (zc3d-engine, teatro3d/glb-engine, vanguard2/motor); D1/SQLite con CREATE TABLE manual sin verificación de deriva; plan gratis 10 ms CPU → 503 posibles; 236 TODO/FIXME en 157 ficheros; CSP pendiente (auditoría v204); reservas de AUTH_SECRET/OWNER_PASSWORD en auth-server.ts.
+- Plan de integración «EL UNIVERSO» por fases (higiene → cobertura del censo → un solo cielo 3D → latido único de datos → resiliencia → crecimiento con las 8 piezas). Aditivo: cero módulos duplicados, cero reconstrucción.
+
+Stage Summary:
+- Entregable: docs/MISION-001-AUDITORIA-UNIVERSO.md (inventario verificable + arquitectura central + reutilizar vs modernizar + plan por fases + anexo de verificación con comandos reproducibles).
+- Único cambio en el repo: este documento + esta entrada de worklog. Ni código, ni rutas, ni BD, ni version.ts/bitácora (no se roba número: es documentación, precedente ia3/fusion-nucleo).
+- Aviso registrado: los tokens usados para la comprobación (GitHub y Cloudflare compartidos en chat) deben rotarse al terminar la operación, como ya exige este worklog.
