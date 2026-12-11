@@ -8,6 +8,7 @@
 // (rastro, brújula, lo tuyo) se lee en el aparato del visitante.
 // ═══════════════════════════════════════════════════════════════════
 import type { Metadata } from "next";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { obtenerNotas } from "@/lib/portada/notas";
 import { conflictoPorKey } from "@/lib/portada/clasificar";
 import { Travesia, type CableTravesia } from "@/components/travesia/travesia";
@@ -57,6 +58,18 @@ export default async function Entrar() {
     <main>
       <h1 className="sr-only">La Travesía: explora todo VANGUARD y continúa donde lo dejaste</h1>
       <Travesia cables={cables} total24={total24} />
-    </main>
+    
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "MODO VISITA ▸",
+            ruta: "/visita",
+            motivo: "el recorrido guiado para quien llega de primera vez",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
   );
 }

@@ -6,6 +6,7 @@
 // página es la misma cosa, quieta y explicada, con dirección propia.
 // ═══════════════════════════════════════════════════════════════════
 import type { Metadata } from "next";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { PaginaAjustes } from "@/components/config/pagina-ajustes";
 
 export const metadata: Metadata = {
@@ -30,6 +31,18 @@ export default function ConfigPage() {
         </header>
         <PaginaAjustes />
       </div>
-    </main>
+    
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "LA SALA DE LOS SÍMBOLOS ▸",
+            ruta: "/simbolos",
+            motivo: "los emblemas y figuras de la casa, reunidos y explicados",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
   );
 }

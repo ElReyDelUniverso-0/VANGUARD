@@ -7793,9 +7793,24 @@
 //      (etapas de la ciencia forense), 3 cementerios más, una pandemia
 //      en cifras (gripe española 1918), 3 curiosidades más y mitos vs
 //      realidad (segunda ronda). Todo real, sin morbo gratuito.
-export const APP_VERSION = "v471.0";
-export const APP_CODENAME = "EL TALLER Y LAS FUENTES";
-export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
+// ── v472.0 LA COBERTURA TOTAL — MISIÓN 002: los 110 módulos del censo y las
+// 210 salas del árbol, al fin en el mismo universo. ① Las doce habitaciones
+// invisibles (cuartel, taller, aliens, dark-history, war-humanity, global-
+// danger, desastres, votacion, mercado, simbolos, visita y la ficha de
+// módulo) entran al registro con sus dependencias. ② Las familias declaran lo
+// que ya era una sola cosa: familia-juego, familia-desconocido, /mapa canónico
+// del índice y las puertas compartidas con su canónico escritas. ③ Se cierran
+// las islas de enlaces (la sala /lingua recibe por fin su puerta de entrada) y
+// se regeneran censo y grafo: 210 páginas cubiertas, cero huérfanas.
+// ④ El TAMIZ vuelve a leer ?tipo= de la URL; /api/desastres se cataloga y el
+// fantasma /api/voz se retira del mapa. Pruebas de la casa: arquitectura 15/15,
+// núcleo 30/30 (antes: 2 y 5 fallos).
+export const APP_VERSION = "v472.0";
+export const APP_CODENAME = "LA COBERTURA TOTAL";
+export const APP_VERSION_ANTERIOR = "v471.0"; // EL TALLER Y LAS FUENTES
+// (anterior) export const APP_VERSION = "v471.0";
+// (anterior) export const APP_CODENAME = "EL TALLER Y LAS FUENTES";
+// (anterior) export const APP_VERSION_ANTERIOR = "v457.2"; // LA PUERTA MUERTA VUELVE (v446.0 EL UNIVERSO ALIEN — módulo aliens publicado (universo, Zona Cero, Hermano legendario, Hermano Divino, fotos reales))
 // (anterior) export const APP_VERSION = "v444.0";
 // (anterior) export const APP_CODENAME = "EL MUNDO MUERTO";
 // (anterior) export const APP_VERSION = "v442.4";

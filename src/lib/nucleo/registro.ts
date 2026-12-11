@@ -56,25 +56,25 @@ export interface ModuloNucleo {
 
 export const MODULOS_NUCLEO: ModuloNucleo[] = [
   // v422.0 REBIRTH: el mapa de la casa, buscable como cualquier otra sala.
-  { id:"mod:ecosistema", nombre:"EL ECOSISTEMA", lema:"Diez familias, una sola casa", descripcion:"El mapa de todo lo que hay: diez familias (actualidad, geografía, historia, ciencia, economía y datos, educación, simulaciones, narrativa, investigación y nuevos mundos) con sus cuarenta experiencias, sus cifras derivadas y sus puertas reales. Es el índice de índices de la casa.", categoria:"SISTEMA", ruta:"/ecosistema", permiso:"publico", estado:"VIVO",
+  { id: "mod:ecosistema", nombre:"EL ECOSISTEMA", lema:"Diez familias, una sola casa", descripcion:"El mapa de todo lo que hay: diez familias (actualidad, geografía, historia, ciencia, economía y datos, educación, simulaciones, narrativa, investigación y nuevos mundos) con sus cuarenta experiencias, sus cifras derivadas y sus puertas reales. Es el índice de índices de la casa.", categoria:"SISTEMA", ruta: "/ecosistema", permiso:"publico", estado:"VIVO",
     dependencias:[], alias:"ecosistema mapa familias indice de indices todo lo que hay arquitectura experiencia entrar recorrer vanguard completo" },
   // v459.2 — GOBIERNO: el módulo prometido. Las mecánicas de la casa lo
   // tragan entero: menú, atlas, ecosistema 3D y Núcleo.
-  { id:"mod:gobierno", nombre:"GOBIERNO Y TRANSPARENCIA", lema:"Lo que el Estado hace, y cómo pedirlo", descripcion:"Herramientas que se calculan en el navegador (plazos y fechas, edad, salario por horas, formato de cédula y RNC), la guía práctica de acceso a la información pública (Ley 200-04, plazo de 15 días hábiles), el directorio de instituciones con lo que se les puede pedir, el glosario de siglas y los tipos de normas. Declara que no es asesoría legal.", categoria:"MUNDO", ruta:"/gobierno", permiso:"publico", estado:"VIVO", dependencias:[], alias:"gobierno gobierno transparencia informacion publica ley 200-04 oai saip institucion ministerio dgii bn jce tsj directorio glosario siglas norma plazos herramientas cedula rnc salario edad" },
+  { id: "mod:gobierno", nombre:"GOBIERNO Y TRANSPARENCIA", lema:"Lo que el Estado hace, y cómo pedirlo", descripcion:"Herramientas que se calculan en el navegador (plazos y fechas, edad, salario por horas, formato de cédula y RNC), la guía práctica de acceso a la información pública (Ley 200-04, plazo de 15 días hábiles), el directorio de instituciones con lo que se les puede pedir, el glosario de siglas y los tipos de normas. Declara que no es asesoría legal.", categoria:"MUNDO", ruta: "/gobierno", permiso:"publico", estado:"VIVO", dependencias:[], alias:"gobierno gobierno transparencia informacion publica ley 200-04 oai saip institucion ministerio dgii bn jce tsj directorio glosario siglas norma plazos herramientas cedula rnc salario edad" },
   // v459.3 — LO MORBOS: las curiosidades morbosas con verdad, sin morbo.
-  { id:"mod:morbo", nombre:"LO MORBOS", lema:"Lo macabro que de verdad interesa", descripcion:"Cementerios que son obras de arte, la ciencia forense que fija la hora de la muerte, las catástrofes en cifras (como estimaciones que son), las curiosidades de lo que se conserva y los mitos sobre los muertos. Declara que las cifras de catástrofes son estimaciones de las fuentes.", categoria:"MUNDO", ruta:"/morbo", permiso:"publico", estado:"VIVO", dependencias:[], alias:"morbo macabro morboso curiosidades cementerios fama forense hora muerte catastrofes cifras mitos muertes conservacion" },
-  { id:"mod:finanzas", nombre:"FINANZA", lema:"Las cuentas de todo el día, calculadas en el navegador", descripcion:"Vuelto al pagar, porcentaje, aumento y descuento, interés compuesto y conversor de unidades entre el sistema métrico y el imperial. Cero red, cero base: cada resultado dice su convención. Declara que no es asesoría financiera.", categoria:"MUNDO", ruta:"/finanzas", permiso:"publico", estado:"VIVO", dependencias:[], alias:"finanzas dinero cuentas vuelto porcentaje aumento descuento interes compuesto conversor unidades metricas imperiales banca dinero diario" },
-  { id:"mod:mapa", nombre:"EL MAPA DE LA CASA", lema:"Dónde está todo: todos los módulos agrupados por tema", descripcion:"El índice que no deja nadie perdido: todas las salas de la casa agrupadas por tema, con su descripción y su puerta real. Deriva del censo de módulos, así que lo que existe aparece y nada se finge.", categoria:"SISTEMA", ruta:"/mapa", permiso:"publico", estado:"VIVO", dependencias:[], alias:"mapa casa modulos salas donde esta todo tema guia navegación exploring exploration buscar door puerta" },
-  { id:"mod:critica", nombre:"LA CRÍTICA", lema:"Destruye lo falso y construye lo verdadero, con método", descripcion:"El destructor de afirmaciones (falencias, absolutismos, carga emocional, marcas verificables) y el constructor de argumentos (premisas → conclusión). Cero red, cero modelo: decide si la ESTRUCTURA se sostiene y qué le falta para ser verificable. Declara que no puede comprobar la verdad del mundo y nunca lo finge.", categoria:"MUNDO", ruta:"/critica", permiso:"publico", estado:"VIVO", dependencias:[], alias:"critica critico destructor constructor verdad mentira falencias argumento razonamiento metodo verificador honestidad" },
+  { id: "mod:morbo", nombre:"LO MORBOS", lema:"Lo macabro que de verdad interesa", descripcion:"Cementerios que son obras de arte, la ciencia forense que fija la hora de la muerte, las catástrofes en cifras (como estimaciones que son), las curiosidades de lo que se conserva y los mitos sobre los muertos. Declara que las cifras de catástrofes son estimaciones de las fuentes.", categoria:"MUNDO", ruta: "/morbo", permiso:"publico", estado:"VIVO", dependencias:[], alias:"morbo macabro morboso curiosidades cementerios fama forense hora muerte catastrofes cifras mitos muertes conservacion" },
+  { id: "mod:finanzas", nombre:"FINANZA", lema:"Las cuentas de todo el día, calculadas en el navegador", descripcion:"Vuelto al pagar, porcentaje, aumento y descuento, interés compuesto y conversor de unidades entre el sistema métrico y el imperial. Cero red, cero base: cada resultado dice su convención. Declara que no es asesoría financiera.", categoria:"MUNDO", ruta: "/finanzas", permiso:"publico", estado:"VIVO", dependencias:[], alias:"finanzas dinero cuentas vuelto porcentaje aumento descuento interes compuesto conversor unidades metricas imperiales banca dinero diario" },
+  { id: "mod:mapa", nombre:"EL MAPA DE LA CASA", lema:"Dónde está todo: todos los módulos agrupados por tema", descripcion:"El índice que no deja nadie perdido: todas las salas de la casa agrupadas por tema, con su descripción y su puerta real. Deriva del censo de módulos, así que lo que existe aparece y nada se finge.", categoria:"SISTEMA", ruta: "/mapa", permiso:"publico", estado:"VIVO", dependencias:[], alias:"mapa casa modulos salas donde esta todo tema guia navegación exploring exploration buscar door puerta" },
+  { id: "mod:critica", nombre:"LA CRÍTICA", lema:"Destruye lo falso y construye lo verdadero, con método", descripcion:"El destructor de afirmaciones (falencias, absolutismos, carga emocional, marcas verificables) y el constructor de argumentos (premisas → conclusión). Cero red, cero modelo: decide si la ESTRUCTURA se sostiene y qué le falta para ser verificable. Declara que no puede comprobar la verdad del mundo y nunca lo finge.", categoria:"MUNDO", ruta: "/critica", permiso:"publico", estado:"VIVO", dependencias:[], alias:"critica critico destructor constructor verdad mentira falencias argumento razonamiento metodo verificador honestidad" },
   // v421.9 — MISIÓN 06: el departamento científico. No repite la
   // Enciclopedia: indexa publicaciones y explica su evolución.
-  { id:"mod:science-frontier", nombre:"SCIENCE FRONTIER", lema:"Ciencia rastreada hasta su origen", descripcion:"Buscador de publicaciones reales con DOI o arXiv, filtros por disciplina, tipo editorial y nivel de evidencia; explorador de descubrimientos que sigue una idea paso a paso; catálogos de instituciones, premios, experimentos y tecnología. Declara lo que no demuestra.", categoria:"MUNDO", ruta:"/ciencia", permiso:"publico", estado:"VIVO",
+  { id: "mod:science-frontier", nombre:"SCIENCE FRONTIER", lema:"Ciencia rastreada hasta su origen", descripcion:"Buscador de publicaciones reales con DOI o arXiv, filtros por disciplina, tipo editorial y nivel de evidencia; explorador de descubrimientos que sigue una idea paso a paso; catálogos de instituciones, premios, experimentos y tecnología. Declara lo que no demuestra.", categoria:"MUNDO", ruta: "/ciencia", permiso:"publico", estado:"VIVO",
     dependencias:["fnt:ciencia"], alias:"ciencia ciencia cientifico scientific publicaciones papers doi arxiv crossref pubmed investigacion descubrimiento evidencia preprint revision hipotesis premio nobel experimento cronologia biblioteca institucion" },
-  { id:"mod:science-explorador", nombre:"EXPLORADOR DE DESCUBRIMIENTOS", lema:"Una pregunta, todos sus pasos", descripcion:"Recorrido interactivo por nueve ideas científicas: cada paso es una publicación real con su fecha, su tipo editorial, su nivel de evidencia, lo que añadió y lo que no demuestra.", categoria:"MUNDO", ruta:"/ciencia/explorador", permiso:"publico", estado:"VIVO",
+  { id: "mod:science-explorador", nombre:"EXPLORADOR DE DESCUBRIMIENTOS", lema:"Una pregunta, todos sus pasos", descripcion:"Recorrido interactivo por nueve ideas científicas: cada paso es una publicación real con su fecha, su tipo editorial, su nivel de evidencia, lo que añadió y lo que no demuestra.", categoria:"MUNDO", ruta: "/ciencia/explorador", permiso:"publico", estado:"VIVO",
     dependencias:["fnt:ciencia"], alias:"explorador descubrimientos evolucion idea linea del tiempo ondas gravitacionales exoplanetas grafeno clima poincare" },
-  { id:"mod:science-biblioteca", nombre:"BIBLIOTECA CIENTÍFICA", lema:"Estanterías para leer con orden", descripcion:"Cinco recorridos curados, el índice completo por fecha y una estantería personal guardada en el navegador. Todo enlaza a las mismas fichas: no duplica contenido.", categoria:"MUNDO", ruta:"/ciencia/biblioteca", permiso:"publico", estado:"VIVO",
+  { id: "mod:science-biblioteca", nombre:"BIBLIOTECA CIENTÍFICA", lema:"Estanterías para leer con orden", descripcion:"Cinco recorridos curados, el índice completo por fecha y una estantería personal guardada en el navegador. Todo enlaza a las mismas fichas: no duplica contenido.", categoria:"MUNDO", ruta: "/ciencia/biblioteca", permiso:"publico", estado:"VIVO",
     dependencias:["fnt:ciencia"], alias:"biblioteca cientifica estanteria lecturas guardadas indice por fecha" },
-  { id:"mod:academia-conocimiento", nombre:"VANGUARD ACADEMY", lema:"Aprender conectando", descripcion:"Piloto de cuatro rutas, doce actividades con respuestas explicadas, expedientes existentes y progreso local borrable. No certifica competencias.", categoria:"MUNDO", ruta:"/conocimiento/aprender", permiso:"publico", estado:"BETA", dependencias:["mod:conocimiento-global"], alias:"academia lecciones cuestionarios aprendizaje ciencia datos historia energia" },
+  { id: "mod:academia-conocimiento", nombre:"VANGUARD ACADEMY", lema:"Aprender conectando", descripcion:"Piloto de cuatro rutas, doce actividades con respuestas explicadas, expedientes existentes y progreso local borrable. No certifica competencias.", categoria:"MUNDO", ruta: "/conocimiento/aprender", permiso:"publico", estado:"BETA", dependencias:["mod:conocimiento-global"], alias:"academia lecciones cuestionarios aprendizaje ciencia datos historia energia" },
   {
     id: "mod:conocimiento-global",
     nombre: "CONOCIMIENTO GLOBAL",
@@ -86,11 +86,11 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
   },
   // v417.0 VANGUARD KNOWLEDGE — la enciclopedia de fondo
   // v420.0 VANGUARD LINGUA — centro mundial de lenguas
-  { id: "mod:lingua", nombre:"LINGUA", lema:"Las lenguas del mundo", descripcion:"Centro de lenguas y comunicación: catálogo de 8.243 lenguas de Glottolog con fichas, árbol interactivo de familias, mapa mundial, lenguas por país y en peligro, sistemas de escritura y alfabetos, diccionario y comparador con Wikcionario, biblioteca de expresiones, pronunciación con grabaciones de Wikimedia Commons y traductor con MyMemory. Distingue lengua, dialecto, variedad y escritura.", categoria:"MUNDO", ruta:"/lingua", permiso:"publico", estado:"BETA", dependencias:["fnt:lingua"], alias:"lingua lenguas idiomas idioma lengua dialecto dialectos variedad familias linguisticas indoeuropea glottolog ethnologue iso 639 escritura alfabeto alfabetos silabario diccionario traductor traducir traduccion pronunciacion expresiones lenguas en peligro wikcionario" },
-  { id: "mod:resiliencia", nombre:"CENTRO DE RESILIENCIA CIVIL", lema:"Que la comunidad llegue preparada", descripcion:"Quince secciones de prevención, preparación y recuperación para comunidades: doce guías por tipo de emergencia, doce fichas de peligros naturales, continuidad familiar, protección civil, cortes de agua y luz, accesibilidad, comunicación vecinal, glosario y recursos oficiales por país. Recomendaciones de organismos reconocidos, parafraseadas y citadas en texto: la casa no emite alertas ni declara emergencias.", categoria:"MUNDO", ruta:"/resiliencia", permiso:"publico", estado:"VIVO", dependencias:["mod:conocimiento-global"], alias:"resiliencia proteccion civil emergencia prevencion preparacion recuperacion comunidad desastre riesgo familia plan" },
-  { id: "mod:resiliencia-evaluacion", nombre:"COMMUNITY RESILIENCE", lema:"Dónde está floja tu comunidad", descripcion:"Evaluador educativo de veinticuatro preguntas sobre seis categorías —información y comunicación, acceso a servicios, educación preventiva, inclusión de personas vulnerables, continuidad de servicios esenciales y recuperación comunitaria—. Orientativo: no certifica, no clasifica a nadie y no envía nada al servidor.", categoria:"MUNDO", ruta:"/resiliencia/evaluacion", permiso:"publico", estado:"VIVO", dependencias:["mod:resiliencia","fnt:conocimiento"], alias:"evaluador resiliencia comunidad cuestionario categorias bandas orientativo" },
-  { id: "mod:resiliencia-recursos", nombre:"RECURSOS OFICIALES POR PAÍS", lema:"A quién llamar, país por país", descripcion:"Veinticinco países con sus organismos de protección civil y emergencia, lo que publican y sus números escritos en texto; los otros 224 territorios del censo declaran que la casa no tiene datos verificados. Nunca se inventa una cifra ni una autoridad.", categoria:"MUNDO", ruta:"/resiliencia/recursos/[iso]", permiso:"publico", estado:"VIVO", dependencias:["mod:resiliencia","fnt:conocimiento"], alias:"organismos proteccion civil bomberos cruz roja emergencia pais iso recursos" },
-  { id: "mod:enciclopedia", nombre:"ENCICLOPEDIA VANGUARD", lema:"El mundo, a fondo", descripcion:"Artículos largos en diez categorías —continentes, países, geografía física y humana, civilizaciones, culturas, ciencia, naturaleza, organismos internacionales y recursos— con datos anotados a su fuente, imágenes de Wikimedia Commons con licencia, bibliografía, fecha de revisión, rutas de descubrimiento y búsqueda temática.", categoria:"MUNDO", ruta:"/conocimiento/enciclopedia", permiso:"publico", estado:"BETA", dependencias:["mod:conocimiento-global","fnt:conocimiento"], alias:"enciclopedia articulos continentes africa america asia europa oceania antartida civilizaciones mesopotamia bizancio tainos lenguas religiones escritura biodiversidad amazonia arrecifes tectonica clima poblacion agua energia onu republica dominicana" },
+  { id: "mod:lingua", nombre:"LINGUA", lema:"Las lenguas del mundo", descripcion:"Centro de lenguas y comunicación: catálogo de 8.243 lenguas de Glottolog con fichas, árbol interactivo de familias, mapa mundial, lenguas por país y en peligro, sistemas de escritura y alfabetos, diccionario y comparador con Wikcionario, biblioteca de expresiones, pronunciación con grabaciones de Wikimedia Commons y traductor con MyMemory. Distingue lengua, dialecto, variedad y escritura.", categoria:"MUNDO", ruta: "/lingua", permiso:"publico", estado:"BETA", dependencias:["fnt:lingua"], alias:"lingua lenguas idiomas idioma lengua dialecto dialectos variedad familias linguisticas indoeuropea glottolog ethnologue iso 639 escritura alfabeto alfabetos silabario diccionario traductor traducir traduccion pronunciacion expresiones lenguas en peligro wikcionario" },
+  { id: "mod:resiliencia", nombre:"CENTRO DE RESILIENCIA CIVIL", lema:"Que la comunidad llegue preparada", descripcion:"Quince secciones de prevención, preparación y recuperación para comunidades: doce guías por tipo de emergencia, doce fichas de peligros naturales, continuidad familiar, protección civil, cortes de agua y luz, accesibilidad, comunicación vecinal, glosario y recursos oficiales por país. Recomendaciones de organismos reconocidos, parafraseadas y citadas en texto: la casa no emite alertas ni declara emergencias.", categoria:"MUNDO", ruta: "/resiliencia", permiso:"publico", estado:"VIVO", dependencias:["mod:conocimiento-global"], alias:"resiliencia proteccion civil emergencia prevencion preparacion recuperacion comunidad desastre riesgo familia plan" },
+  { id: "mod:resiliencia-evaluacion", nombre:"COMMUNITY RESILIENCE", lema:"Dónde está floja tu comunidad", descripcion:"Evaluador educativo de veinticuatro preguntas sobre seis categorías —información y comunicación, acceso a servicios, educación preventiva, inclusión de personas vulnerables, continuidad de servicios esenciales y recuperación comunitaria—. Orientativo: no certifica, no clasifica a nadie y no envía nada al servidor.", categoria:"MUNDO", ruta: "/resiliencia/evaluacion", permiso:"publico", estado:"VIVO", dependencias:["mod:resiliencia","fnt:conocimiento"], alias:"evaluador resiliencia comunidad cuestionario categorias bandas orientativo" },
+  { id: "mod:resiliencia-recursos", nombre:"RECURSOS OFICIALES POR PAÍS", lema:"A quién llamar, país por país", descripcion:"Veinticinco países con sus organismos de protección civil y emergencia, lo que publican y sus números escritos en texto; los otros 224 territorios del censo declaran que la casa no tiene datos verificados. Nunca se inventa una cifra ni una autoridad.", categoria:"MUNDO", ruta: "/resiliencia/recursos/[iso]", permiso:"publico", estado:"VIVO", dependencias:["mod:resiliencia","fnt:conocimiento"], alias:"organismos proteccion civil bomberos cruz roja emergencia pais iso recursos" },
+  { id: "mod:enciclopedia", nombre:"ENCICLOPEDIA VANGUARD", lema:"El mundo, a fondo", descripcion:"Artículos largos en diez categorías —continentes, países, geografía física y humana, civilizaciones, culturas, ciencia, naturaleza, organismos internacionales y recursos— con datos anotados a su fuente, imágenes de Wikimedia Commons con licencia, bibliografía, fecha de revisión, rutas de descubrimiento y búsqueda temática.", categoria:"MUNDO", ruta: "/conocimiento/enciclopedia", permiso:"publico", estado:"BETA", dependencias:["mod:conocimiento-global","fnt:conocimiento"], alias:"enciclopedia articulos continentes africa america asia europa oceania antartida civilizaciones mesopotamia bizancio tainos lenguas religiones escritura biodiversidad amazonia arrecifes tectonica clima poblacion agua energia onu republica dominicana" },
   // ── REDACCIÓN ──────────────────────────────────────────────
   {
     id: "mod:envivo",
@@ -217,7 +217,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     nombre: "LAS DIEZ LLAVES",
     lema: "Diez fuentes abiertas del mundo, con el dato vivo y la fuente a la vista",
     descripcion:
-      "El taller de fuentes externas de la casa: diez herramientas abiertas que la casa consulta en el servidor (sismos del USGS, eventos naturales de la NASA, alertas de GDACS, pobreza del Banco Mundial, desplazamiento de ACNUR, efemérides de Wikimedia, clima y aire de Open-Meteo, el cambio del Banco Central Europeo y el precio de bitcoin) con organismo, licencia y fecha en cada cifra, más seis fuentes que esperan llave declaradas con su variable de entorno. Si una fuente no contesta, la ficha lo dice: no se simula un cero.",
+      "El taller de fuentes externas de la casa: diez herramientas abiertas que la casa consulta en el servidor (sismos del USGS, eventos naturales de la NASA, alertas de GDACS, pobreza del Banco Mundial, desplazamiento de ACNUR, efemérides de Wikimedia, clima y aire de Open-Meteo, el cambio del Banco Central Europeo y el precio de bitcoin) con organismo, licencia y fecha en cada cifra, más seis fuentes que esperan llave declaradas con su variable de entorno. Si una fuente no contesta, la ficha lo dice: no se simula un cero. Puerta compartida en /herramientas: la ficha canónica es mod:herramientas; aquí el papel son las diez llaves de fuentes externas.",
     categoria: "MUNDO",
     ruta: "/herramientas",
     permiso: "publico",
@@ -271,7 +271,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     nombre: "THE DAILY UNIVERSE",
     lema: "Vanguard Credits, 8 colecciones con cartas 3D mejorables, Marketplace ético y Base Personal",
     descripcion:
-      "Economía diaria y semanal sin miedo a perder recompensas: gana Vanguard Credits (VC) completando retos, quizzes e investigaciones educativas; desbloquea y mejora 40 cartas 3D Holo-Foil en 8 álbumes mundiales y personaliza tu experiencia en el Marketplace ético.",
+      "Economía diaria y semanal sin miedo a perder recompensas: gana Vanguard Credits (VC) completando retos, quizzes e investigaciones educativas; desbloquea y mejora 40 cartas 3D Holo-Foil en 8 álbumes mundiales y personaliza tu experiencia en el Marketplace ético. Puerta compartida en /universo: la ficha canónica es mod:universo; aquí el papel es la economía diaria de Vanguard Credits.",
     categoria: "COMUNIDAD",
     ruta: "/universo",
     permiso: "publico",
@@ -382,7 +382,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     nombre: "CUENTA VANGUARD",
     lema: "Tu progreso, en la nube",
     descripcion:
-      "Registro y entrada reales (alias + clave, lockout, muros): el progreso viaja a cada aparato. La puerta vive en /modo y en el ritual de entrada.",
+      "Registro y entrada reales (alias + clave, lockout, muros): el progreso viaja a cada aparato. La puerta vive en /modo y en el ritual de entrada. Puerta compartida en /modo: la ficha canónica es mod:modo; aquí el papel es la cuenta del visitante.",
     categoria: "COMUNIDAD",
     ruta: "/modo",
     permiso: "cuenta",
@@ -395,7 +395,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     nombre: "VANGUARD ID",
     lema: "La firma viva del agente",
     descripcion:
-      "El carnet de identidad: perfil con avatar y bio, KNOWLEDGE LEVEL (4 dimensiones con pesos publicados que suman 100 — Educación 35, Contribución 30, Constructiva 20, Retos 15 —, medido contra techos reales, jamás popularidad por volumen de publicaciones), insignias derivadas del estado real, estadísticas, historial de actividad (el log de la tienda), contenido guardado, privacidad por campo (actividad y favoritos OFF por defecto), notificaciones por categoría, bloqueos locales silenciosos, nombres reservados anti-suplantación y huella de identidad estable.",
+      "El carnet de identidad: perfil con avatar y bio, KNOWLEDGE LEVEL (4 dimensiones con pesos publicados que suman 100 — Educación 35, Contribución 30, Constructiva 20, Retos 15 —, medido contra techos reales, jamás popularidad por volumen de publicaciones), insignias derivadas del estado real, estadísticas, historial de actividad (el log de la tienda), contenido guardado, privacidad por campo (actividad y favoritos OFF por defecto), notificaciones por categoría, bloqueos locales silenciosos, nombres reservados anti-suplantación y huella de identidad estable. Puerta compartida en / (identidad, portada y radio-real): la ficha canónica de la portada es mod:portada; aquí el papel es el carnet del visitante.",
     categoria: "COMUNIDAD",
     ruta: "/",
     permiso: "publico",
@@ -594,7 +594,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     nombre: "LA VIDEOTECA",
     lema: "Los 24 clips de la casa, por fin con sala y sin bajar un byte hasta pulsar play",
     descripcion:
-      "Los veinticuatro clips que viajaban en public/videos (V-001 … V-024) y que ninguna sala usaba —el censo de v400.2 midió cero referencias en todo el código— ganan casa en /galeria. preload=\"none\": ninguna tarjeta descarga nada hasta que alguien pulsa play. Miniatura tomada de una ilustración que ya existía y controles del navegador, así que el componente no añade JavaScript propio. La casa todavía no tiene ficha editorial de cada clip: cada tarjeta se llama por su archivo real, sin inventarle un título.",
+      "Los veinticuatro clips que viajaban en public/videos (V-001 … V-024) y que ninguna sala usaba —el censo de v400.2 midió cero referencias en todo el código— ganan casa en /galeria. preload=\"none\": ninguna tarjeta descarga nada hasta que alguien pulsa play. Miniatura tomada de una ilustración que ya existía y controles del navegador, así que el componente no añade JavaScript propio. La casa todavía no tiene ficha editorial de cada clip: cada tarjeta se llama por su archivo real, sin inventarle un título. Puerta compartida en /galeria: la ficha canónica es mod:galeria; aquí el papel son los veinticuatro clips de vídeo de la casa.",
     categoria: "REDACCION",
     ruta: "/galeria",
     permiso: "publico",
@@ -608,7 +608,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     nombre: "LAS PORTADAS DE SALA",
     lema: "Cada sala abre con una imagen grande y sus cifras, no con un muro de texto",
     descripcion:
-      "El componente de servidor que viste las salas densas: portada grande con dimensiones reales declaradas, título, sumario de dos líneas, cifras de la sala en tarjetas e índice de anclas. Cero JavaScript y cero hidratación — la portada viaja en el HTML. Nació de la medición del Agente 7, que encontró siete salas con más de 15.000 letras y ninguna imagen. Las ilustraciones son las que la casa ya tenía en /public/ilustraciones y cada cifra se calcula en el render: nada se inventó ni se escribió a mano. En pie en /servicios, /rostros, /atlas, /oscura, /poder, /verdad-cruda, /divisas y /archivo-mundial.",
+      "El componente de servidor que viste las salas densas: portada grande con dimensiones reales declaradas, título, sumario de dos líneas, cifras de la sala en tarjetas e índice de anclas. Cero JavaScript y cero hidratación — la portada viaja en el HTML. Nació de la medición del Agente 7, que encontró siete salas con más de 15.000 letras y ninguna imagen. Las ilustraciones son las que la casa ya tenía en /public/ilustraciones y cada cifra se calcula en el render: nada se inventó ni se escribió a mano. En pie en /servicios, /rostros, /atlas, /oscura, /poder, /verdad-cruda, /divisas y /archivo-mundial. Puerta compartida en /calidad: la ficha canónica es mod:calidad; aquí el papel es el vestido de las salas densas (PortadaSala).",
     categoria: "SISTEMA",
     ruta: "/calidad",
     permiso: "publico",
@@ -636,7 +636,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     nombre: "EL PARQUE MILITAR",
     lema: "Personajes, carros y mech reales, copiados con su licencia",
     descripcion:
-      "Los seis modelos 3D que ya existían (Quaternius, CC0 1.0) copiados a la casa sin retocar la malla: infantería de asalto, operario de campaña, tres carros de combate con su animación de avance y un mech con 18 clips. Vanguard solo añade el tinte del uniforme por bando (seis uniformes, aplicados únicamente a los materiales de tela). Montado en /ver-guerra, /escenarios y /zona-cero. Si un archivo no abre, la escena lo confiesa y su puesto lo ocupa la figura procedural de la casa.",
+      "Los seis modelos 3D que ya existían (Quaternius, CC0 1.0) copiados a la casa sin retocar la malla: infantería de asalto, operario de campaña, tres carros de combate con su animación de avance y un mech con 18 clips. Vanguard solo añade el tinte del uniforme por bando (seis uniformes, aplicados únicamente a los materiales de tela). Montado en /ver-guerra, /escenarios y /zona-cero. Si un archivo no abre, la escena lo confiesa y su puesto lo ocupa la figura procedural de la casa. Puerta compartida en /ver-guerra: la ficha canónica es mod:ver-guerra; aquí el papel son los modelos 3D del parque militar.",
     categoria: "SIMULACION",
     ruta: "/ver-guerra",
     permiso: "publico",
@@ -1337,7 +1337,7 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     descripcion:
       "Ocho expedientes históricos —de la independencia de los Estados Unidos a la caída del Muro de Berlín— con las piezas fijadas y comprobadas en su institución, el papel de cada una, el hilo del acontecimiento, consultas declaradas que traen material vivo y lo que el expediente NO tiene. Referencia cruzada: cada documento dice en qué expedientes se cita.",
     categoria: "MUNDO",
-    ruta: "/memoria/acontecimiento/independencia-de-los-estados-unidos",
+    ruta: "/memoria/acontecimiento/[slug]",
     permiso: "publico",
     estado: "VIVO",
     dependencias: ["mod:memoria"],
@@ -1382,6 +1382,165 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     estado: "BETA",
     dependencias: ["mod:sistema", "mod:directorio"],
     alias: "seo search console google busqueda organica oportunidades consultas impresiones clics ctr posicion panel",
+  },
+  // ── v472.0 LA COBERTURA (MISIÓN 002) — las doce habitaciones que existían
+  // en src/app y no estaban en ningún registro: hoy entran al censo. Alta
+  // declarativa: cero páginas tocadas, cero funcionalidad añadida.
+  {
+    id: "mod:cuartel",
+    nombre: "EL CUARTEL",
+    lema: "Salas, misiones y mando: el juego de la casa",
+    descripcion:
+      "El centro de mando del juego de Vanguard: salas multijugador, misiones, rangos, monedas y el mando del jugador. Es una de las cuatro puertas de la portada y antes no figuraba en el censo.",
+    categoria: "SIMULACION",
+    ruta: "/cuartel",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:mision", "mod:perfil-jugador"],
+    alias: "cuartel juego mando misiones salas rangos multijugador cuartel general jugar",
+  },
+  {
+    id: "mod:aliens",
+    nombre: "EL UNIVERSO ALIEN",
+    lema: "El universo alienígena como zona cero",
+    descripcion:
+      "La zona alien de la casa (v446): expedientes, mundos y fenómenos del universo alienígena tratados con el mismo método que Zona Cero — lo que se sabe, lo que se afirma y lo que no se demuestra, declarado.",
+    categoria: "MUNDO",
+    ruta: "/aliens",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:espacio", "mod:zona-cero"],
+    alias: "aliens alienigenas ovnis ufo extraterrestres universo alien zona cero fenomenos",
+  },
+  {
+    id: "mod:taller",
+    nombre: "EL TALLER",
+    lema: "Crea dentro de Vanguard",
+    descripcion:
+      "El taller de creación de la casa: herramientas para crear piezas —imágenes, guiones y material propio— dentro de Vanguard, con los editores del taller y el repositorio de creaciones del visitante.",
+    categoria: "COMUNIDAD",
+    ruta: "/taller",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:creadores"],
+    alias: "taller crear creacion editar herramientas imagenes guiones fabrica taller de creacion",
+  },
+  {
+    id: "mod:dark-history",
+    nombre: "DARK HISTORY",
+    lema: "El archivo de los hechos más oscuros",
+    descripcion:
+      "El archivo de los hechos más oscuros de la historia (v442): expedientes documentados de lo que la historia quiso olvidar, cada uno con su fuente y su fecha, sin morbo y sin adornos.",
+    categoria: "MUNDO",
+    ruta: "/dark-history",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:historia", "mod:memoria"],
+    alias: "dark history hechos oscuros historia oscura archivo crimen terror documentado",
+  },
+  {
+    id: "mod:votacion",
+    nombre: "LA VOTACIÓN DEL MUNDO",
+    lema: "Lo que el mundo vota",
+    descripcion:
+      "La votación mundial de la casa (v439.6): preguntas abiertas a los visitantes con resultados en vivo y recuento público. La opinión del visitante, contada sin registrarse.",
+    categoria: "COMUNIDAD",
+    ruta: "/votacion",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:creadores"],
+    alias: "votacion votar encuesta preguntas resultados mundo opinion recuento vivo",
+  },
+  {
+    id: "mod:mercado",
+    nombre: "EL MERCADO",
+    lema: "Los módulos de la casa, uno detrás de otro",
+    descripcion:
+      "El mercado de Vanguard: los módulos de la casa desfilando uno detrás de otro, como en un escaparate vivo — qué hace cada uno y por dónde se entra.",
+    categoria: "SISTEMA",
+    ruta: "/mercado",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:mapa"],
+    alias: "mercado modulos escaparate vitrina desfile casa recorrido comprar modulos",
+  },
+  {
+    id: "mod:war-humanity",
+    nombre: "WAR & HUMANITY",
+    lema: "Las guerras y las crisis humanitarias, con su fuente",
+    descripcion:
+      "El centro mundial de las guerras y las crisis humanitarias: muertos en combate, desplazados y refugiados país por país y año por año, con la fuente de cada cifra — y lo que la fuente NO mide, declarado.",
+    categoria: "REDACCION",
+    ruta: "/war-humanity",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:conflictos"],
+    alias: "war humanity guerras crisis humanitarias muertos desplazados refugiados cifras victimas",
+  },
+  {
+    id: "mod:global-danger",
+    nombre: "GLOBAL DANGER",
+    lema: "El observatorio mundial de riesgos",
+    descripcion:
+      "El observatorio mundial de riesgos: mapa en vivo de contaminación, brotes, hambre, desastres, ambiente y recursos — cada cifra con su fecha, su fuente y su método.",
+    categoria: "MUNDO",
+    ruta: "/global-danger",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:desastres"],
+    alias: "global danger riesgos peligro observatorio contaminacion brotes hambre alertas mundo",
+  },
+  {
+    id: "mod:desastres",
+    nombre: "DISASTER RADAR",
+    lema: "Los desastres naturales en vivo, con sus fuentes",
+    descripcion:
+      "El radar de desastres naturales: sismos del USGS y eventos de la NASA EONET en vivo, en un solo mapa, con la fecha y la fuente de cada evento. No sustituye a las alertas oficiales y lo dice.",
+    categoria: "MUNDO",
+    ruta: "/desastres",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:mundo"],
+    alias: "desastres sismos terremotos erupciones inundaciones incendios radar disaster usgs eonet emergencias",
+  },
+  {
+    id: "mod:simbolos",
+    nombre: "LA SALA DE LOS SÍMBOLOS",
+    lema: "Los signos vivos de Vanguard",
+    descripcion:
+      "La sala de los símbolos de la casa (v442): los signos con los que Vanguard se representa —emblemas, marcas y figuras— reunidos, explicados y decorando la casa con sus propias formas.",
+    categoria: "SISTEMA",
+    ruta: "/simbolos",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:orden"],
+    alias: "simbolos signos emblemas marcas figuras identidad decoracion casa formas",
+  },
+  {
+    id: "mod:visita",
+    nombre: "MODO VISITA",
+    lema: "La casa guiada, sin perderte",
+    descripcion:
+      "El modo visita: el recorrido guiado por la casa para quien llega de primera vez — qué es cada cosa, por dónde empezar y cómo volver, sin registro y sin instalación.",
+    categoria: "SISTEMA",
+    ruta: "/visita",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:portada"],
+    alias: "visita guiada recorrido empezar primera vez bienvenida tour modo visita conocer la casa",
+  },
+  {
+    id: "mod:ficha-modulo",
+    nombre: "LA FICHA DE MÓDULO",
+    lema: "La portada de cada módulo del menú",
+    descripcion:
+      "Infraestructura de la casa: la ficha que /mapa y el menú usan para abrir la portada de cada módulo (/modulo/<id>). No es una sala de contenido: es la puerta con la que se presentan las demás.",
+    categoria: "SISTEMA",
+    ruta: "/modulo/[id]",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:mapa", "mod:modulos"],
+    alias: "ficha modulo portada modulo menu abrir modulo presentacion",
   },
 ];
 

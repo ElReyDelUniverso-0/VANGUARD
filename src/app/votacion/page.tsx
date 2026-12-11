@@ -8,6 +8,7 @@
 "use client";
 
 import Link from "next/link";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { useEffect, useState } from "react";
 import {
   votacionDelDia,
@@ -124,6 +125,18 @@ export default function PageVotacion() {
           <Link href="/">Volver a la casa</Link>
         </p>
       </div>
-    </main>
+    
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "LOS CREADORES ▸",
+            ruta: "/creadores",
+            motivo: "la comunidad que produce: las otras voces de la casa",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
   );
 }

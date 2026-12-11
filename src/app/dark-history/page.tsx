@@ -143,6 +143,12 @@ const ENLACES_NUCLEO: EnlaceContextual[] = [
     motivo: "el flujo infinito de cables de la agencia",
     tipoRelacion: "documenta",
   },
+  {
+    etiqueta: "LA SALA OSCURA ▸",
+    ruta: "/oscura",
+    motivo: "lo que se calla, tratado con el mismo método documental",
+    tipoRelacion: "modulo_de",
+  },
 ];
 
 // el JSON-LD documental (el mismo patrón de /historia): un archive of

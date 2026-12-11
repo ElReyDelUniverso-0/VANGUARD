@@ -124,6 +124,18 @@ export default async function TierraPage({ searchParams }: Props) {
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }} />
-    </main>
+    
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "DISASTER RADAR ▸",
+            ruta: "/desastres",
+            motivo: "sismos y eventos naturales en vivo, con su fuente",
+            tipoRelacion: "visible_en",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
   );
 }

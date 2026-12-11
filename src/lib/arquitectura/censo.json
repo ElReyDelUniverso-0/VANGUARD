@@ -1,25 +1,43 @@
 {
   "version": "v412.0",
-  "fecha": "2026-11-22",
-  "paginas": 194,
-  "rutasApi": 142,
-  "total": 336,
-  "bienConectadas": 181,
-  "huerfanas": [
-    "/visita"
-  ],
-  "paginasConReferencias": 193,
-  "mediaReferencias": 14.13,
+  "fecha": "2026-12-11",
+  "paginas": 210,
+  "rutasApi": 145,
+  "total": 355,
+  "bienConectadas": 199,
+  "huerfanas": [],
+  "paginasConReferencias": 210,
+  "mediaReferencias": 13.8,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 127,
+      "referencias": 137,
       "desde": [
+        "app/abandonados/lugar/[id]/page.tsx",
+        "app/abandonados/page.tsx",
         "app/archivo-mundial/page.tsx",
-        "app/armeria/page.tsx",
-        "app/arquitectura/page.tsx",
-        "app/atlas/page.tsx"
+        "app/armeria/page.tsx"
+      ]
+    },
+    {
+      "ruta": "/abandonados",
+      "tipo": "pagina",
+      "referencias": 8,
+      "desde": [
+        "app/abandonados/lugar/[id]/page.tsx",
+        "components/abandonados/mapa-abandonos.tsx",
+        "components/mundo-muerto/mapa-rutas.tsx",
+        "components/portada/modulos.ts"
+      ]
+    },
+    {
+      "ruta": "/abandonados/lugar/[id]",
+      "tipo": "pagina",
+      "referencias": 2,
+      "desde": [
+        "app/abandonados/page.tsx",
+        "components/abandonados/mapa-abandonos.tsx"
       ]
     },
     {
@@ -133,9 +151,20 @@
       ]
     },
     {
+      "ruta": "/aliens",
+      "tipo": "pagina",
+      "referencias": 8,
+      "desde": [
+        "app/espacio/page.tsx",
+        "app/oscura/page.tsx",
+        "app/zona-cero/page.tsx",
+        "components/aliens/universo-aliens-cliente.tsx"
+      ]
+    },
+    {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 167,
+      "referencias": 168,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -596,6 +625,15 @@
         "components/vanguard/panels/forum-panel.tsx",
         "lib/api/catalogo.ts",
         "lib/catalogo-real.ts"
+      ]
+    },
+    {
+      "ruta": "/api/desastres",
+      "tipo": "api",
+      "referencias": 2,
+      "desde": [
+        "app/desastres/radar.tsx",
+        "lib/api/catalogo.ts"
       ]
     },
     {
@@ -1581,7 +1619,7 @@
     {
       "ruta": "/ciencia/buscar",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 7,
       "desde": [
         "app/ciencia/disciplina/[id]/page.tsx",
         "app/ciencia/page.tsx",
@@ -1772,7 +1810,7 @@
     {
       "ruta": "/conflictos",
       "tipo": "pagina",
-      "referencias": 24,
+      "referencias": 25,
       "desde": [
         "app/mundos/[iso]/page.tsx",
         "app/mundos/page.tsx",
@@ -1783,7 +1821,7 @@
     {
       "ruta": "/conocimiento",
       "tipo": "pagina",
-      "referencias": 38,
+      "referencias": 39,
       "desde": [
         "app/conocimiento/aprender/page.tsx",
         "app/conocimiento/enciclopedia/[slug]/page.tsx",
@@ -1886,7 +1924,7 @@
     {
       "ruta": "/creadores",
       "tipo": "pagina",
-      "referencias": 20,
+      "referencias": 22,
       "desde": [
         "app/creadores/publicar/page.tsx",
         "app/mapas/indice/page.tsx",
@@ -1945,9 +1983,19 @@
       ]
     },
     {
+      "ruta": "/critica",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "components/portada/modulos.ts",
+        "lib/experiencia/registro.ts",
+        "lib/nucleo/registro.ts"
+      ]
+    },
+    {
       "ruta": "/cronica",
       "tipo": "pagina",
-      "referencias": 21,
+      "referencias": 22,
       "desde": [
         "app/centinela/page.tsx",
         "app/musica/page.tsx",
@@ -1969,7 +2017,7 @@
     {
       "ruta": "/cuaderno",
       "tipo": "pagina",
-      "referencias": 9,
+      "referencias": 10,
       "desde": [
         "app/zona-cero/page.tsx",
         "components/experiencia/entrada.tsx",
@@ -1980,12 +2028,23 @@
     {
       "ruta": "/cuartel",
       "tipo": "pagina",
-      "referencias": 42,
+      "referencias": 43,
       "desde": [
         "app/constelacion/[clave]/page.tsx",
         "app/cuartel/layout.tsx",
-        "app/layout.tsx",
-        "app/mision/page.tsx"
+        "app/mision/page.tsx",
+        "app/navegacion/navegacion-sala.tsx"
+      ]
+    },
+    {
+      "ruta": "/dark-history",
+      "tipo": "pagina",
+      "referencias": 6,
+      "desde": [
+        "app/historia/page.tsx",
+        "app/oscura/page.tsx",
+        "components/portada/modulos.ts",
+        "lib/nucleo/fusiones.ts"
       ]
     },
     {
@@ -2066,6 +2125,17 @@
       ]
     },
     {
+      "ruta": "/desastres",
+      "tipo": "pagina",
+      "referencias": 5,
+      "desde": [
+        "app/global-danger/page.tsx",
+        "app/tierra/page.tsx",
+        "components/portada/modulos.ts",
+        "lib/nucleo/fusiones.ts"
+      ]
+    },
+    {
       "ruta": "/descubrimiento.json",
       "tipo": "api",
       "referencias": 3,
@@ -2111,12 +2181,12 @@
     {
       "ruta": "/ecosistema",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 12,
       "desde": [
-        "app/radio/page.tsx",
-        "components/experiencia/ecosistema.tsx",
-        "components/portada/modulos.ts",
-        "components/vida/orbita.tsx"
+        "app/critica/page.tsx",
+        "app/finanzas/page.tsx",
+        "app/gobierno/page.tsx",
+        "app/morbo/page.tsx"
       ]
     },
     {
@@ -2163,7 +2233,7 @@
     {
       "ruta": "/en-vivo",
       "tipo": "pagina",
-      "referencias": 50,
+      "referencias": 52,
       "desde": [
         "app/centinela/page.tsx",
         "app/cronica/page.tsx",
@@ -2217,12 +2287,12 @@
     {
       "ruta": "/espacio",
       "tipo": "pagina",
-      "referencias": 17,
+      "referencias": 18,
       "desde": [
+        "app/aliens/page.tsx",
         "components/mundos/guardar-espacio.tsx",
         "components/planeta/guardar.tsx",
-        "components/planeta/marco.tsx",
-        "components/portada/modulos.ts"
+        "components/planeta/marco.tsx"
       ]
     },
     {
@@ -2256,6 +2326,16 @@
       ]
     },
     {
+      "ruta": "/finanzas",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "components/portada/modulos.ts",
+        "lib/experiencia/registro.ts",
+        "lib/nucleo/registro.ts"
+      ]
+    },
+    {
       "ruta": "/galeria",
       "tipo": "pagina",
       "referencias": 13,
@@ -2267,17 +2347,47 @@
       ]
     },
     {
+      "ruta": "/gdelt",
+      "tipo": "api",
+      "referencias": 0,
+      "desde": []
+    },
+    {
       "ruta": "/global-danger",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 6,
       "desde": [
-        "components/portada/modulos.ts"
+        "app/centinela/page.tsx",
+        "app/desastres/radar.tsx",
+        "components/portada/modulos.ts",
+        "lib/mundo-muerto/modulos.ts"
+      ]
+    },
+    {
+      "ruta": "/gobierno",
+      "tipo": "pagina",
+      "referencias": 4,
+      "desde": [
+        "app/gobierno/herramientas/page.tsx",
+        "components/portada/modulos.ts",
+        "lib/experiencia/registro.ts",
+        "lib/nucleo/registro.ts"
+      ]
+    },
+    {
+      "ruta": "/gobierno/herramientas",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "app/gobierno/page.tsx",
+        "components/portada/modulos.ts",
+        "lib/experiencia/registro.ts"
       ]
     },
     {
       "ruta": "/guerra-hoy",
       "tipo": "pagina",
-      "referencias": 54,
+      "referencias": 55,
       "desde": [
         "app/audios/page.tsx",
         "app/conflicto/[tag]/page.tsx",
@@ -2299,12 +2409,12 @@
     {
       "ruta": "/historia",
       "tipo": "pagina",
-      "referencias": 36,
+      "referencias": 37,
       "desde": [
         "app/calidad/page.tsx",
         "app/conocimiento/enciclopedia/page.tsx",
         "app/cruce/page.tsx",
-        "app/mundo/mundo-3d-vivo.tsx"
+        "app/dark-history/page.tsx"
       ]
     },
     {
@@ -2431,12 +2541,12 @@
     {
       "ruta": "/lingua",
       "tipo": "pagina",
-      "referencias": 20,
+      "referencias": 23,
       "desde": [
+        "app/herramientas/page.tsx",
         "app/lingua/familias/[id]/page.tsx",
-        "app/trailer/page.tsx",
-        "components/lingua/marco-lingua.tsx",
-        "components/portada/modulos.ts"
+        "app/traductor/page.tsx",
+        "app/trailer/page.tsx"
       ]
     },
     {
@@ -2636,12 +2746,12 @@
     {
       "ruta": "/lingua/traductor",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
+        "app/traductor/page.tsx",
         "lib/lingua/servidor.ts",
         "lib/lingua/tipos.ts",
-        "lib/nucleo/fusiones.ts",
-        "lib/planeta/directorio.ts"
+        "lib/nucleo/fusiones.ts"
       ]
     },
     {
@@ -2654,9 +2764,20 @@
       ]
     },
     {
+      "ruta": "/mapa",
+      "tipo": "pagina",
+      "referencias": 8,
+      "desde": [
+        "app/critica/page.tsx",
+        "app/finanzas/page.tsx",
+        "app/gobierno/page.tsx",
+        "app/morbo/page.tsx"
+      ]
+    },
+    {
       "ruta": "/mapas",
       "tipo": "pagina",
-      "referencias": 51,
+      "referencias": 54,
       "desde": [
         "app/espacio/page.tsx",
         "app/mapas/indice/page.tsx",
@@ -2678,7 +2799,7 @@
     {
       "ruta": "/mapas/taller",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
         "app/mapas/indice/page.tsx",
         "app/mapas/page.tsx",
@@ -2771,7 +2892,7 @@
     {
       "ruta": "/mercado",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 11,
       "desde": [
         "app/global-danger/page.tsx",
         "components/mercado/mercado-portada.tsx",
@@ -2815,18 +2936,18 @@
     {
       "ruta": "/modulo/[id]",
       "tipo": "pagina",
-      "referencias": 12,
+      "referencias": 16,
       "desde": [
+        "app/mapa/page.tsx",
         "app/modulos/page.tsx",
         "components/planeta/marco.tsx",
-        "components/portada/cabecera.tsx",
-        "components/portada/modulos.ts"
+        "components/portada/cabecera.tsx"
       ]
     },
     {
       "ruta": "/modulos",
       "tipo": "pagina",
-      "referencias": 17,
+      "referencias": 18,
       "desde": [
         "app/constelacion/[clave]/page.tsx",
         "app/inteligencia/page.tsx",
@@ -2835,9 +2956,19 @@
       ]
     },
     {
+      "ruta": "/morbo",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "components/portada/modulos.ts",
+        "lib/experiencia/registro.ts",
+        "lib/nucleo/registro.ts"
+      ]
+    },
+    {
       "ruta": "/motores",
       "tipo": "pagina",
-      "referencias": 12,
+      "referencias": 13,
       "desde": [
         "app/motores/censo/page.tsx",
         "app/motores/curva-rendimiento/page.tsx",
@@ -2911,7 +3042,7 @@
     {
       "ruta": "/mundo",
       "tipo": "pagina",
-      "referencias": 55,
+      "referencias": 57,
       "desde": [
         "app/audios/emisora-cliente.tsx",
         "app/audios/page.tsx",
@@ -2920,9 +3051,31 @@
       ]
     },
     {
+      "ruta": "/mundo-muerto",
+      "tipo": "pagina",
+      "referencias": 8,
+      "desde": [
+        "app/mundo-muerto/[modulo]/page.tsx",
+        "components/mundo-muerto/esqueleto-3d.tsx",
+        "components/mundo-muerto/reloj-muerte.tsx",
+        "components/portada/modulos.ts"
+      ]
+    },
+    {
+      "ruta": "/mundo-muerto/[modulo]",
+      "tipo": "pagina",
+      "referencias": 8,
+      "desde": [
+        "app/mundo-muerto/page.tsx",
+        "components/mundo-muerto/esqueleto-3d.tsx",
+        "components/mundo-muerto/reloj-muerte.tsx",
+        "components/portada/modulos.ts"
+      ]
+    },
+    {
       "ruta": "/mundos",
       "tipo": "pagina",
-      "referencias": 72,
+      "referencias": 73,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",
@@ -2933,7 +3086,7 @@
     {
       "ruta": "/mundos/[iso]",
       "tipo": "pagina",
-      "referencias": 72,
+      "referencias": 73,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",
@@ -3032,7 +3185,7 @@
     {
       "ruta": "/orden",
       "tipo": "pagina",
-      "referencias": 17,
+      "referencias": 18,
       "desde": [
         "app/descubrir/descubrir-cliente.tsx",
         "app/nucleo/page.tsx",
@@ -3087,12 +3240,12 @@
     {
       "ruta": "/oscura",
       "tipo": "pagina",
-      "referencias": 10,
+      "referencias": 12,
       "desde": [
+        "app/aliens/page.tsx",
+        "app/dark-history/page.tsx",
         "components/cine/cine-disparador.tsx",
-        "components/portada/modulos.ts",
-        "components/vanguard/section-search.tsx",
-        "lib/catalogo-real.ts"
+        "components/portada/modulos.ts"
       ]
     },
     {
@@ -3241,18 +3394,24 @@
     {
       "ruta": "/rostros",
       "tipo": "pagina",
-      "referencias": 14,
+      "referencias": 15,
       "desde": [
         "components/portada/areas.ts",
         "components/portada/modulos.ts",
-        "components/vanguard/section-search.tsx",
-        "lib/catalogo-real.ts"
+        "components/vanguard/sala-simbolos.tsx",
+        "components/vanguard/section-search.tsx"
       ]
+    },
+    {
+      "ruta": "/rss",
+      "tipo": "api",
+      "referencias": 0,
+      "desde": []
     },
     {
       "ruta": "/sala/[clave]",
       "tipo": "pagina",
-      "referencias": 14,
+      "referencias": 15,
       "desde": [
         "app/constelacion/[clave]/page.tsx",
         "components/operacion/buscador-unico.tsx",
@@ -3269,6 +3428,17 @@
         "components/portada/areas.ts",
         "components/portada/modulos.ts",
         "lib/catalogo-real.ts"
+      ]
+    },
+    {
+      "ruta": "/simbolos",
+      "tipo": "pagina",
+      "referencias": 6,
+      "desde": [
+        "app/config/page.tsx",
+        "app/orden/page.tsx",
+        "components/portada/modulos.ts",
+        "components/portada/signos-portada.tsx"
       ]
     },
     {
@@ -3295,9 +3465,20 @@
       "desde": []
     },
     {
+      "ruta": "/taller",
+      "tipo": "pagina",
+      "referencias": 6,
+      "desde": [
+        "app/creadores/page.tsx",
+        "app/herramientas/page.tsx",
+        "components/portada/modulos.ts",
+        "components/taller/acceso.tsx"
+      ]
+    },
+    {
       "ruta": "/teatro-3d",
       "tipo": "pagina",
-      "referencias": 36,
+      "referencias": 37,
       "desde": [
         "app/espacio/page.tsx",
         "app/mundos/page.tsx",
@@ -3308,12 +3489,12 @@
     {
       "ruta": "/tierra",
       "tipo": "pagina",
-      "referencias": 10,
+      "referencias": 11,
       "desde": [
         "app/atlas/page.tsx",
+        "app/desastres/page.tsx",
         "app/mundos/[iso]/page.tsx",
-        "components/cine/cine-disparador.tsx",
-        "components/portada/modulos.ts"
+        "components/cine/cine-disparador.tsx"
       ]
     },
     {
@@ -3341,12 +3522,12 @@
     {
       "ruta": "/trailer",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
         "app/page.tsx",
         "components/descubrimiento/descubrimiento.tsx",
-        "components/portada/pie.tsx",
-        "components/trailer/trailer-vanguard.tsx"
+        "components/portada/modulos.ts",
+        "components/portada/pie.tsx"
       ]
     },
     {
@@ -3365,10 +3546,10 @@
       "tipo": "pagina",
       "referencias": 19,
       "desde": [
-        "app/layout.tsx",
         "components/descubrimiento/descubrimiento.tsx",
         "components/mente/mente-global.tsx",
-        "components/operacion/clasificacion.tsx"
+        "components/operacion/clasificacion.tsx",
+        "components/oscuridad/oscuridad-vanguard.tsx"
       ]
     },
     {
@@ -3385,37 +3566,45 @@
     {
       "ruta": "/verdad-cruda",
       "tipo": "pagina",
-      "referencias": 14,
+      "referencias": 15,
       "desde": [
+        "app/dark-history/page.tsx",
         "components/portada/areas.ts",
         "components/portada/modulos.ts",
-        "components/vanguard/section-search.tsx",
-        "lib/catalogo-real.ts"
+        "components/vanguard/section-search.tsx"
       ]
     },
     {
       "ruta": "/vertigo",
       "tipo": "pagina",
-      "referencias": 25,
+      "referencias": 26,
       "desde": [
+        "app/dark-history/page.tsx",
         "app/en-vivo/sala-en-vivo.tsx",
         "app/historia/page.tsx",
-        "app/noticia/[id]/page.tsx",
-        "app/objetivos/page.tsx"
+        "app/noticia/[id]/page.tsx"
       ]
     },
     {
       "ruta": "/visita",
       "tipo": "pagina",
-      "referencias": 0,
-      "desde": []
+      "referencias": 4,
+      "desde": [
+        "app/entrar/page.tsx",
+        "app/modo/page.tsx",
+        "lib/nucleo/fusiones.ts",
+        "lib/nucleo/registro.ts"
+      ]
     },
     {
       "ruta": "/votacion",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 5,
       "desde": [
-        "components/portada/votacion-tarjeta.tsx"
+        "app/creadores/page.tsx",
+        "components/portada/modulos.ts",
+        "components/portada/votacion-tarjeta.tsx",
+        "lib/nucleo/fusiones.ts"
       ]
     },
     {
@@ -3426,6 +3615,17 @@
         "app/catalogo/page.tsx",
         "app/musica/page.tsx",
         "app/radio/page.tsx",
+        "components/portada/modulos.ts"
+      ]
+    },
+    {
+      "ruta": "/war-humanity",
+      "tipo": "pagina",
+      "referencias": 6,
+      "desde": [
+        "app/page.tsx",
+        "components/guerra/tira-war-humanity.tsx",
+        "components/portada/areas.ts",
         "components/portada/modulos.ts"
       ]
     },
@@ -3443,7 +3643,7 @@
     {
       "ruta": "/zona-cero",
       "tipo": "pagina",
-      "referencias": 38,
+      "referencias": 39,
       "desde": [
         "app/conflicto/[tag]/page.tsx",
         "app/cuaderno/page.tsx",

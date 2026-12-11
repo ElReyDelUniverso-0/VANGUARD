@@ -1486,3 +1486,13 @@ Work Log:
 Stage Summary:
 - Versión candidata v471.0 · EL TALLER Y LAS FUENTES. Pruebas globales y despliegue se verifican por el workflow; no se afirman completados en este registro previo.
 - La autorización de publicación no activa ACLED/UCDP/ReliefWeb ni autoriza reutilización sin licencia. Credenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.
+
+=== v472.0 · LA COBERTURA TOTAL (MISIÓN 002 · FASES 1-3 · Arena/Agent Mode) ===
+- Las 12 habitaciones invisibles entran al registro del Núcleo; los duplicados se declaran en fusiones (familia-juego, familia-desconocido, /mapa canónico del índice); las islas de enlaces se cierran con EnlacesNucleo; censo y grafo regenerados: 210/210 con enlaces, 0 huérfanas.
+- Siete fallos históricos de las pruebas de la casa corregidos de raíz: formato de registro.ts, id "planeta" → módulo planeta, deps del módulo memoria, IDS_FUSIONADOS, TAMIZ (?tipo=) rescatado del force-static, /api/desastres catalogada y el fantasma /api/voz retirado (su puerta real /api/voz/tts ya estaba registrada).
+- Pruebas: arquitectura 15/15, núcleo A 30/30, plataforma 11/12 (resta un fallo preexistente: un proveedor de IA declarado implementado sin cliente real — decisión del dueño, no se tocó). Typecheck acotado limpio en los escopos y páginas tocadas; el tsc global sigue OOMando en sandbox (usar tools/tsc-acotado.mjs).
+- Pendiente de fases futuras (sin autorizar aún): fase 4 modernizar /api/noticias (el reloj que corre: configurable+cache en vez de rebuild), fase 5 departamentos productivos (sentinelas, redacción, comunidad, inteligencia económica).
+
+Stage Summary:
+- Versión v472.0 · LA COBERTURA TOTAL. Despliegue en CI (12 GB) mediante el workflow estándar; no se afirma producción hasta verificar /api/health.
+- Crédenciales expuestas en conversación deben rotarse tras la operación; no se guardan en el proyecto.

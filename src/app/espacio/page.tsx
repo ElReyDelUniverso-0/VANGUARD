@@ -126,7 +126,19 @@ export default function EspacioPage() {
         <section className="mt-10 pb-10">
           <EnlacesNucleo enlaces={PUERTAS} titulo="CONECTA CON EL NÚCLEO" />
         </section>
-      </main>
+      
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "EL UNIVERSO ALIEN ▸",
+            ruta: "/aliens",
+            motivo: "lo que hay más allá de lo conocido, tratado como zona cero",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }} />
     </>
   );

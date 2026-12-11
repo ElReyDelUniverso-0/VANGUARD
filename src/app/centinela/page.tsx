@@ -120,7 +120,19 @@ export default async function CentinelaPage() {
             <EnlacesNucleo enlaces={PUERTAS_DEL_CENTINELA} titulo="CONECTA CON EL NÚCLEO" />
           </section>
         </article>
-      </main>
+      
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "GLOBAL DANGER ▸",
+            ruta: "/global-danger",
+            motivo: "el observatorio mundial de riesgos: lo que se vigila en todo el planeta",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
     </>
   );
 }

@@ -22,6 +22,7 @@
 // ============================================================
 
 import type { Metadata } from "next";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import Link from "next/link";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
 import { ExploradorFuentes, AvisoCaptura } from "@/components/fuentes/explorador";
@@ -303,7 +304,25 @@ export default async function HerramientasPage() {
             (quince simuladores con variables que se mueven a mano y límites escritos).
           </p>
         </section>
-      </main>
+      
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "EL ATLAS DE LAS LENGUAS ▸",
+            ruta: "/lingua",
+            motivo: "el lenguaje humano entero: idiomas, familias, escrituras y diccionario",
+            tipoRelacion: "modulo_de",
+          },
+          {
+            etiqueta: "EL TALLER ▸",
+            ruta: "/taller",
+            motivo: "crea dentro de la casa con las herramientas del taller",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
     </>
   );
 }

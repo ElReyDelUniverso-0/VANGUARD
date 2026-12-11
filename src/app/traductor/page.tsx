@@ -74,6 +74,18 @@ const ENLACES_NUCLEO: EnlaceContextual[] = [
     motivo: "la guerra de hoy que da contexto a cada palabra",
     tipoRelacion: "pertenece_a",
   },
+  {
+    etiqueta: "EL ATLAS DE LAS LENGUAS ▸",
+    ruta: "/lingua",
+    motivo: "las veinte salas con las que el planeta habla: idiomas, familias, escrituras y diccionario",
+    tipoRelacion: "modulo_de",
+  },
+  {
+    etiqueta: "EL OTRO TRADUCTOR ▸",
+    ruta: "/lingua/traductor",
+    motivo: "el motor de Lingua (MyMemory), con su proveedor declarado",
+    tipoRelacion: "modulo_de",
+  },
 ];
 
 export default function TraductorPage() {

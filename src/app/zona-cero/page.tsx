@@ -543,7 +543,19 @@ export default async function ZonaCeroPage() {
           </Link>
         </div>
       </section>
-    </main>
+    
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "EL UNIVERSO ALIEN ▸",
+            ruta: "/aliens",
+            motivo: "la zona alien, hermana de esta sala: lo desconocido con el mismo método",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
     </>
   );
 }

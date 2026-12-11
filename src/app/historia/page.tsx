@@ -189,6 +189,12 @@ const ENLACES_NUCLEO: EnlaceContextual[] = [
     motivo: "la vitrina de objetivos de la casa, con botín real",
     tipoRelacion: "documenta",
   },
+  {
+    etiqueta: "DARK HISTORY ▸",
+    ruta: "/dark-history",
+    motivo: "el archivo de los hechos más oscuros, cada expediente con su fuente y su fecha",
+    tipoRelacion: "documenta",
+  },
 ];
 
 // v402.4: la sala consulta una fuente externa — se refresca cada hora.

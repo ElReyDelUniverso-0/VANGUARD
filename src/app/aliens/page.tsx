@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import UniversoAliensCliente from "@/components/aliens/universo-aliens-cliente";
 
 // v446.x · MÓDULO ALIEN — el universo alienígena como zona cero.
@@ -21,6 +22,27 @@ export default function PageAliens() {
   return (
     <div style={{ minHeight: "100vh" }}>
       <UniversoAliensCliente />
+
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo
+            enlaces={[
+              {
+                etiqueta: "EL ESPACIO ▸",
+                ruta: "/espacio",
+                motivo: "la puerta del cosmos de la casa",
+                tipoRelacion: "modulo_de",
+              },
+              {
+                etiqueta: "LA SALA OSCURA ▸",
+                ruta: "/oscura",
+                motivo: "lo que se calla, con método",
+                tipoRelacion: "modulo_de",
+              },
+            ]}
+            titulo="PUERTAS DE LA CASA"
+          />
+        </section>
     </div>
   );
 }

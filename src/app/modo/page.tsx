@@ -7,6 +7,7 @@
 // (el modo y la cuenta viven en el aparato y en la Ciudadela).
 // ============================================================
 import type { Metadata } from "next";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { jsonLdSeguro } from "@/lib/jsonld-seguro";
 import { SelectorModo } from "./selector-modo";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
@@ -87,7 +88,19 @@ export default function ModoPage() {
             </p>
           </noscript>
         </div>
-      </main>
+      
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "MODO VISITA ▸",
+            ruta: "/visita",
+            motivo: "la casa guiada, sin perderte: qué es cada cosa y por dónde empezar",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
     </>
   );
 }

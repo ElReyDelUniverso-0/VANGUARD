@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import Link from "next/link";
 import { TEORIAS, ARMAS, CIVILIZACIONES, DOCS } from "@/lib/oscura-data";
 import { jsonLdSeguro } from "@/lib/jsonld-seguro";
@@ -189,7 +190,25 @@ export default function OscuraPage() {
             </p>
           </noscript>
         </div>
-      </main>
+      
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "EL UNIVERSO ALIEN ▸",
+            ruta: "/aliens",
+            motivo: "el universo alienígena con el mismo método de la sala oscura",
+            tipoRelacion: "modulo_de",
+          },
+          {
+            etiqueta: "DARK HISTORY ▸",
+            ruta: "/dark-history",
+            motivo: "el archivo de los hechos más oscuros, cada expediente con su fuente",
+            tipoRelacion: "documenta",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
     </>
   );
 }

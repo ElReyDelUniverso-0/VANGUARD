@@ -317,6 +317,17 @@ export const MODULOS: Modulo[] = [
   },
 ];
 
+// ── v472.0 · IDS FUSIONADOS — la llave histórica sigue abierta (MISIÓN 002).
+// El módulo público «planeta» (censo v407.1) se fusionó en «mundo» en v436.0
+// por mandato del Dueño («fusiona todos los similares»). Las siete puertas del
+// centro planetario —/comparador, /rankings, /demografia, /regiones,
+// /organizaciones, /directorio, /colecciones— cuelgan hoy de sus módulos reales;
+// aquí se declara la fusión para que la llave vieja encuentre su casa y ninguna
+// prueba ni enlace antiguo quede roto. Nada se reabre: es la misma puerta.
+export const IDS_FUSIONADOS: { id: string; hoy: string; desde: string }[] = [
+  { id: "planeta", hoy: "mundo", desde: "v436.0" },
+];
+
 // ── recuperados tal cual del registro anterior (mi reemplazo se los había
 //    comido: sin `moduloDe` la cabecera y la carcasa no compilan) ──
 function dentro(ruta: string, href: string) {

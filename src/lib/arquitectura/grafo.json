@@ -1,16 +1,16 @@
 {
   "version": "v414.0",
-  "generado": "2026-11-20",
+  "generado": "2026-12-11",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-11-20 · 182 páginas · 140 rutas de API",
-    "registro": "103 módulos · 165 dependencias declaradas"
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-11 · 210 páginas · 145 rutas de API",
+    "registro": "122 módulos · 182 dependencias declaradas"
   },
   "areas": [
     {
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 150,
+      "enlacesSalientes": 151,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -19,7 +19,7 @@
       "id": "lib/api",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 118,
+      "enlacesSalientes": 123,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 90,
+      "enlacesSalientes": 113,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -38,7 +38,7 @@
       "tipo": "ruta",
       "rutas": 20,
       "enlacesSalientes": 6,
-      "enlacesEntrantes": 66,
+      "enlacesEntrantes": 76,
       "paginas": 20,
       "api": 0
     },
@@ -47,7 +47,7 @@
       "tipo": "ruta",
       "rutas": 13,
       "enlacesSalientes": 22,
-      "enlacesEntrantes": 43,
+      "enlacesEntrantes": 46,
       "paginas": 13,
       "api": 0
     },
@@ -56,7 +56,7 @@
       "tipo": "ruta",
       "rutas": 8,
       "enlacesSalientes": 26,
-      "enlacesEntrantes": 25,
+      "enlacesEntrantes": 26,
       "paginas": 8,
       "api": 0
     },
@@ -65,8 +65,17 @@
       "tipo": "ruta",
       "rutas": 10,
       "enlacesSalientes": 11,
-      "enlacesEntrantes": 39,
+      "enlacesEntrantes": 40,
       "paginas": 10,
+      "api": 0
+    },
+    {
+      "id": "lib/nucleo",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 49,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -74,7 +83,7 @@
       "tipo": "ruta",
       "rutas": 9,
       "enlacesSalientes": 16,
-      "enlacesEntrantes": 28,
+      "enlacesEntrantes": 29,
       "paginas": 9,
       "api": 0
     },
@@ -82,9 +91,18 @@
       "id": "lib/catalogo-real.ts",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 41,
+      "enlacesSalientes": 37,
       "enlacesEntrantes": 0,
       "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/motores",
+      "tipo": "ruta",
+      "rutas": 7,
+      "enlacesSalientes": 12,
+      "enlacesEntrantes": 25,
+      "paginas": 7,
       "api": 0
     },
     {
@@ -115,30 +133,21 @@
       "api": 0
     },
     {
-      "id": "app/motores",
-      "tipo": "ruta",
-      "rutas": 7,
-      "enlacesSalientes": 12,
-      "enlacesEntrantes": 19,
-      "paginas": 7,
-      "api": 0
-    },
-    {
-      "id": "components/creadores",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 30,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/mundos",
       "tipo": "ruta",
       "rutas": 2,
       "enlacesSalientes": 21,
       "enlacesEntrantes": 8,
       "paginas": 2,
+      "api": 0
+    },
+    {
+      "id": "components/creadores",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 27,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -151,6 +160,15 @@
       "api": 0
     },
     {
+      "id": "app/mapas",
+      "tipo": "ruta",
+      "rutas": 3,
+      "enlacesSalientes": 13,
+      "enlacesEntrantes": 12,
+      "paginas": 3,
+      "api": 0
+    },
+    {
       "id": "api/auth",
       "tipo": "ruta",
       "rutas": 6,
@@ -158,6 +176,15 @@
       "enlacesEntrantes": 23,
       "paginas": 0,
       "api": 6
+    },
+    {
+      "id": "app/editorial",
+      "tipo": "ruta",
+      "rutas": 4,
+      "enlacesSalientes": 10,
+      "enlacesEntrantes": 13,
+      "paginas": 4,
+      "api": 0
     },
     {
       "id": "api/creadores",
@@ -169,12 +196,12 @@
       "api": 7
     },
     {
-      "id": "app/editorial",
+      "id": "app/creadores",
       "tipo": "ruta",
-      "rutas": 4,
-      "enlacesSalientes": 10,
-      "enlacesEntrantes": 12,
-      "paginas": 4,
+      "rutas": 6,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 19,
+      "paginas": 6,
       "api": 0
     },
     {
@@ -223,24 +250,6 @@
       "api": 0
     },
     {
-      "id": "app/creadores",
-      "tipo": "ruta",
-      "rutas": 6,
-      "enlacesSalientes": 1,
-      "enlacesEntrantes": 17,
-      "paginas": 6,
-      "api": 0
-    },
-    {
-      "id": "lib/arquitectura",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 17,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/labs",
       "tipo": "ruta",
       "rutas": 2,
@@ -257,6 +266,15 @@
       "enlacesEntrantes": 16,
       "paginas": 0,
       "api": 9
+    },
+    {
+      "id": "lib/arquitectura",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 16,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
     },
     {
       "id": "lib/enciclopedia",
@@ -278,15 +296,6 @@
     },
     {
       "id": "app/arquitectura",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 10,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/navegacion",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 9,
@@ -313,6 +322,15 @@
       "api": 0
     },
     {
+      "id": "app/zona-cero",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 8,
+      "paginas": 2,
+      "api": 0
+    },
+    {
       "id": "api/centro",
       "tipo": "ruta",
       "rutas": 6,
@@ -320,6 +338,15 @@
       "enlacesEntrantes": 12,
       "paginas": 0,
       "api": 6
+    },
+    {
+      "id": "app/escudo",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 7,
+      "paginas": 2,
+      "api": 0
     },
     {
       "id": "api/ugc",
@@ -331,12 +358,12 @@
       "api": 3
     },
     {
-      "id": "app/escudo",
+      "id": "app/navegacion",
       "tipo": "ruta",
-      "rutas": 2,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 6,
-      "paginas": 2,
+      "rutas": 1,
+      "enlacesSalientes": 8,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
       "api": 0
     },
     {
@@ -349,6 +376,15 @@
       "api": 5
     },
     {
+      "id": "app/gobierno",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 7,
+      "paginas": 2,
+      "api": 0
+    },
+    {
       "id": "app/investigacion",
       "tipo": "ruta",
       "rutas": 2,
@@ -358,7 +394,16 @@
       "api": 0
     },
     {
-      "id": "app/mundo",
+      "id": "app/abandonados",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 6,
+      "paginas": 2,
+      "api": 0
+    },
+    {
+      "id": "app/modo",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 6,
@@ -367,7 +412,16 @@
       "api": 0
     },
     {
-      "id": "app/en-vivo",
+      "id": "components/mente",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 10,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/herramientas",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 6,
@@ -377,6 +431,15 @@
     },
     {
       "id": "app/colecciones",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 8,
+      "paginas": 2,
+      "api": 0
+    },
+    {
+      "id": "app/mundo-muerto",
       "tipo": "ruta",
       "rutas": 2,
       "enlacesSalientes": 2,
@@ -403,7 +466,7 @@
       "api": 0
     },
     {
-      "id": "app/modo",
+      "id": "app/espacio",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 5,
@@ -421,7 +484,25 @@
       "api": 4
     },
     {
-      "id": "lib/datos",
+      "id": "api/mente",
+      "tipo": "ruta",
+      "rutas": 3,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 9,
+      "paginas": 0,
+      "api": 3
+    },
+    {
+      "id": "app/en-vivo",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "components/planeta",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 9,
@@ -448,16 +529,7 @@
       "api": 0
     },
     {
-      "id": "lib/planeta",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 9,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "app/atlas",
+      "id": "app/cuaderno",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 4,
@@ -466,7 +538,7 @@
       "api": 0
     },
     {
-      "id": "lib/seo",
+      "id": "lib/experiencia",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 8,
@@ -493,15 +565,6 @@
       "api": 2
     },
     {
-      "id": "lib/nucleo",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 8,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "api/memes",
       "tipo": "ruta",
       "rutas": 2,
@@ -511,7 +574,25 @@
       "api": 2
     },
     {
-      "id": "app/herramientas",
+      "id": "app/mundo",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/traductor",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/descubrir",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 4,
@@ -547,7 +628,7 @@
       "api": 0
     },
     {
-      "id": "components/planeta",
+      "id": "components/cine",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 8,
@@ -556,7 +637,7 @@
       "api": 0
     },
     {
-      "id": "app/espacio",
+      "id": "app/historia",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 4,
@@ -565,12 +646,12 @@
       "api": 0
     },
     {
-      "id": "components/experiencia",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 7,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
+      "id": "app/dark-history",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
       "api": 0
     },
     {
@@ -581,6 +662,24 @@
       "enlacesEntrantes": 7,
       "paginas": 0,
       "api": 2
+    },
+    {
+      "id": "lib/datos",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/desastres",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
     },
     {
       "id": "app/estado",
@@ -601,7 +700,34 @@
       "api": 0
     },
     {
-      "id": "app/mapas",
+      "id": "app/page.tsx",
+      "tipo": "ruta",
+      "rutas": 0,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/atlas",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "components/descubrimiento",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/centinela",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 3,
@@ -646,28 +772,28 @@
       "api": 0
     },
     {
-      "id": "app/radio",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/historia",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
       "id": "app/escenarios",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/aliens",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/oscura",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
       "enlacesEntrantes": 4,
       "paginas": 1,
       "api": 0
@@ -682,25 +808,7 @@
       "api": 2
     },
     {
-      "id": "api/mente",
-      "tipo": "ruta",
-      "rutas": 3,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 6,
-      "paginas": 0,
-      "api": 3
-    },
-    {
-      "id": "components/mente",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 6,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "app/traductor",
+      "id": "app/trailer",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 2,
@@ -727,7 +835,16 @@
       "api": 0
     },
     {
-      "id": "app/centinela",
+      "id": "components/experiencia",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 6,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/comparador",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 2,
@@ -736,7 +853,7 @@
       "api": 0
     },
     {
-      "id": "app/comparador",
+      "id": "app/radio",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 2,
@@ -755,6 +872,24 @@
     },
     {
       "id": "app/mision",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/global-danger",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/orden",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 2,
@@ -799,7 +934,7 @@
       "api": 0
     },
     {
-      "id": "lib/version.ts",
+      "id": "components/mundo-muerto",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 5,
@@ -808,7 +943,7 @@
       "api": 0
     },
     {
-      "id": "lib/bitacora.ts",
+      "id": "lib/version.ts",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 5,
@@ -844,38 +979,20 @@
       "api": 0
     },
     {
-      "id": "app/page.tsx",
+      "id": "api/zona-cero",
       "tipo": "ruta",
-      "rutas": 0,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 0,
+      "rutas": 2,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 5,
       "paginas": 0,
-      "api": 0
+      "api": 2
     },
     {
-      "id": "app/trailer",
+      "id": "app/critica",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 2,
       "enlacesEntrantes": 3,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "lib/navegacion",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "app/sala",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 1,
-      "enlacesEntrantes": 4,
       "paginas": 1,
       "api": 0
     },
@@ -898,6 +1015,15 @@
       "api": 0
     },
     {
+      "id": "app/tierra",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/divisas",
       "tipo": "ruta",
       "rutas": 1,
@@ -907,12 +1033,21 @@
       "api": 0
     },
     {
-      "id": "components/vida",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
+      "id": "app/finanzas",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 3,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/morbo",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 3,
+      "paginas": 1,
       "api": 0
     },
     {
@@ -925,7 +1060,16 @@
       "api": 0
     },
     {
-      "id": "app/zona-cero",
+      "id": "app/entrar",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/mi-universo",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 1,
@@ -935,6 +1079,15 @@
     },
     {
       "id": "app/pulso-mundial",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/mapa",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 1,
@@ -970,7 +1123,7 @@
       "api": 0
     },
     {
-      "id": "app/objetivos",
+      "id": "app/nucleo",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 1,
@@ -1006,7 +1159,7 @@
       "api": 0
     },
     {
-      "id": "lib/experiencia",
+      "id": "lib/seo",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 4,
@@ -1087,6 +1240,15 @@
       "api": 1
     },
     {
+      "id": "lib/bitacora.ts",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "api/news",
       "tipo": "ruta",
       "rutas": 1,
@@ -1105,6 +1267,15 @@
       "api": 1
     },
     {
+      "id": "components/operacion",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "api/presence",
       "tipo": "ruta",
       "rutas": 1,
@@ -1115,6 +1286,15 @@
     },
     {
       "id": "api/pulso",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 0,
+      "api": 1
+    },
+    {
+      "id": "api/radio",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -1150,6 +1330,15 @@
       "api": 1
     },
     {
+      "id": "app/buscar",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/clasico",
       "tipo": "ruta",
       "rutas": 1,
@@ -1159,29 +1348,29 @@
       "api": 0
     },
     {
+      "id": "app/config",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 3,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "lib/descubrimiento",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/directorio",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
       "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/entrar",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/mi-universo",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 1,
-      "enlacesEntrantes": 3,
       "paginas": 1,
       "api": 0
     },
@@ -1204,7 +1393,25 @@
       "api": 0
     },
     {
+      "id": "app/informacion",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/lectura",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/mercado",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -1222,7 +1429,7 @@
       "api": 0
     },
     {
-      "id": "app/nucleo",
+      "id": "app/objetivos",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -1232,15 +1439,6 @@
     },
     {
       "id": "app/offline",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/oscura",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -1267,7 +1465,7 @@
       "api": 0
     },
     {
-      "id": "app/teatro-3d",
+      "id": "app/sala",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -1276,7 +1474,25 @@
       "api": 0
     },
     {
-      "id": "app/tierra",
+      "id": "app/simbolos",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/taller",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/teatro-3d",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -1304,6 +1520,42 @@
     },
     {
       "id": "app/verdad-cruda",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/visita",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/votacion",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/war-humanity",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/worlds",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -1420,24 +1672,6 @@
       "api": 1
     },
     {
-      "id": "components/lingua",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "api/maestro",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 3,
-      "paginas": 0,
-      "api": 1
-    },
-    {
       "id": "api/media",
       "tipo": "ruta",
       "rutas": 1,
@@ -1445,15 +1679,6 @@
       "enlacesEntrantes": 3,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "components/vanguard2",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "api/mercado",
@@ -1501,8 +1726,8 @@
       "api": 2
     },
     {
-      "id": "app/layout.tsx",
-      "tipo": "ruta",
+      "id": "components/zona-cero",
+      "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 3,
       "enlacesEntrantes": 0,
@@ -1519,21 +1744,30 @@
       "api": 1
     },
     {
-      "id": "app/informacion",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 3,
-      "paginas": 1,
+      "id": "lib/mapas",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
-      "id": "app/worlds",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 3,
-      "paginas": 1,
+      "id": "components/mapas",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "components/abandonados",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -1600,6 +1834,15 @@
       "api": 0
     },
     {
+      "id": "api/desastres",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "api/geopolitics",
       "tipo": "ruta",
       "rutas": 1,
@@ -1652,6 +1895,33 @@
       "enlacesEntrantes": 2,
       "paginas": 0,
       "api": 1
+    },
+    {
+      "id": "components/lingua",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "api/maestro",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 0,
+      "api": 1
+    },
+    {
+      "id": "components/vanguard2",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
     },
     {
       "id": "api/mi-universo",
@@ -1717,15 +1987,6 @@
       "api": 1
     },
     {
-      "id": "components/radio",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "api/reclutar",
       "tipo": "ruta",
       "rutas": 1,
@@ -1789,6 +2050,15 @@
       "api": 1
     },
     {
+      "id": "api/voz",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "api/wiki",
       "tipo": "ruta",
       "rutas": 1,
@@ -1798,16 +2068,7 @@
       "api": 1
     },
     {
-      "id": "api/zona-cero",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 2,
-      "paginas": 0,
-      "api": 1
-    },
-    {
-      "id": "components/trailer",
+      "id": "lib/navegacion",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 2,
@@ -1843,6 +2104,15 @@
       "api": 0
     },
     {
+      "id": "lib/planeta",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/llms.txt",
       "tipo": "ruta",
       "rutas": 1,
@@ -1852,10 +2122,28 @@
       "api": 1
     },
     {
-      "id": "lib/editorial",
+      "id": "components/mercado",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "components/vida",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "components/aliens",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -1915,13 +2203,13 @@
       "api": 0
     },
     {
-      "id": "api/radio",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 1,
+      "id": "components/radio",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
       "paginas": 0,
-      "api": 1
+      "api": 0
     },
     {
       "id": "components/redes",
@@ -1969,7 +2257,7 @@
       "api": 0
     },
     {
-      "id": "components/zona-cero",
+      "id": "components/trailer",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
@@ -1979,6 +2267,15 @@
     },
     {
       "id": "components/travesia",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "components/config",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
@@ -2005,7 +2302,25 @@
       "api": 1
     },
     {
+      "id": "app/layout.tsx",
+      "tipo": "ruta",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "lib/agente",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "lib/mundo-muerto",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
@@ -2023,6 +2338,15 @@
       "api": 0
     },
     {
+      "id": "components/cuaderno",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "components/resiliencia",
       "tipo": "soporte",
       "rutas": 0,
@@ -2032,7 +2356,7 @@
       "api": 0
     },
     {
-      "id": "components/operacion",
+      "id": "components/taller",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
@@ -2041,13 +2365,40 @@
       "api": 0
     },
     {
-      "id": "app/not-found.tsx",
-      "tipo": "ruta",
+      "id": "components/oscuridad",
+      "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
+    },
+    {
+      "id": "components/guerra",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/gdelt",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 1
+    },
+    {
+      "id": "app/rss",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 1
     },
     {
       "id": "app/sitemap.xml",
@@ -2090,12 +2441,12 @@
       "n": 15
     },
     {
-      "desde": "components/creadores",
-      "hacia": "app/creadores",
+      "desde": "lib/enciclopedia",
+      "hacia": "app/lingua",
       "n": 15
     },
     {
-      "desde": "lib/enciclopedia",
+      "desde": "lib/nucleo",
       "hacia": "app/lingua",
       "n": 15
     },
@@ -2103,6 +2454,11 @@
       "desde": "components/creadores",
       "hacia": "api/creadores",
       "n": 13
+    },
+    {
+      "desde": "components/creadores",
+      "hacia": "app/creadores",
+      "n": 12
     },
     {
       "desde": "app/academia",
@@ -2152,11 +2508,6 @@
     {
       "desde": "components/ciencia",
       "hacia": "app/ciencia",
-      "n": 9
-    },
-    {
-      "desde": "lib/planeta",
-      "hacia": "app/lingua",
       "n": 9
     },
     {
@@ -2215,6 +2566,16 @@
       "n": 6
     },
     {
+      "desde": "app/mapas",
+      "hacia": "app/mapas",
+      "n": 6
+    },
+    {
+      "desde": "lib/nucleo",
+      "hacia": "app/motores",
+      "n": 6
+    },
+    {
       "desde": "app/modo",
       "hacia": "api/auth",
       "n": 5
@@ -2235,8 +2596,18 @@
       "n": 5
     },
     {
+      "desde": "components/mente",
+      "hacia": "api/mente",
+      "n": 5
+    },
+    {
       "desde": "lib/api",
       "hacia": "api/nucleo",
+      "n": 5
+    },
+    {
+      "desde": "lib/nucleo",
+      "hacia": "app/ciencia",
       "n": 5
     },
     {
@@ -2295,6 +2666,16 @@
       "n": 4
     },
     {
+      "desde": "app/mapas",
+      "hacia": "app/creadores",
+      "n": 4
+    },
+    {
+      "desde": "components/mundo-muerto",
+      "hacia": "app/mundo-muerto",
+      "n": 4
+    },
+    {
       "desde": "app/conocimiento",
       "hacia": "app/mundos",
       "n": 4
@@ -2325,7 +2706,7 @@
       "n": 4
     },
     {
-      "desde": "lib/seo",
+      "desde": "lib/nucleo",
       "hacia": "app/academia",
       "n": 3
     },
@@ -2338,40 +2719,11 @@
       "desde": "lib/catalogo-real.ts",
       "hacia": "api/auth",
       "n": 3
-    },
-    {
-      "desde": "components/vanguard",
-      "hacia": "api/contrib",
-      "n": 3
-    },
-    {
-      "desde": "lib/api",
-      "hacia": "api/contrib",
-      "n": 3
-    },
-    {
-      "desde": "lib/catalogo-real.ts",
-      "hacia": "api/contrib",
-      "n": 3
-    },
-    {
-      "desde": "components/vanguard",
-      "hacia": "api/earthquakes",
-      "n": 3
-    },
-    {
-      "desde": "lib/api",
-      "hacia": "api/lingua",
-      "n": 3
-    },
-    {
-      "desde": "lib/api",
-      "hacia": "api/memoria",
-      "n": 3
     }
   ],
   "ciclosDeEnlace": [
     [
+      "app/aliens",
       "app/arquitectura",
       "app/atlas",
       "app/audios",
@@ -2384,30 +2736,46 @@
       "app/conocimiento",
       "app/cronica",
       "app/cruce",
+      "app/cuaderno",
+      "app/dark-history",
       "app/datos",
       "app/datos-mundiales",
       "app/demografia",
+      "app/descubrir",
       "app/divisas",
       "app/en-vivo",
       "app/escenarios",
+      "app/espacio",
       "app/guerra-hoy",
       "app/herramientas",
       "app/historia",
       "app/inteligencia",
       "app/investigacion",
       "app/labs",
+      "app/lingua",
       "app/mapas",
       "app/mundo",
       "app/mundos",
       "app/musica",
       "app/navegacion",
+      "app/nucleo",
       "app/oportunidades",
+      "app/orden",
       "app/organizaciones",
+      "app/oscura",
+      "app/perfil",
+      "app/radio",
       "app/sistema",
       "app/torre",
+      "app/traductor",
       "app/ver-guerra",
       "app/voz",
       "app/zona-cero"
+    ],
+    [
+      "app/desastres",
+      "app/global-danger",
+      "app/tierra"
     ],
     [
       "app/modulo",
@@ -2416,16 +2784,12 @@
     [
       "app/escudo",
       "app/estado"
-    ],
-    [
-      "app/constelacion",
-      "app/sala"
     ]
   ],
   "registro": {
-    "modulos": 103,
-    "dependencias": 165,
-    "unicas": 43,
+    "modulos": 122,
+    "dependencias": 182,
+    "unicas": 52,
     "rotas": []
   },
   "huecos": {
@@ -2434,19 +2798,20 @@
       "/api/contrib/[id]/vote",
       "/api/live/streams/[id]/chat",
       "/api/live/streams/[id]/donate",
+      "/gdelt",
+      "/rss",
       "/sitemap.xml",
       "/sitemaps/[seccion]/sitemap.xml"
     ],
     "paginasDeUnEnlace": [
       "/ciencia/disciplina/[id]",
       "/ciencia/idea/[id]",
-      "/conocimiento/enciclopedia/buscar",
       "/conocimiento/enciclopedia/categoria/[id]"
     ],
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 164
+        "consumidores": 168
       },
       {
         "ruta": "/api/news",

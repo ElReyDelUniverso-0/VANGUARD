@@ -166,10 +166,16 @@ export const FAMILIAS_MODULO: FamiliaModulos[] = [
         nombre: "Las salas del conflicto",
         papel: "La entrada por teatro: cada guerra con su archivo de cables, su señal fresca y su mapa.",
       },
+      {
+        ruta: "/war-humanity",
+        nombre: "War & Humanity",
+        papel:
+          "El centro mundial de las guerras y las crisis humanitarias en cifras por país y año, con la fuente de cada dato.",
+      },
     ],
     motivo:
       "Ocho puertas que sirven la MISMA tabla NewsItem con distinto orden. Un cable que entra por /noticia aparece en /en-vivo, /vertigo y /archivo-mundial; antes no había ni un enlace entre ellas.",
-    cifra: "8 puertas · 1 archivo · 1 tabla (NewsItem)",
+    cifra: "9 puertas · 1 archivo · 1 tabla (NewsItem)",
   },
   {
     id: "familia-simulacion",
@@ -297,12 +303,33 @@ export const FAMILIAS_MODULO: FamiliaModulos[] = [
     id: "familia-casa",
     pregunta: "¿Dónde está cada cosa dentro de la propia casa?",
     canonico: {
-      ruta: "/orden",
-      nombre: "El orden de batalla",
+      ruta: "/mapa",
+      nombre: "El mapa de la casa",
       papel:
-        "La casa entera en un solo cuerpo: siete divisiones, las 156 salas con su código y un buscador que filtra mientras escribes.",
+        "La respuesta a la confusión: todos los módulos de la casa agrupados por tema, con su descripción y su puerta real. La puerta canónica del índice; las demás lentes se declaran en esta misma familia.",
     },
     piezas: [
+      {
+        ruta: "/orden",
+        nombre: "El orden de batalla",
+        papel:
+          "La casa entera en un solo cuerpo: siete divisiones, las 156 salas con su código y un buscador que filtra mientras escribes.",
+      },
+      {
+        ruta: "/modulos",
+        nombre: "El índice de los módulos",
+        papel: "Los módulos del menú uno a uno, con sus salas: la misma casa leída por módulos.",
+      },
+      {
+        ruta: "/simbolos",
+        nombre: "La sala de los símbolos",
+        papel: "Los signos vivos de la casa: emblemas, marcas y figuras, reunidos y explicados.",
+      },
+      {
+        ruta: "/visita",
+        nombre: "El modo visita",
+        papel: "El recorrido guiado para quien llega de primera vez: qué es cada cosa y por dónde empezar.",
+      },
       {
         ruta: "/",
         nombre: "La portada",
@@ -440,8 +467,8 @@ export const FAMILIAS_MODULO: FamiliaModulos[] = [
       },
     ],
     motivo:
-      "La casa también es un módulo: dónde está cada puerta (/orden), cómo se mide su salud (/estado, /torre, /calidad), qué guarda de ti (/privacidad, /mi-universo, /cuaderno) y cómo se ajusta a tu pantalla (/config). El cuartel ya no existe como destino: cada sala tiene su URL y el índice las declara todas.",
-    cifra: "28 puertas · 156 salas · 1 buscador",
+      "La casa también es un módulo: dónde está cada puerta (/mapa, /orden), cómo se mide su salud (/estado, /torre, /calidad), qué guarda de ti (/privacidad, /mi-universo, /cuaderno) y cómo se ajusta a tu pantalla (/config). El cuartel ya no existe como destino: cada sala tiene su URL y el índice las declara todas.",
+    cifra: "32 puertas · 156 salas · 1 buscador",
   },
   {
     id: "familia-lengua",
@@ -863,10 +890,22 @@ export const FAMILIAS_MODULO: FamiliaModulos[] = [
         nombre: "El detector de bolsillo",
         papel: "Lo mismo sobre lo tuyo, en tu navegador y sin enviar nada a ningún servidor.",
       },
+      {
+        ruta: "/global-danger",
+        nombre: "Global Danger",
+        papel:
+          "El observatorio mundial de riesgos: contaminación, brotes, hambre, desastres, ambiente y recursos, cada cifra con fecha, fuente y método.",
+      },
+      {
+        ruta: "/desastres",
+        nombre: "Disaster Radar",
+        papel:
+          "Los desastres naturales en vivo —sismos del USGS y eventos de la NASA EONET— con la fecha y la fuente de cada uno. No sustituye a las alertas oficiales.",
+      },
     ],
     motivo:
-      "Cuatro clases de aviso y una herramienta que los vigila: lo que se acerca a tu casa, lo que se documenta como abuso, lo que hay que tener previsto y lo que no debe salir publicado. Comparten la misma lógica —un umbral, un aviso, una fuente— y hasta ahora estaban en cuatro módulos distintos.",
-    cifra: "7 puertas · 4 clases de aviso",
+      "Cinco clases de aviso y una herramienta que los vigila: lo que se acerca a tu casa, lo que se documenta como abuso, lo que hay que tener previsto, lo que se rompe en el planeta y lo que no debe salir publicado. Comparten la misma lógica —un umbral, un aviso, una fuente— y hasta ahora estaban en cuatro módulos distintos.",
+    cifra: "9 puertas · 5 clases de aviso",
   },
   {
     id: "familia-archivo",
@@ -922,6 +961,59 @@ export const FAMILIAS_MODULO: FamiliaModulos[] = [
     motivo:
       "El archivo no es un adorno: es la prueba. Búsqueda en tres instituciones, comparación de dos piezas, ficha de quién publica cada cosa y el método con el que se investiga. Sin esta familia, la casa afirma cosas sin poder mostrar el papel.",
     cifra: "9 puertas · 3 instituciones · derechos declarados",
+  },
+  // ── v472.0 LA COBERTURA (MISIÓN 002) — familias que faltaban declarar:
+  // las puertas ya vivían; lo que no había era la pregunta que las une.
+  {
+    id: "familia-juego",
+    pregunta: "¿A qué juegas y con qué rango?",
+    canonico: {
+      ruta: "/cuartel",
+      nombre: "El Cuartel",
+      papel:
+        "Salas, misiones y mando: la puerta del juego de la casa y una de las cuatro de la portada. Antes no estaba en ningún registro.",
+    },
+    piezas: [
+      {
+        ruta: "/votacion",
+        nombre: "La votación del mundo",
+        papel: "Lo que el mundo vota: preguntas abiertas a los visitantes con resultados en vivo y recuento público.",
+      },
+      {
+        ruta: "/mercado",
+        nombre: "El mercado",
+        papel: "Los módulos de la casa, uno detrás de otro: el escaparate vivo de todo lo que hay para jugar y leer.",
+      },
+    ],
+    motivo:
+      "El juego no son tres herramientas sueltas: el Cuartel manda, la votación cuenta la voz del mundo y el mercado enseña la casa entera desfilando. Sin esta familia, las tres puertas se buscaban sin encontrarse — y el Cuartel, la tercera puerta de la portada, no existía para el censo.",
+    cifra: "3 puertas · todas vivas en src/app · 12 habitaciones registradas en v472.0",
+  },
+  {
+    id: "familia-desconocido",
+    pregunta: "¿Qué hay más allá de lo conocido, y qué se ocultó?",
+    canonico: {
+      ruta: "/aliens",
+      nombre: "El universo alien",
+      papel:
+        "El universo alienígena como zona cero: expedientes y fenómenos con el mismo método de la casa — lo que se sabe, lo que se afirma y lo que no se demuestra, declarado.",
+    },
+    piezas: [
+      {
+        ruta: "/dark-history",
+        nombre: "Dark History",
+        papel: "El archivo de los hechos más oscuros de la historia, cada expediente con su fuente y su fecha.",
+      },
+      {
+        ruta: "/mundo-muerto",
+        nombre: "El Mundo Muerto",
+        papel:
+          "Un esqueleto humano en 3D, hueso a hueso, con sus módulos crudos: lo que el cuerpo y la muerte esconden, cada cifra con su fuente.",
+      },
+    ],
+    motivo:
+      "Aliens, historia oscura y el mundo muerto responden a la misma pregunta del lector —lo que está más allá de lo que se cuenta— y hasta hoy vivían en tres rincones sin ninguna puerta en común: dos de ellos ni siquiera estaban en el censo.",
+    cifra: "3 puertas · 2.186 líneas de datos aliens · 1.466 de dark-history · 1 esqueleto 3D",
   },
 ] as FamiliaModulos[];
 

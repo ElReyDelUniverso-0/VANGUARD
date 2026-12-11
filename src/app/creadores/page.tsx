@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { AccesoTaller } from "@/components/taller/acceso";
 import { Vitrina } from "@/components/creadores/vitrina";
 
@@ -15,6 +16,24 @@ export default function CreadoresPage() {
     <main className="min-h-screen bg-[#06080c]">
       <AccesoTaller />
       <Vitrina />
-    </main>
+    
+        {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
+          <EnlacesNucleo enlaces={[
+          {
+            etiqueta: "EL TALLER ▸",
+            ruta: "/taller",
+            motivo: "las herramientas de creación de la casa, juntas en un taller",
+            tipoRelacion: "modulo_de",
+          },
+          {
+            etiqueta: "LA VOTACIÓN DEL MUNDO ▸",
+            ruta: "/votacion",
+            motivo: "la voz de la comunidad contada en votos abiertos",
+            tipoRelacion: "modulo_de",
+          },
+        ]} titulo="PUERTAS DE LA CASA" />
+        </section>
+</main>
   );
 }

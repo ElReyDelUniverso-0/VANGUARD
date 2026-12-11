@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v472.0",
+    nombre: "LA COBERTURA TOTAL — el universo se declara completo (MISIÓN 002)",
+    tipo: "tecno",
+    hitos: [
+      "Las doce habitaciones que existían y no estaban en ningún registro —El Cuartel, El Taller, Aliens, Dark History, War & Humanity, Global Danger, Disaster Radar, La Votación, El Mercado, Los Símbolos, Modo Visita y la ficha de módulo— entran al censo del Núcleo con sus dependencias y sus fichas honestas.",
+      "Los duplicados abiertos se declaran en las familias sin cerrar nada: nacen familia-juego y familia-desconocido; Global Danger y Disaster Radar se unen a Vigilancia; War & Humanity a Redacción; y /mapa se proclama puerta canónica del índice con /orden, /modulos, /simbolos y /visita declarados a su lado. Las siete puertas compartidas escriben su módulo canónico.",
+      "Se cierran las islas de enlaces: la sala /lingua (veinte puertas) recibe por fin su entrada desde el traductor y las herramientas, y cada habitación nueva gana sus chips de ida y vuelta con el patrón EnlacesNucleo. Censo y grafo regenerados (210 páginas cubiertas, cero huecos). El TAMIZ vuelve a leer ?tipo= de la URL; /api/desastres se cataloga; el fantasma /api/voz se retira del mapa. Pruebas de la casa: arquitectura 15/15 y núcleo 30/30 — siete fallos históricos, cero hoy.",
+    ],
+  },
+  {
     version: "v471.0",
     nombre: "EL TALLER Y LAS FUENTES — integración de las entregas de Arena",
     tipo: "tecno",
