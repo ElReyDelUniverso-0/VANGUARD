@@ -74,6 +74,7 @@ function TeletipoVivo() {
             <Link
               key={n.id + i}
               href={`/lectura/${n.id}`}
+              prefetch={false}
               aria-hidden={i >= cables.length ? true : undefined}
               tabIndex={i >= cables.length ? -1 : undefined}
             >

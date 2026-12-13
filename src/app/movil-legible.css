@@ -1,0 +1,47 @@
+/* Mobile usability: scoped to shared chrome/home, never scale a simulator's canvas. */
+@media (max-width: 760px) {
+  #vanguard-rebirth { font-size:16px; }
+  #vanguard-rebirth .rb-header { padding:16px; gap:14px; }
+  #vanguard-rebirth .rb-brand { font-size:20px; }
+  #vanguard-rebirth .rb-brand small { font-size:11px; letter-spacing:.08em; padding-left:0; }
+  #vanguard-rebirth .rb-header nav { font-size:15px; gap:18px; }
+  #vanguard-rebirth .rb-header nav a { display:inline-flex;align-items:center;min-height:44px; }
+  #vanguard-rebirth .rb-profile { font-size:14px;min-height:44px;display:inline-flex;align-items:center; }
+  #vanguard-rebirth .rb-hero { padding:28px 18px 24px; }
+  #vanguard-rebirth h1 { font-size:clamp(38px,10vw,54px); }
+  #vanguard-rebirth .rb-lead { font-size:17px;line-height:1.65; }
+  #vanguard-rebirth .rb-eyebrow { font-size:12px;letter-spacing:.09em; }
+  #vanguard-rebirth .rb-hero-note { font-size:14px;line-height:1.6; }
+  #vanguard-rebirth .rb-primary,#vanguard-rebirth .rb-secondary { font-size:16px!important;min-height:48px;padding:12px 16px; }
+  #vanguard-rebirth .rb-eye-scene { height:190px;margin-top:16px; }
+  #vanguard-rebirth .rb-eye-label { font-size:11px;letter-spacing:.09em; }
+  /* Coordinates and scroll instruction duplicate the visual hierarchy; no function removed. */
+  #vanguard-rebirth .rb-coordinate,#vanguard-rebirth .rb-hero-bottom { display:none; }
+  #vanguard-rebirth .rb-search-section,#vanguard-rebirth .rb-spaces,#vanguard-rebirth .rb-discover { padding:30px 18px; }
+  #vanguard-rebirth .rb-search { padding:6px 8px;gap:6px; }
+  #vanguard-rebirth .rb-search input { font-size:16px; }
+  #vanguard-rebirth .rb-search button { font-size:14px;min-height:46px; }
+  #vanguard-rebirth .rb-muted { font-size:14px;line-height:1.6; }
+  #vanguard-rebirth .rb-space-grid { grid-template-columns:1fr;gap:12px; }
+  #vanguard-rebirth .rb-space { padding:20px;min-height:0; }
+  #vanguard-rebirth .rb-space-top { margin-bottom:12px; }
+  #vanguard-rebirth .rb-space-top small { font-size:12px; }
+  #vanguard-rebirth .rb-space h3 { font-size:25px; }
+  #vanguard-rebirth .rb-space p,#vanguard-rebirth .rb-space .rb-space-verbo { font-size:16px;line-height:1.6; }
+  #vanguard-rebirth .rb-section-heading>a,#vanguard-rebirth .rb-dest-foot>a { font-size:16px;min-height:44px;display:inline-flex;align-items:center; }
+  #vanguard-rebirth .rb-filters button { font-size:14px;min-height:44px; }
+  #vanguard-rebirth .rb-dest-copy>p,#vanguard-rebirth .rb-next p,#vanguard-rebirth .rb-community p:not(.rb-eyebrow),#vanguard-rebirth .rb-footer p { font-size:16px;line-height:1.65; }
+  #vanguard-rebirth .rb-dest-copy>small,#vanguard-rebirth .rb-next small,#vanguard-rebirth .rb-community small,#vanguard-rebirth .rb-footer small { font-size:12px; }
+  #vanguard-rebirth .rb-footer nav { font-size:15px; }
+  #vanguard-rebirth .rb-footer nav a { min-height:44px;display:inline-flex;align-items:center; }
+  .vx-carcasa nav[aria-label="Los ocho espacios de Vanguard"] { font-size:16px!important;padding:8px 16px!important;gap:20px!important; }
+  .vx-carcasa nav[aria-label="Los ocho espacios de Vanguard"] a { min-height:44px;display:inline-flex;align-items:center; }
+  .vx-pest-in { height:auto;min-height:48px; }
+  .vx-pest-lista a { font-size:14px;min-height:48px;display:inline-flex;align-items:center; }
+  .vx-pest-mod { font-size:12px;letter-spacing:.03em; }
+  .vx-tabbar a { min-height:48px;font-size:12px; }
+  .op-ajustes-grupo>p { font-size:16px;line-height:1.5; }
+  .op-ajustes-opciones { flex-wrap:wrap; }
+  .op-ajustes-opciones button { font-size:16px;min-height:46px;padding:10px 14px; }
+  .op-ajustes-pie { font-size:15px;line-height:1.6; }
+}
