@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v474.2",
+    nombre: "EL ESTUDIO — la galería dejó de mentir",
+    tipo: "tecno",
+    hitos: [
+      "Publicado un mundo real en producción, la galería siguió cinco minutos diciendo «Todavía no hay mundos». La cabecera lo confesaba: caché STALE con tiempo de staleness de cinco minutos y ninguna regeneración detrás — en este Worker el ISR no tiene dónde reescribir, así que revalidate equivale a congelar la foto del build.",
+      "La galería y la ficha del mundo pasan a dinámicas: una lectura indexada de D1 por visita, milisegundos de CPU, y el mundo que alguien publica aparece de verdad. La suite gana la comprobación que impide volver al caché por tiempo, para que la mentira no pueda reaparecer en silencio.",
+      "También se midió el circuito entero contra la casa viva: el servidor rechazó un mundo inválido con el mensaje exacto («Al mundo le falta: objetos, personaje, regla»), aceptó el del tutorial aprobado por el moderador, y su ficha se abre y se puede remezclar.",
+    ],
+  },
+  {
     version: "v474.1",
     nombre: "EL ESTUDIO — cualquiera puede ser creador",
     tipo: "tecno",

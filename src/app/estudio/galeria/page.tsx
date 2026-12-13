@@ -8,8 +8,18 @@ import "@/components/estudio/estudio.css";
 
 // v474.0 EL ESTUDIO — LA GALERÍA: los mundos que la gente publicó.
 // Lee de la comunidad que ya existe (UgcItem, kind="mundo"), sin tablas
-// nuevas. ISR honesto: una minuto de caché, no "tiempo real" fingido.
-export const revalidate = 60;
+// nuevas.
+//
+// v474.2 · MEDIDO, NO SUPUESTO: con `revalidate = 60` esta página servía la
+// foto del build PARA SIEMPRE. Se publicó un mundo a las 18:12 y cinco
+// minutos después la galería seguía diciendo «Todavía no hay mundos»; la
+// cabecera lo confesaba: `x-nextjs-cache: STALE` con `x-nextjs-stale-time:
+// 300` y sin regeneración detrás (en este Worker el ISR no tiene almacén
+// incremental que reescribir). Una galería vacía para siempre es una mentira
+// de la casa, así que aquí se paga el precio: una lectura indexada de D1 de
+// como mucho 36 filas por visita, sin caché de página. El coste de CPU es de
+// milisegundos; el coste de mentir, la casa entera.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Galería de mundos — El Estudio de Vanguard",

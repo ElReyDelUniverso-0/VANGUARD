@@ -486,6 +486,18 @@ await verificar("el tablero se pinta sin una sola imagen", () => {
   afirmar(lienzo.includes("colorCasilla"), "el tablero no usa los colores deterministas del terreno");
 });
 
+await verificar("la galería no se congela: en este Worker el ISR sirve STALE", () => {
+  // v474.2 · medido en producción: con revalidate=60 se publicó un mundo y
+  // cinco minutos después la galería seguía diciendo «Todavía no hay mundos»,
+  // con x-nextjs-cache: STALE y sin regeneración detrás. Una lista viva no se
+  // cachea por tiempo en este despliegue.
+  const galeria = readFileSync(join(RAIZ, "src", "app", "estudio", "galeria", "page.tsx"), "utf8");
+  afirmar(/export const dynamic = "force-dynamic"/.test(galeria), "la galería no es dinámica: volvería a congelarse");
+  afirmar(!/export const revalidate\s*=/.test(galeria), "la galería vuelve a confiar en revalidate");
+  const ficha = readFileSync(join(RAIZ, "src", "app", "estudio", "mundo", "[id]", "page.tsx"), "utf8");
+  afirmar(/export const dynamic = "force-dynamic"/.test(ficha), "la ficha del mundo se congelaría con el build");
+});
+
 // ── resumen ────────────────────────────────────────────────────────
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallan}`);

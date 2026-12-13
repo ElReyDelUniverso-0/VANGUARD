@@ -7879,9 +7879,20 @@
 // en los OCHO idiomas. ⑥ SEGURIDAD y pruebas: presupuesto por mundo (160
 // objetos, 60 reglas, 20 KB, 600 pasos) y 38 comprobaciones propias que
 // COMPILAN Y EJECUTAN la librería, en la puerta del CI.
-export const APP_VERSION = "v474.1";
+// ── v474.2 EL ESTUDIO — la galería dejó de mentir. Publicado un mundo en
+// producción a las 18:12, cinco minutos después /estudio/galeria seguía
+// diciendo «Todavía no hay mundos»: la cabecera confesaba `x-nextjs-cache:
+// STALE` con `stale-time: 300` y ninguna regeneración detrás — en este Worker
+// el ISR no tiene almacén incremental que reescribir, así que `revalidate`
+// equivale a congelar la foto del build. La galería y la ficha del mundo pasan
+// a dinámicas (una lectura de D1 por visita, milisegundos de CPU) y la suite
+// gana la comprobación que impide volver atrás. El mundo publicado sigue vivo
+// y aprobado por el moderador: la casa no se toca, se corrige.
+export const APP_VERSION = "v474.2";
 export const APP_CODENAME = "EL ESTUDIO";
-export const APP_VERSION_ANTERIOR = "v474.0"; // EL ARCHIVO QUE NUNCA CALLA
+export const APP_VERSION_ANTERIOR = "v474.1"; // EL ESTUDIO
+// (anterior) export const APP_VERSION = "v474.1";
+// (anterior) export const APP_VERSION_ANTERIOR = "v474.0"; // EL ARCHIVO QUE NUNCA CALLA
 // (anterior) export const APP_VERSION = "v474.0";
 // (anterior) export const APP_CODENAME = "EL ARCHIVO QUE NUNCA CALLA";
 // (anterior) export const APP_VERSION_ANTERIOR = "v473.1"; // EL PLANETA CON PIEL

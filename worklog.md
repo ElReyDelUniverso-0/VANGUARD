@@ -655,3 +655,10 @@ Rote ambos en cuanto lea esta línea.
 - Verificación en esta caja (2 vCPU / 1 GB): tsc acotado del Estudio y de la API SIN ERRORES; eslint sin errores en todos los ficheros nuevos; arquitectura 15/15; núcleo 30/30; plataforma 11/12 (el fallo restante es el preexistente declarado del proveedor de IA); estudio 38/38. Build completo y publicación: los juzga el workflow.
 - Sin tocar: tablas, D1, `next.config.ts`, `wrangler.jsonc`, `open-next.config.ts`, secretos. Rutas nuevas: `/estudio`, `/estudio/galeria`, `/estudio/mundo/[id]` (ninguna ruta existente se borró).
 - Aviso registrado de nuevo: los tokens compartidos en el chat deben rotarse al terminar la operación.
+
+=== v474.2 · EL ESTUDIO — LA GALERÍA DEJÓ DE MENTIR (2026-12-11) ===
+- Lo que pasó, medido contra producción y no supuesto: se publicó «El primer mundo» (POST /api/ugc kind=mundo → 201, APROBADO, LIMPIO) y la ficha /estudio/mundo/<id> respondió 200 con su reproductor y su botón de remezcla. Pero /estudio/galeria siguió diciendo «Todavía no hay mundos» cinco minutos después, y las cabeceras lo confesaban: `x-nextjs-cache: STALE`, `x-nextjs-stale-time: 300`, `x-nextjs-prerender: 1,1`. En este Worker el ISR no tiene almacén incremental que reescribir: `revalidate` = foto del build para siempre.
+- Corrección: `export const dynamic = "force-dynamic"` en `src/app/estudio/galeria/page.tsx` y en `src/app/estudio/mundo/[id]/page.tsx`, con el porqué y la medición escritos en el código. Coste: una lectura indexada de como mucho 36 filas por visita (milisegundos de CPU) frente a una galería vacía para siempre.
+- Prueba nueva en la suite del Estudio (39 comprobaciones): la galería y la ficha del mundo TIENEN que ser dinámicas y no pueden volver a declarar `revalidate`, para que la caché por tiempo no regrese en silencio.
+- Validación negativa comprobada en vivo: POST de un mundo sin objetos/personaje/regla → 400 `{"error":"Al mundo le falta: objetos, personaje, regla"}`. Nada entra sin pasar el mismo módulo que usa el editor.
+- El mundo publicado por esta operación queda en la casa como primera pieza de la galería, firmada «VANGUARD · EL ESTUDIO»; no se borra nada.

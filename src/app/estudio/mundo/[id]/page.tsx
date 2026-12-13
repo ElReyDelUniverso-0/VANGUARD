@@ -6,7 +6,10 @@ import { MundoPublicado } from "@/components/estudio/mundo-publicado";
 
 // v474.0 EL ESTUDIO — la puerta de un mundo publicado.
 // ISR: un minuto. Si el mundo no existe o no está aprobado, 404 honesto.
-export const revalidate = 60;
+// v474.2 · por la misma medición que la galería: en este Worker el ISR
+// sirve «STALE» sin regenerar, y una ficha congelada no se enteraría de que
+// el mundo fue retirado. Una fila por visita: barato y verdadero.
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ id: string }> };
 
