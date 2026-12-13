@@ -426,6 +426,14 @@ await verificar("la piel de la navegación se carga en toda la casa (también en
   afirmar(/BotonMenuUniversal/.test(portada), "la portada no ofrece el menú universal");
 });
 
+await verificar("el feed de la comunidad no se vacía en silencio ni rompe D1 (bug medido en producción)", () => {
+  const api = readFileSync(join(RAIZ, "src", "app", "api", "ugc", "route.ts"), "utf8");
+  afirmar(!/NOT:\s*\{/.test(api), "volvió el NOT sobre specs que vaciaba el feed en D1");
+  afirmar(/else\s*\[\{ createdAt: "desc" as const \}\];|: \[\{ createdAt: "desc" as const \}\];/.test(api), "el orderBy volvió a ser un objeto suelto");
+  afirmar(/status: 503/.test(api), "un fallo de D1 vuelve a disfrazarse de feed vacío con 200");
+  afirmar(/esForja/.test(api), "la Forja no se descarta en memoria");
+});
+
 await verificar("la página del navegador existe y dice la verdad sobre la privacidad", () => {
   afirmar(existsSync(join(RAIZ, "src", "app", "navegador", "page.tsx")), "no existe /navegador");
   const cli = readFileSync(join(COMP, "navegador-cliente.tsx"), "utf8");

@@ -68,7 +68,14 @@ export async function GET(req: Request) {
     // v406.1 LA FORJA: las obras de creadores (specs.forja = 1) viven en
     // /creadores con su propio formato; el muro y los feeds no deben
     // intentar pintarlas como un mapa/escenario del Taller (otro esquema).
-    where.NOT = { specs: { contains: '"forja":1' } };
+    //
+    // v475.1 · MEDIDO EN PRODUCCIÓN, NO SUPUESTO: `NOT: { specs: { contains:
+    // '"forja":1' } }` combinado con un `orderBy` de OBJETO hacía que el feed
+    // público —el caso normal, sin `kind`— reventara en D1 y el catch devolviera
+    // un feed VACÍO con total 0, mientras las consultas por `kind` funcionaban
+    // (reproducido 6 de 6 veces). Un feed que se vacía en silencio es una
+    // mentira; la Forja se descarta ahora en memoria, con el JSON parseado de
+    // verdad, y el `orderBy` va siempre en ARRAY.
     if (q) {
       const variantes = [...new Set([q, q.toLowerCase(), q.toUpperCase(), q.charAt(0).toUpperCase() + q.slice(1)])];
       where.OR = variantes.flatMap((v) => [
@@ -78,19 +85,35 @@ export async function GET(req: Request) {
       ]);
     }
 
-    let orderBy;
-    if (sort === "top") orderBy = [{ likes: "desc" as const }, { createdAt: "desc" as const }];
-    else if (sort === "rating") orderBy = [{ ratingSum: "desc" as const }, { createdAt: "desc" as const }];
-    else if (sort === "plays") orderBy = [{ plays: "desc" as const }, { createdAt: "desc" as const }];
-    else orderBy = { createdAt: "desc" as const };
+    // v475.1: SIEMPRE array. El objeto suelto + NOT era lo que rompía D1.
+    const orderBy =
+      sort === "top"
+        ? [{ likes: "desc" as const }, { createdAt: "desc" as const }]
+        : sort === "rating"
+          ? [{ ratingSum: "desc" as const }, { createdAt: "desc" as const }]
+          : sort === "plays"
+            ? [{ plays: "desc" as const }, { createdAt: "desc" as const }]
+            : [{ createdAt: "desc" as const }];
+    /** Una pieza de la Forja se reconoce por su JSON, no por un substring. */
+    const esForja = (specs: string) => {
+      try {
+        return (JSON.parse(specs) as { forja?: unknown })?.forja === 1;
+      } catch {
+        return false;
+      }
+    };
 
-    const [items, total, today, pending, byKind] = await Promise.all([
-      db.ugcItem.findMany({ where, orderBy, take: limit }),
+    const [crudos, total, today, pending, byKind] = await Promise.all([
+      db.ugcItem.findMany({ where, orderBy, take: limit + 12 }),
       db.ugcItem.count({ where: { status: "APROBADO" } }),
       db.ugcItem.count({ where: { status: "APROBADO", createdAt: { gte: new Date(Date.now() - 24 * 3600_000) } } }),
       db.ugcItem.count({ where: { status: "PENDIENTE" } }),
       db.ugcItem.groupBy({ by: ["kind"], where: { status: "APROBADO" }, _count: { kind: true } }),
     ]);
+
+    // El muro no pinta las obras de la Forja (su formato es otro): se
+    // descartan aquí, con el JSON leído, y se recorta al límite pedido.
+    const items = crudos.filter((i) => !esForja(i.specs)).slice(0, limit);
 
     const kinds: Record<string, number> = {};
     byKind.forEach((g) => (kinds[g.kind] = g._count.kind));
@@ -110,8 +133,15 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ items, stats: { total, today, pending, kinds }, comentarios });
   } catch (e) {
+    // v475.1 · UN FEED QUE FALLA NO SE DISFRAZA DE FEED VACÍO. Antes, cualquier
+    // error de D1 devolvía {items:[], total:0} con un 200: la página decía «no
+    // hay nada» cuando lo que había era un fallo. Ahora responde 503 con el
+    // motivo, y las páginas que lo consumen enseñan su estado de error.
     console.error("ugc GET error", e);
-    return NextResponse.json({ items: [], stats: { total: 0, today: 0, pending: 0, kinds: {} } }, { status: 200 });
+    return NextResponse.json(
+      { items: [], stats: { total: 0, today: 0, pending: 0, kinds: {} }, error: "El archivo de la comunidad no respondió" },
+      { status: 503 },
+    );
   }
 }
 
