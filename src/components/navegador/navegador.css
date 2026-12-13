@@ -1114,3 +1114,21 @@
     transform: none;
   }
 }
+
+/* ── la capa universal de la portada (no monta cabecera clásica) ──── */
+.nv-capa-portada {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .nv-capa-portada {
+    top: 10px;
+    left: 10px;
+    gap: 6px;
+  }
+}

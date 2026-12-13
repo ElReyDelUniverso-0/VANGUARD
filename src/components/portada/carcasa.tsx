@@ -20,7 +20,6 @@ import { Cabecera, BarraMovil } from "./cabecera";
 // hasta que la persona abre su primera pestaña (la navegación normal no paga
 // peaje) y vive en el navegador, nunca en un servidor.
 import { FranjaNavegador } from "@/components/navegador/franja";
-import "@/components/navegador/navegador.css";
 import { moduloDe, portadaDe } from "./modulos";
 
 // v432.0 UN SOLO MUNDO: /cuartel sale de la lista — el juego deja de ser «otro

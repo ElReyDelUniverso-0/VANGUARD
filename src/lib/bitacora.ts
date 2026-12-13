@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v475.0",
+    nombre: "EL ÍNDICE VIVO — todo lo que buscas, todo lo que puedes descubrir",
+    tipo: "tecno",
+    hitos: [
+      "La casa tenía 222 páginas y 125 módulos, y ninguna forma de saberlo. Ahora hay un índice generado del censo y del registro del Núcleo —con el título que cada página declara de sí misma— que se coteja con el árbol en cada release: si aparece una página y el índice no la conoce, el release no sale.",
+      "La búsqueda deja de exigir que uno memorice nombres internos. Entiende «jugar», «crear», «dinero» o «3d» por sinónimos; perdona erratas con distancia de edición («estduio», «goberno»); filtra por familia; recuerda lo que buscaste; y cuando no encuentra nada lo dice y propone la corrección más cercana que existe de verdad. El orden usa la importancia MEDIDA de cada ruta —las puertas del censo que llevan a ella—, no una popularidad inventada.",
+      "El menú es lo primero que se ve y también la última puerta: las cinco familias del Núcleo con sus 125 módulos plegados, lo tuyo, lo que se puede crear, las novedades y una tirada al azar determinista para descubrir lo que no se estaba buscando. Está en la cabecera y en la portada nueva, que no monta cabecera.",
+      "Y por fin un navegador dentro de la casa: pestañas, atrás y adelante con su propia pila, favoritos por colecciones, historial y sesiones que se recuperan. Todo vive en el navegador de la persona —la casa no guarda por dónde andas— y un almacén manipulado no puede romper nada: las rutas ajenas, el javascript: y las 500 pestañas se descartan al leer.",
+    ],
+  },
+  {
     version: "v474.2",
     nombre: "EL ESTUDIO — la galería dejó de mentir",
     tipo: "tecno",

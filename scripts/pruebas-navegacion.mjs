@@ -419,6 +419,13 @@ await verificar("la comunidad se busca por texto (sin crear otro buscador)", () 
   afirmar(/\/api\/ugc\?q=/.test(paleta), "la paleta no pregunta a la comunidad");
 });
 
+await verificar("la piel de la navegación se carga en toda la casa (también en la portada)", () => {
+  const layout = readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8");
+  afirmar(/navegador\.css/.test(layout), "el layout no carga el CSS de la navegación: la portada quedaría sin piel");
+  const portada = readFileSync(join(RAIZ, "src", "app", "page.tsx"), "utf8");
+  afirmar(/BotonMenuUniversal/.test(portada), "la portada no ofrece el menú universal");
+});
+
 await verificar("la página del navegador existe y dice la verdad sobre la privacidad", () => {
   afirmar(existsSync(join(RAIZ, "src", "app", "navegador", "page.tsx")), "no existe /navegador");
   const cli = readFileSync(join(COMP, "navegador-cliente.tsx"), "utf8");

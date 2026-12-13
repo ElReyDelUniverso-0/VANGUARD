@@ -7888,9 +7888,38 @@
 // a dinámicas (una lectura de D1 por visita, milisegundos de CPU) y la suite
 // gana la comprobación que impide volver atrás. El mundo publicado sigue vivo
 // y aprobado por el moderador: la casa no se toca, se corrige.
-export const APP_VERSION = "v474.2";
-export const APP_CODENAME = "EL ESTUDIO";
-export const APP_VERSION_ANTERIOR = "v474.1"; // EL ESTUDIO
+// ── v475.0 EL ÍNDICE VIVO — MISIÓN ESPECIAL: VANGUARD UNIVERSAL NAVIGATION.
+// «Una persona debe poder entrar, escribir lo que busca, encontrarlo, abrirlo,
+// utilizarlo, guardarlo y regresar sin perderse.» Eso es lo que hay:
+// ① EL ÍNDICE: tools/navegacion/indice.mjs lee el censo (222 páginas reales)
+// y el registro del Núcleo (125 módulos) y escribe indice.json con el título
+// que cada página declara de sí misma — 161 lo declaran; las demás entran con
+// su ruta legible y así se dice. Se coteja con el árbol en el CI: si alguien
+// añade una página y olvida el índice, el release no sale.
+// ② LA BÚSQUEDA: motor puro (src/lib/navegacion/buscar.ts) con sinónimos de la
+// calle («jugar» → cuartel, «crear» → Estudio, «dinero» → Finanzas), erratas
+// con Damerau-Levenshtein («estduio», «goberno»), cobertura de palabras y
+// ranking con la importancia MEDIDA de cada ruta (cuántas puertas del censo
+// llevan a ella) — cero popularidad inventada. Filtros por familia, búsquedas
+// recientes y, cuando no hay nada, la corrección más honesta posible.
+// ③ EL MENÚ, PRIMERO: el botón del índice abre las cinco familias del Núcleo
+// con sus 125 módulos, lo tuyo, lo que se puede crear, novedades y una TIRADA
+// AL AZAR determinista para tropezarse con algo que no se buscaba.
+// ④ EL NAVEGADOR: pestañas (12), atrás y adelante con pila propia, favoritos
+// por colecciones, historial de 40 y 8 sesiones recuperables — todo en el
+// navegador de la persona y saneado a prueba de basura (rutas ajenas,
+// javascript:, almacenes manipulados). La casa no guarda por dónde andas.
+// ⑤ LO QUE SE INTEGRA, no se duplica: la comunidad se busca con ?q= en el
+// endpoint que ya existía; el ⌘K antiguo queda en el árbol declarado como
+// superado (nada se borra); la portada nueva, que no monta cabecera, recibe
+// la capa universal. Y 39 comprobaciones nuevas en el CI que COMPILAN Y
+// EJECUTAN la librería con los tres perfiles del mandato.
+export const APP_VERSION = "v475.0";
+export const APP_CODENAME = "EL ÍNDICE VIVO";
+export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
+// (anterior) export const APP_VERSION = "v474.2";
+// (anterior) export const APP_CODENAME = "EL ESTUDIO";
+// (anterior) export const APP_VERSION_ANTERIOR = "v474.1"; // EL ESTUDIO
 // (anterior) export const APP_VERSION = "v474.1";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.0"; // EL ARCHIVO QUE NUNCA CALLA
 // (anterior) export const APP_VERSION = "v474.0";

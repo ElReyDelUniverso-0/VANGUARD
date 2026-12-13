@@ -50,6 +50,9 @@ import { OscuridadVanguard } from "@/components/oscuridad/oscuridad-vanguard";
 import { AplicarAnimacion } from "@/components/anim/aplicar-animacion";
 import { inter } from "@/components/portada/fuente";
 import { Carcasa } from "@/components/portada/carcasa";
+// v475.0 · la piel de la navegación universal se carga UNA vez para toda la
+// casa (también para la portada, que no monta la carcasa).
+import "@/components/navegador/navegador.css";
 // v442.0 · LOS SÍMBOLOS VIVOS — la vida de los signos de toda la casa
 import { VidaGlobal } from "@/components/vanguard/simbolos-vivos";
 import { SalidaModulo } from "@/components/vanguard/salida-modulo";
