@@ -28,6 +28,7 @@ import {
   guardarSeguridad,
   leerSeguridad,
   puertasVisibles,
+  seguridadVacia,
   type Seguridad,
 } from "@/lib/mision003/seguridad";
 import type { Reto } from "@/lib/mision003/reto";
@@ -36,7 +37,9 @@ type Props = { reto: Reto };
 
 export function ComunidadCliente({ reto }: Props) {
   const [com, setCom] = useState<Comunidad>({ v: 1, sigue: [], guardadas: [], salas: [] });
-  const [seg, setSeg] = useState<Seguridad | null>(null);
+  // arranca con los valores por defecto para que los interruptores salgan YA en el
+  // HTML del servidor: una protección de menores no puede depender de que cargue el JS
+  const [seg, setSeg] = useState<Seguridad>(() => seguridadVacia(0));
   const [vitrina, setVitrina] = useState<ObraLite[]>([]);
   const [cargando, setCargando] = useState(true);
   const [busqueda, setBusqueda] = useState("");
@@ -50,7 +53,7 @@ export function ComunidadCliente({ reto }: Props) {
       .finally(() => setCargando(false));
   }, []);
 
-  const puertas = useMemo(() => puertasVisibles(seg ?? { v: 1, menor: false, sinSalidas: false, perfilPrivado: false, desde: 0 }), [seg]);
+  const puertas = useMemo(() => puertasVisibles(seg), [seg]);
 
   const cerrarSesionSegura = useCallback((s: Seguridad) => {
     setSeg(guardarSeguridad(s));
@@ -80,9 +83,8 @@ export function ComunidadCliente({ reto }: Props) {
           Para quien lo elija —y, en particular, si eres menor—. Aquí no se verifica la edad de
           nadie: esto es una decisión tuya, y la casa la respeta.
         </p>
-        {seg ? (
-          <>
-            <div className="m3c-switches">
+        <>
+          <div className="m3c-switches">
               <label className="m3c-switch">
                 <input
                   type="checkbox"
@@ -117,13 +119,12 @@ export function ComunidadCliente({ reto }: Props) {
                 </span>
               </label>
             </div>
-            <ul className="m3c-efectos">
-              {efectosDe(seg).map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </>
-        ) : null}
+          <ul className="m3c-efectos">
+            {efectosDe(seg).map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </>
 
         <p className="m3c-nota">
           Lo que la casa YA hace en el servidor, se elija lo que se elija: publicar y comentar pasa
