@@ -106,6 +106,38 @@ jobs:
           grep -iE "Total Upload|gzip" /tmp/dry.log || true
           du -sh /tmp/cfdry 2>/dev/null || true
 
+      # v472.1 EL GUARDIÁN DEL PESO — la casa NUNCA publica un Worker al filo.
+      # El techo de Cloudflare es 64 MiB SIN comprimir (65.536 KiB) y el build
+      # actual mide ~51.004 KiB: 14 MiB de aire. Este paso convierte ese aire en
+      # una puerta: si un commit futuro engorda el bundle por encima del TOPE,
+      # el despliegue se para AQUÍ, con la versión anterior de la casa viva.
+      # Antes esto era solo un número en el log que nadie miraba; ahora es una
+      # ley que rompe el build. Medido en docs/PESO-DEL-WORKER.md.
+      - name: GUARDIÁN DEL PESO — no publicar si el bundle pasa del tope
+        run: |
+          KIB=$(grep -oE "Total Upload: [0-9.]+ KiB" /tmp/dry.log | grep -oE "[0-9.]+" | head -1)
+          if [ -z "$KIB" ]; then
+            echo "::error::No pude leer el 'Total Upload' del dry-run: sin medida no hay permiso para publicar."
+            tail -30 /tmp/dry.log || true
+            exit 1
+          fi
+          TECHO=65536      # 64 MiB, el límite real de Cloudflare
+          TOPE=59392       # 58 MiB, nuestro tope casero (6 MiB de aire de seguridad)
+          AVISO=56320      # 55 MiB, a partir de aquí se avisa en cada despliegue
+          PCT=$(awk -v k="$KIB" -v t="$TECHO" 'BEGIN {printf "%.1f", k*100/t}')
+          MIB=$(awk -v k="$KIB" 'BEGIN {printf "%.2f", k/1024}')
+          echo "PESO DEL WORKER: $KIB KiB = $MIB MiB · $PCT% del límite de Cloudflare (64 MiB)"
+          echo "TOPE CASERO: $TOPE KiB (58 MiB) · AVISO: $AVISO KiB (55 MiB)"
+          awk -v k="$KIB" -v t="$TECHO" 'BEGIN {printf "MARGEN HASTA EL LÍMITE REAL: %.2f MiB\n", (t-k)/1024}'
+          if [ "$(awk -v k="$KIB" -v t="$TOPE" 'BEGIN {print (k>=t)?1:0}')" = "1" ]; then
+            echo "::error::La casa pesa $MIB MiB y el tope casero son 58 MiB. NO se publica. Adelgaza antes (docs/PESO-DEL-WORKER.md, sección 6)."
+            exit 1
+          fi
+          if [ "$(awk -v k="$KIB" -v t="$AVISO" 'BEGIN {print (k>=t)?1:0}')" = "1" ]; then
+            echo "::warning::La casa pesa $MIB MiB: queda poco aire. Toca adelgazar pronto."
+          fi
+          echo "GUARDIÁN: verde, se puede publicar."
+
       - name: Publicar en Cloudflare
         if: ${{ env.HAY_TOKEN == 'true' }}
         env:
