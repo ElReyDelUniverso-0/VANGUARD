@@ -1,0 +1,336 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   v473.1 · MISIÓN 003 — la incorporación. Prefijo m3- para no pisar NADA de la
+   casa: este fichero solo se carga en /empezar.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.m3-pag {
+  background: #06080c;
+  color: #e6edf3;
+  min-height: 100vh;
+  padding: 0 0 64px;
+}
+
+.m3-cabecera {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 44px 20px 8px;
+}
+
+.m3-volanta {
+  font: 600 11px/1 ui-monospace, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #22d3ee;
+  margin-bottom: 14px;
+}
+
+.m3-h1 {
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.m3-h1 em { font-style: normal; color: #5eead4; }
+
+.m3-entradilla {
+  max-width: 62ch;
+  color: #9fb0c0;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.m3-reloj {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  font: 600 11px/1 ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  color: #5eead4;
+  border: 1px solid #14313a;
+  background: #0a141a;
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.m3-envoltorio {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.m3-cargando {
+  padding: 40px 20px;
+  color: #7d8b99;
+  font: 500 13px/1.5 ui-monospace, monospace;
+}
+
+/* ── los tres pasos ────────────────────────────────────────────────────── */
+.m3-pasos {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  flex-wrap: wrap;
+}
+
+.m3-paso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #16202b;
+  background: #0a0f15;
+  color: #66788a;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+}
+
+.m3-paso--aqui { border-color: #22d3ee; color: #d7fbff; background: #08181d; }
+.m3-paso--hecho { border-color: #14313a; color: #5eead4; }
+
+.m3-paso-num {
+  font: 700 10px/1 ui-monospace, monospace;
+  background: #0f1a22;
+  border-radius: 999px;
+  padding: 4px 6px;
+}
+
+/* ── panel ─────────────────────────────────────────────────────────────── */
+.m3-panel {
+  border: 1px solid #16202b;
+  background: linear-gradient(180deg, #0a0f15 0%, #080c11 100%);
+  border-radius: 16px;
+  padding: 24px clamp(16px, 3vw, 28px);
+}
+
+.m3-titulo {
+  font-size: clamp(19px, 3vw, 25px);
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+
+.m3-sub {
+  color: #93a3b3;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  max-width: 66ch;
+}
+
+.m3-mini-titulo {
+  font: 600 11px/1 ui-monospace, monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #22d3ee;
+  margin: 26px 0 12px;
+}
+
+/* ── intereses ─────────────────────────────────────────────────────────── */
+.m3-intereses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.m3-interes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "signo titulo" "signo ej";
+  gap: 2px 10px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid #1b2833;
+  background: #0b1219;
+  color: inherit;
+  border-radius: 12px;
+  padding: 14px;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.m3-interes:hover,
+.m3-interes:focus-visible {
+  border-color: #22d3ee;
+  background: #0c1a20;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.m3-interes-signo {
+  grid-area: signo;
+  font-size: 18px;
+  color: #5eead4;
+  line-height: 1.2;
+  align-self: start;
+  margin-top: 2px;
+}
+
+.m3-interes-titulo { grid-area: titulo; font-weight: 650; font-size: 14.5px; }
+.m3-interes-ej { grid-area: ej; color: #8395a6; font-size: 12.5px; line-height: 1.45; }
+
+/* ── salidas ───────────────────────────────────────────────────────────── */
+.m3-salidas {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #16202b;
+}
+
+.m3-libre,
+.m3-borrar {
+  background: none;
+  border: none;
+  color: #5eead4;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: #1f4a4a;
+  text-underline-offset: 3px;
+}
+
+.m3-libre:hover, .m3-borrar:hover, .m3-enlace-tenue:hover { color: #a7f3d0; }
+
+.m3-enlace-tenue { color: #7d8b99; font-size: 13px; }
+
+/* ── fichas recomendadas ───────────────────────────────────────────────── */
+.m3-fichas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.m3-ficha {
+  border: 1px solid #1b2833;
+  border-left: 3px solid #22d3ee;
+  background: #0b1219;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.m3-ficha-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 10px/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6f8394;
+}
+
+.m3-ficha-num {
+  color: #22d3ee;
+  border: 1px solid #14313a;
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+
+.m3-ficha-nombre { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+.m3-ficha-que { margin: 0; color: #b6c5d3; font-size: 13.5px; line-height: 1.5; }
+.m3-ficha-paso { margin: 0; color: #93a3b3; font-size: 13px; line-height: 1.5; }
+.m3-ficha-paso strong { color: #5eead4; font-weight: 600; }
+.m3-ficha-ej { margin: 0; color: #7d8b99; font-size: 12.5px; font-style: italic; }
+
+.m3-abrir {
+  margin-top: auto;
+  color: #06121a;
+  background: #22d3ee;
+  border-radius: 8px;
+  padding: 9px 12px;
+  text-align: center;
+  font-weight: 650;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.m3-abrir:hover { background: #5eead4; }
+
+/* ── insignias ─────────────────────────────────────────────────────────── */
+.m3-insignias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.m3-insignia {
+  display: flex;
+  gap: 10px;
+  border: 1px solid #16202b;
+  background: #080d12;
+  border-radius: 10px;
+  padding: 12px;
+  opacity: 0.72;
+}
+
+.m3-insignia--si { border-color: #1f4a4a; background: #08171a; opacity: 1; }
+
+.m3-insignia-marca { color: #22d3ee; font-size: 15px; line-height: 1.4; }
+.m3-insignia-nombre { margin: 0 0 3px; font-weight: 640; font-size: 13.5px; }
+.m3-insignia-estado {
+  font: 600 9.5px/1 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6f8394;
+  margin-left: 6px;
+}
+.m3-insignia-req { margin: 0; color: #8395a6; font-size: 12.5px; line-height: 1.45; }
+
+/* ── la medida ─────────────────────────────────────────────────────────── */
+.m3-medida {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.m3-medida-fila {
+  border: 1px solid #16202b;
+  border-radius: 10px;
+  padding: 12px;
+  background: #080d12;
+}
+
+.m3-medida-p { margin: 0 0 6px; font-size: 12px; color: #7d8b99; }
+.m3-medida-r { margin: 0 0 4px; font-size: 15px; font-weight: 650; color: #d7fbff; }
+.m3-medida-d { margin: 0; font-size: 11.5px; color: #66788a; line-height: 1.4; }
+
+/* ── puertas ───────────────────────────────────────────────────────────── */
+.m3-puertas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m3-puerta {
+  border: 1px solid #1b2833;
+  background: #0b1219;
+  color: #d7fbff;
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.m3-puerta:hover { border-color: #22d3ee; background: #0c1a20; }
+.m3-puerta--tenue { color: #8395a6; }
+
+.m3-pie {
+  margin: 22px 0 0;
+  color: #66788a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-interes { transition: none; }
+  .m3-interes:hover { transform: none; }
+}

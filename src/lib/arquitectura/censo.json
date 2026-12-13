@@ -1,18 +1,18 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-13",
-  "paginas": 217,
+  "paginas": 218,
   "rutasApi": 148,
-  "total": 365,
+  "total": 366,
   "bienConectadas": 204,
   "huerfanas": [],
-  "paginasConReferencias": 217,
-  "mediaReferencias": 13.59,
+  "paginasConReferencias": 218,
+  "mediaReferencias": 13.62,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 138,
+      "referencias": 140,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 172,
+      "referencias": 173,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -1396,9 +1396,10 @@
     {
       "ruta": "/api/telemetria",
       "tipo": "api",
-      "referencias": 2,
+      "referencias": 3,
       "desde": [
         "lib/api/catalogo.ts",
+        "lib/mision003/embudo.ts",
         "lib/vanguard/agente-store.ts"
       ]
     },
@@ -1579,12 +1580,12 @@
     {
       "ruta": "/buscar",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 9,
       "desde": [
         "app/descubrir/descubrir-cliente.tsx",
+        "app/empezar/empezar-cliente.tsx",
         "components/descubrimiento/descubrimiento.tsx",
-        "components/portada/cabecera.tsx",
-        "components/vanguard/muelle-movil.tsx"
+        "components/portada/cabecera.tsx"
       ]
     },
     {
@@ -1623,7 +1624,7 @@
     {
       "ruta": "/ciencia",
       "tipo": "pagina",
-      "referencias": 27,
+      "referencias": 29,
       "desde": [
         "app/ciencia/biblioteca/page.tsx",
         "app/ciencia/buscar/page.tsx",
@@ -1634,12 +1635,12 @@
     {
       "ruta": "/ciencia/biblioteca",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
         "components/ciencia/piezas.tsx",
         "components/portada/modulos.ts",
         "lib/experiencia/registro.ts",
-        "lib/nucleo/fusiones.ts"
+        "lib/mision003/intereses.ts"
       ]
     },
     {
@@ -1656,12 +1657,12 @@
     {
       "ruta": "/ciencia/cronologia",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 6,
       "desde": [
         "components/ciencia/piezas.tsx",
+        "components/mision003/categorias.tsx",
         "components/portada/modulos.ts",
-        "lib/arquitectura/departamentos.ts",
-        "lib/nucleo/fusiones.ts"
+        "lib/arquitectura/departamentos.ts"
       ]
     },
     {
@@ -1675,7 +1676,7 @@
     {
       "ruta": "/ciencia/experimentos",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
         "app/ciencia/idea/[id]/page.tsx",
         "app/ciencia/page.tsx",
@@ -1749,12 +1750,12 @@
     {
       "ruta": "/ciencia/tecnologia",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
         "app/ciencia/page.tsx",
         "components/ciencia/piezas.tsx",
         "components/portada/modulos.ts",
-        "lib/nucleo/fusiones.ts"
+        "lib/mision003/intereses.ts"
       ]
     },
     {
@@ -1771,23 +1772,23 @@
     {
       "ruta": "/colecciones",
       "tipo": "pagina",
-      "referencias": 11,
+      "referencias": 13,
       "desde": [
         "app/colecciones/[clave]/page.tsx",
-        "components/planeta/directorio.tsx",
-        "components/planeta/marco.tsx",
-        "components/portada/modulos.ts"
+        "app/empezar/empezar-cliente.tsx",
+        "app/empezar/page.tsx",
+        "components/planeta/directorio.tsx"
       ]
     },
     {
       "ruta": "/colecciones/[clave]",
       "tipo": "pagina",
-      "referencias": 11,
+      "referencias": 13,
       "desde": [
         "app/colecciones/page.tsx",
-        "components/planeta/directorio.tsx",
-        "components/planeta/marco.tsx",
-        "components/portada/modulos.ts"
+        "app/empezar/empezar-cliente.tsx",
+        "app/empezar/page.tsx",
+        "components/planeta/directorio.tsx"
       ]
     },
     {
@@ -1951,12 +1952,12 @@
     {
       "ruta": "/creadores",
       "tipo": "pagina",
-      "referencias": 22,
+      "referencias": 23,
       "desde": [
         "app/creadores/publicar/page.tsx",
+        "app/empezar/empezar-cliente.tsx",
         "app/mapas/indice/page.tsx",
-        "app/mapas/taller/page.tsx",
-        "app/perfil/page.tsx"
+        "app/mapas/taller/page.tsx"
       ]
     },
     {
@@ -2185,12 +2186,12 @@
     {
       "ruta": "/descubrir",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 9,
       "desde": [
+        "app/empezar/empezar-cliente.tsx",
+        "app/empezar/page.tsx",
         "app/orden/page.tsx",
-        "components/descubrimiento/descubrimiento.tsx",
-        "components/vanguard/muelle-movil.tsx",
-        "lib/descubrimiento/destacados.ts"
+        "components/descubrimiento/descubrimiento.tsx"
       ]
     },
     {
@@ -2265,6 +2266,14 @@
         "app/editorial/area/[clave]/page.tsx",
         "app/editorial/page.tsx",
         "lib/nucleo/fusiones.ts"
+      ]
+    },
+    {
+      "ruta": "/empezar",
+      "tipo": "pagina",
+      "referencias": 1,
+      "desde": [
+        "components/mision003/aviso-empezar.tsx"
       ]
     },
     {
@@ -2981,12 +2990,12 @@
     {
       "ruta": "/metodologia",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
         "app/crecimiento/page.tsx",
+        "app/empezar/empezar-cliente.tsx",
         "app/herramientas/page.tsx",
-        "app/noticia/[id]/page.tsx",
-        "app/orden/page.tsx"
+        "app/noticia/[id]/page.tsx"
       ]
     },
     {
@@ -3164,7 +3173,7 @@
     {
       "ruta": "/mundos",
       "tipo": "pagina",
-      "referencias": 74,
+      "referencias": 75,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",
@@ -3175,7 +3184,7 @@
     {
       "ruta": "/mundos/[iso]",
       "tipo": "pagina",
-      "referencias": 74,
+      "referencias": 75,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",

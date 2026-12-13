@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-13",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 217 páginas · 148 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 218 páginas · 148 rutas de API",
     "registro": "124 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -10,7 +10,7 @@
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 153,
+      "enlacesSalientes": 151,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 112,
+      "enlacesSalientes": 110,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -73,7 +73,7 @@
       "id": "lib/nucleo",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 48,
+      "enlacesSalientes": 45,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -439,6 +439,15 @@
       "api": 0
     },
     {
+      "id": "app/empezar",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 9,
+      "enlacesEntrantes": 1,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/colecciones",
       "tipo": "ruta",
       "rutas": 2,
@@ -508,15 +517,6 @@
       "enlacesSalientes": 5,
       "enlacesEntrantes": 4,
       "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "components/planeta",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 9,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
       "api": 0
     },
     {
@@ -628,30 +628,12 @@
       "api": 0
     },
     {
-      "id": "app/perfil",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
       "id": "components/cine",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 8,
       "enlacesEntrantes": 0,
       "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "app/orden",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
       "api": 0
     },
     {
@@ -754,6 +736,15 @@
       "api": 0
     },
     {
+      "id": "app/perfil",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/centinela",
       "tipo": "ruta",
       "rutas": 1,
@@ -769,6 +760,15 @@
       "enlacesSalientes": 3,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "components/planeta",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -800,6 +800,15 @@
     },
     {
       "id": "app/metodologia",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/orden",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 3,
@@ -1393,15 +1402,6 @@
       "api": 0
     },
     {
-      "id": "lib/descubrimiento",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/directorio",
       "tipo": "ruta",
       "rutas": 1,
@@ -1762,6 +1762,24 @@
       "api": 2
     },
     {
+      "id": "api/telemetria",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 3,
+      "paginas": 0,
+      "api": 1
+    },
+    {
+      "id": "lib/mision003",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "components/zona-cero",
       "tipo": "soporte",
       "rutas": 0,
@@ -1781,6 +1799,15 @@
     },
     {
       "id": "components/mapas",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "lib/descubrimiento",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 3,
@@ -2050,15 +2077,6 @@
       "api": 1
     },
     {
-      "id": "api/telemetria",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 2,
-      "paginas": 0,
-      "api": 1
-    },
-    {
       "id": "api/torre",
       "tipo": "ruta",
       "rutas": 1,
@@ -2102,6 +2120,15 @@
       "enlacesEntrantes": 2,
       "paginas": 0,
       "api": 1
+    },
+    {
+      "id": "components/mision003",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
     },
     {
       "id": "lib/navegacion",
@@ -2679,11 +2706,6 @@
       "n": 5
     },
     {
-      "desde": "lib/nucleo",
-      "hacia": "app/ciencia",
-      "n": 5
-    },
-    {
       "desde": "components/conocimiento",
       "hacia": "app/conocimiento",
       "n": 5
@@ -2719,7 +2741,7 @@
       "n": 4
     },
     {
-      "desde": "components/planeta",
+      "desde": "app/empezar",
       "hacia": "app/colecciones",
       "n": 4
     },
@@ -2782,6 +2804,11 @@
       "desde": "components/portada",
       "hacia": "app/resiliencia",
       "n": 4
+    },
+    {
+      "desde": "lib/nucleo",
+      "hacia": "app/academia",
+      "n": 3
     }
   ],
   "ciclosDeEnlace": [
@@ -2874,12 +2901,13 @@
     "paginasDeUnEnlace": [
       "/ciencia/disciplina/[id]",
       "/ciencia/idea/[id]",
-      "/conocimiento/enciclopedia/categoria/[id]"
+      "/conocimiento/enciclopedia/categoria/[id]",
+      "/empezar"
     ],
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 172
+        "consumidores": 173
       },
       {
         "ruta": "/api/news",

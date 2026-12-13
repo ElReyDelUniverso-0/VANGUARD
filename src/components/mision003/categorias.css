@@ -1,0 +1,13 @@
+/* v473.1 · MISIÓN 003 — franja de categorías de /descubrir (prefijo m3-cat) */
+.m3-cats { max-width: 1180px; margin: 0 auto; padding: 34px 20px 8px; }
+.m3-cats-titulo { font-size: clamp(20px, 3vw, 27px); letter-spacing: -0.01em; margin: 0 0 6px; color: #e6edf3; }
+.m3-cats-sub { margin: 0 0 18px; color: #93a3b3; font-size: 14px; line-height: 1.6; max-width: 70ch; }
+.m3-cats-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.m3-cat { border: 1px solid #1b2833; background: #0b1219; border-radius: 12px; padding: 14px; }
+.m3-cat-nombre { margin: 0 0 4px; font-size: 15px; color: #d7fbff; }
+.m3-cat-pregunta { margin: 0 0 8px; font-size: 12.5px; color: #8395a6; line-height: 1.45; }
+.m3-cat-total { margin: 0 0 8px; font: 600 10px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #22d3ee; }
+.m3-cat-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.m3-cat-enlace { color: #a7f3d0; font-size: 12.5px; text-decoration: none; border-bottom: 1px solid #14313a; }
+.m3-cat-enlace:hover { color: #5eead4; border-bottom-color: #22d3ee; }
+.m3-cat-aviso { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: #f0b6a0; }

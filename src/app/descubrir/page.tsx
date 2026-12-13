@@ -4,6 +4,7 @@ import { TOTAL_FICHAS } from "@/lib/descubrimiento/fichas";
 import { GUIAS } from "@/lib/descubrimiento/guias";
 import { DESTACADOS } from "@/lib/descubrimiento/destacados";
 import { APP_VERSION, APP_CODENAME } from "@/lib/version";
+import { Categorias } from "@/components/mision003/categorias";
 import { DescubrirCliente } from "./descubrir-cliente";
 import "./descubrir.css";
 
@@ -42,6 +43,8 @@ export default function DescubrirPage() {
         ]}
         acento="#22d3ee"
       />
+      {/* v473.1 MISIÓN 003 — explorar por categorías, derivado del catálogo real */}
+      <Categorias />
       <div className="dsc-envoltorio">
         <DescubrirCliente />
       </div>

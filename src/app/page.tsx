@@ -48,6 +48,8 @@ import { DescubreHoy, NovedadesPortada } from "@/components/portada/portada-nuev
 // que nadie la busque. Componente de servidor: cero JavaScript extra.
 import { EscaparateTaller } from "@/components/mapas/escaparate-taller";
 import { ParaTi } from "@/components/vida/para-ti";
+// v473.1 MISIÓN 003 — la primera vez se pregunta UNA vez, sin muro y sin registro
+import { AvisoEmpezar } from "@/components/mision003/aviso-empezar";
 // v422.1 REBIRTH · la entrada del ecosistema (MISIÓN: dejar de ser «un diario
 // con módulos» y ser una casa con diez familias). Tres piezas nuevas, todas
 // de servidor: la entrada cinematográfica, el mapa de las diez familias y la
@@ -398,6 +400,7 @@ export default async function Portada() {
 
       <Pie />
       <BarraMovil ruta="/" />
+      <AvisoEmpezar />
     </div>
   );
 }
