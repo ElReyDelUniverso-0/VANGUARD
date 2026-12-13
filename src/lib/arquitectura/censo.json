@@ -2,17 +2,17 @@
   "version": "v412.0",
   "fecha": "2026-12-13",
   "paginas": 217,
-  "rutasApi": 146,
-  "total": 363,
+  "rutasApi": 148,
+  "total": 365,
   "bienConectadas": 204,
   "huerfanas": [],
   "paginasConReferencias": 217,
-  "mediaReferencias": 13.53,
+  "mediaReferencias": 13.59,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 137,
+      "referencias": 138,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 170,
+      "referencias": 172,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -603,6 +603,15 @@
       ]
     },
     {
+      "ruta": "/api/datos/serie",
+      "tipo": "api",
+      "referencias": 2,
+      "desde": [
+        "components/vanguard/serie-datos.tsx",
+        "lib/api/catalogo.ts"
+      ]
+    },
+    {
       "ruta": "/api/datos/sismos",
       "tipo": "api",
       "referencias": 5,
@@ -933,6 +942,15 @@
       "referencias": 2,
       "desde": [
         "components/vanguard/voz-sala.tsx",
+        "lib/api/catalogo.ts"
+      ]
+    },
+    {
+      "ruta": "/api/mapas/buscar",
+      "tipo": "api",
+      "referencias": 2,
+      "desde": [
+        "components/vanguard/buscador-lugares.tsx",
         "lib/api/catalogo.ts"
       ]
     },
@@ -1506,7 +1524,7 @@
     {
       "ruta": "/archivo-mundial",
       "tipo": "pagina",
-      "referencias": 21,
+      "referencias": 22,
       "desde": [
         "app/herramientas/page.tsx",
         "app/mundos/page.tsx",
@@ -2069,12 +2087,12 @@
     {
       "ruta": "/datos",
       "tipo": "pagina",
-      "referencias": 20,
+      "referencias": 21,
       "desde": [
+        "app/academia/page.tsx",
         "app/arquitectura/page.tsx",
         "app/datos-mundiales/page.tsx",
-        "app/resiliencia/page.tsx",
-        "app/sistema/page.tsx"
+        "app/resiliencia/page.tsx"
       ]
     },
     {
@@ -2469,7 +2487,7 @@
     {
       "ruta": "/historia",
       "tipo": "pagina",
-      "referencias": 37,
+      "referencias": 38,
       "desde": [
         "app/calidad/page.tsx",
         "app/conocimiento/enciclopedia/page.tsx",
@@ -2708,23 +2726,23 @@
     {
       "ruta": "/lingua/familias",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
+        "app/lingua/page.tsx",
         "lib/enciclopedia/articulos/continentes.ts",
         "lib/enciclopedia/articulos/historia.ts",
-        "lib/lingua/servidor.ts",
-        "lib/lingua/tipos.ts"
+        "lib/lingua/servidor.ts"
       ]
     },
     {
       "ruta": "/lingua/familias/[id]",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
+        "app/lingua/page.tsx",
         "lib/enciclopedia/articulos/continentes.ts",
         "lib/enciclopedia/articulos/historia.ts",
-        "lib/lingua/servidor.ts",
-        "lib/lingua/tipos.ts"
+        "lib/lingua/servidor.ts"
       ]
     },
     {
@@ -2752,23 +2770,23 @@
     {
       "ruta": "/lingua/mapa",
       "tipo": "pagina",
-      "referencias": 6,
+      "referencias": 7,
       "desde": [
+        "app/lingua/page.tsx",
         "lib/enciclopedia/articulos/historia.ts",
         "lib/lingua/servidor.ts",
-        "lib/lingua/tipos.ts",
-        "lib/mapas/indice.ts"
+        "lib/lingua/tipos.ts"
       ]
     },
     {
       "ruta": "/lingua/peligro",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
+        "app/lingua/page.tsx",
         "lib/enciclopedia/articulos/historia.ts",
         "lib/lingua/servidor.ts",
-        "lib/lingua/tipos.ts",
-        "lib/nucleo/fusiones.ts"
+        "lib/lingua/tipos.ts"
       ]
     },
     {
@@ -2837,7 +2855,7 @@
     {
       "ruta": "/mapas",
       "tipo": "pagina",
-      "referencias": 54,
+      "referencias": 55,
       "desde": [
         "app/espacio/page.tsx",
         "app/mapas/indice/page.tsx",
@@ -3146,7 +3164,7 @@
     {
       "ruta": "/mundos",
       "tipo": "pagina",
-      "referencias": 73,
+      "referencias": 74,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",
@@ -3157,7 +3175,7 @@
     {
       "ruta": "/mundos/[iso]",
       "tipo": "pagina",
-      "referencias": 73,
+      "referencias": 74,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",
