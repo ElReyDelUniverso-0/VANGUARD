@@ -1,13 +1,13 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-13",
-  "paginas": 214,
+  "paginas": 217,
   "rutasApi": 146,
-  "total": 360,
-  "bienConectadas": 202,
+  "total": 363,
+  "bienConectadas": 204,
   "huerfanas": [],
-  "paginasConReferencias": 214,
-  "mediaReferencias": 13.66,
+  "paginasConReferencias": 217,
+  "mediaReferencias": 13.53,
   "rutas": [
     {
       "ruta": "/",
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 169,
+      "referencias": 170,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -1407,23 +1407,23 @@
     {
       "ruta": "/api/ugc",
       "tipo": "api",
-      "referencias": 10,
+      "referencias": 11,
       "desde": [
+        "components/estudio/publicar.tsx",
         "components/vanguard/community-games.tsx",
         "components/vanguard/creador-parts.tsx",
-        "components/vanguard/panels/creador-panel.tsx",
-        "components/vanguard/panels/escenarios-panel.tsx"
+        "components/vanguard/panels/creador-panel.tsx"
       ]
     },
     {
       "ruta": "/api/ugc/[id]",
       "tipo": "api",
-      "referencias": 10,
+      "referencias": 11,
       "desde": [
+        "components/estudio/publicar.tsx",
         "components/vanguard/community-games.tsx",
         "components/vanguard/creador-parts.tsx",
-        "components/vanguard/panels/creador-panel.tsx",
-        "components/vanguard/panels/escenarios-panel.tsx"
+        "components/vanguard/panels/creador-panel.tsx"
       ]
     },
     {
@@ -2337,6 +2337,37 @@
       ]
     },
     {
+      "ruta": "/estudio",
+      "tipo": "pagina",
+      "referencias": 6,
+      "desde": [
+        "app/creadores/page.tsx",
+        "app/estudio/galeria/page.tsx",
+        "app/estudio/mundo/[id]/page.tsx",
+        "components/estudio/estudio.tsx"
+      ]
+    },
+    {
+      "ruta": "/estudio/galeria",
+      "tipo": "pagina",
+      "referencias": 5,
+      "desde": [
+        "app/creadores/page.tsx",
+        "app/estudio/mundo/[id]/page.tsx",
+        "components/estudio/estudio.tsx",
+        "components/estudio/mundo-publicado.tsx"
+      ]
+    },
+    {
+      "ruta": "/estudio/mundo/[id]",
+      "tipo": "pagina",
+      "referencias": 2,
+      "desde": [
+        "app/estudio/galeria/page.tsx",
+        "components/estudio/estudio.tsx"
+      ]
+    },
+    {
       "ruta": "/feed.xml",
       "tipo": "api",
       "referencias": 1,
@@ -3181,7 +3212,7 @@
     {
       "ruta": "/nucleo",
       "tipo": "pagina",
-      "referencias": 52,
+      "referencias": 53,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/audios/page.tsx",

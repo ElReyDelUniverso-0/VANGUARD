@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v474.1",
+    nombre: "EL ESTUDIO — cualquiera puede ser creador",
+    tipo: "tecno",
+    hitos: [
+      "El primer recorrido de creación completo de la casa, entero: entrar, elegir plantilla, modificar, probar, guardar y publicar. Cinco plantillas jugables —el tutorial «El primer mundo» enseña el oficio en tres minutos—, tablero de veinte por veinte pintado con colores deterministas (cero imágenes), biblioteca de nueve piezas, siete terrenos, hora del día que oscurece el mundo de verdad, niebla y acento propio.",
+      "La lógica visual son bloques, no código: tres eventos, condiciones con cinco operadores sobre marcadores y siete acciones cerradas. Las pruebas de esta ronda cazaron un bug real del motor —las condiciones se filtraban antes de aplicar los efectos, así que una regla que sube el marcador no despertaba a la que depende de él— y quedó corregido; también nació con su primera regla el mundo en blanco, para que el editor de bloques no aparezca vacío.",
+      "Se publica en la comunidad que YA existía (UgcItem, kind «mundo») con el moderador IA, el muro de la Ciudadela y la recompensa: cero tablas nuevas, cero migración de D1. El servidor valida con el MISMO módulo que el editor, así que un mundo manipulado no entra. Galería de mundos, ficha, reproductor real y remezcla que nunca toca el original.",
+      "El estudio es un espacio de trabajo de verdad: herramientas, biblioteca, escenario editable, propiedades, historial con versiones, autoguardado, deshacer y rehacer, tutorial que se marca solo y las cadenas en los ocho idiomas. El mundo del creador es DATO y no código: intérprete cerrado, sin eval, sin red, sin acceso a la casa, con presupuesto (160 objetos, 60 reglas, 20 KB, 600 pasos) y 38 comprobaciones propias en la puerta del CI.",
+    ],
+  },
+  {
     version: "v473.1",
     nombre: "EL PLANETA CON PIEL — las siete texturas que no existían",
     tipo: "tecno",

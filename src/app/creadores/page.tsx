@@ -21,6 +21,18 @@ export default function CreadoresPage() {
         <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
           <EnlacesNucleo enlaces={[
           {
+            etiqueta: "EL ESTUDIO ▸",
+            ruta: "/estudio",
+            motivo: "el Creator Studio: tu mundo jugable en tres minutos, publicado con tu nombre",
+            tipoRelacion: "modulo_de",
+          },
+          {
+            etiqueta: "LA GALERÍA DE MUNDOS ▸",
+            ruta: "/estudio/galeria",
+            motivo: "los mundos que hizo la gente, para abrirlos, jugarlos y remezclarlos",
+            tipoRelacion: "modulo_de",
+          },
+          {
             etiqueta: "EL TALLER ▸",
             ruta: "/taller",
             motivo: "las herramientas de creación de la casa, juntas en un taller",

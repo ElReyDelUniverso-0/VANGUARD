@@ -2,15 +2,15 @@
   "version": "v414.0",
   "generado": "2026-12-13",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 214 páginas · 146 rutas de API",
-    "registro": "122 módulos · 182 dependencias declaradas"
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 217 páginas · 146 rutas de API",
+    "registro": "124 módulos · 184 dependencias declaradas"
   },
   "areas": [
     {
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 153,
+      "enlacesSalientes": 151,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -169,6 +169,15 @@
       "api": 0
     },
     {
+      "id": "app/creadores",
+      "tipo": "ruta",
+      "rutas": 6,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 19,
+      "paginas": 6,
+      "api": 0
+    },
+    {
       "id": "api/auth",
       "tipo": "ruta",
       "rutas": 6,
@@ -194,15 +203,6 @@
       "enlacesEntrantes": 22,
       "paginas": 0,
       "api": 7
-    },
-    {
-      "id": "app/creadores",
-      "tipo": "ruta",
-      "rutas": 6,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 19,
-      "paginas": 6,
-      "api": 0
     },
     {
       "id": "api/sistema",
@@ -301,6 +301,15 @@
       "enlacesSalientes": 11,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/estudio",
+      "tipo": "ruta",
+      "rutas": 3,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 10,
+      "paginas": 3,
       "api": 0
     },
     {
@@ -842,6 +851,15 @@
       "enlacesEntrantes": 6,
       "paginas": 0,
       "api": 2
+    },
+    {
+      "id": "components/estudio",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 6,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
     },
     {
       "id": "app/trailer",
@@ -2502,11 +2520,6 @@
       "n": 11
     },
     {
-      "desde": "components/vanguard",
-      "hacia": "api/ugc",
-      "n": 11
-    },
-    {
       "desde": "app/infraestructura",
       "hacia": "app/infraestructura",
       "n": 11
@@ -2539,6 +2552,11 @@
     {
       "desde": "lib/api",
       "hacia": "api/sistema",
+      "n": 9
+    },
+    {
+      "desde": "components/vanguard",
+      "hacia": "api/ugc",
       "n": 9
     },
     {
@@ -2707,6 +2725,16 @@
       "n": 4
     },
     {
+      "desde": "app/estudio",
+      "hacia": "app/estudio",
+      "n": 4
+    },
+    {
+      "desde": "components/estudio",
+      "hacia": "app/estudio",
+      "n": 4
+    },
+    {
       "desde": "components/mundo-muerto",
       "hacia": "app/mundo-muerto",
       "n": 4
@@ -2744,16 +2772,6 @@
     {
       "desde": "lib/nucleo",
       "hacia": "app/academia",
-      "n": 3
-    },
-    {
-      "desde": "components/vanguard",
-      "hacia": "api/agente",
-      "n": 3
-    },
-    {
-      "desde": "lib/catalogo-real.ts",
-      "hacia": "api/auth",
       "n": 3
     }
   ],
@@ -2827,9 +2845,9 @@
     ]
   ],
   "registro": {
-    "modulos": 122,
-    "dependencias": 182,
-    "unicas": 52,
+    "modulos": 124,
+    "dependencias": 184,
+    "unicas": 53,
     "rotas": []
   },
   "huecos": {
@@ -2851,22 +2869,22 @@
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 169
+        "consumidores": 170
       },
       {
         "ruta": "/api/news",
         "consumidores": 27
       },
       {
-        "ruta": "/api/auth/me",
-        "consumidores": 10
-      },
-      {
         "ruta": "/api/ugc",
-        "consumidores": 10
+        "consumidores": 11
       },
       {
         "ruta": "/api/ugc/[id]",
+        "consumidores": 11
+      },
+      {
+        "ruta": "/api/auth/me",
         "consumidores": 10
       },
       {

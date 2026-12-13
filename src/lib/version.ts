@@ -7854,9 +7854,37 @@
 // ⑤ SIN ROMPER NADA: /lectura intacto, shape de /api/news intacto, contratos
 //    de ficha intactos, cero rutas borradas, cero módulos eliminados.
 // ═══════════════════════════════════════════════════════════════════
-export const APP_VERSION = "v474.0";
-export const APP_CODENAME = "EL ARCHIVO QUE NUNCA CALLA";
-export const APP_VERSION_ANTERIOR = "v473.1"; // EL PLANETA CON PIEL
+// ── v474.1 EL ESTUDIO — MISIÓN 002: VANGUARD CREATOR ECOSYSTEM (el v474.0 de
+// esta misma fecha se lo llevó EL ARCHIVO QUE NUNCA CALLA: se rebasa y se
+// renumera, como manda el protocolo de la casa; nada de force-push).
+// El primer recorrido de creación COMPLETO: entrar → elegir plantilla →
+// modificar → probar → guardar → publicar. ① NIVEL 1 sin programar: cinco
+// plantillas jugables (el tutorial «El primer mundo» enseña el oficio en tres
+// minutos), tablero de 20×20 pintado con colores deterministas (cero imágenes),
+// biblioteca de nueve piezas, siete terrenos, hora que oscurece el mundo de
+// verdad, niebla y acento; colocar, mover al personaje, propiedades, duplicar.
+// ② NIVEL 2: lógica visual de bloques — tres eventos, condiciones con cinco
+// operadores sobre marcadores y siete acciones cerradas; las pruebas cazaron
+// un bug real del motor (las condiciones se filtraban antes de aplicar los
+// efectos: una regla que sube el marcador no despertaba a la que depende de
+// él) y quedó corregido encadenando condición y estado vivo. ③ NIVEL 3
+// (semilla honesta): el mundo es JSON abierto —puerta de las herramientas
+// propias— dentro de un intérprete cerrado: sin eval, sin red, sin acceso a
+// la casa. ④ PUBLICACIÓN: kind «mundo» en la comunidad que YA existía
+// (UgcItem) con el moderador IA, el muro y la recompensa; cero tablas nuevas
+// y cero migración de D1; el servidor valida con el MISMO módulo que el
+// editor. Galería, ficha, reproductor real y remezcla que no toca el original.
+// ⑤ ESTUDIO: herramientas, biblioteca, escenario, propiedades, versiones,
+// autoguardado, deshacer y rehacer, tutorial que se marca solo y las cadenas
+// en los OCHO idiomas. ⑥ SEGURIDAD y pruebas: presupuesto por mundo (160
+// objetos, 60 reglas, 20 KB, 600 pasos) y 38 comprobaciones propias que
+// COMPILAN Y EJECUTAN la librería, en la puerta del CI.
+export const APP_VERSION = "v474.1";
+export const APP_CODENAME = "EL ESTUDIO";
+export const APP_VERSION_ANTERIOR = "v474.0"; // EL ARCHIVO QUE NUNCA CALLA
+// (anterior) export const APP_VERSION = "v474.0";
+// (anterior) export const APP_CODENAME = "EL ARCHIVO QUE NUNCA CALLA";
+// (anterior) export const APP_VERSION_ANTERIOR = "v473.1"; // EL PLANETA CON PIEL
 // ── v473.1 EL PLANETA CON PIEL — las siete texturas que se pedían a una
 // carpeta que no existe. Verificado en producción, no supuesto: las siete
 // rutas de /assets/env/ devolvían 404 (earth-blue-marble, earth-topology,

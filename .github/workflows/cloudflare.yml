@@ -49,10 +49,13 @@ jobs:
       # build: lo que se declara, se prueba. Arquitectura y núcleo en verde son
       # condición del release; plataforma corre en aviso por un fallo
       # preexistente declarado (un proveedor de IA implementado sin cliente).
-      - name: Pruebas de la casa (arquitectura + núcleo)
+      - name: Pruebas de la casa (arquitectura + núcleo + estudio)
         run: |
           node scripts/pruebas-arquitectura.mjs
           node scripts/pruebas-nucleo.mjs
+          # v474.0 EL ESTUDIO — compila la librería del Creator Studio y la
+          # EJECUTA: modelo, motor, historial, publicación y seguridad.
+          node scripts/pruebas-estudio.mjs
 
       - name: Pruebas de plataforma (aviso — fallo preexistente declarado)
         continue-on-error: true

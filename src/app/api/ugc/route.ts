@@ -4,6 +4,9 @@ import { moderateUgc } from "@/lib/ai-moderate";
 import { muro, claveCliente } from "@/lib/fortaleza";
 import { verifySessionToken, SESSION_COOKIE, firmaBorrado, sesionDuenoReq } from "@/lib/auth-server";
 import { validarJuego, esJuegoTaller } from "@/lib/juegos";
+// v474.0 EL ESTUDIO: los mundos se publican como DATOS y el servidor los
+// valida con el MISMO módulo que usa el editor. Si no pasa, no se guarda.
+import { desdePaquete, requisitos, serializarPaquete } from "@/lib/estudio/publicar";
 
 // v26 — COMUNIDAD CREADORA: todo lo sube la gente.
 // GET  ?kind=&sort=recent|top|rating&author=&limit=   → lista + stats
@@ -23,6 +26,7 @@ export const dynamic = "force-dynamic";
 const KINDS = [
   "personaje", "arma", "juego", "musica", "noticia", "encuesta", "video",
   "post", "sticker", "bandera", "mapa", "periodico", "escenario",
+  "mundo", // v474.0 EL ESTUDIO — experiencias creadas con el Creator Studio
 ];
 const COMPO_KINDS = ["bandera", "mapa"]; // composición JSON re-renderizable
 const LAB_CRISES_IDS = ["karsk", "vand", "zenit", "sarn"]; // crisis del Espejo
@@ -38,6 +42,7 @@ const MAX_PHOTOS = 6;
 const MAX_PHOTO_BLOB = 900_000; // ~900KB por foto comprimida client-side
 const MAX_AUDIO = 3_200_000; // ~3MB de audio
 const MAX_GAME_HTML = 60_000; // HTML de juego propio, sandbox
+const MAX_MUNDO_SPECS = 24_000; // paquete del Estudio (JSON de un mundo)
 
 export async function GET(req: Request) {
   try {
@@ -150,7 +155,11 @@ export async function POST(req: NextRequest) {
 
     // v27: bandera/mapa guardan su composición JSON en `specs` (cap mayor)
     // v102: los juegos del Taller viajan en `specs` (motor quiz/ordena/vof)
-    const specCap = kind === "juego" ? MAX_JUEGO_SPECS : COMPO_KINDS.includes(kind) ? MAX_COMPO : 1200;
+    const specCap =
+      kind === "juego" ? MAX_JUEGO_SPECS
+      : kind === "mundo" ? MAX_MUNDO_SPECS
+      : COMPO_KINDS.includes(kind) ? MAX_COMPO
+      : 1200;
     let specs = typeof body.specs === "string" ? body.specs : JSON.stringify(body.specs ?? {});
     if (specs.length > specCap) specs = COMPO_KINDS.includes(kind) ? "{}" : "{}";
 
@@ -193,6 +202,19 @@ export async function POST(req: NextRequest) {
       const check = validarJuego(specs);
       if (!check.ok) return NextResponse.json({ error: check.error }, { status: 400 });
       specs = check.json; // normalizado y recortado por la Ciudadela
+    }
+    // v474.0 EL ESTUDIO: el mundo llega como paquete {estudio:1, mundo} y se
+    // valida aquí, no en el navegador. Lo que no pasa el validador no entra.
+    if (kind === "mundo") {
+      if (specs.length > MAX_MUNDO_SPECS)
+        return NextResponse.json({ error: "El mundo no cabe: quita objetos o acorta los textos" }, { status: 413 });
+      const mundo = desdePaquete(specs);
+      if (!mundo)
+        return NextResponse.json({ error: "El mundo llegó corrupto o incompleto — publica de nuevo desde el Estudio" }, { status: 400 });
+      const revision = requisitos(mundo);
+      if (!revision.ok)
+        return NextResponse.json({ error: `Al mundo le falta: ${revision.faltan.join(", ")}` }, { status: 400 });
+      specs = serializarPaquete(mundo); // normalizado por la casa
     }
     if (kind === "noticia" && info.length < 80)
       return NextResponse.json({ error: "Una noticia necesita al menos 80 caracteres de información" }, { status: 400 });
@@ -285,7 +307,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const reward = kind === "juego" ? 50 : kind === "escenario" ? 35 : kind === "periodico" ? 40 : 30;
+    const reward =
+      kind === "juego" ? 50
+      : kind === "escenario" ? 35
+      : kind === "periodico" ? 40
+      : kind === "mundo" ? 40
+      : 30;
     // v204 EL ESCUDO: el autor se lleva su permiso de borrado (tk) — sin él,
     // NADIE puede eliminar el contenido fingiendo ser el autor (antes bastaba
     // con pasar ?author=, que es público). El cliente lo guarda en su localStorage.

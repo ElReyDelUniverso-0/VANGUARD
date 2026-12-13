@@ -1413,6 +1413,35 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     alias: "aliens alienigenas ovnis ufo extraterrestres universo alien zona cero fenomenos",
   },
   {
+    // v474.0 EL ESTUDIO — el Creator Studio: mundos jugables creados por la
+    // gente, publicados en la comunidad que ya existía (kind «mundo»), sin
+    // tablas nuevas y con el intérprete cerrado (sin código del autor).
+    id: "mod:estudio",
+    nombre: "EL ESTUDIO",
+    lema: "Crea tu mundo, pruébalo y publícalo",
+    descripcion:
+      "El Creator Studio de la casa: cinco plantillas jugables, tablero de veinte por veinte que se pinta sin imágenes, biblioteca de nueve piezas, lógica visual de bloques con condiciones y marcadores, prueba real en el mismo motor, autoguardado con versiones y publicación en la galería de mundos. Sin programar para empezar.",
+    categoria: "COMUNIDAD",
+    ruta: "/estudio",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:creadores"],
+    alias: "estudio creator studio crear mundo mundos builder plantilla editor lienzo logica visual juego crear experiencia publicar galeria remezclar",
+  },
+  {
+    id: "mod:estudio-galeria",
+    nombre: "LA GALERÍA DE MUNDOS",
+    lema: "Los mundos que hizo la gente",
+    descripcion:
+      "La galería del Estudio: cada mundo publicado por un creador, con su miniatura pintada, su ficha real (terreno, objetos, reglas) y su puerta para abrirlo, jugarlo y remezclarlo sin tocar el original.",
+    categoria: "COMUNIDAD",
+    ruta: "/estudio/galeria",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: ["mod:estudio"],
+    alias: "galeria mundos estudio comunidad creadores publicados remezcla",
+  },
+  {
     id: "mod:taller",
     nombre: "EL TALLER",
     lema: "Crea dentro de Vanguard",
