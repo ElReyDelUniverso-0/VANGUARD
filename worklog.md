@@ -672,3 +672,31 @@ Rote ambos en cuanto lea esta línea.
 - INTEGRACIÓN Y LEY: el ⌘K antiguo sigue en el árbol (nada se borra) pero la cabecera monta UNO solo; `mod:navegador` en el registro (125 módulos); CSS global desde el layout (la portada no monta carcasa); cadenas en los 8 idiomas; cero imágenes y cero dominios externos.
 - PRUEBAS: `scripts/pruebas-navegacion.mjs` — 39 comprobaciones que compilan la librería y la EJECUTAN: tres perfiles del mandato (principiante/intermedio/avanzado), erratas, sinónimos, filtros, determinismo, descubrimiento, pestañas/historial/sesiones, saneado de basura, 8 idiomas y seguridad estática. En la puerta del CI junto al cotejo del índice.
 - Estado: arquitectura 15/15 · núcleo 30/30 · plataforma 12/12 · estudio 39/39 · navegación 39/39 · censo 222 páginas, 222/222 con enlaces, 0 huérfanas · tsc acotado y eslint sin errores.
+
+## v476.0 LA PRESENTACIÓN — 2026-12-13 (mandato directo del Dueño)
+
+**El Dueño habla**: «No me gusta ese menú de Vanguard; regresa al anterior pero mejorado,
+más hermoso visualmente, con movimiento, y tipo presentación: que lo primero que uno vea
+nos llene de curiosidad y explorar más Vanguard». Se ejecuta tal cual:
+
+- **La portada vuelve a ser LA PRESENTACIÓN** (page.tsx): la capa v475.0 (botón-menú +
+  paleta + franja) que se montó sobre la casa se retira de la primera pantalla. Nada se
+  borra: /navegador, /buscar, /directorio y la lupa clásica siguen vivos.
+- **La cabecera vuelve a SU menú de siempre** (cabecera.tsx): BuscadorUniversal con su
+  ⌘K (salas, cables, módulos) restaurado; el menú universal deja de mandar en las páginas.
+- **La presentación en MOVIMIENTO** (rebirth.css): entrada cinematográfica escalonada del
+  héroe, cielo en deriva, el ojo que respira, anillos girando, el oro de «universos.»
+  destellando, botones con brillo de paso, subrayados deslizantes, tarjetas que se
+  encienden con su color y la casa que se presenta sección a sección al deslizar. CSS
+  puro (GPU, móvil-amable), apagador prefers-reduced-motion intacto.
+- **«✦ Sorpréndeme»**: la serendipia del menú universal se casa con la presentación —
+  tirada honesta (misma librería navegacion/descubrir) a un destino REAL del catálogo.
+- **Pruebas re-alineadas, no debilitadas** (pruebas-navegacion 40/0): las aserciones que
+  fijaban «el menú universal lo primero» codificaban la dirección revertida por el Dueño;
+  ahora fijan cabecera clásica + UNA lupa + portada sin capa + índice universal vivo.
+- Suites: navegación 40/0 · arquitectura 15/0 · núcleo 30/0 · plataforma 12/0.
+
+**Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare) — exigido por
+este worklog en cada release.
+
+— Arena (agente)

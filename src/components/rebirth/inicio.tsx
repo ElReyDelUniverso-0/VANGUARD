@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { ESPACIOS_REBIRTH, espacioDeHref } from '@/lib/rebirth/espacios';
+import { alAzar } from '@/lib/navegacion/descubrir';
 import type { PiezaCatalogo } from '@/lib/mi-universo/catalogo';
 const DESTACADOS = ['/mundos', '/taller', '/estudio', '/mapas', '/creadores', '/investigacion', '/galeria', '/estudio/galeria', '/conocimiento', '/escenarios', '/en-vivo', '/mi-universo'];
 const KEY = 'vanguard.rebirth.favoritos.v1';
@@ -35,6 +36,15 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
     try { localStorage.setItem(KEY, JSON.stringify(next)); setFavoritos(next); setAviso(next.includes(href) ? 'Guardado en tu biblioteca de este dispositivo.' : 'Eliminado de tu biblioteca.'); }
     catch { setAviso('El navegador no permite guardar. No se ha modificado tu biblioteca.'); }
   }
+  // v476.0 · LA CURIOSIDAD TIENE BOTÓN — la tirada honesta de la casa (misma
+  // librería que el descubrimiento del menú universal, que aquí se casa con la
+  // presentación): un destino real del catálogo, al azar, para tropezarse con
+  // algo que no se buscaba.
+  function sorprender() {
+    const candidatos = catalogo.filter(p => p.href !== '/');
+    const [elegido] = alAzar(candidatos, 1, Math.floor(Math.random() * 2 ** 31));
+    if (elegido) window.location.href = elegido.href;
+  }
   const resultados = useMemo(() => catalogo.filter(p => p.href !== '/' &&
     (espacio === 'todos' || espacioDeHref(p.href) === espacio) &&
     (!soloFavoritos || favoritos.includes(p.href)) &&
@@ -55,7 +65,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
         <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> UN SOLO MUNDO. TODA LA CASA.</p>
           <h1 id="rb-titulo">La curiosidad<br />abre <em>universos.</em></h1>
           <p className="rb-lead">Explora el mundo. Construye lo que imaginas.<br />Encuentra a quienes ven más allá.</p>
-          <div className="rb-actions"><a className="rb-primary" href="#espacios">Explorar Vanguard <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a></div>
+          <div className="rb-actions"><a className="rb-primary" href="#espacios">Explorar Vanguard <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button></div>
           <p className="rb-hero-note">Ocho espacios conectados. Tu siguiente idea empieza aquí.</p>
         </div>
         <a href="/zona-cero" className="rb-eye-scene" aria-label="Entrar en Zona Cero, el ojo de Vanguard">
@@ -76,7 +86,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
           <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
         </a>)}</div>
       </section>
-      <section id="descubrir" className="rb-discover" aria-labelledby="rb-descubre"><div className="rb-section-heading"><div><p className="rb-eyebrow">ELIGE TU SIGUIENTE DESTINO</p><h2 id="rb-descubre">{soloFavoritos ? 'Tu biblioteca.' : activo ? `${activo.nombre}. A tu alcance.` : 'Un universo por descubrir.'}</h2></div><a href="/herramientas">Biblioteca de herramientas ↗</a></div>
+      <section id="descubrir" className="rb-discover" aria-labelledby="rb-descubre"><div className="rb-section-heading"><div><p className="rb-eyebrow">ELIGE TU SIGUIENTE DESTINO</p><h2 id="rb-descubre">{soloFavoritos ? 'Tu biblioteca.' : activo ? `${activo.nombre}. A tu alcance.` : 'Un universo por descubrir.'}</h2></div><div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button><a href="/herramientas">Biblioteca de herramientas ↗</a></div></div>
         <div className="rb-filters" aria-label="Filtrar destinos"><button aria-pressed={espacio === 'todos' && !soloFavoritos} onClick={() => elegir('todos')}>Todo</button>{ESPACIOS_REBIRTH.map(e => <button key={e.id} aria-pressed={espacio === e.id && !soloFavoritos} onClick={() => elegir(e.id)}>{e.nombre}</button>)}<button aria-pressed={soloFavoritos} onClick={() => { setSoloFavoritos(!soloFavoritos); setEspacio('todos'); setLimite(12); }}>☆ Guardados ({favoritos.length})</button></div>
         <p className="rb-muted" role="status">{resultados.length} destinos{soloFavoritos ? ' guardados en este navegador' : ' del catálogo de Vanguard'}{q ? ` para «${q}»` : ''}. {aviso}</p>
         <div className="rb-destinations">{resultados.slice(0, limite).map(p => { const e = ESPACIOS_REBIRTH.find(x => x.id === espacioDeHref(p.href))!; return <article key={p.clave} className="rb-destination"><a className="rb-dest-visual" href={p.href} style={{ backgroundImage: `linear-gradient(0deg,#0b1019,transparent),url("${e.imagen}")` }}><span>{e.icono} {e.nombre}</span><span aria-hidden="true">↗</span></a><div className="rb-dest-copy"><small>{p.grupo}</small><h3><a href={p.href}>{p.nombre}</a></h3><p>{p.desc}</p><div className="rb-dest-foot"><a href={p.href}>Abrir destino ↗</a><button type="button" aria-pressed={favoritos.includes(p.href)} aria-label={`${favoritos.includes(p.href) ? 'Quitar de' : 'Guardar en'} favoritos: ${p.nombre}`} onClick={() => guardar(p.href)}>{favoritos.includes(p.href) ? '★' : '☆'}</button></div></div></article>; })}</div>

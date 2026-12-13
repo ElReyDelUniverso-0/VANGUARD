@@ -7914,9 +7914,43 @@
 // superado (nada se borra); la portada nueva, que no monta cabecera, recibe
 // la capa universal. Y 39 comprobaciones nuevas en el CI que COMPILAN Y
 // EJECUTAN la librería con los tres perfiles del mandato.
-export const APP_VERSION = "v475.0";
-export const APP_CODENAME = "EL ÍNDICE VIVO";
-export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
+// ═══════════════════════════════════════════════════════════════════
+// v476.0 LA PRESENTACIÓN — el Dueño habla y la casa obedece: «no me gusta
+// ese menú de Vanguard; regresa al anterior, pero mejorado, más hermoso
+// visualmente, con movimiento, y tipo presentación: que lo primero que uno
+// vea nos llene de curiosidad y ganas de explorar más Vanguard».
+// ───────────────────────────────────────────────────────────────────
+// ① LA PORTADA VUELVE A SER LA PRESENTACIÓN (src/app/page.tsx): la capa del
+//    menú universal (botón + paleta + franja) que se montó ENCIMA de la casa
+//    en v475.0 se retira de la primera pantalla — el universo, el ojo y la
+//    curiosidad primero. Nada se borra: el índice universal sigue vivo en
+//    /navegador, /buscar, /directorio y la lupa clásica.
+// ② LA CABECERA VUELVE A SU MENÚ DE SIEMPRE (portada/cabecera.tsx): el
+//    BuscadorUniversal con su ⌘K v403.8 (salas, cables, módulos) otra vez en
+//    su sitio; el menú universal deja de mandar en todas las páginas.
+// ③ LA PRESENTACIÓN EN MOVIMIENTO (rebirth.css): entrada cinematográfica
+//    escalonada del héroe, cielo en deriva, el ojo que respira, anillos que
+//    giran, el oro de «universos.» que destella, botones con brillo de paso,
+//    subrayados que se deslizan, tarjetas que se encienden con su color y la
+//    casa que se presenta sección a sección al deslizar. Todo CSS puro (GPU,
+//    barato en móvil) y apagable con prefers-reduced-motion.
+// ④ LA CURIOSIDAD TIENE BOTÓN («✦ Sorpréndeme»): la serendipia del menú
+//    universal se casa con la presentación — tirada honesta al azar con la
+//    misma librería (navegacion/descubrir) que aterriza en un destino REAL
+//    del catálogo. Lo que se descubre, se descubre de verdad.
+// ⑤ LAS PRUEBAS SE RE-ALINEAN AL MANDATO NUEVO (pruebas-navegacion, 40/0):
+//    las aserciones que fijaban el menú universal «lo primero» codificaban la
+//    dirección que el Dueño acaba de revertir; ahora fijan que la cabecera
+//    lleva SU menú y una sola lupa, que la portada es la presentación SIN
+//    capa encima, y que el índice universal sigue montado y vivo. Más
+//    fuertes en la dirección nueva, nunca más flojas.
+// ═══════════════════════════════════════════════════════════════════
+export const APP_VERSION = "v476.0";
+export const APP_CODENAME = "LA PRESENTACIÓN";
+export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+// (anterior) export const APP_VERSION = "v475.0";
+// (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
+// (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
 // (anterior) export const APP_VERSION = "v474.2";
 // (anterior) export const APP_CODENAME = "EL ESTUDIO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.1"; // EL ESTUDIO

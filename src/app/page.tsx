@@ -7,12 +7,11 @@ import { CineOjo } from '@/components/experiencia/cine/ojo';
 import { CinePulso } from '@/components/experiencia/cine/pulso';
 import { cifrasDeLaCasa } from '@/lib/experiencia/cine';
 import { CATALOGO } from '@/lib/mi-universo/catalogo';
-// v475.0 · LA PORTADA TAMBIÉN SE NAVEGA: esta portada nueva no monta la
-// cabecera clásica, así que aquí se monta la capa universal (menú + ⌘K +
-// franja) para que el índice siga siendo lo primero que uno ve.
-import { BotonMenuUniversal } from '@/components/navegador/menu-universal';
-import { PaletaUniversal } from '@/components/navegador/paleta';
-import { FranjaNavegador } from '@/components/navegador/franja';
+// v476.0 · EL DUEÑO HABLA: «ese menú» (la capa universal montada sobre la
+// portada) no le gusta. La portada vuelve a ser LA PRESENTACIÓN DE LA CASA —
+// sola, sin capas encima: el universo, el ojo y la curiosidad primero. El
+// índice universal sigue vivo y a un gesto: la lupa clásica (⌘K), /buscar,
+// /directorio y el navegador de pestañas siguen en su sitio.
 import '@/components/rebirth/rebirth.css';
 export const dynamic = 'force-static';
 export const revalidate = false;
@@ -22,13 +21,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 export default function Home() {
+  // v476.0 · EL DUEÑO HABLA: la portada es LA PRESENTACIÓN — sin la capa del
+  // menú universal encima. Y la presentación ahora es de cine: el pulso vivo
+  // de la casa, su universo, y el ojo que se presenta una sola vez.
   return (
     <>
-      <div className="nv-capa-portada">
-        <BotonMenuUniversal />
-        <PaletaUniversal compacto />
-      </div>
-      <FranjaNavegador />
       {/* el pulso: nueve teatros, sus cables de 24 h y la hora de la última señal */}
       <CinePulso />
       <RebirthHome catalogo={CATALOGO} />

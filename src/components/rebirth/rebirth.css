@@ -4,3 +4,96 @@
 @media(max-width:640px){#vanguard-rebirth .rb-header nav{overflow-x:auto;justify-content:flex-start;gap:20px;padding-bottom:3px}#vanguard-rebirth .rb-header nav a{white-space:nowrap}}
 
 #vanguard-rebirth h1,#vanguard-rebirth h2,#vanguard-rebirth h3{text-transform:none}#vanguard-rebirth h1 em,#vanguard-rebirth h2 em{font-size:inherit;line-height:inherit;letter-spacing:inherit;text-transform:none}
+
+/* ═══════════════════════════════════════════════════════════════════
+   v476.0 · LA PRESENTACIÓN EN MOVIMIENTO — el Dueño pidió el menú
+   anterior «pero mejorado, más hermoso visualmente, con movimiento, y
+   tipo presentación: lo primero que uno vea nos llene de curiosidad».
+   Todo movimiento es CSS puro (GPU, barato en móvil) y respeta el
+   apagador prefers-reduced-motion de más arriba.
+   ═══════════════════════════════════════════════════════════════════ */
+@keyframes rb-entra{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes rb-entra-suave{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes rb-deriva{to{background-position:213px 177px,-337px 211px,293px -307px}}
+@keyframes rb-orbita{to{rotate:360deg}}
+@keyframes rb-flotar{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes rb-brillo{0%,100%{opacity:.7}50%{opacity:.12}}
+@keyframes rb-pulso{0%,100%{opacity:1;filter:drop-shadow(0 0 2px #dfc18c00)}50%{opacity:.72;filter:drop-shadow(0 0 10px #dfc18c66)}}
+@keyframes rb-destello{0%{background-position:130% 0}100%{background-position:-30% 0}}
+@keyframes rb-titileo{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+
+/* — la entrada cinematéatica: todo sube a su sitio, escalonado — */
+#vanguard-rebirth .rb-hero .rb-eyebrow{animation:rb-entra .7s .05s both}
+#vanguard-rebirth .rb-hero h1{animation:rb-entra .85s .18s both}
+#vanguard-rebirth .rb-hero .rb-lead{animation:rb-entra .8s .34s both}
+#vanguard-rebirth .rb-hero .rb-actions{animation:rb-entra .8s .5s both}
+#vanguard-rebirth .rb-hero .rb-hero-note{animation:rb-entra .8s .64s both}
+#vanguard-rebirth .rb-eye-scene{animation:rb-entra-suave 1s .4s both}
+#vanguard-rebirth .rb-hero-bottom{animation:rb-entra .8s .8s both}
+
+/* — el cielo se mueve, el ojo respira, los anillos giran — */
+#vanguard-rebirth .rb-stars{animation:rb-deriva 90s linear infinite}
+#vanguard-rebirth .rb-eye{animation:rb-flotar 7s ease-in-out infinite}
+#vanguard-rebirth .rb-eye circle[fill="#fff1cb"]{animation:rb-brillo 4.5s ease-in-out infinite}
+#vanguard-rebirth .rb-orbit-one{animation:rb-orbita 70s linear infinite}
+#vanguard-rebirth .rb-orbit-two{animation:rb-orbita 110s linear infinite reverse}
+#vanguard-rebirth .rb-brand>span{animation:rb-pulso 5s ease-in-out infinite}
+
+/* — el oro de «universos.» destella al pasar la luz — */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  #vanguard-rebirth .rb-hero h1 em{
+    background:linear-gradient(100deg,#dfc18c 0%,#f6e7c1 26%,#dfc18c 50%,#b98f4e 62%,#dfc18c 100%);
+    background-size:230% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rb-destello 8s linear infinite;
+  }
+}
+
+/* — botones con brillo de paso y levitación — */
+#vanguard-rebirth .rb-primary{position:relative;overflow:hidden;transition:box-shadow .35s,translate .35s,background-color .35s}
+#vanguard-rebirth .rb-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#ffffff55 50%,transparent 68%);transform:translateX(-130%);transition:transform .65s ease;pointer-events:none}
+#vanguard-rebirth .rb-primary:hover{box-shadow:0 14px 36px -10px #dfc18c4d;translate:0 -2px}
+#vanguard-rebirth .rb-primary:hover::after{transform:translateX(130%)}
+#vanguard-rebirth .rb-secondary{transition:border-color .35s,translate .35s,background-color .35s}
+#vanguard-rebirth .rb-secondary:hover{border-color:#dfc18c88;background:#dfc18c12;translate:0 -2px}
+
+/* — el menú de cabecera: subrayado que se desliza, nunca salta — */
+#vanguard-rebirth .rb-header nav a{position:relative;transition:color .3s}
+#vanguard-rebirth .rb-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#dfc18c;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+#vanguard-rebirth .rb-header nav a:hover{color:#e9d3a2}
+#vanguard-rebirth .rb-header nav a:hover::after{transform:scaleX(1)}
+#vanguard-rebirth .rb-profile{transition:border-color .35s,background-color .35s,translate .35s}
+#vanguard-rebirth .rb-profile:hover{border-color:#dfc18c99;background:#dfc18c12;translate:0 -1px}
+
+/* — las tarjetas de espacios se encienden con su color — */
+#vanguard-rebirth .rb-space{transition:border-color .3s,transform .3s,box-shadow .4s}
+#vanguard-rebirth .rb-space:hover{box-shadow:0 22px 44px -18px color-mix(in srgb,var(--rb-accent) 42%,transparent)}
+#vanguard-rebirth .rb-space:hover .rb-space-arrow{translate:4px -4px;transition:translate .3s}
+#vanguard-rebirth .rb-destination{transition:border-color .3s,transform .35s,box-shadow .4s}
+#vanguard-rebirth .rb-destination:hover{transform:translateY(-5px);box-shadow:0 26px 50px -20px #c69e583d}
+#vanguard-rebirth .rb-destination:hover .rb-dest-visual{transform:scale(1.05);transition:transform .8s ease}
+#vanguard-rebirth .rb-dest-visual{transition:transform .8s ease}
+
+/* — el botón de la curiosidad: «Sorpréndeme» — */
+#vanguard-rebirth .rb-sorpresa{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  border:1px dashed #dfc18c77;border-radius:5px;background:#dfc18c0d;
+  color:#ecd6a6;padding:10px 18px;font-size:12px;
+  transition:border-color .3s,background-color .3s,translate .3s,box-shadow .35s;
+}
+#vanguard-rebirth .rb-sorpresa:hover{border-style:solid;border-color:#dfc18c;background:#dfc18c1c;translate:0 -2px;box-shadow:0 12px 30px -10px #dfc18c40}
+#vanguard-rebirth .rb-sorpresa b{display:inline-block;animation:rb-titileo 2.6s ease-in-out infinite}
+
+/* — al deslizar, la casa se presenta sección a sección (Chrome/Edge;
+     en los demás navegadores todo se ve quieto, nunca roto) — */
+@supports (animation-timeline: view()){
+  #vanguard-rebirth .rb-search-section,
+  #vanguard-rebirth .rb-space,
+  #vanguard-rebirth .rb-destination,
+  #vanguard-rebirth .rb-next>a,
+  #vanguard-rebirth .rb-community{
+    animation:rb-entra-suave linear both;
+    animation-timeline:view();
+    animation-range:entry 4% cover 24%;
+  }
+}

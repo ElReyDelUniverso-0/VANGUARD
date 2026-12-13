@@ -386,14 +386,14 @@ await verificar("el índice se carga progresivamente, no en la primera pintura",
   afirmar(!/^import .*indice\.json/m.test(paleta), "el índice entra en la carga inicial");
 });
 
-await verificar("el menú universal es lo PRIMERO de la cabecera y sustituye una sola lupa", () => {
+await verificar("v476.0 · la cabecera vuelve a SU menú clásico con una sola lupa (el Dueño revirtió el mandato v475.0)", () => {
   const cab = readFileSync(join(RAIZ, "src", "components", "portada", "cabecera.tsx"), "utf8");
-  const iMenu = cab.indexOf("<BotonMenuUniversal />");
-  const iLogo = cab.indexOf("<LogoVanguard />");
-  afirmar(iMenu > 0, "la cabecera no monta el menú universal");
-  afirmar(iMenu < iLogo, "el menú universal no es lo primero");
-  afirmar(/<PaletaUniversal/.test(cab), "la cabecera no monta la paleta universal");
-  afirmar(!/<BuscadorUniversal\s*\/>/.test(cab), "quedan DOS lupas montadas a la vez");
+  afirmar(/<BuscadorUniversal\s*\/>/.test(cab), "la cabecera no monta la lupa clásica");
+  afirmar(!/<BotonMenuUniversal\s*\/>/.test(cab), "el menú universal volvió a montarse en la cabecera");
+  afirmar(!/<PaletaUniversal/.test(cab), "la paleta universal volvió: DOS lupas a la vez");
+  // El índice universal no se borra: sigue vivo y a un gesto.
+  const nav = readFileSync(join(RAIZ, "src", "app", "navegador", "page.tsx"), "utf8");
+  afirmar(/NavegadorCliente/.test(nav), "el navegador de pestañas dejó de montarse");
 });
 
 await verificar("el navegador está montado en la carcasa y la franja no aparece de más", () => {
@@ -419,11 +419,14 @@ await verificar("la comunidad se busca por texto (sin crear otro buscador)", () 
   afirmar(/\/api\/ugc\?q=/.test(paleta), "la paleta no pregunta a la comunidad");
 });
 
-await verificar("la piel de la navegación se carga en toda la casa (también en la portada)", () => {
+await verificar("la piel de la navegación se carga en toda la casa y la portada es la PRESENTACIÓN", () => {
   const layout = readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8");
-  afirmar(/navegador\.css/.test(layout), "el layout no carga el CSS de la navegación: la portada quedaría sin piel");
+  afirmar(/navegador\.css/.test(layout), "el layout no carga el CSS de la navegación");
   const portada = readFileSync(join(RAIZ, "src", "app", "page.tsx"), "utf8");
-  afirmar(/BotonMenuUniversal/.test(portada), "la portada no ofrece el menú universal");
+  // v476.0 · mandato del Dueño: la portada es la presentación de la casa —
+  // el universo y la curiosidad primero, sin la capa del menú encima.
+  afirmar(/RebirthHome/.test(portada), "la portada no monta la presentación de la casa");
+  afirmar(!/BotonMenuUniversal|FranjaNavegador|nv-capa-portada/.test(portada), "la capa del menú universal volvió a montarse sobre la presentación");
 });
 
 await verificar("el feed de la comunidad no se vacía en silencio ni rompe D1 (bug medido en producción)", () => {
