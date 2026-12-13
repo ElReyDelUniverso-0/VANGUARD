@@ -244,6 +244,11 @@ export async function buscarNota(clave: string): Promise<Nota | null> {
   const notas = await obtenerNotas();
   const n = notas.find((x) => x.id === clave);
   if (n) return n;
+  // v474.2 — cotejo tolerante a cajas: el Núcleo normaliza sus identificadores
+  // a minúsculas (vg:noticia:…), pero la clave es base64url y distingue cajas.
+  // Sin esto, una ficha pedida por el Núcleo no encontraba su propia nota.
+  const n2 = notas.find((x) => x.id.toLowerCase() === clave.toLowerCase());
+  if (n2) return n2;
   const url = urlDeClave(clave);
   if (!url) return null;
   try {
