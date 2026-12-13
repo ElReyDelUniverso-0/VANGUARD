@@ -206,7 +206,19 @@ if (modulosRotos.length) {
 
 if (COMPROBAR) {
   const actual = existsSync(SALIDA) ? readFileSync(SALIDA, "utf8") : "";
-  const normal = (s) => s.replace(/"generado":"[^"]*",?/g, "").replace(/"fecha":"[^"]*",?/g, "");
+  // v475.1 · LA IMPORTANCIA NO ES DIFERENCIA (la lección de v472.2, aplicada):
+  // cada entrada lleva `k` = puertas del censo que llevan a esa ruta. Ese
+  // número cambia cada vez que alguien enlaza algo en cualquier página, y NO
+  // es estructura: es un contador. La puerta compara RUTAS, TÍTULOS, GRUPOS y
+  // MÓDULOS; el contador se refresca al regenerar y su desfase no bloquea un
+  // release (un contador viejo solo ordena un poco distinto, no miente sobre
+  // lo que existe).
+  const normal = (s) =>
+    s
+      .replace(/"generado":"[^"]*",?/g, "")
+      .replace(/"fecha":"[^"]*",?/g, "")
+      .replace(/"k":\d+,?/g, "")
+      .replace(/"mediaReferencias":[\d.]+,?/g, "");
   if (normal(actual) === normal(json)) {
     console.log("  ✔ el índice del repo está al día");
     process.exit(0);
