@@ -1,0 +1,29 @@
+name: Rebirth — verificar antes de integrar
+on:
+  push:
+    branches: [rebirth/mission-001]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: rebirth-validacion
+  cancel-in-progress: true
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=12288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: rm -f bun.lock bun.lockb
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs
+      - run: npx tsc --project tsconfig.rebirth.json --noEmit
+      - run: npx opennextjs-cloudflare build

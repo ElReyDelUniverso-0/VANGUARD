@@ -1,3 +1,4 @@
+import { SinInterrupciones } from '@/components/rebirth/sin-interrupciones';
 import type { Metadata, Viewport } from "next";
 // v194.0 LA CASA PESO PLUMA — UNA sola familia de Google baja con la casa:
 // Orbitron (la marca). Geist/Geist_Mono/Rajdhani/JetBrains_Mono se jubilan:
@@ -359,11 +360,11 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
         {/* v438.0 LA ENTRADA — el logo de VANGUARD, sus símbolos, el ojo y la voz
             «¡VANGUARD!», ANTES de que cargue nada. HTML/CSS de servidor + un
             guion vanilla; una vez por sesión y nunca eterna (ver el archivo). */}
-        <IntroVanguard />
+        <SinInterrupciones><IntroVanguard /></SinInterrupciones>
         {/* v440.3 VANGUARD CINEMATIC EXPERIENCE — cinco piezas (ojo, V, planeta,
             radar, portales) que aparecen cada una en SU momento mientras se
             explora, nunca durante la entrada. La escena se carga perezosa. */}
-        <CineVanguard />
+        <SinInterrupciones><CineVanguard /></SinInterrupciones>
         {/* ════════════════════════════════════════════════════════════
             v360.0 LA CASA QUE RESPIRA — el aire vive en TODA la casa.
             La aurora v16 solo existía en la portada SPA; las páginas
@@ -458,7 +459,7 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
             que llegó; ⑤ __vgcasa por fin NACE (nadie la seteaba desde
             v185): cuando el último _next termina, la casa lo anuncia.
             ════════════════════════════════════════════════════════════ */}
-        <div id="vg-cortina" role="status" aria-label="Vanguard cargando" suppressHydrationWarning>
+        <SinInterrupciones><div id="vg-cortina" role="status" aria-label="Vanguard cargando" suppressHydrationWarning>
           {/* v182.0 EL ÚLTIMO RESCATE: el meta http-equiv=refresh NO vive aquí
               en el JSX — React 19 ELEVA los <meta> al <head> en la hidratación
               (QA lo cazó vivo: una recarga fantasma cada 70s en una casa
@@ -527,7 +528,7 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
           <button id="vg-cortina-btn" type="button">El universo no responde · Toca para despertarlo</button>
           <noscript><span className="vg-nojs">VANGUARD necesita JavaScript activado para desplegar el universo 3D.</span></noscript>
         </div>
-        <script src="/cortina.js" defer />
+        <script src="/cortina.js" defer /></SinInterrupciones>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }}
@@ -536,7 +537,7 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
         {/* v402.4 SALTO AL CONTENIDO — quien navega con teclado o lector de
             pantalla salta la cabecera y el teletipo de una vez (WCAG 2.4.1). */}
         <a href="#vg-contenido" className="vx-saltar">Saltar al contenido</a>
-        <Carcasa />
+        <SinInterrupciones><Carcasa />
         {/* v441.1 · EL SELLO DE SALIDA vive aquí, colgado de <body>, y no de la
             barra de pestañas: la barra NO se pinta en todas las páginas
             (/mercado, por ejemplo, no la tenía) y por eso el Dueño entraba a un
@@ -564,10 +565,10 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
         <CapasDiferidas />
         {/* v436.2: el pulso — despierta el audio en el primer gesto y escribe
             las perillas de sonido/movimiento en <html> para toda la casa. */}
-        <Vivo />
+        <Vivo /></SinInterrupciones>
         <span id="vg-contenido" tabIndex={-1} className="vx-ancla-contenido" aria-hidden />
         {/* v439.4: la portada propia de la sala, si aún no tenía una */}
-        <PortadaRuta />
+        <SinInterrupciones><PortadaRuta /></SinInterrupciones>
         {children}
         {/* v151.0: en /vanguard2 NINGUNA capa DOM de la Casa monta encima del canvas 3D */}
         {/* v132.0 LA GRAN AUDITORÍA: el REHIDRATADOR — los valores guardados

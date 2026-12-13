@@ -1,4 +1,6 @@
 "use client";
+import { NavegacionRebirth } from '@/components/rebirth/navegacion';
+
 
 // ============================================================
 // v401.0 LA FUSIÓN — LA CARCASA DE LOS MÓDULOS
@@ -165,6 +167,7 @@ export function Carcasa() {
   return (
     <div className="vx vx-carcasa">
       <Cabecera />
+      <NavegacionRebirth />
       <Pestanas ruta={ruta ?? ""} />
       <TeletipoVivo />
       <BarraMovil />

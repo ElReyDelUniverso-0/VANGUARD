@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-13",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 217 páginas · 148 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 218 páginas · 148 rutas de API",
     "registro": "124 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -10,7 +10,7 @@
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 153,
+      "enlacesSalientes": 152,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -160,21 +160,21 @@
       "api": 0
     },
     {
+      "id": "app/creadores",
+      "tipo": "ruta",
+      "rutas": 6,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 21,
+      "paginas": 6,
+      "api": 0
+    },
+    {
       "id": "app/mapas",
       "tipo": "ruta",
       "rutas": 3,
       "enlacesSalientes": 13,
       "enlacesEntrantes": 12,
       "paginas": 3,
-      "api": 0
-    },
-    {
-      "id": "app/creadores",
-      "tipo": "ruta",
-      "rutas": 6,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 19,
-      "paginas": 6,
       "api": 0
     },
     {
@@ -511,6 +511,15 @@
       "api": 0
     },
     {
+      "id": "app/redaccion",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 2,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "components/planeta",
       "tipo": "soporte",
       "rutas": 0,
@@ -724,15 +733,6 @@
       "enlacesSalientes": 3,
       "enlacesEntrantes": 4,
       "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/page.tsx",
-      "tipo": "ruta",
-      "rutas": 0,
-      "enlacesSalientes": 7,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
       "api": 0
     },
     {
@@ -961,6 +961,15 @@
       "api": 0
     },
     {
+      "id": "app/finanzas",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/archivo-mundial",
       "tipo": "ruta",
       "rutas": 1,
@@ -1033,6 +1042,24 @@
       "api": 2
     },
     {
+      "id": "components/rebirth",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "lib/rebirth",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/critica",
       "tipo": "ruta",
       "rutas": 1,
@@ -1074,15 +1101,6 @@
       "rutas": 1,
       "enlacesSalientes": 1,
       "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/finanzas",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 3,
       "paginas": 1,
       "api": 0
     },
@@ -2167,15 +2185,6 @@
       "api": 1
     },
     {
-      "id": "components/vida",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/tecnologia",
       "tipo": "ruta",
       "rutas": 1,
@@ -2365,13 +2374,13 @@
       "api": 0
     },
     {
-      "id": "lib/agente",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 1,
-      "enlacesEntrantes": 0,
+      "id": "app/gdelt",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 1,
       "paginas": 0,
-      "api": 0
+      "api": 1
     },
     {
       "id": "lib/mundo-muerto",
@@ -2401,6 +2410,15 @@
       "api": 0
     },
     {
+      "id": "components/vida",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "components/cuaderno",
       "tipo": "soporte",
       "rutas": 0,
@@ -2411,15 +2429,6 @@
     },
     {
       "id": "components/resiliencia",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 1,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "components/taller",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
@@ -2444,15 +2453,6 @@
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
-    },
-    {
-      "id": "app/gdelt",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 1
     },
     {
       "id": "app/rss",
@@ -2866,7 +2866,6 @@
       "/api/contrib/[id]/vote",
       "/api/live/streams/[id]/chat",
       "/api/live/streams/[id]/donate",
-      "/gdelt",
       "/rss",
       "/sitemap.xml",
       "/sitemaps/[seccion]/sitemap.xml"
