@@ -17,6 +17,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Controles, useEscena } from "./marco";
 import type { MundoCine } from "@/lib/experiencia/cine";
+import { useT } from "@/lib/i18n";
 import "./cine.css";
 
 const DURACION = 4800;
@@ -28,6 +29,7 @@ function suave(x: number): number {
 
 export function CineCostura({ mundo }: { mundo: MundoCine }) {
   const { estado, saltar, repetir, ritmo, duracion, quieto } = useEscena({ id: "costura", ms: DURACION });
+  const { t } = useT();
   const lienzo = useRef<HTMLCanvasElement | null>(null);
 
   const puntos = useMemo(
@@ -164,22 +166,22 @@ export function CineCostura({ mundo }: { mundo: MundoCine }) {
     <figure className="vxc vxc-costura" data-estado={estado} style={ritmo}>
       <div className="vxc-costura-cabeza">
         <div>
-          <p className="vxc-eyebrow">La costura del mundo</p>
-          <h2>El planeta, punto por punto</h2>
+          <p className="vxc-eyebrow">{t("cine.costura.titulo")}</p>
+          <h2>{t("cine.costura.subtitulo")}</h2>
         </div>
         <p className="vxc-nota">
-          {mundo.total} países · {mundo.teatros.length} teatros
+          {mundo.total} {t("cine.ojo.paises")} · {mundo.teatros.length} {t("cine.ojo.teatros")}
         </p>
       </div>
       <div className="vxc-costura-lienzo">
-        <canvas ref={lienzo} role="img" aria-label={`Mapa formado por ${mundo.total} puntos, uno por país censado, con los ${mundo.teatros.length} teatros de la agencia marcados`} />
+        <canvas ref={lienzo} role="img" aria-label={t("cine.costura.mapa", { n: mundo.total, t: mundo.teatros.length })} />
       </div>
       <figcaption className="vxc-costura-pie">
         <Controles
           estado={estado}
           onSaltar={saltar}
           onRepetir={repetir}
-          nota={`Cada punto es un país del censo; ninguno está puesto a ojo. Fuente: ${mundo.fuente}.`}
+          nota={`${t("cine.costura.nota")} ${t("cine.fuente")}: ${mundo.fuente}.`}
         />
       </figcaption>
     </figure>

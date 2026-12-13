@@ -14,6 +14,7 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { Controles, useEscena } from "./marco";
+import { useT } from "@/lib/i18n";
 import "./cine.css";
 
 const DURACION = 4500;
@@ -22,12 +23,13 @@ export type TeatroSalon = { slug: string; nombre: string };
 
 export function CineAntorchas({ teatros }: { teatros: TeatroSalon[] }) {
   const { estado, saltar, repetir, ritmo } = useEscena({ id: "antorchas", ms: DURACION });
+  const { t } = useT();
 
   return (
     <figure className="vxc vxc-antorchas" data-estado={estado} style={ritmo}>
       <div className="vxc-antorchas-puerta">
         <div className="vxc-antorchas-umbral">
-          <h2>El salón de antorchas</h2>
+          <h2>{t("cine.antorchas.titulo")}</h2>
           <p className="vxc-antorchas-salas">
             {teatros.map((t) => (
               <a key={t.slug} href={`/mundo?teatro=${t.slug}`}>
@@ -54,7 +56,7 @@ export function CineAntorchas({ teatros }: { teatros: TeatroSalon[] }) {
           estado={estado}
           onSaltar={saltar}
           onRepetir={repetir}
-          nota={`Detrás de la puerta no hay decorado: están los ${teatros.length} teatros de la agencia, los mismos que cuentan cables en /api/mundo. Las dos llamas parpadean a ritmos distintos (2,3 s y 3,1 s) porque dos fuegos iguales no son dos fuegos.`}
+          nota={`${t("cine.antorchas.nota")} ${t("cine.fuente")}: /api/mundo.`}
         />
       </figcaption>
     </figure>

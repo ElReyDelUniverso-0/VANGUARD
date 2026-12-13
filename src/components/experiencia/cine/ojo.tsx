@@ -66,7 +66,7 @@ function EscenaOjo({ cifras }: { cifras: CifrasCine }) {
       data-estado={estado} style={ritmo}
       role="dialog"
       aria-modal="false"
-      aria-label="La entrada de VANGUARD"
+      aria-label={t("cine.ojo.entrada")}
     >
       <div className="vxc-ojo-velo" aria-hidden="true" />
       <div className="vxc-ojo-punto" aria-hidden="true" />
@@ -88,25 +88,25 @@ function EscenaOjo({ cifras }: { cifras: CifrasCine }) {
       <ul className="vxc-ojo-cifras">
         <li style={{ ["--d" as string]: "1.35s" }}>
           <b>{cifras.paises}</b>
-          <span>países censados</span>
+          <span>{t("cine.ojo.paises")}</span>
         </li>
         <li style={{ ["--d" as string]: "1.55s" }}>
           <b>{cifras.teatros}</b>
-          <span>teatros abiertos</span>
+          <span>{t("cine.ojo.teatros")}</span>
         </li>
         <li style={{ ["--d" as string]: "1.75s" }}>
           <b>{cifras.fotos}</b>
-          <span>fotos reales</span>
+          <span>{t("cine.ojo.fotos")}</span>
         </li>
         <li style={{ ["--d" as string]: "1.95s" }}>
           <b>{cifras.idiomas}</b>
-          <span>idiomas</span>
+          <span>{t("cine.ojo.idiomas")}</span>
         </li>
       </ul>
 
       <div className="vxc-ojo-copy">
-        <h2>El ojo que nunca duerme</h2>
-        <p>{cifras.fuente}</p>
+        <h2>{t("cine.ojo.titulo")}</h2>
+        <p>{t("cine.ojo.fuentes")}</p>
       </div>
 
       <button type="button" className="vxc-ojo-saltar" onClick={saltar}>

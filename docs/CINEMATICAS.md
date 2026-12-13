@@ -78,4 +78,4 @@ podría enseñársela a nadie).
   repetir, pero no hay un interruptor «no me enseñes más cinemáticas». Es deuda declarada: si
   molesta, el sitio donde tiene que ir es el panel de ajustes, no un truco en `localStorage`.
 
-- **Idiomas:** los controles están traducidos a los ocho idiomas. Falta localizar los textos editoriales de las escenas; nombres, firmas, fuentes y notas de archivo se conservan tal como llegan.
+- **Idiomas:** los controles, títulos, descripciones y estados de las ocho escenas están traducidos en los ocho idiomas. Los nombres, firmas, fuentes y notas de archivo se conservan tal como llegan.

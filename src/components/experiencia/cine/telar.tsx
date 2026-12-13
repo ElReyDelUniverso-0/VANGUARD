@@ -15,12 +15,14 @@
 
 import { Controles, useEscena } from "./marco";
 import type { LenguaCine } from "@/lib/experiencia/cine";
+import { useT } from "@/lib/i18n";
 import "./cine.css";
 
 const DURACION = 3200;
 
 export function CineTelar({ lenguas }: { lenguas: LenguaCine[] }) {
   const { estado, saltar, repetir, ritmo } = useEscena({ id: "telar", ms: DURACION });
+  const { t } = useT();
 
   return (
     <figure className="vxc vxc-telar" data-estado={estado} style={ritmo}>
@@ -43,15 +45,15 @@ export function CineTelar({ lenguas }: { lenguas: LenguaCine[] }) {
       </div>
 
       <figcaption className="vxc-telar-pie">
-        <p className="vxc-eyebrow">El telar de las lenguas</p>
+        <p className="vxc-eyebrow">{t("cine.telar.titulo")}</p>
         <h2>
-          {lenguas.length} idiomas, la misma palabra
+          {t("cine.telar.subtitulo", { n: lenguas.length })}
         </h2>
         <Controles
           estado={estado}
           onSaltar={saltar}
           onRepetir={repetir}
-          nota={`Arriba, el nombre del idioma en su propia lengua. En medio, «${lenguas[0]?.palabra ?? "menú"}» tal como lo dice cada diccionario de la casa. Abajo, su palabra para «buscar». Ninguna traducción inventada aquí: todas salen de src/lib/navegacion/idiomas.ts.`}
+          nota={`${t("cine.telar.nota")} ${t("cine.fuente")}: src/lib/navegacion/idiomas.ts.`}
         />
       </figcaption>
     </figure>

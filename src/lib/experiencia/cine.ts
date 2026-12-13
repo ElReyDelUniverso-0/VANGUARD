@@ -38,7 +38,6 @@ export type CifrasCine = {
   fotos: number;
   idiomas: number;
   regiones: number;
-  fuente: string;
 };
 
 export function cifrasDeLaCasa(): CifrasCine {
@@ -49,7 +48,6 @@ export function cifrasDeLaCasa(): CifrasCine {
     fotos: IMAGENES_REALES.length,
     idiomas: Object.keys(TEXTOS).length,
     regiones: regiones.size,
-    fuente: "censo del atlas (ISO 3166-1, mledoze/countries) · teatros de la agencia · fototeca y diccionarios de la casa",
   };
 }
 
@@ -74,7 +72,7 @@ export function mundoParaCostura(): MundoCine {
     total: PAISES_GEO.length,
     puntos,
     teatros,
-    fuente: "mledoze/countries · ISO 3166-1 · coordenada del centro de cada país",
+    fuente: "mledoze/countries · ISO 3166-1",
   };
 }
 
@@ -95,7 +93,7 @@ export function nombresDelAtlas(): NombresCine {
   return {
     total: nombres.length,
     nombres,
-    fuente: "mledoze/countries · ISO 3166-1 · nombre en español y centro del país",
+    fuente: "mledoze/countries · ISO 3166-1",
   };
 }
 

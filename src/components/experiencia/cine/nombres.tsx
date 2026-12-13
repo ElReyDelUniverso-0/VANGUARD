@@ -14,21 +14,23 @@
 
 import { Controles, useEscena } from "./marco";
 import type { NombresCine } from "@/lib/experiencia/cine";
+import { useT } from "@/lib/i18n";
 import "./cine.css";
 
 const DURACION = 3600;
 
 export function CineNombres({ atlas }: { atlas: NombresCine }) {
   const { estado, saltar, repetir, ritmo } = useEscena({ id: "nombres", ms: DURACION });
+  const { t } = useT();
 
   return (
     <figure className="vxc vxc-nombres" data-estado={estado} style={ritmo}>
       <div className="vxc-nombres-cabeza">
         <div>
-          <p className="vxc-eyebrow">Los nombres</p>
-          <h2>{atlas.total} nombres que son un mapa</h2>
+          <p className="vxc-eyebrow">{t("cine.nombres.titulo")}</p>
+          <h2>{t("cine.nombres.subtitulo", { n: atlas.total })}</h2>
         </div>
-        <p className="vxc-nota">Cada nombre, en su coordenada</p>
+        <p className="vxc-nota">{t("cine.nombres.nota")}</p>
       </div>
 
       <div className="vxc-nombres-mapa" aria-hidden="true">
@@ -49,8 +51,8 @@ export function CineNombres({ atlas }: { atlas: NombresCine }) {
         })}
         <span className="vxc-nombres-brillo" />
         <p className="vxc-nombres-titulo">
-          <strong>{atlas.total} países, ni uno inventado</strong>
-          <small>censo del atlas · mledoze/countries · ISO 3166-1</small>
+          <strong>{atlas.total} {t("cine.ojo.paises")}</strong>
+          <small>{atlas.fuente}</small>
         </p>
       </div>
 
@@ -59,7 +61,7 @@ export function CineNombres({ atlas }: { atlas: NombresCine }) {
           estado={estado}
           onSaltar={saltar}
           onRepetir={repetir}
-          nota={`Los nombres y las coordenadas salen de la tabla real del atlas (${atlas.fuente}); la forma del mapa es la consecuencia, no el dibujo.`}
+          nota={t("cine.nombres.nota")}
         />
       </figcaption>
     </figure>

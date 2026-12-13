@@ -15,12 +15,14 @@
 
 import { Controles, useEscena } from "./marco";
 import type { FotoCine } from "@/lib/experiencia/cine";
+import { useT } from "@/lib/i18n";
 import "./cine.css";
 
 const DURACION = 3800;
 
 export function CineCamaraOscura({ foto, total }: { foto: FotoCine | null; total: number }) {
   const { estado, saltar, repetir, ritmo } = useEscena({ id: "camara", ms: DURACION });
+  const { t } = useT();
 
   return (
     <figure className="vxc vxc-camara" data-estado={estado} style={ritmo}>
@@ -31,7 +33,7 @@ export function CineCamaraOscura({ foto, total }: { foto: FotoCine | null; total
           <img
             className="vxc-camara-foto"
             src={foto.src}
-            alt={`${foto.label} — fotografía real de la fototeca de VANGUARD`}
+            alt={foto.label}
             loading="lazy"
             decoding="async"
           />
@@ -39,8 +41,8 @@ export function CineCamaraOscura({ foto, total }: { foto: FotoCine | null; total
       </div>
 
       <figcaption className="vxc-camara-pie">
-        <p className="vxc-eyebrow">Cámara oscura</p>
-        <h2>{foto ? foto.label : "La fototeca está vacía"}</h2>
+        <p className="vxc-eyebrow">{t("cine.camara.titulo")}</p>
+        <h2>{foto ? foto.label : t("cine.camara.vacia")}</h2>
         {foto ? <p>{foto.nota}</p> : null}
         <Controles
           estado={estado}
@@ -48,8 +50,8 @@ export function CineCamaraOscura({ foto, total }: { foto: FotoCine | null; total
           onRepetir={repetir}
           nota={
             foto
-              ? `Sin lente y sin espejo: el agujero de alfiler cruza los rayos y por eso el mundo entra invertido. Fotografía real de la casa (1 de ${total}), fuente declarada: ${foto.fuente}.`
-              : "No hay ninguna fotografía cargada en la fototeca: antes que enseñar una de mentira, la escena se queda en negro y lo dice."
+              ? `${t("cine.camara.nota", { n: total })} ${t("cine.fuente")}: ${foto.fuente}.`
+              : undefined
           }
         />
       </figcaption>

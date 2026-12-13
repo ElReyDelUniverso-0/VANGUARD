@@ -126,10 +126,10 @@ export function CinePulso() {
   const conSenal = snap ? snap.teatros.filter((x) => x.n > 0).length : 0;
 
   return (
-    <section className="vxc vxc-pulso" aria-label="El pulso de la casa: los cables reales de las últimas 24 horas">
+    <section className="vxc vxc-pulso" aria-label={t("cine.pulso.titulo")}>
       <span className="vxc-pulso-lema">
         <i aria-hidden="true" />
-        El pulso de la casa
+        {t("cine.pulso.titulo")}
       </span>
 
       <svg className="vxc-pulso-linea" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
@@ -144,7 +144,7 @@ export function CinePulso() {
         {snap
           ? snap.teatros.map((x) => (
               <li key={x.slug}>
-                <a href={`/mundo?teatro=${x.slug}`} data-cero={x.n === 0 ? "1" : "0"} title={x.ultimo ? x.ultimo.t : "Sin cables en 24 h"}>
+                <a href={`/mundo?teatro=${x.slug}`} data-cero={x.n === 0 ? "1" : "0"} title={x.ultimo ? x.ultimo.t : t("cine.pulso.cero")}>
                   {x.nombre} <b>{x.n}</b>
                 </a>
               </li>
@@ -154,12 +154,8 @@ export function CinePulso() {
 
       <p className="vxc-pulso-nota">
         {!snap && !fallo ? t("cine.cargando") : null}
-        {fallo ? "El pulso no responde ahora mismo. Si ves datos, son de la última lectura." : null}
-        {snap
-          ? linea?.plano
-            ? `0 cables en la muestra de teatros de 24 h · ${snap.teatros.length} teatros abiertos. El planeta no se apaga cuando la señal calla.`
-            : `${totalTeatros} cables en la muestra de teatros de 24 h · ${conSenal} de ${snap.teatros.length} teatros con señal`
-          : null}
+        {fallo ? t("cine.pulso.fallo") : null}
+        {snap ? t("cine.pulso.total", { n: totalTeatros, s: conSenal, t: snap.teatros.length }) : null}
       </p>
     </section>
   );

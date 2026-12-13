@@ -101,7 +101,7 @@ export function CineForja() {
           {obras.map((o) => (
             <a key={o.id} className="vxc-forja-obra" href={`/creadores/obra/${o.id}`}>
               <small>
-                {o.clase} · firmada por {o.autor}
+                {o.clase} · {o.autor}
               </small>
               <b>{o.titulo}</b>
             </a>
@@ -110,9 +110,9 @@ export function CineForja() {
       ) : (
         <p className="vxc-forja-vacio">
           {fallo
-            ? "La forja no responde ahora mismo: no hay obras que enseñar, y no se inventa ninguna."
-            : "El yunque está vacío: todavía no hay ninguna obra aprobada en la forja. "}
-          {fallo ? null : <a href="/creadores/publicar">Publicar una obra ↗</a>}
+            ? t("cine.forja.fallo")
+            : t("cine.forja.vacia")}
+          {fallo ? null : <a href="/creadores/publicar"> {t("cine.forja.publicar")} ↗</a>}
         </p>
       )}
 
@@ -121,11 +121,7 @@ export function CineForja() {
           estado={estado}
           onSaltar={saltar}
           onRepetir={repetir}
-          nota={
-            obras && obras.length > 0
-              ? `${total} obra${total === 1 ? "" : "s"} aprobada${total === 1 ? "" : "s"} en la consulta de la forja, con el nombre de quien la firmó. Fuente: /api/creadores/obras (moderación de la casa).`
-              : "Fuente: /api/creadores/obras. Las obras pasan por moderación antes de encenderse aquí; si no hay, se dice."
-          }
+          nota={`${obras && !fallo ? t("cine.forja.total", { n: total }) + " " : ""}${t("cine.fuente")}: /api/creadores/obras.`}
         />
       </figcaption>
     </figure>
