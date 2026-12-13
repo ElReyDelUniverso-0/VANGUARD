@@ -24,6 +24,9 @@ import {
   salasDeInteres,
 } from "../../src/lib/mision003/intereses";
 import { existsSync } from "node:fs";
+import { sanearComunidad, comunidadVacia, leerComunidad, valoracionMedia } from "../../src/lib/mision003/comunidad";
+import { conMenor, efectosDe, puertasVisibles, seguridadVacia, sanearSeguridad, PUERTAS_COMUNIDAD } from "../../src/lib/mision003/seguridad";
+import { retoDeLaSemana, semanaISO, etiquetaSemana } from "../../src/lib/mision003/reto";
 import { INSIGNIAS, calcularInsignias, medidaVacia, resumenEmbudo, sanearMedida } from "../../src/lib/mision003/embudo";
 
 let fallos = 0;
@@ -87,6 +90,40 @@ check(roto.sesiones === 0 && Array.isArray(roto.salas) && roto.salas.length === 
 check(sanearMedida({ v: 99 }, 5).sesiones === 0, "una versión desconocida se descarta");
 const resumen = resumenEmbudo(medidaVacia(1));
 check(resumen.length === 4, "el embudo responde siempre a las 4 preguntas del mandato");
+
+console.log("\n⑦ COMUNIDAD: SEGUIR Y GUARDAR");
+const sucio = sanearComunidad({ v: 1, sigue: ["A", "a", 7], guardadas: [{ id: "x", titulo: "t", autor: "a", resumen: "r" }], salas: ["/mundo"] });
+check(sanearComunidad({ v: 1, salas: "/mundo" }).salas.length === 0, "una lista que no es lista se tira entera (no se convierte en basura)");
+check(sucio.sigue.length === 2 && sucio.guardadas.length === 1 && sucio.salas.length === 1, "el saneo tira lo que no es texto y conserva lo bueno");
+check(leerComunidad().v === 1, "sin navegador, la comunidad se lee vacía (no revienta)");
+check(comunidadVacia().guardadas.length === 0, "la comunidad nace vacía");
+check(valoracionMedia({ valoracion: { suma: 0, n: 0 } }) === null, "una obra sin valorar no inventa media");
+check(valoracionMedia({ valoracion: { suma: 9, n: 3 } }) === 3, "la media se calcula, no se estima");
+
+console.log("\n⑧ MODO SEGURO");
+const sinModo = seguridadVacia(1);
+const conModo = conMenor(sinModo, true);
+check(puertasVisibles(conModo).length < PUERTAS_COMUNIDAD.length, "el modo seguro esconde puertas de verdad");
+check(!puertasVisibles(conModo).some((p) => p.href === "/creadores/publicar"), "en modo seguro NO se ofrece publicar");
+check(conModo.sinSalidas && conModo.perfilPrivado, "declararse menor enciende las otras dos protecciones");
+check(efectosDe(conModo).length === 3 && efectosDe(sinModo).length === 1, "el modo explica sus efectos en pantalla");
+check(sanearSeguridad({ v: 1, menor: "si" }, 2).menor === false, "un valor corrupto no enciende el modo por accidente");
+
+console.log("\n⑨ RETO SEMANAL: DETERMINISTA Y REAL");
+const t0 = Date.UTC(2026, 11, 13);
+const r1 = retoDeLaSemana(t0), r2 = retoDeLaSemana(t0 + 6 * 3600 * 1000);
+check(r1.clave === r2.clave, "dentro de la misma semana (domingo + 6 h), el reto es el mismo");
+check(retoDeLaSemana(t0 + 8 * 24 * 3600 * 1000).clave !== r1.clave, "la semana siguiente trae otro reto");
+let semanasOk = 0;
+for (let k = 0; k < 12; k++) {
+  const r = retoDeLaSemana(t0 + k * 8 * 24 * 3600 * 1000);
+  const buenas = r.salas.every((s) => existePuerta(s.href) || RUTAS_EXTRA.some((x) => x.href === s.href));
+  if (r.titulo && r.que && r.letra && buenas) semanasOk++;
+}
+check(semanasOk === 12, "12 semanas seguidas dan reto válido con salas reales", `${semanasOk}/12`);
+check(r1.premio.length > 0 && r1.letra.length > 0, "el reto dice su premio y su letra pequeña");
+check(/\d{2}\/\d{2} → \d{2}\/\d{2}/.test(etiquetaSemana(t0)), "la semana se etiqueta con fechas");
+check(typeof semanaISO(t0) === "number", "el número de semana es numérico");
 
 console.log(`\n${fallos === 0 ? "TODO EN PIE" : `${fallos} FALLO(S)`} · ${FICHAS.length} salas comprobadas\n`);
 process.exit(fallos === 0 ? 0 : 1);

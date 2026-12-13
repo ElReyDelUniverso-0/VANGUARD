@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-13",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 219 páginas · 148 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 221 páginas · 149 rutas de API",
     "registro": "124 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -70,21 +70,21 @@
       "api": 0
     },
     {
-      "id": "lib/nucleo",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 45,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/conocimiento",
       "tipo": "ruta",
       "rutas": 9,
       "enlacesSalientes": 16,
       "enlacesEntrantes": 29,
       "paginas": 9,
+      "api": 0
+    },
+    {
+      "id": "lib/nucleo",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 44,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -142,6 +142,15 @@
       "api": 0
     },
     {
+      "id": "app/creadores",
+      "tipo": "ruta",
+      "rutas": 6,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 23,
+      "paginas": 6,
+      "api": 0
+    },
+    {
       "id": "components/creadores",
       "tipo": "soporte",
       "rutas": 0,
@@ -160,19 +169,10 @@
       "api": 0
     },
     {
-      "id": "app/creadores",
-      "tipo": "ruta",
-      "rutas": 6,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 21,
-      "paginas": 6,
-      "api": 0
-    },
-    {
       "id": "app/mapas",
       "tipo": "ruta",
       "rutas": 3,
-      "enlacesSalientes": 13,
+      "enlacesSalientes": 12,
       "enlacesEntrantes": 12,
       "paginas": 3,
       "api": 0
@@ -295,6 +295,15 @@
       "api": 0
     },
     {
+      "id": "app/empezar",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 11,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/sistema",
       "tipo": "ruta",
       "rutas": 1,
@@ -392,15 +401,6 @@
       "enlacesEntrantes": 11,
       "paginas": 0,
       "api": 5
-    },
-    {
-      "id": "app/empezar",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 9,
-      "enlacesEntrantes": 2,
-      "paginas": 1,
-      "api": 0
     },
     {
       "id": "app/gobierno",
@@ -1033,6 +1033,15 @@
       "api": 3
     },
     {
+      "id": "lib/mision003",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/vertigo",
       "tipo": "ruta",
       "rutas": 1,
@@ -1051,12 +1060,12 @@
       "api": 2
     },
     {
-      "id": "lib/rebirth",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
+      "id": "app/comunidad",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 1,
+      "paginas": 1,
       "api": 0
     },
     {
@@ -1420,6 +1429,15 @@
       "api": 0
     },
     {
+      "id": "lib/rebirth",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 4,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/directorio",
       "tipo": "ruta",
       "rutas": 1,
@@ -1753,6 +1771,15 @@
       "api": 1
     },
     {
+      "id": "app/medida",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 1,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "api/mundial",
       "tipo": "ruta",
       "rutas": 1,
@@ -1787,15 +1814,6 @@
       "enlacesEntrantes": 3,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "lib/mision003",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "components/zona-cero",
@@ -2293,6 +2311,15 @@
       "api": 0
     },
     {
+      "id": "api/mision003",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 1,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "components/radio",
       "tipo": "soporte",
       "rutas": 0,
@@ -2756,11 +2783,6 @@
       "n": 4
     },
     {
-      "desde": "app/mapas",
-      "hacia": "app/creadores",
-      "n": 4
-    },
-    {
       "desde": "app/estudio",
       "hacia": "app/estudio",
       "n": 4
@@ -2808,6 +2830,11 @@
     {
       "desde": "lib/nucleo",
       "hacia": "app/academia",
+      "n": 3
+    },
+    {
+      "desde": "components/vanguard",
+      "hacia": "api/agente",
       "n": 3
     }
   ],
@@ -2873,6 +2900,11 @@
       "app/tierra"
     ],
     [
+      "app/comunidad",
+      "app/empezar",
+      "app/medida"
+    ],
+    [
       "app/escudo",
       "app/estado"
     ],
@@ -2900,12 +2932,14 @@
     "paginasDeUnEnlace": [
       "/ciencia/disciplina/[id]",
       "/ciencia/idea/[id]",
-      "/conocimiento/enciclopedia/categoria/[id]"
+      "/comunidad",
+      "/conocimiento/enciclopedia/categoria/[id]",
+      "/medida"
     ],
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 173
+        "consumidores": 176
       },
       {
         "ruta": "/api/news",

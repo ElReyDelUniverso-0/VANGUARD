@@ -1,13 +1,13 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-13",
-  "paginas": 219,
-  "rutasApi": 148,
-  "total": 367,
-  "bienConectadas": 206,
+  "paginas": 221,
+  "rutasApi": 149,
+  "total": 370,
+  "bienConectadas": 207,
   "huerfanas": [],
-  "paginasConReferencias": 219,
-  "mediaReferencias": 14.06,
+  "paginasConReferencias": 221,
+  "mediaReferencias": 13.99,
   "rutas": [
     {
       "ruta": "/",
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 173,
+      "referencias": 176,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -473,7 +473,7 @@
     {
       "ruta": "/api/creadores/fama",
       "tipo": "api",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
         "components/creadores/vitrina.tsx",
         "components/vanguard/panels/muro-obras-panel.tsx",
@@ -493,7 +493,7 @@
     {
       "ruta": "/api/creadores/obras",
       "tipo": "api",
-      "referencias": 4,
+      "referencias": 6,
       "desde": [
         "components/creadores/obra.tsx",
         "components/creadores/publicar.tsx",
@@ -504,7 +504,7 @@
     {
       "ruta": "/api/creadores/obras/[id]",
       "tipo": "api",
-      "referencias": 4,
+      "referencias": 6,
       "desde": [
         "components/creadores/obra.tsx",
         "components/creadores/publicar.tsx",
@@ -1069,6 +1069,14 @@
       "desde": [
         "lib/api/catalogo.ts",
         "lib/mi-universo/almacen.ts"
+      ]
+    },
+    {
+      "ruta": "/api/mision003/medida",
+      "tipo": "api",
+      "referencias": 1,
+      "desde": [
+        "app/medida/page.tsx"
       ]
     },
     {
@@ -1803,6 +1811,14 @@
       ]
     },
     {
+      "ruta": "/comunidad",
+      "tipo": "pagina",
+      "referencias": 1,
+      "desde": [
+        "app/empezar/empezar-cliente.tsx"
+      ]
+    },
+    {
       "ruta": "/config",
       "tipo": "pagina",
       "referencias": 4,
@@ -1952,12 +1968,12 @@
     {
       "ruta": "/creadores",
       "tipo": "pagina",
-      "referencias": 25,
+      "referencias": 27,
       "desde": [
+        "app/comunidad/comunidad-cliente.tsx",
         "app/creadores/publicar/page.tsx",
         "app/empezar/empezar-cliente.tsx",
-        "app/mapas/indice/page.tsx",
-        "app/mapas/taller/page.tsx"
+        "app/mapas/indice/page.tsx"
       ]
     },
     {
@@ -1973,29 +1989,31 @@
     {
       "ruta": "/creadores/moderacion",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
         "components/creadores/obra.tsx",
         "components/creadores/vitrina.tsx",
+        "lib/mision003/seguridad.ts",
         "lib/nucleo/fusiones.ts"
       ]
     },
     {
       "ruta": "/creadores/obra/[id]",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
+        "app/comunidad/comunidad-cliente.tsx",
         "components/creadores/comun.tsx",
         "components/creadores/moderacion.tsx",
-        "components/creadores/publicar.tsx",
-        "lib/rebirth/espacios.ts"
+        "components/creadores/publicar.tsx"
       ]
     },
     {
       "ruta": "/creadores/perfil/[alias]",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
+        "app/comunidad/comunidad-cliente.tsx",
         "components/creadores/coleccion.tsx",
         "components/creadores/obra.tsx",
         "components/creadores/vitrina.tsx"
@@ -2004,7 +2022,7 @@
     {
       "ruta": "/creadores/publicar",
       "tipo": "pagina",
-      "referencias": 9,
+      "referencias": 10,
       "desde": [
         "app/mapas/indice/page.tsx",
         "app/mapas/taller/page.tsx",
@@ -2273,8 +2291,10 @@
     {
       "ruta": "/empezar",
       "tipo": "pagina",
-      "referencias": 2,
+      "referencias": 4,
       "desde": [
+        "app/comunidad/comunidad-cliente.tsx",
+        "app/medida/page.tsx",
         "components/mision003/aviso-empezar.tsx",
         "components/rebirth/inicio.tsx"
       ]
@@ -2369,7 +2389,7 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 9,
+      "referencias": 10,
       "desde": [
         "app/creadores/page.tsx",
         "app/estudio/galeria/page.tsx",
@@ -2380,7 +2400,7 @@
     {
       "ruta": "/estudio/galeria",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 9,
       "desde": [
         "app/creadores/page.tsx",
         "app/estudio/mundo/[id]/page.tsx",
@@ -2898,6 +2918,14 @@
         "app/mapas/page.tsx",
         "app/redaccion/page.tsx",
         "components/mapas/escaparate-taller.tsx"
+      ]
+    },
+    {
+      "ruta": "/medida",
+      "tipo": "pagina",
+      "referencias": 1,
+      "desde": [
+        "app/empezar/empezar-cliente.tsx"
       ]
     },
     {
@@ -3722,12 +3750,12 @@
     {
       "ruta": "/votacion",
       "tipo": "pagina",
-      "referencias": 6,
+      "referencias": 7,
       "desde": [
         "app/creadores/page.tsx",
         "components/portada/modulos.ts",
         "components/portada/votacion-tarjeta.tsx",
-        "lib/nucleo/fusiones.ts"
+        "lib/mision003/seguridad.ts"
       ]
     },
     {

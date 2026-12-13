@@ -222,6 +222,8 @@ export function EmpezarCliente() {
               Mundos y simuladores
             </Link>
             <Link href="/creadores" className="m3-puerta">Crear y publicar</Link>
+            <Link href="/comunidad" className="m3-puerta">Mi comunidad y modo seguro</Link>
+            <Link href="/medida" className="m3-puerta">La medida: ¿sirve de algo?</Link>
             <Link href="/" className="m3-puerta m3-puerta--tenue">Volver a la portada</Link>
           </div>
         </section>

@@ -96,15 +96,56 @@ También flojas: **Naturaleza y animales** (2 salas propias: `/tierra` y `/desas
 Ahí se añadieron cuatro rutas reales de ciencia (`/ciencia/experimentos`,
 `/cronologia`, `/tecnologia`, `/biblioteca`), verificadas como fichero por la prueba.
 
-## 4. Lo que sigue sin estar (honesto)
+## 4. Segunda tanda (v473.2) — lo que faltaba, cerrado
+
+### 4.1 · Comunidad: seguir, guardar y galería — **/comunidad**
+`src/lib/mision003/comunidad.ts` + `src/app/comunidad/`. Sigues a un creador, guardas
+obras y tienes tu galería, con búsqueda sobre la vitrina pública.
+
+**Decisiones que importan:** los seguidos y los guardados viven **en tu aparato**, no en
+una tabla nueva de D1. La razón es de ingeniería, no de gusto: este entorno no puede
+aplicar migraciones en D1 (el token de Cloudflare está atado a una IP y el esquema se
+sube a mano), así que un endpoint que escribiera en una tabla inexistente rompería
+producción el día del despliegue. Lo que sí se lee de la red son las obras **públicas ya
+aprobadas** (`/api/creadores/obras`). Y no hay contador público de seguidores: no se
+inventa fama que nadie ha ganado.
+
+### 4.2 · Modo seguro y menores — **/comunidad**
+`src/lib/mision003/seguridad.ts`. Tres interruptores: *soy menor* (oculta publicar y
+moderar y enciende los otros dos), *no enseñar enlaces de fuera*, *perfil y guardados
+privados*. La pantalla explica en voz alta qué hace cada uno.
+
+**Lo que ya era verdad y ahora está comprobado:** publicar y comentar pasan por
+`moderateUgc()` **en el servidor** (`/api/creadores/obras` y `/obras/[id]`): no hay
+ningún camino que escriba sin moderar.
+
+**Lo que este modo NO es, y se dice en el propio código:** no verifica edades (no hay
+cuenta que verificar) y un adulto que mienta no queda bloqueado. Es una decisión de
+diseño para quien lo elige, no una barrera de seguridad. Llamarlo de otra forma sería
+vender humo.
+
+### 4.3 · Retos, acontecimientos y eventos — **/comunidad**
+`src/lib/mision003/reto.ts`. Un reto que **cambia solo cada semana** y es determinista
+(la misma semana da el mismo reto en todos los aparatos, sin base de datos ni sorteo),
+calculado sobre las categorías reales y alternando *descubrir* y *crear*. Los
+acontecimientos son los `DESTACADOS` reales (versiones con puerta), no un calendario
+inventado. **No hay premio material, no hay racha y no hay «vuelve mañana»**: se dice en
+pantalla, con su letra pequeña.
+
+### 4.4 · La medida agregada — **/medida** + `/api/mision003/medida`
+La mitad que faltaba del punto 7. Tabla propia y mínima `m3_medida(dia, paso, n)` que se
+**crea sola** con `CREATE TABLE IF NOT EXISTS` (sin migración a mano), upsert de una fila
+por paso y día, y lectura de los últimos días con el embudo completo. Fail-soft de
+verdad: si D1 no está, la ruta responde `ok:false` y el panel local sigue funcionando.
+
+## 5. Lo que sigue sin estar (honesto, y ahora es corto)
 
 | Punto | Estado | Qué falta |
 |---|---|---|
-| Perfiles de creadores y seguimiento | **parcial** | La Forja publica, comenta y valora, pero no hay una verificación hecha en esta misión de «seguir a un creador» ni de «colaboraciones» ni de «galería de proyectos». No lo doy por bueno sin comprobarlo. |
-| Moderación y seguridad de menores | **no verificado** | Existe `src/lib/ai-moderate.ts` y moderación con bitácora en la Forja, pero **no he auditado** el flujo para menores ni hay un modo seguro declarado. Es el hueco más serio del punto 4. |
-| Eventos y desafíos comunitarios | **no hecho** | No hay calendario de eventos ni desafío de la semana. |
+| Colaboraciones entre creadores | **no hecho** | Requiere permisos por obra en servidor (tabla nueva + migración en D1). Es la pieza que **no** se puede hacer sin tocar el esquema. |
+| Cuenta y seguimiento en servidor | **no hecho** | Seguir existe, pero local. Un contador público de seguidores exige cuenta y tabla: mismo muro que arriba. |
 | Contenido de astronomía | **no hecho** | Deuda de contenido, no de código (§3). |
-| Medida agregada real | **a medias** | El embudo mide en el aparato y manda señales sueltas al colector; falta un panel que las sume para el Dueño. |
+| Verificación de edad | **no hecho, a propósito** | Sin cuentas no hay nada que verificar; se declara en vez de fingirse. |
 
 ## 5. Coste y comprobaciones de la casa
 
