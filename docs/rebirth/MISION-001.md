@@ -6,7 +6,7 @@ Esta entrega implementa la **capa de entrada e integración del universo**, no c
 
 ## 1. Auditoría reproducible
 - `inventario.json`: todas las páginas y archivos de endpoint, sus imports y los hosts referenciados en `src`. Regenerar: `node tools/rebirth/auditar.mjs`.
-- El censo normalizado de arquitectura, regenerado con sus herramientas, pasa de 217 a **218 páginas**, mantiene **148 rutas API** (incluye rutas especiales) y no encuentra páginas huérfanas. Los 149 archivos `route.*` del inventario no equivalen a 149 API únicas: incluye endpoints especiales y variantes de archivo. Las cifras no son intercambiables.
+- El censo normalizado de arquitectura, regenerado con sus herramientas, al cierre registra **219 páginas**, mantiene **148 rutas API** (incluye rutas especiales) y no encuentra páginas huérfanas. Los 149 archivos `route.*` del inventario no equivalen a 149 API únicas: incluye endpoints especiales y variantes de archivo. Las cifras no son intercambiables.
 - Catálogo de experiencia: **152 entradas** desde `src/lib/mi-universo/catalogo.ts`, deduplicadas por ruta por el registro existente; todas coinciden con rutas del censo, incluidas rutas dinámicas. La entrada `/` no se muestra como destino dentro de sí misma.
 - El inventario registra **386 hosts citados**, no 383 servicios activos. Incluye fuentes, enlaces y proveedores. No se enviaron consultas de pago ni se probaron credenciales de cada integración.
 
@@ -80,3 +80,6 @@ Identidad obsidiana/ámbar, ojo clásico visible y no modal, tarjetas con nombre
 
 ### Deuda explícita: favoritos históricos
 La casa ya tiene almacenes anteriores (`vg171-favoritos`, `vx421-vida-favoritos`) con identidades de módulos/salas. La biblioteca Rebirth guarda rutas del catálogo en su clave versionada; todavía no migra ni sincroniza aquellas estrellas. No se borraron esos datos. Unificar identidades y migrar de forma reversible es trabajo pendiente, no una capacidad declarada de esta entrega.
+
+### Verificación de integración visual
+Al probar la interfaz con las 13 hojas CSS globales de producción se detectó que el suelo tipográfico anterior reducía los énfasis del título a 12 px y forzaba mayúsculas. Los estilos nuevos se aíslan bajo `#vanguard-rebirth` y el énfasis hereda el tamaño del titular. Repetidos recorridos de escritorio/móvil con CSS heredado: pasan, sin desbordamiento. Compilación OpenNext completa aprobada en runs 49143895995 y 49144590064. PR #149 integrado; publicación por workflow de main.

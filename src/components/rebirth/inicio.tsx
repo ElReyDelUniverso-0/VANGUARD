@@ -43,7 +43,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
       return rank(a) - rank(b);
     }), [catalogo, espacio, soloFavoritos, favoritos, q]);
   const activo = ESPACIOS_REBIRTH.find(x => x.id === espacio);
-  return <div className="rb">
+  return <div id="vanguard-rebirth" className="rb">
     <header className="rb-header">
       <a className="rb-brand" href="/" aria-label="Vanguard, inicio"><span aria-hidden="true">◉</span> VANGUARD<small>THE CONNECTED UNIVERSE</small></a>
       <nav aria-label="Navegación principal"><a href="#espacios">Universo</a><a href="#descubrir">Descubrir</a><a href="/estudio">Crear ↗</a><a href="/creadores">Comunidad</a><a href="/empezar">Primeros pasos</a></nav>
