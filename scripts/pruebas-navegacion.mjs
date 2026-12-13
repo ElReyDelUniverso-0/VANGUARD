@@ -428,7 +428,8 @@ await verificar("la piel de la navegación se carga en toda la casa (también en
 
 await verificar("el feed de la comunidad no se vacía en silencio ni rompe D1 (bug medido en producción)", () => {
   const api = readFileSync(join(RAIZ, "src", "app", "api", "ugc", "route.ts"), "utf8");
-  afirmar(!/NOT:\s*\{/.test(api), "volvió el NOT sobre specs que vaciaba el feed en D1");
+  afirmar(!/where\.NOT\s*=/.test(api), "volvió el where.NOT sobre specs que vaciaba el feed en D1");
+  afirmar(!/specs: \{ contains: '"forja"'/.test(api), "volvió el filtro de la Forja por substring en SQL");
   afirmar(/else\s*\[\{ createdAt: "desc" as const \}\];|: \[\{ createdAt: "desc" as const \}\];/.test(api), "el orderBy volvió a ser un objeto suelto");
   afirmar(/status: 503/.test(api), "un fallo de D1 vuelve a disfrazarse de feed vacío con 200");
   afirmar(/esForja/.test(api), "la Forja no se descarta en memoria");
