@@ -599,3 +599,6 @@
     scroll-behavior: auto !important;
   }
 }
+/* Shared accessibility policy also governs the concurrently added CSS scenes. */
+html[data-vl-motion="0"] .vxc *,html[data-vl-motion="0"] .vxc *::before,html[data-vl-motion="0"] .vxc *::after{animation:none!important;transition:none!important}
+html[data-vl-motion="0"] .vxc-ojo{display:none!important}

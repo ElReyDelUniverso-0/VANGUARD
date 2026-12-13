@@ -95,10 +95,11 @@ export function SalaSimbolos() {
       </section>
 
       {/* ④ los cuatro humores, provocados */}
-      <section id="simbolos-estados" aria-label={t("simbolos.estados")} style={{ paddingTop: 26 }}>
+      <section id="simbolos-estados" data-vl-demo="true" aria-label={t("simbolos.estados")} style={{ paddingTop: 26 }}>
         <h2 style={{ fontFamily: "var(--vx-marca)", fontSize: 13, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--vx-gold)" }}>
           {t("simbolos.estados")}
         </h2>
+        <p style={{fontSize:12,color:'#b8c4ce'}}>Demostración visual de estados históricos: no son notificaciones ni acontecimientos reales.</p>
         <div className="vxs-estados">
           {ESTADOS_VIDA.map((e: EstadoVida) => (
             <div key={e} className="vxs-estado" data-estado={e}>

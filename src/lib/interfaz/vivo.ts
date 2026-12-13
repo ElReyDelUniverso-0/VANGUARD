@@ -60,7 +60,8 @@ export function leer(): Preferencias {
 export function guardar(p: Preferencias): Preferencias {
   const limpio = sanear(p);
   try {
-    localStorage.setItem(CLAVE, JSON.stringify(limpio));
+    const anterior = JSON.parse(localStorage.getItem(CLAVE) || "{}");
+    localStorage.setItem(CLAVE, JSON.stringify({ ...limpio, cineHistorial: Array.isArray(anterior.cineHistorial) ? anterior.cineHistorial.slice(-4) : [], visual: { ...sanearVisual(anterior.visual), sonido: limpio.sonido } }));
   } catch { /* modo privado: se queda en memoria, la casa no se rompe */ }
   if (typeof window !== "undefined") {
     try {
@@ -112,4 +113,22 @@ export function sistemaQuieto(): boolean {
   } catch {
     return false;
   }
+}
+
+// Living Identity uses this SAME persisted document and the SAME change event.
+export { type PreferenciasVisuales } from './visual';
+import { sanearVisual, type PreferenciasVisuales } from './visual';
+export function leerVisual(): PreferenciasVisuales {
+  try { return sanearVisual(JSON.parse(localStorage.getItem(CLAVE) || '{}').visual); }
+  catch { return sanearVisual(null); }
+}
+export function guardarVisual(p: PreferenciasVisuales): boolean {
+  const visual = sanearVisual(p);
+  let guardado = true;
+  try {
+    const previo = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+    localStorage.setItem(CLAVE, JSON.stringify({ ...sanear(previo), cineHistorial: Array.isArray(previo.cineHistorial) ? previo.cineHistorial.slice(-4) : [], sonido: visual.sonido, visual }));
+  } catch { guardado = false; }
+  if(typeof window!=='undefined') window.dispatchEvent(new CustomEvent(EVENTO,{detail:{visual}}));
+  return guardado;
 }

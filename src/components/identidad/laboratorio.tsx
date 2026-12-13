@@ -1,0 +1,4 @@
+'use client';
+import {MODULOS_VISUALES,JERARQUIA_IDENTIDAD} from '@/lib/simbolos-vivos/contrato';
+import {SimboloModulo} from './simbolo';
+export function ArchivoIdentidad(){return <section className="vl-panel" aria-labelledby="vl-archivo"><p className="vl-kicker">HISTORIA SIN SUSTITUCIONES</p><h2 id="vl-archivo">Tres etapas. Una jerarquía.</h2><div className="vl-history">{JERARQUIA_IDENTIDAD.map(x=><article key={x.id}><p className="vl-kicker">0{x.rango} / {x.rol}</p><h3>{x.id==='escudo-original'?'Escudo verde original':x.id==='ojo-triangulo'?'Ojo y triángulo':'V, planetas y geometría'}</h3><p>{x.descripcion}</p><p>{x.evidencia}</p></article>)}</div><p className="vl-note">Los símbolos decorativos no certifican la disponibilidad de un servicio. Las señales de actividad de abajo identifican únicamente observaciones recibidas en esta sesión.</p><div className="vl-state-grid">{MODULOS_VISUALES.map(m=><SimboloModulo key={m} modulo={m} conEstado/>)}</div></section>}

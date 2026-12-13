@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 109,
+      "enlacesSalientes": 108,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -70,21 +70,21 @@
       "api": 0
     },
     {
-      "id": "lib/nucleo",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 45,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/conocimiento",
       "tipo": "ruta",
       "rutas": 9,
       "enlacesSalientes": 16,
       "enlacesEntrantes": 29,
       "paginas": 9,
+      "api": 0
+    },
+    {
+      "id": "lib/nucleo",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 44,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -2338,6 +2338,15 @@
       "api": 0
     },
     {
+      "id": "lib/simbolos-vivos",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "components/radio",
       "tipo": "soporte",
       "rutas": 0,
@@ -2411,6 +2420,15 @@
     },
     {
       "id": "components/config",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "components/identidad",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,
@@ -2948,7 +2966,7 @@
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 180
+        "consumidores": 181
       },
       {
         "ruta": "/api/news",

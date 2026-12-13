@@ -1,0 +1,2 @@
+import {build} from 'esbuild';
+await build({entryPoints:['tools/identidad/preview.tsx'],bundle:true,splitting:true,outdir:process.env.IDENTITY_OUT||'/home/user/identity-preview',tsconfig:'tsconfig.json',format:'esm',define:{'process.env.NODE_ENV':'"production"'},minify:true,plugins:[{name:'preview-path-only',setup(b){b.onResolve({filter:/^next\/navigation$/},()=>({path:'path',namespace:'harness'}));b.onLoad({filter:/.*/,namespace:'harness'},()=>({contents:'export const usePathname=()=>"/";',loader:'js'}))}}]});

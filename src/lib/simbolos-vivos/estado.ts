@@ -20,6 +20,7 @@
 // ═══════════════════════════════════════════════════════════════════
 "use client";
 
+import { aplicarEvento, type EventoVisual, type MapaActividad } from "./contrato";
 import { create } from "zustand";
 import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
 import { DAILY_CHALLENGES } from "@/lib/game-data";
@@ -67,6 +68,8 @@ export interface Visita {
 }
 
 interface VidaState {
+  actividad: MapaActividad;
+  registrar: (evento: EventoVisual) => void;
   /** salas y módulos visitados (la clave es el id del signo) */
   visitas: Record<string, Visita>;
   /** módulo → timestamp del último fuego de importancia */
@@ -131,6 +134,8 @@ const storageVida: StateStorage = (() => {
 export const useVidaStore = create<VidaState>()(
   persist(
     (set) => ({
+      actividad: {},
+      registrar: (e) => set(s => ({ actividad: aplicarEvento(s.actividad, e) })),
       visitas: {},
       importante: {},
       pulso: 0,
@@ -196,8 +201,8 @@ export function estadoDeVida(id: string, s: VidaState, juego: JuegoVida): Estado
   if (fuego && ahora - fuego < DURACION_IMPORTANTE) return "importante";
   if (tareaSinTerminar(juego, id)) return "ira";
   const v = s.visitas[id];
-  if (!v) return "reciente"; // nunca entrado → chispas de «?»
-  if (ahora - v.ultima < DURACION_RECIENTE) return "reciente"; // acaba de pasar algo
+  if (!v) return "calma"; // No visitado no significa contenido nuevo.
+  // Una visita no se presenta como una actualización de contenido.
   return "calma";
 }
 
@@ -205,3 +210,6 @@ export function estadoDeVida(id: string, s: VidaState, juego: JuegoVida): Estado
 export function moduloDelPulso(ciclo: number): string {
   return MODULOS_VIDA[djb2(`pulso:${ciclo}`) % MODULOS_VIDA.length];
 }
+
+/** Adapters call this only after observing a real operation. Activity is session-local. */
+export function emitirEventoVisual(e: EventoVisual): void { useVidaStore.getState().registrar(e); }

@@ -10,7 +10,7 @@ import { CineDisparador } from "./cine-disparador";
 import type { DatosCine } from "./tipos";
 import "./cine.css";
 
-function datosCine(): DatosCine {
+export function datosCine(): DatosCine {
   const recientes = BITACORA.slice(0, 15)
     .map((b) => `${b.nombre} ${b.hitos.join(" ")}`)
     .join(" ");

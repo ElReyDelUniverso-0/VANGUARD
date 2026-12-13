@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": [],
+    "types": [
+      "node",
+      "next"
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    "src/components/identidad/**/*.tsx",
+    "src/lib/simbolos-vivos/**/*.ts",
+    "src/lib/interfaz/**/*.ts",
+    "src/components/rebirth/inicio.tsx",
+    "src/components/cine/cine-escena.tsx",
+    "src/components/portada/carcasa.tsx",
+    "src/components/vanguard/portada-sala.tsx",
+    "src/components/config/pagina-ajustes.tsx",
+    "src/components/oscuridad/oscuridad-vanguard.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

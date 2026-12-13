@@ -56,6 +56,7 @@ jobs:
           # v474.0 EL ESTUDIO — compila la librería del Creator Studio y la
           # EJECUTA: modelo, motor, historial, publicación y seguridad.
           node scripts/pruebas-estudio.mjs
+          node tools/identidad/pruebas.mjs
           # v475.0 NAVEGACIÓN UNIVERSAL — el índice se coteja con el árbol y la
           # librería se compila y se EJECUTA (tres perfiles, erratas, sesión,
           # seguridad).

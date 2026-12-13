@@ -23,6 +23,10 @@ import { TIERRA } from "./tierra";
 
 export type EscenaProps = {
   tipo: TipoEscena;
+  contenida?: boolean;
+  silenciosa?: boolean;
+  limiteSegundos?: number;
+  calidad?: { dpr: number; fps: number; particulas: number };
   datos: DatosCine;
   material?: Material;
   extra?: ExtraCine;
@@ -1501,12 +1505,12 @@ export default function Escena(props: EscenaProps) {
       bc.fillStyle = g;
       bc.fillRect(0, 0, 64, 64);
     }
-    const L: Lienzo = { ctx, W: 0, H: 0, S: 0, cx: 0, cy: 0, movil, brillo, paso: 1 };
-    let tope = 2;
+    const L: Lienzo = { ctx, W: 0, H: 0, S: 0, cx: 0, cy: 0, movil, brillo, paso: props.calidad ? Math.max(2, Math.ceil(1200 / Math.max(1, props.calidad.particulas))) : 1 };
+    let tope = props.calidad?.dpr ?? 2;
     let dpr = 1;
     const medir = () => {
-      L.W = window.innerWidth;
-      L.H = window.innerHeight;
+      L.W = props.contenida ? el.clientWidth : window.innerWidth;
+      L.H = props.contenida ? el.clientHeight : window.innerHeight;
       L.movil = L.W < 760;
       dpr = Math.min(window.devicePixelRatio || 1, L.movil ? 1.5 : 2, tope);
       cv.width = Math.round(L.W * dpr);
@@ -1520,7 +1524,7 @@ export default function Escena(props: EscenaProps) {
     medir();
     window.addEventListener("resize", medir);
 
-    const sonido = crearSonido(!!P.mini);
+    const sonido = props.silenciosa ? null : crearSonido(!!P.mini);
     let mudo = false;
     try {
       mudo = localStorage.getItem("vg-cine:mudo") === "1";
@@ -1570,6 +1574,8 @@ export default function Escena(props: EscenaProps) {
     finRef.current = cerrar;
 
     const cuadro = (ahora: number) => {
+      if (document.hidden || !visible) return;
+      if (ahora - ant < 1000 / (props.calidad?.fps || 60)) { raf = requestAnimationFrame(cuadro); return; }
       const dt = Math.min(0.1, (ahora - ant) / 1000);
       ant = ahora;
       t += dt;
@@ -1639,12 +1645,21 @@ export default function Escena(props: EscenaProps) {
         tj.style.opacity = String(k);
         tj.style.transform = `translate3d(${(1 - k) * 18}px,0,0)`;
       });
-      if (t >= P.dur) {
+      if (t >= Math.min(P.dur, props.limiteSegundos ?? P.dur)) {
         cerrar();
         return;
       }
       raf = requestAnimationFrame(cuadro);
     };
+    let visible = true;
+    const reanudar = () => {
+      cancelAnimationFrame(raf);
+      sonido?.silencio(document.hidden || !visible || mudo);
+      if (!document.hidden && visible && !terminado) { ant=performance.now(); raf=requestAnimationFrame(cuadro); }
+    };
+    document.addEventListener('visibilitychange', reanudar);
+    const observador = props.contenida ? new IntersectionObserver(es=>{visible=es[0]?.isIntersecting??false;reanudar()},{threshold:0.05}) : null;
+    observador?.observe(el);
     raf = requestAnimationFrame(cuadro);
 
     const tecla = (e: KeyboardEvent) => {
@@ -1653,7 +1668,8 @@ export default function Escena(props: EscenaProps) {
     window.addEventListener("keydown", tecla);
     const toque = (e: PointerEvent) => {
       if (!P.clic) return;
-      const r = P.clic(L, t, e.clientX, e.clientY);
+      const box = cv.getBoundingClientRect();
+      const r = P.clic(L, t, e.clientX - (props.contenida ? box.left : 0), e.clientY - (props.contenida ? box.top : 0));
       if (r?.ir) cerrar(r);
     };
     if (!P.mini) cv.addEventListener("pointerup", toque);
@@ -1672,9 +1688,11 @@ export default function Escena(props: EscenaProps) {
       }
     };
     mb?.addEventListener("click", alternar);
-    if (!P.mini) saltarRef.current?.focus({ preventScroll: true });
+    if (!P.mini && !props.contenida) saltarRef.current?.focus({ preventScroll: true });
     return () => {
       cancelAnimationFrame(raf);
+      observador?.disconnect();
+      document.removeEventListener("visibilitychange", reanudar);
       window.removeEventListener("resize", medir);
       window.removeEventListener("keydown", tecla);
       cv.removeEventListener("pointerup", toque);
@@ -1688,10 +1706,10 @@ export default function Escena(props: EscenaProps) {
   return (
     <div
       ref={raiz}
-      className={P.mini ? "vc vc-mini" : "vc"}
+      className={(P.mini ? "vc vc-mini" : "vc") + (props.contenida ? " vc-embebida" : "")}
       data-tipo={props.tipo}
-      role={P.mini ? undefined : "dialog"}
-      aria-modal={P.mini ? undefined : false}
+      role={props.contenida ? "region" : P.mini ? undefined : "dialog"}
+      aria-modal={props.contenida || P.mini ? undefined : false}
       aria-label={`VANGUARD · ${P.titulo}`}
     >
       <canvas ref={lienzo} className="vc-lienzo" aria-hidden="true" />
@@ -1733,9 +1751,9 @@ export default function Escena(props: EscenaProps) {
       )}
       {!P.mini && (
         <div className="vc-mandos">
-          <button ref={mudoRef} type="button" className="vc-boton" aria-pressed="false">
+          {!props.silenciosa && <button ref={mudoRef} type="button" className="vc-boton" aria-pressed="false">
             Sonido: sí
-          </button>
+          </button>}
           <button ref={saltarRef} type="button" className="vc-boton vc-saltar" onClick={() => finRef.current()}>
             Saltar ›
           </button>

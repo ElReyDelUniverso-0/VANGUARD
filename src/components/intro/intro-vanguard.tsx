@@ -110,6 +110,7 @@ var forzar=/[?&]intro(=|&|$)/.test(q);
 // La entrada no se borra: queda entera y se pide con ?intro. Lo que cambia
 // es el DEFECTO — sin pedirla, no hay espera. La casa pinta en cuanto llega.
 if(!forzar){ no(); return; }
+try{var vv=JSON.parse(localStorage.getItem('vg:interfaz:v1')||'{}').visual||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches||vv.experiencia==='directa'||localStorage.getItem('vg-anim')==='desactivadas'){no();return;}}catch(e){}
 try{
   if(!forzar){
     if(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|bingpreview|facebookexternalhit|whatsapp|telegrambot|embedly|pagespeed|preview/i.test(ua)||q.indexOf('sin-intro')>=0||p.indexOf('/embed')===0||window.top!==window.self||H.getAttribute('data-vg-anim')==='desactivadas'){no();return;}
