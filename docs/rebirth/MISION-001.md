@@ -57,10 +57,12 @@ Identidad obsidiana/ámbar, ojo clásico visible y no modal, tarjetas con nombre
 - Arquitectura: **15 pasan / 0 fallan**, censo y grafo regenerados.
 - Núcleo: **30 pasan / 0 fallan**.
 - TypeScript acotado (`tsconfig.rebirth.json`): pasa.
+- Estudio concurrente: **38 pasan / 0 fallan** (suite existente, no creada por esta misión).
 - Plataforma: inicialmente **11 pasan / 1 falla**. Tras integrar el arreglo concurrente de `main`, **12 pasan / 0 fallan**. El arreglo no es obra de esta misión y no se presenta como tal.
 - Navegador Chromium, **harness aislado del componente real**, 1440×1000 y 390×844: carga, ocho espacios, doce destinos iniciales, filtro Maps, filtro persistente al recargar, favorito persistente, vista de guardados, búsqueda sin resultados, contrato GET `/buscar`, sin desbordamiento horizontal móvil ni errores JS. Este harness no valida SSR/hidratación del layout global Next ni servicios de producción.
 - Se intentó ejecutar Next completo: la compilación local agotó los recursos del contenedor de 2 GB. El chequeo global de tipos también agotó memoria. **No se declara build local completo aprobado.**
-- Workflow `rebirth.yml`: instalación limpia, pruebas existentes, tipos Rebirth y compilación OpenNext completa en runner GitHub. No publica ni recibe secretos. El workflow normal de `main` sigue siendo la vía de publicación.
+- Workflow `rebirth.yml`: instalación limpia, pruebas existentes, tipos Rebirth y compilación OpenNext completa en runner GitHub. No publica ni recibe secretos. La portada Redacción queda excluida de la carcasa duplicada y recibe el mismo acceso a los ocho espacios.
+- El workflow normal de `main` sigue siendo la vía de publicación.
 
 ## 5. Integración, despliegue y reversión
 1. Revisar rama `rebirth/mission-001` y resultado del workflow Rebirth.
@@ -75,3 +77,6 @@ Identidad obsidiana/ámbar, ojo clásico visible y no modal, tarjetas con nombre
 - Verificación de esquema Prisma/D1 y persistencia por cuenta antes de sincronizar favoritos.
 - Unificación progresiva de cabeceras internas, cachés OpenNext y clasificación de las rutas que hoy caen en Explore.
 - Definir contrato de proyecto/asset compartido entre Taller, mapas y creadores. Esta entrega conecta entradas; no inventa interoperabilidad de formatos que aún no se haya implementado.
+
+### Deuda explícita: favoritos históricos
+La casa ya tiene almacenes anteriores (`vg171-favoritos`, `vx421-vida-favoritos`) con identidades de módulos/salas. La biblioteca Rebirth guarda rutas del catálogo en su clave versionada; todavía no migra ni sincroniza aquellas estrellas. No se borraron esos datos. Unificar identidades y migrar de forma reversible es trabajo pendiente, no una capacidad declarada de esta entrega.

@@ -4,7 +4,7 @@
   "paginas": 218,
   "rutasApi": 148,
   "total": 366,
-  "bienConectadas": 205,
+  "bienConectadas": 206,
   "huerfanas": [],
   "paginasConReferencias": 218,
   "mediaReferencias": 14.02,
@@ -3422,8 +3422,9 @@
     {
       "ruta": "/redaccion",
       "tipo": "pagina",
-      "referencias": 2,
+      "referencias": 3,
       "desde": [
+        "components/portada/carcasa.tsx",
         "components/rebirth/inicio.tsx",
         "lib/rebirth/espacios.ts"
       ]

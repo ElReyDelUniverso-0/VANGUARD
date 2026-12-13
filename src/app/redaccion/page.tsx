@@ -1,3 +1,4 @@
+import { NavegacionRebirth } from '@/components/rebirth/navegacion';
 // ═══════════════════════════════════════════════════════════════════
 // v400.0 EL REDISEÑO — LA PORTADA NUEVA.
 // Mandato del Dueño (2026-11-14, «UN SUPER SÍ» a las 10 soluciones):
@@ -165,7 +166,8 @@ export default async function Portada() {
 
   return (
     <div className={`vx ${inter.variable}`}>
-      <Cabecera ruta="/" />
+      <Cabecera ruta="/redaccion" />
+      <NavegacionRebirth />
 
       {/* v431.3 · PRIMERO LA CASA SE EXPLICA — el Dueño, textual: «cuando entro
           que sepa dónde uno entra a VANGUARD, porque VANGUARD nunca se explica

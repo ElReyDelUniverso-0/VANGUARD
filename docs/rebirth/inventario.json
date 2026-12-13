@@ -4510,6 +4510,7 @@
       "archivo": "src/app/redaccion/page.tsx",
       "estado": "inventariado; funcionalidad no certificada por presencia de archivo",
       "imports": [
+        "@/components/rebirth/navegacion",
         "next",
         "next/link",
         "@/app/portada.css",

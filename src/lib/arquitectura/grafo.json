@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 112,
+      "enlacesSalientes": 113,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -439,6 +439,15 @@
       "api": 0
     },
     {
+      "id": "app/redaccion",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 3,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/colecciones",
       "tipo": "ruta",
       "rutas": 2,
@@ -507,15 +516,6 @@
       "rutas": 1,
       "enlacesSalientes": 5,
       "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/redaccion",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 7,
-      "enlacesEntrantes": 2,
       "paginas": 1,
       "api": 0
     },

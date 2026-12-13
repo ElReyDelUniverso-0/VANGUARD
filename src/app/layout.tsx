@@ -386,7 +386,7 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
             tormenta, sol, niebla, nieve, estrellas, aurora, brasas) que se
             turnan al azar, tenues, sin eventos de puntero; nunca durante la
             entrada. Y los módulos que salen de la oscuridad al tocarlos. */}
-        <OscuridadVanguard />
+        <SinInterrupciones><OscuridadVanguard /></SinInterrupciones>
         {/* ════════════════════════════════════════════════════════════
             v155.0 LA CORTINA DE ARRANQUE — la ley contra la pantalla muerta.
             El Dueño (móvil) pasó 3 días viendo NADA: el servidor dev moría
@@ -586,14 +586,14 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
           </SoloCasa>
         </FueraDePortada>
         {/* v421.9 VIDA: el fondo respira, el arranque se siente, el menú orbita */}
-        <Clasificacion />
+        <SinInterrupciones><Clasificacion />
         {/* v435.0: el panel de ajustes, en todas las salas */}
         <PanelAjustes />
         <Progreso />
         <Aurora />
         <Orbita />
         <Barrido />
-        <MenuVanguardMount />
+        <MenuVanguardMount /></SinInterrupciones>
         <Toaster />
         <Sonner />
       </body>

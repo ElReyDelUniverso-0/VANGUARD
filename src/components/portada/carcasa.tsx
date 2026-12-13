@@ -22,7 +22,7 @@ import { moduloDe, portadaDe } from "./modulos";
 // mundo» con su propia cabecera y entra bajo la misma carcasa, la misma piel y
 // la misma barra que el resto de la casa (src/app/un-solo-mundo.css acomoda su
 // cromo propio debajo, sin quitarle ninguna función).
-const SIN_CARCASA = ["/entrar", "/lectura", "/clasico", "/vanguard2", "/vertigo", "/offline", "/api"];
+const SIN_CARCASA = ["/redaccion", "/entrar", "/lectura", "/clasico", "/vanguard2", "/vertigo", "/offline", "/api"];
 
 export function conCarcasa(ruta: string | null): boolean {
   if (!ruta || ruta === "/" || ruta === "/index") return false;
