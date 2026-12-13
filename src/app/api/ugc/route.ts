@@ -103,8 +103,32 @@ export async function GET(req: Request) {
       }
     };
 
+    // v475.1 · UN AUDIO DE 2,4 MB MATABA EL FEED ENTERO (medido en producción:
+    // /api/ugc sin `kind` devolvía 503/ vacío mientras `kind=musica` traía la
+    // pieza y `kind=decreto` moría igual). No es un fallo del filtro: es que una
+    // sola fila con un campo enorme tumba la consulta. La salida NO es esconder
+    // el fallo: es reintentar sin los campos que pueden pesar megas y DECIRLO
+    // (`recortado: true`) para que la interfaz sepa que ese listado no trae
+    // audio ni HTML de juego.
+    const CAMPOS_LIGEROS = {
+      id: true, kind: true, author: true, authorBall: true, title: true, summary: true,
+      photos: true, country: true, specs: true, gameUrl: true, gamePlatform: true,
+      audioGenre: true, pollOptions: true, videoUrl: true, sensitive: true, status: true,
+      aiVerdict: true, aiReason: true, aiModerated: true, plays: true, likes: true,
+      ratingSum: true, ratingCount: true, createdAt: true,
+    } as const;
+    let recortado = false;
+    const traerFilas = async (): Promise<Record<string, unknown>[]> => {
+      try {
+        return await db.ugcItem.findMany({ where, orderBy, take: limit + 12 });
+      } catch {
+        recortado = true;
+        return await db.ugcItem.findMany({ where, orderBy, take: limit + 12, select: CAMPOS_LIGEROS });
+      }
+    };
+
     const [crudos, total, today, pending, byKind] = await Promise.all([
-      db.ugcItem.findMany({ where, orderBy, take: limit + 12 }),
+      traerFilas(),
       db.ugcItem.count({ where: { status: "APROBADO" } }),
       db.ugcItem.count({ where: { status: "APROBADO", createdAt: { gte: new Date(Date.now() - 24 * 3600_000) } } }),
       db.ugcItem.count({ where: { status: "PENDIENTE" } }),
@@ -113,7 +137,9 @@ export async function GET(req: Request) {
 
     // El muro no pinta las obras de la Forja (su formato es otro): se
     // descartan aquí, con el JSON leído, y se recorta al límite pedido.
-    const items = crudos.filter((i) => !esForja(i.specs)).slice(0, limit);
+    const items = crudos
+      .filter((i) => !esForja(String(i.specs ?? "")))
+      .slice(0, limit);
 
     const kinds: Record<string, number> = {};
     byKind.forEach((g) => (kinds[g.kind] = g._count.kind));
@@ -122,7 +148,7 @@ export async function GET(req: Request) {
     // (una consulta grupal sobre SOLO los ids devueltos: barata siempre)
     let comentarios: Record<string, number> = {};
     if (items.length > 0) {
-      const ids = items.map((i) => i.id);
+      const ids = items.map((i) => String(i.id));
       const grupos = await db.ugcComment.groupBy({
         by: ["itemId"],
         where: { itemId: { in: ids }, status: "APROBADO" },
@@ -131,7 +157,7 @@ export async function GET(req: Request) {
       grupos.forEach((g) => (comentarios[g.itemId] = g._count.itemId));
     }
 
-    return NextResponse.json({ items, stats: { total, today, pending, kinds }, comentarios });
+    return NextResponse.json({ items, stats: { total, today, pending, kinds }, comentarios, recortado });
   } catch (e) {
     // v475.1 · UN FEED QUE FALLA NO SE DISFRAZA DE FEED VACÍO. Antes, cualquier
     // error de D1 devolvía {items:[], total:0} con un 200: la página decía «no

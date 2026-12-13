@@ -433,6 +433,8 @@ await verificar("el feed de la comunidad no se vacía en silencio ni rompe D1 (b
   afirmar(/else\s*\[\{ createdAt: "desc" as const \}\];|: \[\{ createdAt: "desc" as const \}\];/.test(api), "el orderBy volvió a ser un objeto suelto");
   afirmar(/status: 503/.test(api), "un fallo de D1 vuelve a disfrazarse de feed vacío con 200");
   afirmar(/esForja/.test(api), "la Forja no se descarta en memoria");
+  afirmar(/CAMPOS_LIGEROS/.test(api), "no hay reintento sin los campos que pesan megas");
+  afirmar(/recortado/.test(api), "el recorte del feed no se declara en la respuesta");
 });
 
 await verificar("la página del navegador existe y dice la verdad sobre la privacidad", () => {
