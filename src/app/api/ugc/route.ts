@@ -118,12 +118,48 @@ export async function GET(req: Request) {
       ratingSum: true, ratingCount: true, createdAt: true,
     } as const;
     let recortado = false;
+    // v475.2 · LA CASA SE CURA A SÍ MISMA. El 503 de este feed no era tamaño:
+    // era UNA fila con `createdAt` guardado como número entero (epoch ms) en vez
+    // de texto ISO, y Prisma revienta al deserializarla («expected a string in
+    // column 'createdAt', found 1789255968408») — una sola fila así vaciaba el
+    // muro, la comunidad y la búsqueda de creaciones enteros. Tres pasos, del
+    // menos invasivo al más: leer tal cual; si falla, NORMALIZAR la fecha torcida
+    // y reintentar; si aun así falla, leer sin los campos que pesan y sin fecha
+    // (y decírselo a quien consume).
+    const curarFechas = async () => {
+      try {
+        await db.$executeRawUnsafe(
+          `UPDATE "UgcItem" SET createdAt = strftime('%Y-%m-%dT%H:%M:%fZ', createdAt / 1000.0, 'unixepoch') WHERE typeof(createdAt) <> 'text'`,
+        );
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const CAMPOS_SIN_FECHA = {
+      id: true, kind: true, author: true, authorBall: true, title: true, summary: true,
+      photos: true, country: true, specs: true, gameUrl: true, gamePlatform: true,
+      audioGenre: true, pollOptions: true, videoUrl: true, sensitive: true, status: true,
+      aiVerdict: true, aiReason: true, aiModerated: true, plays: true, likes: true,
+      ratingSum: true, ratingCount: true,
+    } as const;
     const traerFilas = async (): Promise<Record<string, unknown>[]> => {
       try {
         return await db.ugcItem.findMany({ where, orderBy, take: limit + 12 });
       } catch {
+        if (await curarFechas()) {
+          try {
+            return await db.ugcItem.findMany({ where, orderBy, take: limit + 12 });
+          } catch {
+            /* sigue abajo */
+          }
+        }
         recortado = true;
-        return await db.ugcItem.findMany({ where, orderBy, take: limit + 12, select: CAMPOS_LIGEROS });
+        try {
+          return await db.ugcItem.findMany({ where, orderBy, take: limit + 12, select: CAMPOS_LIGEROS });
+        } catch {
+          return await db.ugcItem.findMany({ where, orderBy, take: limit + 12, select: CAMPOS_SIN_FECHA });
+        }
       }
     };
 
@@ -169,9 +205,6 @@ export async function GET(req: Request) {
         items: [],
         stats: { total: 0, today: 0, pending: 0, kinds: {} },
         error: "El archivo de la comunidad no respondió",
-        // TEMPORAL (se retira en el commit siguiente): el motivo exacto, para
-        // poder arreglarlo sin acceso a los registros de Cloudflare.
-        detalle: String((e as Error)?.message ?? e).slice(0, 240),
       },
       { status: 503 },
     );
