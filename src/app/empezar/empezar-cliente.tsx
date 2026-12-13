@@ -79,10 +79,10 @@ export function EmpezarCliente() {
   const insignias = useMemo(() => new Set(medida.insignias), [medida.insignias]);
   const respuestas = useMemo(() => resumenEmbudo(medida), [medida]);
 
-  if (!listo) {
-    return <div className="m3-cargando" aria-busy="true">Preparando…</div>;
-  }
-
+  // El paso 1 NO espera a nada: la pregunta y las seis respuestas salen ya en el
+  // HTML del servidor (primer trazo rápido y legible sin JavaScript). Solo lo que
+  // depende de lo que el aparato recuerda (tu interés, tus insignias) se ajusta
+  // después de montar. `listo` sigue gobernando el paso 3.
   return (
     <div className="m3-envoltorio">
       <ol className="m3-pasos" aria-label="Pasos de la incorporación">
@@ -183,6 +183,9 @@ export function EmpezarCliente() {
           </p>
 
           <div className="m3-insignias">
+            {!listo ? (
+              <p className="m3-cargando" aria-busy="true">Leyendo lo que este aparato recuerda…</p>
+            ) : null}
             {INSIGNIAS.map((ins) => {
               const tiene = insignias.has(ins.id);
               return (
