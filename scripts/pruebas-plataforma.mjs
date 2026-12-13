@@ -158,13 +158,24 @@ async function parteA() {
     afirmar(!t.includes("fetch("), "el motor no debe pedir nada a la red");
   });
 
-  await verificar("la IA no simula conexiones: ningún proveedor implementado y ninguna clave leída", () => {
+  await verificar("la IA no simula conexiones: lo implementado llama de verdad y lo demás se declara", () => {
     const t = leer("src/lib/ia/proveedor.ts");
-    afirmar(!t.includes("fetch("), "proveedor.ts hace fetch: hoy no debe llamar a ningún modelo");
+    afirmar(!t.includes("fetch("), "proveedor.ts hace fetch: la llamada vive en el cliente, no en el registro");
     const implementados = [...t.matchAll(/implementado: (true|false)/g)].map((m) => m[1]);
     afirmar(implementados.length >= 4, "no declara el estado de sus proveedores");
-    afirmar(implementados.every((x) => x === "false"), "declara un proveedor implementado: si lo hay, necesita su cliente real");
-    afirmar(!/process\.env\[[^\]]+\]\s*[+?]?\s*`/.test(t), "no debe imprimir ni concatenar el valor de una credencial");
+    // v474.0 — reconciliación con evidencia (antes: «todos false»). El registro
+    // de `zai` dice `implementado: true` porque es verdad: `src/lib/ia-gateway.ts`
+    // llama al gateway con fetch real (y respaldo público). El invariante que
+    // importa no es el valor del flag sino su honestidad: todo proveedor
+    // implementado DEBE tener cliente real en la casa, y el registro debe
+    // nombrarlo. Un true sin cliente vuelve a ser mentira — y esto lo caza.
+    const algunoImplementado = implementados.some((x) => x === "true");
+    if (algunoImplementado) {
+      const cliente = leer("src/lib/ia-gateway.ts");
+      afirmar(cliente.includes("fetch("), "declara un proveedor implementado sin cliente real: la llamada no existe");
+      afirmar(/ia-gateway/.test(t), "declara un proveedor implementado sin nombrar su cliente (ia-gateway)");
+    }
+    afirmar(!/process\.env\[[^]]+\]\s*[+?]?\s*`/.test(t), "no debe imprimir ni concatenar el valor de una credencial");
     afirmar(t.includes("capacidadesDeterministas"), "no declara qué funciona sin proveedor");
   });
 

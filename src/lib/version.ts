@@ -7821,6 +7821,42 @@
 // metodología en /noticia/[id] y el reporte de errores por página (reusa
 // /api/denuncias, sin tablas nuevas) — más el estado de sala único del
 // departamento de Experiencia. 214/214 páginas con enlaces, cero huérfanas.
+// ═══════════════════════════════════════════════════════════════════
+// v474.0 EL ARCHIVO QUE NUNCA CALLA — MISIÓN 002 · cierre de departamentos.
+// ───────────────────────────────────────────────────────────────────
+// ① CABLES: /noticia/<id> ya no se rinde. La resolución es de dos vidas —
+//    tabla (cuid) y archivo vivo (clave base64 de la URL, el mismo código de
+//    /lectura): resolverCable() en src/app/noticia/[id]/page.tsx. Los cables
+//    vivos del feed, los de WhatsApp y los de Google se LEEN, con ficha de
+//    autoría y puerta al formato «30 segundos» (/lectura/<clave>). Antes
+//    caían en «Cable no disponible» porque solo se miraba la tabla.
+// ② EL ARCHIVO QUE NUNCA CALLA (busqueda.ts, relaciones.ts): cuando la tabla
+//    no responde (proveedor fnt:cables con fallo:true en producción), la
+//    búsqueda, las fichas y los cables relacionados respiran del archivo vivo
+//    de la casa (obtenerNotas, memo 60 s). Fechas siempre envueltas en
+//    new Date() — el patrón que mantenía /lectura vivo. Nada se inventa:
+//    son títulos y resúmenes que el medio publicó.
+// ③ IA RECONCILIADA CON EVIDENCIA (pruebas-plataforma): el registro zai
+//    declara implementado:true porque ES verdad — ia-gateway.ts llama al
+//    gateway con fetch real. La aserción «todos false» era del mundo v452;
+//    ahora el invariante es más fuerte: todo implementado DEBE tener cliente
+//    real y nombrarlo. Un true sin cliente vuelve a ser mentira cazada.
+// ④ LOS ONCE SIGUIENTE DE DEPARTAMENTOS: serie real del Banco Mundial con
+//    gráfico SerieSvg y CSV (/api/datos/serie, /datos); buscador de lugares
+//    con ficha y bbox OSM (/api/mapas/buscar, /mapas); cadena trófica como
+//    MODELO etiquetado (/labs); especies de RD con estado UICN (/ecosistema);
+//    ficha cultural de país con JSON-LD Place (/mundos); taller de idiomas y
+//    patrimonio (/lingua); ejemplo y contexto por acontecimiento (/ciencia);
+//    actividad y acreditación DECLARADA (/academia); reportaje largo con
+//    créditos («El reparto de África», /reportajes); Crossref+arXiv vivos en
+//    búsquedas (fnt:ciencia); fronteras por período del atlas: mecanismo
+//    declarado (la carga D1 es del dueño — tabla nueva prohibida en misión).
+// ⑤ SIN ROMPER NADA: /lectura intacto, shape de /api/news intacto, contratos
+//    de ficha intactos, cero rutas borradas, cero módulos eliminados.
+// ═══════════════════════════════════════════════════════════════════
+export const APP_VERSION = "v474.0";
+export const APP_CODENAME = "EL ARCHIVO QUE NUNCA CALLA";
+export const APP_VERSION_ANTERIOR = "v473.1"; // EL PLANETA CON PIEL
 // ── v473.1 EL PLANETA CON PIEL — las siete texturas que se pedían a una
 // carpeta que no existe. Verificado en producción, no supuesto: las siete
 // rutas de /assets/env/ devolvían 404 (earth-blue-marble, earth-topology,
@@ -7836,9 +7872,9 @@
 // cada visita. ④ Los dos HDRI de glb-engine.ts se retiran con su POR QUÉ
 // escrito: el entorno real del teatro siempre fue el RoomEnvironment local.
 // Cero rutas nuevas, cero rutas borradas, cero tablas, cero secretos.
-export const APP_VERSION = "v473.1";
-export const APP_CODENAME = "EL PLANETA CON PIEL";
-export const APP_VERSION_ANTERIOR = "v473.0"; // LOS DEPARTAMENTOS EN PIE
+// (anterior) export const APP_VERSION = "v473.1";
+// (anterior) export const APP_CODENAME = "EL PLANETA CON PIEL";
+// (anterior) export const APP_VERSION_ANTERIOR = "v473.0"; // LOS DEPARTAMENTOS EN PIE
 // (anterior) export const APP_VERSION = "v473.0";
 // (anterior) export const APP_CODENAME = "LOS DEPARTAMENTOS EN PIE";
 // (anterior) export const APP_VERSION_ANTERIOR = "v472.0"; // LA COBERTURA TOTAL

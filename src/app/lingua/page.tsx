@@ -174,6 +174,30 @@ export default function Page() {
           <li><Link href="/conocimiento/enciclopedia/escritura">Enciclopedia: la escritura</Link></li>
         </ul>
       </section>
+
+      {/* v474.0 MISIÓN 002 · DEPARTAMENTO DE LENGUA Y VOZ — el taller pedido */}
+      <section>
+        <h2>Taller de idiomas y patrimonio lingüístico</h2>
+        <p>
+          El taller trabaja con material VIVO, no con lecciones inventadas: toma una expresión
+          del comparador, la familia del mapa o una lengua en peligro del atlas UNESCO y la
+          registra con su fuente (quién la habla, dónde, cuántos quedan). El ejercicio completo:
+          elegir una lengua de <Link href="/lingua/peligro">Lenguas en peligro</Link>, anotar su
+          número de hablantes con la fuente citada y proponer UNA medida de revitalización que
+          haya funcionado en otro caso real (el hebreo moderno, el galés, el vasco).
+        </p>
+        <p>
+          Patrimonio: cada registro del taller es una ficha de patrimonio lingüístico —expresión,
+          traducción, contexto, fuente— que la casa conserva y enlaza con
+          <Link href="/lingua/mapa"> el mapa</Link> y{" "}
+          <Link href="/lingua/familias"> las familias</Link>. Lo que no se documenta no se
+          inventa: si una lengua no tiene censo confesable, la ficha lo dice.
+        </p>
+        <p>
+          Fuente del estado de peligro: Atlas Mundial de las Lenguas en Peligro de la UNESCO
+          (unesco.org) y Glottolog 5.4 (licencia CC BY 4.0).
+        </p>
+      </section>
     </MarcoLingua>
   );
 }

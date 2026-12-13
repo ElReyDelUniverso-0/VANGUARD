@@ -51,6 +51,87 @@ import {
   type ResultadoNucleo,
 } from "./fuentes";
 import { idEntidad, normalizar, type TipoEntidad } from "./tipos";
+import { obtenerNotas, type Nota } from "@/lib/portada/notas";
+
+// v474.0 EL ARCHIVO QUE NUNCA CALLA — respaldo del proveedor de cables: el
+// mismo archivo vivo que /lectura y /cronica (cable de los medios de la casa
+// + respaldo BD). Memo de 60 s: una búsqueda no puede costar diez RSS.
+let archivoMemo: { t: number; notas: Nota[] } = { t: 0, notas: [] };
+async function archivoCables(): Promise<Nota[]> {
+  const ahora = Date.now();
+  if (ahora - archivoMemo.t < 60_000) return archivoMemo.notas;
+  try {
+    const notas = await obtenerNotas();
+    archivoMemo = { t: ahora, notas };
+    return notas;
+  } catch {
+    return archivoMemo.notas;
+  }
+}
+
+// v474.0 ECONOMÍA — estudios públicos vivos (Crossref + arXiv). Público, sin
+// clave, con citación honesta: cada resultado sale con su DOI o su arXiv.
+// Si la red o el proveedor calla, devuelven [] y la búsqueda sigue: jamás se
+// inventa un estudio ni se finge una conexión.
+async function estudiosPublicos(q: string): Promise<ResultadoNucleo[]> {
+  const salida: ResultadoNucleo[] = [];
+  try {
+    const r = await fetch(
+      `https://api.crossref.org/works?query=${encodeURIComponent(q)}&rows=3&select=title,author,issued,DOI,publisher`,
+      { signal: AbortSignal.timeout(4000) }
+    );
+    if (r.ok) {
+      const j = (await r.json()) as {
+        message?: { items?: Array<{ title?: string[]; author?: Array<{ given?: string; family?: string }>; issued?: { "date-parts"?: number[][] }; DOI?: string; publisher?: string }> };
+      };
+      for (const it of j.message?.items ?? []) {
+        const titulo = it.title?.[0];
+        if (!titulo || !it.DOI) continue;
+        const autores = (it.author ?? [])
+          .slice(0, 3)
+          .map((a) => [a.given, a.family].filter(Boolean).join(" "))
+          .join(", ");
+        const anio = it.issued?.["date-parts"]?.[0]?.[0];
+        salida.push({
+          entidad: { id: idEntidad("documento", `doi-${it.DOI}`), tipo: "documento", nombre: titulo },
+          titulo,
+          subtitulo: `Crossref · ${it.publisher ?? "editorial"}${anio ? ` · ${anio}` : ""}${autores ? ` · ${autores}` : ""}`,
+          ruta: `https://doi.org/${it.DOI}`,
+          origen: "fnt:ciencia",
+        });
+      }
+    }
+  } catch {
+    // Crossref calla: el índice curado responde solo
+  }
+  try {
+    const r = await fetch(
+      `https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(q)}&max_results=3`,
+      { signal: AbortSignal.timeout(4000) }
+    );
+    if (r.ok) {
+      const xml = await r.text();
+      // troceo tolerante de <entry>…</entry> sin librerías (el runtime no tiene DOMParser)
+      for (const entrada of xml.split("<entry>").slice(1, 4)) {
+        const id = (entrada.match(/<id>([^<]+)<\/id>/) ?? [])[1]?.trim();
+        const titulo = (entrada.match(/<title>([^<]+)<\/title>/) ?? [])[1]?.trim().replace(/\s+/g, " ");
+        const publicado = (entrada.match(/<published>([^<]+)<\/published>/) ?? [])[1]?.trim().slice(0, 10);
+        const autor = (entrada.match(/<name>([^<]+)<\/name>/) ?? [])[1]?.trim();
+        if (!id || !titulo) continue;
+        salida.push({
+          entidad: { id: idEntidad("documento", `arxiv-${id.split("/").pop()}`), tipo: "documento", nombre: titulo },
+          titulo,
+          subtitulo: `arXiv${publicado ? ` · ${publicado}` : ""}${autor ? ` · ${autor}` : ""}`,
+          ruta: id,
+          origen: "fnt:ciencia",
+        });
+      }
+    }
+  } catch {
+    // arXiv calla: el índice curado responde solo
+  }
+  return salida;
+}
 
 // ── LA LUPA: partir la pregunta y puntuar candidatos ────────
 
@@ -144,19 +225,27 @@ const PROVEEDORES: ProveedorBusqueda[] = [
     // v421.9 SCIENCE FRONTIER — artículos del índice científico. Se puntúa el
     // título (doble), los autores y la idea; la búsqueda fina (disciplina, tipo,
     // nivel) vive en /ciencia/buscar.
+    // v474.0 ECONOMÍA — Crossref + arXiv VIVOS en la búsqueda (públicos, sin
+    // clave, citados con su DOI/arXiv). Si los estudios del mundo no responden,
+    // el índice curado de la casa sigue respondiendo solo: nada se rompe.
     async buscar(q, limite) {
       const terms = terminosDe(q);
+      const curados = PUBLICACIONES_CIENCIA.map((p) => ({
+        cosa: {
+          entidad: { id: idEntidad("documento", `ciencia-${p.id}`), tipo: "documento" as const, nombre: p.titulo },
+          titulo: p.titulo,
+          subtitulo: `${p.medio} · ${p.anio} · ${ETIQUETA_TIPO_CIENCIA[p.tipo]} · ${p.nivelEtiqueta}`,
+          ruta: `/ciencia/publicacion/${p.id}`,
+          origen: "fnt:ciencia",
+        } as ResultadoNucleo,
+        puntos: puntua(`${p.titulo} ${p.tituloOriginal} ${p.autores.map((a) => a.nombre).join(" ")} ${p.lectura} ${p.medio}`, q, terms),
+      }));
+      const vivos = (await estudiosPublicos(q)).map((e) => ({
+        cosa: e,
+        puntos: puntua(`${e.titulo} ${e.subtitulo ?? ""}`, q, terms),
+      }));
       return mejores(
-        PUBLICACIONES_CIENCIA.map((p) => ({
-          cosa: {
-            entidad: { id: idEntidad("documento", `ciencia-${p.id}`), tipo: "documento" as const, nombre: p.titulo },
-            titulo: p.titulo,
-            subtitulo: `${p.medio} · ${p.anio} · ${ETIQUETA_TIPO_CIENCIA[p.tipo]} · ${p.nivelEtiqueta}`,
-            ruta: `/ciencia/publicacion/${p.id}`,
-            origen: "fnt:ciencia",
-          } as ResultadoNucleo,
-          puntos: puntua(`${p.titulo} ${p.tituloOriginal} ${p.autores.map((a) => a.nombre).join(" ")} ${p.lectura} ${p.medio}`, q, terms),
-        })).filter((c) => c.puntos > 0),
+        [...curados, ...vivos].filter((c) => c.puntos > 0),
         limite
       );
     },
@@ -262,33 +351,68 @@ const PROVEEDORES: ProveedorBusqueda[] = [
     fuente: fuentePublica("fnt:cables"),
     async buscar(q, limite) {
       const terminos = terminosDe(q);
-      const filas = await db.newsItem.findMany({
-        orderBy: { publishedAt: "desc" },
-        select: {
-          id: true,
-          title: true,
-          summary: true,
-          source: true,
-          publishedAt: true,
-          conflictTag: true,
-        },
-      });
-      return mejores(
-        filas
+      let filas: {
+        id: string;
+        title: string;
+        summary: string | null;
+        source: string;
+        publishedAt: Date | string | number;
+        conflictTag: string | null;
+      }[] = [];
+      try {
+        filas = await db.newsItem.findMany({
+          orderBy: { publishedAt: "desc" },
+          select: {
+            id: true,
+            title: true,
+            summary: true,
+            source: true,
+            publishedAt: true,
+            conflictTag: true,
+          },
+        });
+      } catch {
+        filas = []; // el archivo puede callar: abajo está el respaldo vivo
+      }
+      const deFilas = filas
+        .map((n) => ({
+          cosa: n,
+          puntos:
+            puntua(n.title, q, terminos) * 2 +
+            puntua(n.summary ?? "", q, terminos),
+        }))
+        .filter((c) => c.puntos > 0);
+
+      // v474.0 EL ARCHIVO QUE NUNCA CALLA — si la tabla no responde (o sus
+      // filas no puntuaron), la búsqueda respira del MISMO archivo que
+      // alimenta /lectura y /cronica: cable vivo de los medios de la casa.
+      // Nada se inventa: son títulos y resúmenes que el medio publicó.
+      let candidatos = deFilas;
+      if (candidatos.length === 0) {
+        const notas = await archivoCables();
+        candidatos = notas
           .map((n) => ({
-            cosa: n,
+            cosa: {
+              id: n.id,
+              title: n.titulo,
+              summary: n.resumen,
+              source: n.fuente,
+              publishedAt: n.fecha,
+              conflictTag: n.conflicto,
+            },
             puntos:
-              puntua(n.title, q, terminos) * 2 +
-              puntua(n.summary ?? "", q, terminos),
+              puntua(n.titulo, q, terminos) * 2 +
+              puntua(n.resumen, q, terminos),
           }))
-          .filter((c) => c.puntos > 0),
-        limite
-      ).map((n) => ({
+          .filter((c) => c.puntos > 0);
+      }
+
+      return mejores(candidatos, limite).map((n) => ({
         entidad: { id: idEntidad("noticia", n.id), tipo: "noticia" as const, nombre: n.title },
         titulo: n.title,
         subtitulo: `${n.source}${n.conflictTag ? ` · ${n.conflictTag.toUpperCase()}` : ""}`,
         ruta: `/noticia/${n.id}`,
-        fecha: n.publishedAt.toISOString(),
+        fecha: new Date(n.publishedAt).toISOString(),
         origen: "fnt:cables",
       }));
     },

@@ -87,6 +87,76 @@ function distanciaKm(a: { lat: number; lng: number }, b: { lat: number; lng: num
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(s)));
 }
 
+// v474.0 MISIÓN 002 · DEPARTAMENTO DE MUNDO — ficha cultural del país:
+// idioma oficial, patrimonio UNESCO e historia breve, todo CITABLE (UNESCO
+// whc.unesco.org y hechos históricos verificables). Si un país no está en la
+// tabla, la ficha lo dice: sin dato documentado, nada inventado.
+const FICHA_CULTURAL: Record<
+  string,
+  { idioma: string; patrimonio: string; historia: string }
+> = {
+  DOM: {
+    idioma: "Español (oficial)",
+    patrimonio: "Ciudad Colonial de Santo Domingo (UNESCO, 1990)",
+    historia:
+      "Sede de la primera catedral, universidad y audiencia del Nuevo Mundo; el merengue es Patrimonio Cultural Inmaterial de la Humanidad (UNESCO, 2016).",
+  },
+  HTI: {
+    idioma: "Francés y criollo haitiano (oficiales)",
+    patrimonio: "Parque Nacional Histórico – Ciudadela, Sans Souci, Ramiers (UNESCO, 1982)",
+    historia:
+      "1804: primera república independiente liderada por esclavizados liberados y segunda nación independiente de América.",
+  },
+  USA: {
+    idioma: "Inglés (de facto; sin idioma oficial federal)",
+    patrimonio: "Parque Nacional de Yellowstone (UNESCO, 1978)",
+    historia:
+      "Declaración de Independencia de 1776; el parque nacional más antiguo del mundo (1872) nace aquí.",
+  },
+  CHN: {
+    idioma: "Chino estándar / mandarín (oficial)",
+    patrimonio: "La Gran Muralla (UNESCO, 1987)",
+    historia:
+      "Civilización continua de más de cuatro milenios; primeras porcelanas, papel y pólvora de la historia documentada.",
+  },
+  BRA: {
+    idioma: "Portugués (oficial)",
+    patrimonio: "Ciudad Histórica de Ouro Preto (UNESCO, 1980)",
+    historia:
+      "Único país de América cuya lengua oficial es el portugués; independencia de Portugal en 1822.",
+  },
+  RUS: {
+    idioma: "Ruso (oficial)",
+    patrimonio: "Centro Histórico de San Petersburgo (UNESCO, 1990)",
+    historia:
+      "De la Rus de Kiev al Estado más extenso del planeta; San Petersburgo fue capital 1712–1918.",
+  },
+  UKR: {
+    idioma: "Ucraniano (oficial)",
+    patrimonio: "Kiev: Conjunto de la Catedral de Santa Sofía y edificios monásticos (UNESCO, 1990)",
+    historia:
+      "Herencia de la Rus de Kiev (siglos IX–XIII); el Rus de Kiev es el tronco común de Ucrania, Bielorrusia y Rusia.",
+  },
+  ISR: {
+    idioma: "Hebreo y árabe (oficiales)",
+    patrimonio: "Masada (UNESCO, 2001)",
+    historia:
+      "Tierra de tres monoteísmos; la declaración de independencia es de 1948.",
+  },
+  IND: {
+    idioma: "Hindi e inglés (oficiales de la Unión)",
+    patrimonio: "Taj Mahal (UNESCO, 1983)",
+    historia:
+      "Cuna del hinduismo, el budismo, el jainismo y el sijismo; independencia del Imperio Británico en 1947.",
+  },
+  PAK: {
+    idioma: "Urdu e inglés (oficiales)",
+    patrimonio: "Ruinas de Mohenjo-Daro (UNESCO, 1980)",
+    historia:
+      "Mohenjo-Daro (c. 2500 a. C.) es una de las mayores ciudades de la civilización del valle del Indo; nace como Estado en 1947.",
+  },
+};
+
 export default async function PaisPage({ params }: Props) {
   const { iso } = await params;
   const f: FichaPais | null = fichaPais(iso);
@@ -458,6 +528,50 @@ export default async function PaisPage({ params }: Props) {
               </Link>
             </div>
           </div>
+
+          {/* ── FICHA CULTURAL (v474.0) — idioma, patrimonio, historia ── */}
+          {(() => {
+            const cultural = FICHA_CULTURAL[f.iso3] ?? null;
+            return (
+              <div className="vx-mp-bloque">
+                <h2>Ficha cultural · idioma, patrimonio e historia</h2>
+                <script
+                  type="application/ld+json"
+                  dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                      "@context": "https://schema.org",
+                      "@type": "Place",
+                      name: f.nombre,
+                      alternateName: f.iso3,
+                      description: cultural?.historia ?? null,
+                      knowsLanguage: cultural?.idioma ?? null,
+                    }),
+                  }}
+                />
+                {cultural ? (
+                  <dl style={{ margin: 0 }}>
+                    <dt>Idioma</dt>
+                    <dd>{cultural.idioma}</dd>
+                    <dt>Patrimonio</dt>
+                    <dd>{cultural.patrimonio}</dd>
+                    <dt>Historia</dt>
+                    <dd>{cultural.historia}</dd>
+                  </dl>
+                ) : (
+                  <p>
+                    <em>Sin dato documentado para este país</em> — la ficha cultural se
+                    redacta con fuentes citadas (UNESCO, historia verificable) y aquí no hay
+                    ninguna aún: nada se inventa.
+                  </p>
+                )}
+                <p style={{ marginTop: 8, fontSize: 11, opacity: 0.65 }}>
+                  Fuentes: UNESCO – Lista del Patrimonio Mundial (whc.unesco.org) · datos
+                  culturales verificables. Los datos vivos del país (población, PIB, gobierno)
+                  siguen arriba, con sus fuentes.
+                </p>
+              </div>
+            );
+          })()}
 
           {/* ── PUENTES ── */}
           <div className="vx-mp-bloque">

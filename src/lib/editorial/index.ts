@@ -11,6 +11,8 @@ import { midterms, cumbres, espanol } from "./articulos/actualidad-noviembre";
 import { tierrasRaras } from "./articulos/tierras-raras";
 import { westfalia, chips, verificar, reconocimiento, muertos } from "./articulos/permanentes";
 import { rankingPoblacion, rankingEconomia } from "./articulos/datos";
+// v474.0 MISIÓN 002 · DEPARTAMENTO DE REPORTAJES — el reportaje largo
+import { repartoAfrica } from "./articulos/reparto-africa";
 import type { Articulo, Bloque, ClaveArea, TipoPieza } from "./tipos";
 
 export const ARTICULOS: Articulo[] = [
@@ -25,6 +27,7 @@ export const ARTICULOS: Articulo[] = [
   verificar,
   reconocimiento,
   muertos,
+  repartoAfrica,
   rankingPoblacion,
   rankingEconomia,
 ].sort((a, b) => (a.publicado < b.publicado ? 1 : a.publicado > b.publicado ? -1 : 0));

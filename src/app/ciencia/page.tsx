@@ -256,6 +256,33 @@ export default function Page() {
         Índice {VERSION_DATOS} · captura {CAPTURA} · {DISCIPLINAS.length} disciplinas ·{" "}
         <Link href="/ciencia/metodo">método y procedencia completos</Link>
       </p>
+
+      {/* v474.0 MISIÓN 002 · DEPARTAMENTO DE CIENCIA — ejemplo y contexto por acontecimiento */}
+      <section>
+        <h2>Ejemplo y contexto por acontecimiento</h2>
+        <p>
+          <strong>Ejemplo (el entrelazamiento en la práctica).</strong> Dos fotones entrelazados
+          se separan; si se mide el espín de uno en Madrid, el de otro en Tokio queda
+          determinado al instante —sin señal que viaje entre ellos—. La correlación no transmite
+          información más rápido que la luz (el resultado en Madrid es aleatorio; la comparación
+          exige canal clásico), pero viola los límites de cualquier teoría de variables ocultas
+          locales. Las pruebas de Bell (1964) y los experimentos de Aspect (1982) cerraron el
+          debate que Einstein llamó «acción fantasmal a distancia».
+        </p>
+        <p>
+          <strong>Contexto por acontecimiento.</strong> La mecánica cuántica no nació en un
+          vacío: el <em>efecto fotoeléctrico</em> (Einstein, 1905) forzó los cuantos de luz; el
+          <em> Solvay de 1927</em> enfrentó a Bohr y Einstein con la interpretación de Copenhague
+          ya sobre la mesa; los <em>semiconductores</em> de posguerra (1947, Bell Labs) la
+          convirtieron en la física de cada aparato electrónico. Cada acontecimiento del cronón
+          de /ciencia enlaza con su explicación — la teoría sin fechas es mitología.
+        </p>
+        <p>
+          Fuentes: Bell, J. S. (1964), «On the Einstein Podolsky Rosen paradox», Physics 1(3);
+          Aspect, A. et al. (1982), Physical Review Letters 49(25); actas del Congreso Solvay de
+          1927 (solvayinstitutes.be).
+        </p>
+      </section>
     </MarcoCiencia>
   );
 }

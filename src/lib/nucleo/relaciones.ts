@@ -460,10 +460,40 @@ async function cablesRecientes(
       lista: rows.map((n) => ({
         titulo: n.title,
         ruta: `/noticia/${n.id}`,
-        fecha: n.publishedAt.toISOString(),
+        fecha: new Date(n.publishedAt).toISOString(),
         fuente: n.source,
       })),
       total,
+    };
+  } catch {
+    // v474.0 EL ARCHIVO QUE NUNCA CALLA — si la tabla no responde, los cables
+    // relacionados salen del archivo vivo de la casa (mismo de /lectura).
+    return await cablesDelArchivo(where, excluirId);
+  }
+}
+
+/** Respaldo archivo vivo: notas del cable filtradas por el mismo `where` (conflicto/tag). */
+async function cablesDelArchivo(
+  where: Record<string, unknown>,
+  excluirId?: string
+): Promise<{ lista: CableRelacionado[]; total: number }> {
+  try {
+    const { obtenerNotas } = await import("@/lib/portada/notas");
+    const notas = await obtenerNotas();
+    const tag = typeof where.conflictTag === "string" ? where.conflictTag : null;
+    const filtradas = notas.filter(
+      (n) =>
+        n.id !== excluirId &&
+        (tag ? (n.conflicto ?? "") === tag : true)
+    );
+    return {
+      lista: filtradas.slice(0, 3).map((n) => ({
+        titulo: n.titulo,
+        ruta: `/noticia/${n.id}`,
+        fecha: new Date(n.fecha).toISOString(),
+        fuente: n.fuente,
+      })),
+      total: filtradas.length,
     };
   } catch {
     return { lista: [], total: 0 };
@@ -619,7 +649,30 @@ export async function fichaEntidad(idRaw: string): Promise<FichaEntidad> {
           sourceCountry: true,
         },
       });
-      if (!n) return { ok: false, error: "Cable no encontrado en el archivo" };
+      // v474.0 EL ARCHIVO QUE NUNCA CALLA — si la clave no está en la tabla
+      // (cables vivos: clave = base64 de la URL), la ficha sale del mismo
+      // archivo que /lectura. Nada se inventa: solo lo que el medio publicó.
+      if (!n) {
+        const { buscarNota } = await import("@/lib/portada/notas");
+        const nota = await buscarNota(clave);
+        if (!nota) return { ok: false, error: "Cable no encontrado en el archivo" };
+        const relVivo = nota.conflicto
+          ? await cablesRecientes({ conflictTag: nota.conflicto }, nota.id)
+          : { lista: [], total: 0 };
+        return {
+          ok: true,
+          entidad: { id: idEntidad("noticia", nota.id), tipo, nombre: nota.titulo },
+          descripcion: nota.resumen || "Cable del archivo sin resumen — entra y lee la pieza completa.",
+          meta: [
+            { k: "Fuente", v: nota.fuente },
+            { k: "Publicada", v: new Date(nota.fecha).toISOString().slice(0, 16).replace("T", " ") },
+            ...(nota.conflicto ? [{ k: "Conflicto", v: nota.conflicto.toUpperCase() }] : []),
+          ],
+          enlaces: [],
+          cables: relVivo.lista,
+          vive: "Cable vivo de los medios de la casa (fnt:cables)",
+        };
+      }
       const rel = n.conflictTag
         ? await cablesRecientes({ conflictTag: n.conflictTag }, n.id)
         : { lista: [], total: 0 };
@@ -629,7 +682,7 @@ export async function fichaEntidad(idRaw: string): Promise<FichaEntidad> {
         descripcion: n.summary || "Cable del archivo sin resumen — entra y lee la pieza completa.",
         meta: [
           { k: "Fuente", v: n.source },
-          { k: "Publicada", v: n.publishedAt.toISOString().slice(0, 16).replace("T", " ") },
+          { k: "Publicada", v: new Date(n.publishedAt).toISOString().slice(0, 16).replace("T", " ") },
           ...(n.conflictTag ? [{ k: "Conflicto", v: n.conflictTag.toUpperCase() }] : []),
           ...(n.sourceCountry ? [{ k: "País", v: nombrePais(n.sourceCountry) }] : []),
         ],

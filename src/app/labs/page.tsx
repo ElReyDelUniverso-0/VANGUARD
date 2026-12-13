@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+// v474.0 MISIÓN 002 · DEPARTAMENTO DE ECOSISTEMAS — cadena trófica (modelo)
+import { CadenaTrofica } from "@/components/vanguard/cadena-trofica";
 import { CATEGORIAS, MODELOS, estadisticasLabs, modelosDeCategoria } from "@/lib/labs/registro";
 import { CATEGORIA_LAB, ORIGEN_ETIQUETA } from "@/lib/labs/tipos";
 import { SITE_URL } from "@/lib/site";
@@ -210,6 +212,9 @@ export default function LabsPage() {
           </Link>
         </nav>
       </div>
+
+      {/* v474.0 — la cadena trófica: modelo de flujo energético, etiquetado */}
+      <CadenaTrofica />
     </main>
   );
 }

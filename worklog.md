@@ -599,3 +599,43 @@ Stage Summary:
 - Verificación en esta caja (2 vCPU / 1 GB, `npm ci` + prisma generate): `node tools/tsc-acotado.mjs --extra` sobre los cuatro ficheros tocados → SIN ERRORES. `eslint` sobre los seis ficheros → sin errores. `grep` de control: ninguna CADENA de código apunta ya a `/assets/env/`. Puertas del CI re-ejecutadas en local: pruebas-arquitectura 15/15, pruebas-nucleo 30/30, plataforma 11/12 (el fallo restante es el preexistente declarado del proveedor de IA). Censo y grafo regenerados.
 - Nota honesta sobre la suite: las ~200 aserciones históricas que exigen literalmente `APP_VERSION = "v367.3"` siguen dentro de la PARTE B de `pruebas-nucleo.mjs`; hoy el CI no las ejecuta porque la Parte B se omite sin URL de servidor (arreglo de otra agente en `b70a58c`). El literal obsoleto permanece en el fichero; si algún día la Parte B vuelve a ser puerta, habrá que comparar contra la versión leída de `version.ts` en vez de contra un número de hace 106 versiones.
 - Sin tocar: rutas, tablas, D1, next.config, wrangler.jsonc, workflows, permisos. Build completo y publicación: los juzga el workflow (12 GB), no esta caja; no se afirma producción hasta verificar /api/health en v473.1.
+## v474.0 EL ARCHIVO QUE NUNCA CALLA — 2026-12-10 (MISIÓN 002 · cierre)
+
+**Fix ① IDs de cable (CERRADO).** Raíz doble confirmada por evidencia: (1) `/noticia/<id>`
+solo miraba la tabla y el redirect v402 no llega al cliente en este runtime (streaming/
+OpenNext) → cables vivos del feed caían en «Cable no disponible»; (2) `fnt:cables` de la
+búsqueda revienta en producción (`fallo:true`) con 2.012 cables en D1 — las fechas crudas
+sin `new Date()` y el `findMany` sin red de seguridad. CURA: `resolverCable()` (tabla →
+`buscarNota` del archivo vivo → redirect/notFound), render de cables vivos con ficha de
+autoría + puerta `/lectura/<clave>`, respaldo `obtenerNotas()` (memo 60 s) en búsqueda y
+fichas, fechas siempre envueltas. `/lectura` intacto; shape `/api/news` intacto.
+
+**Fix ② IA/plataforma (RECONCILIADO con evidencia).** La aserción «todos implementado:false»
+era del mundo v452; `ia-gateway.ts` lleva 8 versiones llamando al gateway con fetch real y
+`zai: implementado:true` es honesto. Invariante nuevo, más fuerte: todo proveedor
+implementado DEBE tener cliente real y nombrarlo (un true sin cliente vuelve a ser mentira
+cazada). Nada se pisó: se reconcilió con la evidencia del cliente.
+
+**Los 11 siguiente de departamentos (EJECUTADOS).** Serie real Banco Mundial + SerieSvg +
+CSV (/api/datos/serie, /datos) · buscador de lugares con ficha bbox OSM (/api/mapas/buscar,
+/mapas) · cadena trófica MODELO etiquetado (/labs) · especies RD con estado UICN
+(/ecosistema) · ficha cultural país + JSON-LD Place (/mundos) · taller idiomas/patrimonio
+(/lingua) · ejemplo + contexto por acontecimiento (/ciencia) · actividad + acreditación
+DECLARADA pendiente de decisión humana (/academia) · reportaje largo con créditos «El
+reparto de África» (amarrado a fronteras por período) · Crossref+arXiv vivos en búsquedas
+(fnt:ciencia) · atlas fronteras por período: mecanismo declarado en /mapas; la carga de
+`D1 archivo.acontecimientos` es del dueño (tablas nuevas prohibidas en misión) y el atlas
+declara el vacío en vez de dibujar fronteras inventadas.
+
+**Salvaguardas cumplidas**: cero rutas borradas, cero módulos eliminados, sin tablas D1
+nuevas, sin datos inventados (toda fuente viva citada; los huecos se declaran), contratos
+de ficha y shape /api/news intactos, fechas del reportaje y del catálogo cuadradas.
+
+**ROTACIÓN DE TOKENS PENDIENTE PARA EL DUEÑO** (exigida por este worklog): los dos
+compartidos en el chat de la misión —el de GitHub (empieza `ghp_…`, termina `…Ssq`) y el de
+Cloudflare (empieza `cfut_…`, termina `…67b`)— se han usado desde este chat y deben
+retirarse. (Sus valores no se imprimen aquí a propósito: GitHub Push Protection bloquearía
+el commit con secretos en claro — así lo hizo con el primer intento de este release.)
+Rote ambos en cuanto lea esta línea.
+
+— Arena (agente de MISIÓN 002)

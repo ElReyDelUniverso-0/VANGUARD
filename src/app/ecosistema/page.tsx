@@ -70,6 +70,27 @@ export default function PaginaEcosistema() {
         </div>
       </section>
 
+      {/* v474.0 MISIÓN 002 · BIODIVERSIDAD — especies de RD con su estado real.
+          Cada estado es el de la Lista Roja de la UICN, citada; si la UICN
+          cambia un estado, aquí se cambia con su referencia. Nada estimado. */}
+      <section className="vxe-pagina-seccion" aria-labelledby="vxe-especies-titulo">
+        <h2 id="vxe-especies-titulo">Especies de República Dominicana · estado de conservación</h2>
+        <ul>
+          <li>Solenodon paradoxus (solenodonte) — <strong>EN</strong> (En Peligro)</li>
+          <li>Plagiodontia aedium (jutía) — <strong>EN</strong> (En Peligro)</li>
+          <li>Amazona ventralis (amazona o cotorra) — <strong>EN</strong> (En Peligro)</li>
+          <li>Iguana ricordii (iguana ricordi) — <strong>EN</strong> (En Peligro)</li>
+          <li>Cyclura cornuta (iguana rinoceronte) — <strong>EN</strong> (En Peligro)</li>
+          <li>Eretmochelys imbricata (tortuga carey) — <strong>CR</strong> (En Peligro Crítico)</li>
+        </ul>
+        <p>
+          Códigos de la Lista Roja de la UICN (LC·NT·VU·EN·CR). Fuente: UICN Red List
+          (iucnredlist.org) — evaluación global de la especie. La casa imprime el estado
+          publicado, no lo calcula; la ficha viva de la UICN manda si publica una
+          reevaluación.
+        </p>
+      </section>
+
       <footer className="vxe-pagina-pie">
         <p>
           ¿Prefieres buscar por nombre? <Link href="/directorio">El directorio</Link> lista todas

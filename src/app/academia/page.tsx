@@ -251,6 +251,26 @@ export default function PaginaPrincipalAcademia() {
           </Link>
         </div>
       </section>
+
+      {/* v474.0 MISIÓN 002 · DEPARTAMENTO DE ACADEMIA — actividad + acreditación */}
+      <section>
+        <h2>Actividad práctica · leer el mundo en datos</h2>
+        <p>
+          Con la serie real del Banco Mundial ({" "}<Link href="/datos">/datos</Link>) el estudiante
+          completa el ciclo: (1) elegir un indicador y dos países; (2) descargar el CSV; (3)
+          calcular cuándo se cruzaron las curvas y decir qué acontecimiento documenta la casa
+          coincide; (4) entregar la respuesta con la fuente citada y el gráfico SVG de la serie.
+          Se evalúa el método —fuente citada, cálculo mostrado, límite declarado— no la conclusión.
+        </p>
+        <p>
+          <strong>Acreditación.</strong> La certificación con validez oficial requiere decisiones
+          humanas de la casa (quién acredita, con qué marco legal, con qué revisores) y hoy está
+          <em> declarada pendiente de esa decisión</em>: el sistema de ejercicios, rutas y
+          certificados de la academia funciona, pero ningún documento de la casa promete una
+          acreditación que no existe. Cuando se decida, se publica aquí con su respaldo — no
+          antes.
+        </p>
+      </section>
     </div>
   );
 }

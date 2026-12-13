@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MODELOS_DATO, coberturaCatalogo, vecinosDeModelo } from "@/lib/datos/catalogo";
+// v474.0 MISIÓN 002 · DEPARTAMENTO DE DATOS — serie real con CSV
+import { SerieDatos } from "@/components/vanguard/serie-datos";
 
 // ============================================================
 // v407.0 · /datos — EL CATÁLOGO DE DATOS, A LA VISTA
@@ -183,6 +185,9 @@ export default function DatosPage() {
         (scripts/pruebas-plataforma.mjs). Si un modelo miente —una ruta que no existe, una fuente sin
         licencia, un límite sin escribir— la casa lo dice en voz alta.
       </p>
+
+      {/* v474.0 — la estadística viva del mundo: serie real del Banco Mundial + CSV */}
+      <SerieDatos />
     </main>
   );
 }

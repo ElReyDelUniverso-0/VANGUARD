@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
 import { CentroMapas } from "@/components/vanguard/centro-mapas";
 import { FuenteYFecha } from "@/components/vanguard/fuente-y-fecha";
+// v474.0 MISIÓN 002 · DEPARTAMENTO DE MAPAS — buscador de lugares con ficha
+import { BuscadorLugares } from "@/components/vanguard/buscador-lugares";
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { EscaparateTaller } from "@/components/mapas/escaparate-taller";
 import { jsonLdSeguro } from "@/lib/jsonld-seguro";
@@ -171,6 +173,30 @@ export default function MapasPage() {
               </article>
             ))}
           </div>
+        </section>
+
+        {/* v474.0 — del nombre al bbox: buscador de lugares con ficha (OSM) */}
+        <BuscadorLugares />
+
+        {/* v474.0 MISIÓN 002 · ATLAS — fronteras por período (mecanismo declarado) */}
+        <section className="mt-10">
+          <h3 className="text-sm uppercase tracking-[0.3em] text-amber-200/80">
+            Fronteras por período · cómo los lee el atlas
+          </h3>
+          <p className="mt-3 text-xs leading-relaxed text-neutral-400">
+            Las fronteras cambian con el tiempo: un mapa sin fecha es un mito con coordenadas.
+            El mecanismo de la casa es la consulta al archivo por ventana —
+            <code className="mx-1 text-amber-200/70">/api/consulta?tipo=archivos&amp;inicio=AAAA&amp;fin=AAAA</code>
+            sobre <code className="mx-1 text-amber-200/70">D1 archivo.acontecimientos</code> —
+            para mostrar qué líneas estaban vigentes en cada período (el reportaje
+            «El reparto de África» cuenta por qué esto importa).
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+            Estado: mecanismo listo; la carga del archivo de acontecimientos por período es
+            trabajo del dueño de la base (una tabla D1 nueva no se crea desde aquí — la
+            salvaguarda de la misión lo prohíbe). Mientras no haya acontecimientos cargados,
+            el atlas declara el vacío en vez de dibujar fronteras inventadas.
+          </p>
         </section>
 
         <FuenteYFecha

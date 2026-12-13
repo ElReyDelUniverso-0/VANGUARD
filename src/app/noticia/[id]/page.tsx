@@ -14,6 +14,8 @@ import { TraductorChip } from "@/components/noticia/traductor-chip";
 import { VozCable } from "./voz-cable";
 // v473.0 MISIÓN 002 · FASE 5 — ficha de autoría/metodología + reporte de error
 import { ReporteError } from "@/components/vanguard/reporte-error";
+// v474.0 EL ARCHIVO QUE NUNCA CALLA — los cables vivos también son cables
+import { buscarNota } from "@/lib/portada/notas";
 // v218.0 EL NÚCLEO — enlaces contextuales calculados en el mismo render
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { enlacesDeCable } from "@/lib/nucleo/relaciones";
@@ -177,6 +179,43 @@ async function getCable(id: string): Promise<NewsRow | null> {
   }
 }
 
+// v474.0 EL ARCHIVO QUE NUNCA CALLA — la resolución de un cable tiene DOS
+// vidas: la tabla (cuid) y el archivo vivo de la casa (clave = base64 de la
+// URL, el mismo código que /lectura). Antes, un cable vivo en /noticia/<clave>
+// terminaba en un «Cable no disponible» porque solo se miraba la tabla: los
+// enlaces del feed, los compartidos por WhatsApp y Google se caían. Ahora el
+// cable vivo se LEE aquí también (datos del propio medio, nada inventado) y
+// conserva su puerta a /lectura/<clave> (el formato «30 segundos»).
+async function resolverCable(
+  id: string
+): Promise<{ it: NewsRow; vivo: boolean } | null> {
+  const row = await getCable(id);
+  if (row) return { it: row, vivo: false };
+  try {
+    const nota = await buscarNota(id);
+    if (nota && nota.titulo && nota.url) {
+      return {
+        it: {
+          id: nota.id,
+          title: nota.titulo,
+          url: nota.url,
+          source: nota.fuente,
+          imageUrl: nota.imagen,
+          publishedAt: new Date(nota.fecha),
+          tacticalTag: null,
+          conflictTag: nota.conflicto,
+          sourceCountry: null,
+          summary: nota.resumen || null,
+        },
+        vivo: true,
+      };
+    }
+  } catch {
+    // el archivo también puede callar: abajo está la salida digna
+  }
+  return null;
+}
+
 // v208.0 LA LUPA — «relacionadas» ahora significa RELACIONADAS: primero
 // las mismas del MISMO teatro (conflictTag, índice nuevo), y solo se rellena
 // con las últimas si el teatro no da suficientes. Antes: «últimas 5 sin más»
@@ -251,10 +290,11 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const it = await getCable(id);
-  if (!it) {
+  const r = await resolverCable(id);
+  if (!r) {
     return { title: "Cable no disponible · VANGUARD" };
   }
+  const it = r.it;
   // v206.1: sin «| VANGUARD» — el title.template del layout (%s · VANGUARD)
   // ya añade la marca; duplicarla era redundante en resultados.
   const titulo = it.title;
@@ -303,12 +343,15 @@ export default async function NoticiaPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const it = await getCable(id);
-  // v402.0 — los cables vivos (no están en la base) se leen en /lectura
-  if (!it) {
+  const r = await resolverCable(id);
+  // v402.0 — los cables vivos (no están en la base) se leen en /lectura;
+  // v474.0 — y si el archivo vivo los tiene, se leen AQUÍ mismo (arriba).
+  if (!r) {
     if (/^[A-Za-z0-9_-]{16,}$/.test(id)) redirect(`/lectura/${id}`);
     notFound();
   }
+  const it = r.it;
+  const esVivo = r.vivo;
 
   const [relacionadas, conteoTeatro] = await Promise.all([
     getRelacionadas(id, it.conflictTag ?? null),
@@ -484,6 +527,17 @@ export default async function NoticiaPage({
                 >
                   Generar guion verificable de este cable
                 </Link>
+                {esVivo && (
+                  <>
+                    {" · "}
+                    <Link
+                      href={`/lectura/${it.id}`}
+                      className="text-amber-300 underline decoration-amber-900 underline-offset-2"
+                    >
+                      Formato «30 segundos»
+                    </Link>
+                  </>
+                )}
               </dd>
             </div>
           </dl>
