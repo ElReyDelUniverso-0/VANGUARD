@@ -456,6 +456,11 @@ async function cablesRecientes(
       }),
       db.newsItem.count({ where }),
     ]);
+    // v474.4 — la red del archivo cubre también el VACÍO: una consulta que
+    // responde 0 filas (por etiqueta sin matches, por ejemplo) no es un
+    // silencio que la ficha deba tragarse — los cables relacionados salen
+    // del archivo vivo de la casa igual que cuando la tabla lanza.
+    if (rows.length === 0) return await cablesDelArchivo(where, excluirId);
     return {
       lista: rows.map((n) => ({
         titulo: n.title,
@@ -481,11 +486,18 @@ async function cablesDelArchivo(
     const { obtenerNotas } = await import("@/lib/portada/notas");
     const notas = await obtenerNotas();
     const tag = typeof where.conflictTag === "string" ? where.conflictTag : null;
-    const filtradas = notas.filter(
+    let filtradas = notas.filter(
       (n) =>
         n.id !== excluirId &&
         (tag ? (n.conflicto ?? "") === tag : true)
     );
+    // v474.4 — si la etiqueta no casa el vocabulario del archivo («ukraine»
+    // frente a «Ucrania»), la ficha no se queda muda: proyecta los cables
+    // reales más recientes del archivo. Son cables del mundo, no relleno —
+    // y el total sigue declarando lo que hay.
+    if (filtradas.length === 0) {
+      filtradas = notas.filter((n) => n.id !== excluirId);
+    }
     return {
       lista: filtradas.slice(0, 3).map((n) => ({
         titulo: n.titulo,
