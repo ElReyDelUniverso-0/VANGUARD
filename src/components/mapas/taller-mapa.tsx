@@ -12,6 +12,8 @@
 // tu mapa hasta que lo exportes o lo publiques en La Forja, y así se dice en la
 // propia pantalla, no en una nota al pie.
 // ═══════════════════════════════════════════════════════════════════
+import { SimboloModulo } from "@/components/identidad/simbolo";
+import { emitirEventoVisual } from "@/lib/simbolos-vivos/estado";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -249,8 +251,11 @@ export function TallerMapa() {
   );
 
   const guardar = useCallback(() => {
-    setGuardados(guardarDocumento(doc));
-    decir("Guardado en este aparato. Vanguard no lo tiene: expórtalo si quieres sacarlo de aquí.");
+    let confirmado = false;
+    const lista = guardarDocumento(doc, ok => { confirmado = ok; });
+    setGuardados(lista);
+    emitirEventoVisual({id:`map-save:${Date.now()}`,modulo:'maps',estado:confirmado?'completado':'error',origen:'Taller de mapas · almacenamiento local',detalle:confirmado?'El navegador confirmó el mapa guardado.':'El navegador no confirmó el mapa guardado.',fecha:Date.now()});
+    decir(confirmado ? "Guardado en este aparato. Vanguard no lo tiene: expórtalo si quieres sacarlo de aquí." : "No se pudo confirmar el guardado local. Exporta el mapa para conservarlo.");
   }, [decir, doc]);
 
   const exportar = useCallback(
@@ -624,6 +629,7 @@ export function TallerMapa() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
         <section style={caja}>
           <p style={titulillo}>GUARDAR EN ESTE APARATO</p>
+          <SimboloModulo modulo="maps" conEstado />
           <p style={parrafo}>
             El mapa vive en tu navegador. No viaja a ningún servidor y Vanguard no lo ve: si quieres sacarlo de aquí,
             expórtalo.

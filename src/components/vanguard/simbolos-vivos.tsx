@@ -21,7 +21,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { sigiloDe, FORMA_D, type EstadoVida, type Sigilo } from "@/lib/simbolos-vivos/modelo";
-import { useVidaStore, estadoDeVida, moduloDeMensaje, moduloDelPulso, PULSO_CICLO } from "@/lib/simbolos-vivos/estado";
+import { useVidaStore, estadoDeVida, moduloDeMensaje } from "@/lib/simbolos-vivos/estado";
 import { useGameStore } from "@/lib/game-store";
 import { moduloDe } from "@/components/portada/modulos";
 
@@ -115,6 +115,7 @@ export function SimboloVivo({ id, tam = 40, estado, ojos, className, titulo }: S
     <span
       className={`vsv${className ? ` ${className}` : ""}`}
       data-estado={estado}
+      data-vl-surface="simbolo-historico"
       style={{ color: sig.acento }}
       role={titulo ? "img" : undefined}
       aria-label={titulo}
@@ -215,12 +216,9 @@ export function VidaGlobal() {
   // el reloj de la casa: pulso determinista + eventos de la bitácora
   useEffect(() => {
     const latir = () => {
+      if (document.hidden) return;
       const ahora = Date.now();
       const s = useVidaStore.getState();
-      const ciclo = Math.floor(ahora / PULSO_CICLO);
-      if (Math.floor(s.pulso / PULSO_CICLO) !== ciclo) {
-        useVidaStore.getState().marcarImportante(moduloDelPulso(ciclo), ahora);
-      }
       const g = useGameStore.getState();
       const ultimo = g.log?.[0];
       if (ultimo && ultimo.ts !== s.vistoLog) {
@@ -230,6 +228,9 @@ export function VidaGlobal() {
       }
       useVidaStore.setState({ ahora });
     };
+    // An existing historical log entry is not a new event in this session.
+    const inicial = useGameStore.getState().log?.[0];
+    if (inicial) useVidaStore.setState({ vistoLog: inicial.ts });
     latir();
     const t = setInterval(latir, 5000);
     return () => clearInterval(t);

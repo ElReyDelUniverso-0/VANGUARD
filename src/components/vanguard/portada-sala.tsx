@@ -1,3 +1,5 @@
+import { SimboloModulo } from '@/components/identidad/simbolo';
+import { espacioDeHref } from '@/lib/rebirth/espacios';
 // ============================================================
 // v367.10 LA PORTADA DE SALA (components/vanguard/portada-sala.tsx)
 //
@@ -117,6 +119,7 @@ export function PortadaSala({
           sala (sin tocar una sola página): su color, su técnica y su glifo. */}
       <div
         className="vp-portada vp-portada--sala"
+        data-vl-surface="portada" data-vl-react="portada"
         data-ficha={ficha.ruta}
         data-tecnica={ficha.tecnica}
         data-foto="1"
@@ -166,6 +169,7 @@ export function PortadaSala({
             </p>
           )}
           <p className="vp-lema">{sumario}</p>
+          <div className="vl-cover-mark"><SimboloModulo modulo={espacioDeHref(ruta ?? ficha.ruta)} conEstado /></div>
           <p className="vp-sello">
             <span className="vp-raya" aria-hidden />
             expediente {exp} · {ficha.tecnica} · {ficha.glifo} · sala {numero} de {PORTADAS.length}

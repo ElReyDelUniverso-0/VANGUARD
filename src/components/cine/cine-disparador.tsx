@@ -74,6 +74,8 @@ const coincide = (ruta: string, base: string) => ruta === base || ruta.startsWit
 /** ¿quiere quietud? movimiento reducido del sistema o elección explícita en Ajustes */
 function quieto(): boolean {
   try {
+    const visual=JSON.parse(localStorage.getItem('vg:interfaz:v1')||'{}').visual;
+    if(visual?.experiencia==='directa'||localStorage.getItem('vg-anim')==='desactivadas')return true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
     const c = JSON.parse(localStorage.getItem("vx435-config") || "{}") as { anim?: string; ligero?: string };
     return c.anim === "desactivadas" || c.ligero === "si";
@@ -108,6 +110,8 @@ export function CineDisparador({ datos }: { datos: DatosCine }) {
     try {
       const q = new URLSearchParams(location.search);
       const forz = q.has("cine");
+      // No unsolicited full-screen scenes: the contained player is the default.
+      if (!forz) ok = false;
       if (q.has("sin-cine")) ok = false;
       if (!forz && navigator.webdriver) ok = false;
       if (window.top !== window.self) ok = false;

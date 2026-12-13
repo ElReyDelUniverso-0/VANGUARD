@@ -13,6 +13,7 @@ import { NavegacionRebirth } from '@/components/rebirth/navegacion';
 // pantalla completa, donde una cabecera estorbaría al lienzo.
 // ============================================================
 import Link from "next/link";
+import { consultarActividadNoticias } from "@/lib/simbolos-vivos/fuentes";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Cabecera, BarraMovil } from "./cabecera";
@@ -48,8 +49,7 @@ function TeletipoVivo() {
   useEffect(() => {
     let vivo = true;
     const t = window.setTimeout(() => {
-      fetch("/api/portada")
-        .then((r) => (r.ok ? r.json() : null))
+      consultarActividadNoticias()
         .then((d) => {
           if (vivo && d && Array.isArray(d.tele)) setCables(d.tele);
         })

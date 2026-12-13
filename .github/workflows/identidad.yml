@@ -1,0 +1,45 @@
+name: Identidad viva — contratos, build y recorridos reales
+on:
+  push:
+    branches: [identity/living-symbols]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: identidad-validacion
+  cancel-in-progress: true
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=12288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: rm -f bun.lock bun.lockb
+      - run: npm ci --no-audit --no-fund
+      - run: node tools/identidad/pruebas.mjs && node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-estudio.mjs
+      - run: npx tsc --project tsconfig.identidad.json --noEmit
+      - run: npx opennextjs-cloudflare build
+      - name: Preparar Chromium para pruebas (solo QA)
+        run: |
+          npm install --prefix /tmp/identity-qa playwright --no-audit --no-fund
+          /tmp/identity-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Recorridos sobre Next real, sin publicar datos
+        run: |
+          PORT=3100 HOSTNAME=0.0.0.0 node .next/standalone/server.js > /tmp/identity-server.log 2>&1 &
+          node tools/identidad/esperar.mjs http://localhost:3100
+          NODE_PATH=/tmp/identity-qa/node_modules IDENTITY_URL=http://localhost:3100 node tools/identidad/integracion.cjs || { tail -80 /tmp/identity-server.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: identidad-qa
+          path: |
+            /tmp/identidad-movil.png
+            /tmp/identity-server.log

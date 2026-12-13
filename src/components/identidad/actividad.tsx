@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';
+import {consultarActividadNoticias} from '@/lib/simbolos-vivos/fuentes';
+export function ComprobarActividad(){const [cargando,setCargando]=useState(false);const [aviso,setAviso]=useState('No se han generado acontecimientos de demostración.');async function consultar(){setCargando(true);try{await consultarActividadNoticias();setAviso('Respuesta recibida. La señal distingue primera observación, contenido nuevo y consulta sin cambios.')}catch{setAviso('La fuente no respondió correctamente; el símbolo muestra el error observado.')}finally{setCargando(false)}}return <div className="vl-actions"><button type="button" onClick={consultar} disabled={cargando}>{cargando?'Consultando…':'Comprobar noticias reales'}</button><p className="vl-note" role="status">{aviso}</p></div>}

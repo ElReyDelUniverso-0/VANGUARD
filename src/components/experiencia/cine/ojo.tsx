@@ -13,7 +13,8 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { useEffect, useState } from "react";
-import { useEscena, usePrimeraVez } from "./marco";
+import { useIdentidad } from "@/components/identidad/proveedor";
+import { useEscena } from "./marco";
 import type { CifrasCine } from "@/lib/experiencia/cine";
 import { useT } from "@/lib/i18n";
 import "./cine.css";
@@ -22,7 +23,7 @@ const CLAVE = "vg:cine:ojo:v1";
 const DURACION = 4200;
 
 export function CineOjo({ cifras }: { cifras: CifrasCine }) {
-  const primera = usePrimeraVez(CLAVE);
+  const identidad = useIdentidad();
   // ?cine=1 la repite a propósito: una entrada que solo se puede ver una vez y
   // no se puede recuperar es una entrada que nadie puede enseñar a nadie.
   const [pedida, setPedida] = useState(false);
@@ -33,7 +34,7 @@ export function CineOjo({ cifras }: { cifras: CifrasCine }) {
       /* sin query legible, no hay repetición: la entrada ya se vio o no */
     }
   }, []);
-  if (!primera && !pedida) return null;
+  if (!pedida || !identidad.b.movimiento) return null;
   return <EscenaOjo cifras={cifras} />;
 }
 

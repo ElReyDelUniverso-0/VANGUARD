@@ -12,6 +12,8 @@
 // · La prueba es REAL: el mismo motor y el mismo tablero, con teclado.
 // ============================================================
 
+import { SimboloModulo } from "@/components/identidad/simbolo";
+import { emitirEventoVisual } from "@/lib/simbolos-vivos/estado";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   LADO,
@@ -174,6 +176,9 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
 
   function guardarAhora() {
     if (!mundo) return;
+    const op = `studio-save:${Date.now()}`;
+    const informar = (estado: 'actualizando'|'completado'|'error', detalle: string) => emitirEventoVisual({id:`${op}:${estado}`,modulo:'studio',estado,origen:'Estudio · almacenamiento local',detalle,fecha:Date.now(),operacion:op});
+    informar('actualizando','Guardando el mundo en este dispositivo.');
     try {
       const v = anadirVersion(versiones, mundo);
       setVersiones(v);
@@ -181,7 +186,9 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
       guardarSesion(localStorage, mundo, v);
       setGuardado(new Date().toLocaleTimeString());
       setAviso(t.saved);
+      informar("completado","El almacenamiento local confirmó el guardado del mundo.");
     } catch {
+      informar("error","El navegador no confirmó el guardado. No se anuncia una actualización completada.");
       setBloqueado(true);
     }
   }
@@ -374,6 +381,7 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
   return (
     <div className="vg-est">
       <header className="vg-est-top">
+        <SimboloModulo modulo="studio" conEstado />
         <span className="vg-est-marca">VANGUARD<small>ESTUDIO · {mundo.objetos.length}/{MAX_OBJETOS}</small></span>
         <input
           className="vg-est-input vg-est-crece"

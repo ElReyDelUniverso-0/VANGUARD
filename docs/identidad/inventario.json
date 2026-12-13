@@ -1,0 +1,1032 @@
+{
+  "base": "aa8f733f8d682a29476966bb42c7349b7df92157",
+  "alcance": "Recursos visuales por nombre y patrones, no todos los iconos de cada componente. SVG y motores se reutilizan; no se generaron imágenes sustitutivas.",
+  "total": 114,
+  "recursos": [
+    {
+      "archivo": "src/app/animaciones-generadas.css",
+      "bytes": 47039,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/animaciones.css",
+      "bytes": 6262,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/api/academia/catalogo/route.ts",
+      "bytes": 981,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/api/auth/logout/route.ts",
+      "bytes": 270,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/api/datos/clima/route.ts",
+      "bytes": 2678,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/api/portada/route.ts",
+      "bytes": 644,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/catalogo/page.tsx",
+      "bytes": 7911,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/escenarios/page.tsx",
+      "bytes": 20264,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/oscuridad.css",
+      "bytes": 5920,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/portada-ruta.css",
+      "bytes": 5828,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/portada.css",
+      "bytes": 145002,
+      "animaciones": [
+        "vx-nav-pulse",
+        "vx-nav-line",
+        "vxLatido",
+        "vxTele",
+        "vxBarra",
+        "vxRadar",
+        "vxOnda",
+        "vxBaja",
+        "vxEntra",
+        "vxBrilla",
+        "vxpLatido",
+        "vx-mas-abre"
+      ],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/app/simbolos/page.tsx",
+      "bytes": 3630,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/anim/aplicar-animacion.tsx",
+      "bytes": 3309,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/anim/selector-animacion.tsx",
+      "bytes": 2840,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/cine/cine-disparador.tsx",
+      "bytes": 18619,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/cine/cine-escena.tsx",
+      "bytes": 66653,
+      "animaciones": [],
+      "usaCanvas": true,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/cine/cine-vanguard.tsx",
+      "bytes": 2184,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/cine/cine.css",
+      "bytes": 6400,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/cine/tierra.ts",
+      "bytes": 7192,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/cine/tipos.ts",
+      "bytes": 2540,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/cuaderno/emblema.tsx",
+      "bytes": 10637,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/experiencia/portada-viva.tsx",
+      "bytes": 8024,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/identidad/actividad.tsx",
+      "bytes": 829,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/identidad/cinemateca.tsx",
+      "bytes": 4626,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/identidad/controles.tsx",
+      "bytes": 2742,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/identidad/identidad.css",
+      "bytes": 9612,
+      "animaciones": [
+        "vlOrbit",
+        "vlSignal",
+        "vlTrace",
+        "vlConnection",
+        "vlSpark",
+        "vlBlink",
+        "vlComplete",
+        "vlEventRing"
+      ],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/identidad/laboratorio.tsx",
+      "bytes": 982,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/identidad/proveedor.tsx",
+      "bytes": 5557,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/identidad/simbolo.tsx",
+      "bytes": 1627,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/interfaz/ajustes-vivo.tsx",
+      "bytes": 3280,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/interfaz/vivo.tsx",
+      "bytes": 2683,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/intro/intro-vanguard.css",
+      "bytes": 40889,
+      "animaciones": [
+        "viFuera",
+        "viLuz",
+        "viAparece",
+        "viDeriva",
+        "viBarre",
+        "viBandaA",
+        "viBandaB",
+        "viBandaSaleA",
+        "viBandaSaleB",
+        "viParpadeoVivo",
+        "viAcerca",
+        "viSacude",
+        "viAbsorbe",
+        "viApaga",
+        "viEstalla",
+        "viHalo",
+        "viHaloGolpe",
+        "viEstrella",
+        "viEstrellaB",
+        "viDibuja",
+        "viGira",
+        "viGiraAtras",
+        "viPop",
+        "viRespira",
+        "viAbre",
+        "viParpadea",
+        "viIris",
+        "viMira",
+        "viPupila",
+        "viDilata",
+        "viEmblema",
+        "viEmblemaLate",
+        "viBorde",
+        "viOnda",
+        "viDestello",
+        "viFlash",
+        "viAro",
+        "viLetra",
+        "viBrillo",
+        "viSube",
+        "viCuenta",
+        "viPct",
+        "viCargaA",
+        "viCargaB",
+        "viLatido",
+        "viReflejo",
+        "viInfoSale",
+        "viOroPasa",
+        "viFraseLuz",
+        "viFraseLado",
+        "viFraseCae",
+        "viFraseFin",
+        "viRaya",
+        "viRayaFin",
+        "viTeclea",
+        "viCursor",
+        "viSalida",
+        "viDeriva",
+        "viLetra",
+        "viSube",
+        "viInfoSale",
+        "viAcerca",
+        "viOroPasa",
+        "viFraseLuz",
+        "viFraseLado",
+        "viFraseCae",
+        "viFraseFin"
+      ],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/intro/intro-vanguard.tsx",
+      "bytes": 30448,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/mercado/emblema.tsx",
+      "bytes": 7317,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/mercado/mercado-portada.tsx",
+      "bytes": 3197,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/mundo-muerto/escena.ts",
+      "bytes": 23383,
+      "animaciones": [],
+      "usaCanvas": true,
+      "usaWebGL": true,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/oscuridad/escenas.ts",
+      "bytes": 14322,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/oscuridad/oscuridad-vanguard.tsx",
+      "bytes": 10569,
+      "animaciones": [],
+      "usaCanvas": true,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/areas.ts",
+      "bytes": 5278,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/aviso-nuevas.tsx",
+      "bytes": 1308,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/barra-explora.tsx",
+      "bytes": 1231,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/barra-explorar.tsx",
+      "bytes": 1231,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/cabecera.tsx",
+      "bytes": 10548,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/carcasa.tsx",
+      "bytes": 7666,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/escena.tsx",
+      "bytes": 19049,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/foco-academia-motores.tsx",
+      "bytes": 3619,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/foto.tsx",
+      "bytes": 1339,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/fuente.ts",
+      "bytes": 225,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/fuera-de-portada.tsx",
+      "bytes": 691,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/hace.tsx",
+      "bytes": 596,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/historias.tsx",
+      "bytes": 7415,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/hub-modulo.tsx",
+      "bytes": 2051,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/iconos.tsx",
+      "bytes": 2876,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/logo.tsx",
+      "bytes": 4075,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/mapa-portada.tsx",
+      "bytes": 3439,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/menu-adictivo.tsx",
+      "bytes": 9430,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/mini-mapa.tsx",
+      "bytes": 1593,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/modulos-rejilla.tsx",
+      "bytes": 2763,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/modulos.ts",
+      "bytes": 33678,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/pie.tsx",
+      "bytes": 2251,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/portada-nueva.tsx",
+      "bytes": 9187,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/portada-ruta.tsx",
+      "bytes": 3695,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/portadas-hermosas.tsx",
+      "bytes": 18634,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/reloj.tsx",
+      "bytes": 810,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/signos-portada.tsx",
+      "bytes": 1998,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/spot-portada.tsx",
+      "bytes": 2019,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/tarjeta.tsx",
+      "bytes": 1407,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/teletipo.tsx",
+      "bytes": 1031,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/titulo-seccion.tsx",
+      "bytes": 653,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/portada/votacion-tarjeta.tsx",
+      "bytes": 3446,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/travesia/hilo-portada.css",
+      "bytes": 1605,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/travesia/hilo-portada.tsx",
+      "bytes": 2257,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/academia/CatalogoCursos.tsx",
+      "bytes": 10851,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/cara-portada.tsx",
+      "bytes": 3483,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/cine-entrada.tsx",
+      "bytes": 12853,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/cine-vivo.tsx",
+      "bytes": 4144,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/cinematica-vanguard.tsx",
+      "bytes": 15292,
+      "animaciones": [
+        "vg191-tipear",
+        "vg191-aparecer",
+        "vg191-entra",
+        "vg191-agente",
+        "vg191-progreso"
+      ],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/escenario-controles.tsx",
+      "bytes": 11362,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/escenas-3d-real.tsx",
+      "bytes": 36138,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/escenas-3d.tsx",
+      "bytes": 7514,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/fichas-catalogo.tsx",
+      "bytes": 4513,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/intro-trailer.tsx",
+      "bytes": 9257,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/intros-gta.tsx",
+      "bytes": 26067,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/investigacion/catalogo-investigacion.tsx",
+      "bytes": 9071,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/panels/escenarios-panel.tsx",
+      "bytes": 22651,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/panels/identidad-panel.tsx",
+      "bytes": 35015,
+      "animaciones": [],
+      "usaCanvas": true,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/portada-noticia.tsx",
+      "bytes": 1750,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/portada-sala.tsx",
+      "bytes": 9019,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/portadas-inicio.tsx",
+      "bytes": 20578,
+      "animaciones": [
+        "vg191-sol",
+        "vg191-giro",
+        "vg191-ventanas",
+        "vg191-lluvia",
+        "vg191-pulso",
+        "vg191-titilar"
+      ],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/portadas.tsx",
+      "bytes": 36722,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/sala-simbolos.tsx",
+      "bytes": 4865,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/simbolos-vivos.tsx",
+      "bytes": 10569,
+      "animaciones": [
+        "vsv-respira",
+        "vsv-chispa",
+        "vsv-ira-salta",
+        "vsv-energia",
+        "vsv-ojos",
+        "vsv-iris",
+        "vsv-tiembla",
+        "vsv-tiembla-suave",
+        "vsv-cambia"
+      ],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/transicion-cine.tsx",
+      "bytes": 1445,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/components/vanguard/vanguard-logo.tsx",
+      "bytes": 877,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/api/catalogo.ts",
+      "bytes": 36602,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/catalogo-real.ts",
+      "bytes": 38910,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/datos/catalogo.ts",
+      "bytes": 28801,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/fuentes/catalogo.ts",
+      "bytes": 3540,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/infraestructura/catalogo.ts",
+      "bytes": 5621,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/interfaz/visual.ts",
+      "bytes": 2299,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/interfaz/vivo.ts",
+      "bytes": 5902,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/mi-universo/catalogo.ts",
+      "bytes": 4863,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/mundial/catalogo.ts",
+      "bytes": 34503,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/musica/catalogo.ts",
+      "bytes": 9510,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/portada/clasificar.ts",
+      "bytes": 8094,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/portada/descubre.ts",
+      "bytes": 5459,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/portada/frentes.ts",
+      "bytes": 1081,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/portada/notas.ts",
+      "bytes": 14560,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/portadas/atlas.ts",
+      "bytes": 22768,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/simbolos-vivos/contrato.ts",
+      "bytes": 4414,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/simbolos-vivos/estado.ts",
+      "bytes": 7995,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/simbolos-vivos/fuentes.ts",
+      "bytes": 1923,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "src/lib/simbolos-vivos/modelo.ts",
+      "bytes": 12969,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    },
+    {
+      "archivo": "public/logo.svg",
+      "bytes": 1742,
+      "animaciones": [],
+      "usaCanvas": false,
+      "usaWebGL": false,
+      "estado": "inventariado por fuente; no equivale a prueba de cada animación histórica"
+    }
+  ]
+}

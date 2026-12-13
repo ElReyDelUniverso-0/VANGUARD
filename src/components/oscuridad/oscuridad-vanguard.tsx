@@ -41,9 +41,9 @@ export function OscuridadVanguard() {
     const ctx = cv.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    let quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const modesto = H.getAttribute("data-vg-anim") === "reducidas" || (navigator.hardwareConcurrency ?? 8) <= 4;
-    const densidad = modesto ? 0.55 : 1;
+    let densidad = Math.min(modesto ? 0.55 : 1, Number(H.dataset.vlParticles || 0) / 200 || 0.06);
     const intervalo = 1000 / (modesto ? 20 : 30);
     const ESCALA = modesto ? 0.4 : 0.5;
 
@@ -71,7 +71,9 @@ export function OscuridadVanguard() {
     const pedida = new URLSearchParams(window.location.search).get("clima");
     let forzada: NombreEscena | null = pedida && (ESCENAS as string[]).includes(pedida) ? (pedida as NombreEscena) : null;
     const nueva = () => {
-      const n = forzada ?? elegirEscena(new Date().getHours(), actual?.nombre);
+      const candidato = forzada ?? elegirEscena(new Date().getHours(), actual?.nombre);
+      // Rain is opt-in; thunder flashes never occur in the reading atmosphere.
+      const n: NombreEscena = H.dataset.vlRain === '1' ? 'lluvia' : (candidato === 'lluvia' || candidato === 'tormenta' || H.dataset.vlMode !== 'cinematografica') ? 'niebla' : candidato;
       forzada = null;
       saliente = actual;
       actual = crearEscena(n);
@@ -103,7 +105,7 @@ export function OscuridadVanguard() {
     };
 
     const debeCorrer = () =>
-      !document.hidden && !entradaActiva(H) && H.getAttribute("data-vx-ligero") !== "1" && H.getAttribute("data-vg-anim") !== "desactivadas";
+      !document.hidden && !entradaActiva(H) && H.dataset.vlMotion === '1' && (Number(H.dataset.vlParticles || 0) > 0 || H.dataset.vlRain === '1') && H.getAttribute("data-vx-ligero") !== "1" && H.getAttribute("data-vg-anim") !== "desactivadas";
 
     const arrancar = () => {
       if (vivo || quieto) return;
@@ -115,7 +117,11 @@ export function OscuridadVanguard() {
       vivo = false;
       cancelAnimationFrame(raf);
     };
+    let ultimaConfiguracion = '';
     const revisar = () => {
+      quieto = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      const clave = `${H.dataset.vlRain}:${H.dataset.vlParticles}:${H.dataset.vlMode}`;
+      if (clave !== ultimaConfiguracion) { ultimaConfiguracion=clave; densidad=Math.min(modesto?0.55:1,Math.max(12,Number(H.dataset.vlParticles||0))/200); nueva(); }
       const ok = debeCorrer();
       cv.dataset.on = ok ? "1" : "0";
       if (!ok) return parar();
@@ -140,7 +146,7 @@ export function OscuridadVanguard() {
     window.addEventListener("resize", alRedimensionar, { passive: true });
     document.addEventListener("visibilitychange", revisar);
     const mo = new MutationObserver(revisar);
-    mo.observe(H, { attributes: true, attributeFilter: ["data-vi", "data-vx-ligero", "data-vg-anim"] });
+    mo.observe(H, { attributes: true, attributeFilter: ["data-vi", "data-vx-ligero", "data-vg-anim", "data-vl-motion", "data-vl-rain", "data-vl-particles", "data-vl-mode"] });
 
     // Arranca cuando el navegador está libre: no compite con la primera pintura.
     const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;

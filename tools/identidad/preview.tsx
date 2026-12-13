@@ -1,0 +1,18 @@
+import React from 'react';
+import {OscuridadVanguard} from '../../src/components/oscuridad/oscuridad-vanguard';
+import {createRoot} from 'react-dom/client';
+import {IdentidadViva} from '../../src/components/identidad/proveedor';
+import {ControlesIdentidad} from '../../src/components/identidad/controles';
+import {ArchivoIdentidad} from '../../src/components/identidad/laboratorio';
+import {ComprobarActividad} from '../../src/components/identidad/actividad';
+import {Cinemateca} from '../../src/components/identidad/cinemateca';
+import {RebirthHome} from '../../src/components/rebirth/inicio';
+import {CATALOGO} from '../../src/lib/mi-universo/catalogo';
+import {MODULOS_PUBLICOS} from '../../src/components/portada/modulos';
+import {emitirEventoVisual,useVidaStore} from '../../src/lib/simbolos-vivos/estado';
+import '../../src/components/rebirth/rebirth.css';
+import '../../src/components/cine/cine.css';
+import '../../src/components/identidad/identidad.css';
+const datos={version:'harness',novedades:[],modulos:MODULOS_PUBLICOS.map(m=>({id:m.id,nombre:m.nombre,lema:m.lema,nav:m.nav,salas:m.pestanas.map(p=>p.href),actualizado:false})),ventanas:[]};
+(window as any).__identidadTest={emitirEventoVisual,estado:()=>useVidaStore.getState().actividad};
+createRoot(document.getElementById('root')!).render(<IdentidadViva><OscuridadVanguard/><RebirthHome catalogo={CATALOGO} experiencia={<details className="vl-entry"><summary>Identidad viva · Contemplar una entrada opcional</summary><Cinemateca datos={datos}/></details>}/><ArchivoIdentidad/><div className="vl-panel"><ComprobarActividad/></div><ControlesIdentidad/></IdentidadViva>);

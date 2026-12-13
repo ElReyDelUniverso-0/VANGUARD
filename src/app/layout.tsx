@@ -1,3 +1,5 @@
+import { IdentidadViva } from '@/components/identidad/proveedor';
+import '@/components/identidad/identidad.css';
 import { SinInterrupciones } from '@/components/rebirth/sin-interrupciones';
 import type { Metadata, Viewport } from "next";
 // v194.0 LA CASA PESO PLUMA — UNA sola familia de Google baja con la casa:
@@ -389,7 +391,7 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
             tormenta, sol, niebla, nieve, estrellas, aurora, brasas) que se
             turnan al azar, tenues, sin eventos de puntero; nunca durante la
             entrada. Y los módulos que salen de la oscuridad al tocarlos. */}
-        <SinInterrupciones><OscuridadVanguard /></SinInterrupciones>
+        <OscuridadVanguard />
         {/* ════════════════════════════════════════════════════════════
             v155.0 LA CORTINA DE ARRANQUE — la ley contra la pantalla muerta.
             El Dueño (móvil) pasó 3 días viendo NADA: el servidor dev moría
@@ -572,7 +574,7 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
         <span id="vg-contenido" tabIndex={-1} className="vx-ancla-contenido" aria-hidden />
         {/* v439.4: la portada propia de la sala, si aún no tenía una */}
         <SinInterrupciones><PortadaRuta /></SinInterrupciones>
-        {children}
+        <IdentidadViva>{children}</IdentidadViva>
         {/* v151.0: en /vanguard2 NINGUNA capa DOM de la Casa monta encima del canvas 3D */}
         {/* v132.0 LA GRAN AUDITORÍA: el REHIDRATADOR — los valores guardados
             entran tras la hidratación de React; adiós al error #418 para siempre */}

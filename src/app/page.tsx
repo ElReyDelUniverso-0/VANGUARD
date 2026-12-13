@@ -1,3 +1,5 @@
+import { Cinemateca } from '@/components/identidad/cinemateca';
+import { datosCine } from '@/components/cine/cine-vanguard';
 import type { Metadata } from 'next';
 import { RebirthHome } from '@/components/rebirth/inicio';
 // v476.0 LAS CINEMÁTICAS CON ELEMENTOS DE VERDAD — la franja del pulso (fija,
@@ -29,10 +31,8 @@ export default function Home() {
         <PaletaUniversal compacto />
       </div>
       <FranjaNavegador />
-      {/* el pulso: nueve teatros, sus cables de 24 h y la hora de la última señal */}
       <CinePulso />
-      <RebirthHome catalogo={CATALOGO} />
-      {/* el ojo: 4,2 s, una sola vez, con las cifras reales de la casa */}
+      <RebirthHome catalogo={CATALOGO} experiencia={<details className="vl-entry"><summary>Identidad viva · Contemplar una entrada opcional</summary><Cinemateca datos={datosCine()}/></details>} />
       <CineOjo cifras={cifrasDeLaCasa()} />
     </>
   );

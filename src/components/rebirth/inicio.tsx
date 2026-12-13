@@ -1,11 +1,14 @@
 'use client';
+import type { ReactNode } from 'react';
+import { SimboloModulo } from '@/components/identidad/simbolo';
+import { IDENTIDADES } from '@/lib/simbolos-vivos/contrato';
 import { useEffect, useMemo, useState } from 'react';
 import { ESPACIOS_REBIRTH, espacioDeHref } from '@/lib/rebirth/espacios';
 import type { PiezaCatalogo } from '@/lib/mi-universo/catalogo';
 const DESTACADOS = ['/mundos', '/taller', '/estudio', '/mapas', '/creadores', '/investigacion', '/galeria', '/estudio/galeria', '/conocimiento', '/escenarios', '/en-vivo', '/mi-universo'];
 const KEY = 'vanguard.rebirth.favoritos.v1';
 const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
+export function RebirthHome({ catalogo, experiencia }: { catalogo: PiezaCatalogo[]; experiencia?: ReactNode }) {
   const [espacio, setEspacio] = useState('todos');
   const [q, setQ] = useState('');
   const [favoritos, setFavoritos] = useState<string[]>([]);
@@ -55,10 +58,10 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
         <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> UN SOLO MUNDO. TODA LA CASA.</p>
           <h1 id="rb-titulo">La curiosidad<br />abre <em>universos.</em></h1>
           <p className="rb-lead">Explora el mundo. Construye lo que imaginas.<br />Encuentra a quienes ven más allá.</p>
-          <div className="rb-actions"><a className="rb-primary" href="#espacios">Explorar Vanguard <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a></div>
+          <div className="rb-actions"><a className="rb-primary" data-vl-effect="destello" href="#espacios">Explorar Vanguard <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a></div>
           <p className="rb-hero-note">Ocho espacios conectados. Tu siguiente idea empieza aquí.</p>
         </div>
-        <a href="/zona-cero" className="rb-eye-scene" aria-label="Entrar en Zona Cero, el ojo de Vanguard">
+        <a href="/zona-cero" className="rb-eye-scene" data-vl-surface="ojo-historico" data-vl-react="ojo" aria-label="Entrar en Zona Cero, el ojo de Vanguard">
           <div className="rb-orbit rb-orbit-one" /><div className="rb-orbit rb-orbit-two" />
           <svg className="rb-eye" viewBox="0 0 600 400" fill="none" aria-hidden="true"><defs><radialGradient id="rb-iris"><stop stopColor="#05080d" offset=".28"/><stop stopColor="#c6a260" offset=".3"/><stop stopColor="#29363f" offset=".45"/><stop stopColor="#bb9555" offset=".7"/><stop stopColor="#131c24" offset="1"/></radialGradient><filter id="rb-glow"><feGaussianBlur stdDeviation="8"/></filter></defs><path d="M45 200Q300 -50 555 200Q300 450 45 200Z" stroke="#bb9555" strokeWidth="2"/><path d="M45 200Q300 -50 555 200Q300 450 45 200Z" stroke="#e7be75" strokeWidth="5" opacity=".4" filter="url(#rb-glow)"/><circle cx="300" cy="200" r="111" fill="url(#rb-iris)"/><g stroke="#d2ae69" opacity=".55">{Array.from({ length: 64 }, (_, i) => <path key={i} d="M300 99V151" transform={`rotate(${i * 360 / 64} 300 200)`} />)}</g><circle cx="300" cy="200" r="43" fill="#030609"/><circle cx="300" cy="200" r="119" stroke="#b99356" strokeDasharray="2 10"/><circle cx="320" cy="177" r="8" fill="#fff1cb" opacity=".7"/></svg>
           <span className="rb-eye-label">EL OJO QUE NUNCA DUERME <b>↗</b></span>
@@ -66,14 +69,15 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
         </a>
         <div className="rb-hero-bottom"><span>01 / EL UNIVERSO VANGUARD</span><a href="/entrar?intro">Revivir la entrada cinematográfica ↗</a><a href="#espacios">Desliza para descubrir ↓</a></div>
       </section>
+      {experiencia}
       <section className="rb-search-section" aria-labelledby="rb-busqueda">
         <div><p className="rb-eyebrow">SIGUE TU CURIOSIDAD</p><h2 id="rb-busqueda">Todo empieza con una pregunta.</h2></div>
         <form action="/buscar" className="rb-search" role="search"><span aria-hidden="true">⌕</span><label className="rb-sr" htmlFor="rb-q">Buscar en Vanguard</label><input id="rb-q" name="q" value={q} onChange={e => { setQ(e.target.value); setLimite(12); }} placeholder="Mundos, mapas, herramientas, ideas…" maxLength={200}/><button type="submit" aria-label="Buscar también en noticias y todas las salas">Buscar ↗</button></form>
         <p className="rb-muted">Filtra las herramientas aquí o pulsa Buscar para consultar el buscador universal y las noticias.</p>
       </section>
       <section id="espacios" className="rb-spaces" aria-labelledby="rb-espacios"><div className="rb-section-heading"><div><p className="rb-eyebrow">UN ECOSISTEMA, NO OCHO APLICACIONES</p><h2 id="rb-espacios">Encuentra tu espacio.</h2></div><a href="/mundos">Explorador de mundos ↗</a></div>
-        <div className="rb-space-grid">{ESPACIOS_REBIRTH.map((e, i) => <a className="rb-space" href={`/?espacio=${e.id}#descubrir`} key={e.id} onClick={event => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); elegir(e.id); document.getElementById('descubrir')?.scrollIntoView({ behavior: 'instant' }); }} style={{ '--rb-accent': e.color } as React.CSSProperties}>
-          <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
+        <div className="rb-space-grid">{ESPACIOS_REBIRTH.map((e, i) => <a className="rb-space vl-effect" data-vl-effect={IDENTIDADES[e.id].efecto} href={`/?espacio=${e.id}#descubrir`} key={e.id} onClick={event => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); elegir(e.id); document.getElementById('descubrir')?.scrollIntoView({ behavior: 'instant' }); }} style={{ '--rb-accent': e.color } as React.CSSProperties}>
+          <div className="rb-space-top"><SimboloModulo modulo={e.id}/><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span><span className="vl-sparks" aria-hidden="true">{[0,1,2].map(i=><i key={i}>{IDENTIDADES[e.id].efecto==='preguntas'?'?':IDENTIDADES[e.id].efecto==='orbita'?'·':IDENTIDADES[e.id].efecto==='trazos'?'╱':'✧'}</i>)}</span>
         </a>)}</div>
       </section>
       <section id="descubrir" className="rb-discover" aria-labelledby="rb-descubre"><div className="rb-section-heading"><div><p className="rb-eyebrow">ELIGE TU SIGUIENTE DESTINO</p><h2 id="rb-descubre">{soloFavoritos ? 'Tu biblioteca.' : activo ? `${activo.nombre}. A tu alcance.` : 'Un universo por descubrir.'}</h2></div><a href="/herramientas">Biblioteca de herramientas ↗</a></div>
