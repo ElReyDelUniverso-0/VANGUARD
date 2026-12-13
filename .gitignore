@@ -76,6 +76,7 @@ scripts/
 # v474.1: las PRUEBAS de la casa son código de la casa y viajan con ella
 # (el resto de scripts/ sigue fuera del repo).
 !scripts/pruebas-estudio.mjs
+!scripts/pruebas-navegacion.mjs
 .ghtoken
 agent-ctx/
 worklog.md

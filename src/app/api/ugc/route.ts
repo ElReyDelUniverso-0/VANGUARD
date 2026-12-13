@@ -53,6 +53,12 @@ export async function GET(req: Request) {
     const mine = url.searchParams.get("mine") === "1";
     // v207.0 INFINITO: el feed entrega hasta 300 piezas por pedido — sin sed
     const limit = Math.min(parseInt(url.searchParams.get("limit") || "40", 10) || 40, 300);
+    // v475.0 · LA CASA TAMBIÉN SE BUSCA EN LO QUE HIZO SU GENTE: la paleta
+    // universal pregunta aquí para encontrar creaciones y creadores. Se
+    // extiende ESTE endpoint en vez de crear otro buscador (regla de la
+    // misión). LIKE sobre título, resumen y autor, con las dos cajas para
+    // que la BD de D1 no distinga mayúsculas según su collation.
+    const q = (url.searchParams.get("q") || "").trim().slice(0, 60);
 
     const where: Record<string, unknown> = {};
     // el feed público solo muestra APROBADO; "mis envíos" muestra todo (el autor revisa su cola)
@@ -63,6 +69,14 @@ export async function GET(req: Request) {
     // /creadores con su propio formato; el muro y los feeds no deben
     // intentar pintarlas como un mapa/escenario del Taller (otro esquema).
     where.NOT = { specs: { contains: '"forja":1' } };
+    if (q) {
+      const variantes = [...new Set([q, q.toLowerCase(), q.toUpperCase(), q.charAt(0).toUpperCase() + q.slice(1)])];
+      where.OR = variantes.flatMap((v) => [
+        { title: { contains: v } },
+        { summary: { contains: v } },
+        { author: { contains: v } },
+      ]);
+    }
 
     let orderBy;
     if (sort === "top") orderBy = [{ likes: "desc" as const }, { createdAt: "desc" as const }];

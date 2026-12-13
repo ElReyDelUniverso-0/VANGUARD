@@ -1413,6 +1413,24 @@ export const MODULOS_NUCLEO: ModuloNucleo[] = [
     alias: "aliens alienigenas ovnis ufo extraterrestres universo alien zona cero fenomenos",
   },
   {
+    // v475.0 NAVEGACIÓN UNIVERSAL — el índice de todo lo que hay, la paleta
+    // ⌘K que busca en las 197 páginas y los 124 módulos reales, el navegador
+    // con pestañas e historial y el descubrimiento al azar. Es el módulo que
+    // hace que los otros 124 se puedan encontrar.
+    id: "mod:navegador",
+    nombre: "NAVEGACIÓN UNIVERSAL",
+    lema: "Todo lo que buscas, todo lo que puedes descubrir",
+    descripcion:
+      "El índice completo de la casa generado del censo y del registro del Núcleo: 197 páginas y 124 módulos buscables con sinónimos, tolerancia a erratas, filtros por familia, búsquedas recientes y un ranking que usa la importancia MEDIDA de cada ruta (las puertas que llevan a ella), no una popularidad inventada. Añade el navegador interno (pestañas, atrás y adelante, favoritos, colecciones y sesiones recuperables, todo en el navegador de la persona), el menú universal con las cinco familias y una tirada de descubrimiento determinista para tropezarse con módulos que no se buscaban.",
+    categoria: "SISTEMA",
+    ruta: "/navegador",
+    permiso: "publico",
+    estado: "VIVO",
+    dependencias: [],
+    alias:
+      "navegacion navegador navegar indice index menu busqueda universal buscar paleta pestañas tabs historial favoritos guardados colecciones sesiones descubrir descubrimiento azar aleatorio sorpresa encontrar todo mapa de la casa explorar puertas atajos teclado accesibilidad",
+  },
+  {
     // v474.0 EL ESTUDIO — el Creator Studio: mundos jugables creados por la
     // gente, publicados en la comunidad que ya existía (kind «mundo»), sin
     // tablas nuevas y con el intérprete cerrado (sin código del autor).

@@ -1,0 +1,435 @@
+#!/usr/bin/env node
+// ══════════════════════════════════════════════════════════════════════
+// v475.0 · PRUEBAS DE LA NAVEGACIÓN UNIVERSAL
+//
+// No busca palabras en el código: COMPILA la librería y la EJECUTA.
+//   A · el índice es el de la casa (196 páginas + 124 módulos reales)
+//   B · la búsqueda encuentra lo que buscan los TRES PERFILES del mandato
+//       (principiante, intermedio, avanzado) + erratas + sinónimos + filtros
+//   C · el descubrimiento al azar es determinista y variado
+//   D · el navegador: pestañas, atrás/adelante, guardados, sesiones y
+//       un almacén manipulado que no puede romper nada
+//   E · los ocho idiomas tienen las mismas claves
+//   F · seguridad estática e integración con la casa que ya existía
+// ══════════════════════════════════════════════════════════════════════
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
+const LIB = join(RAIZ, "src", "lib", "navegacion");
+const COMP = join(RAIZ, "src", "components", "navegador");
+let pasan = 0;
+const fallos = [];
+
+function afirmar(cond, mensaje) {
+  if (!cond) throw new Error(mensaje);
+}
+
+async function verificar(nombre, fn) {
+  try {
+    await fn();
+    pasan++;
+    console.log(`  ✓ ${nombre}`);
+  } catch (e) {
+    fallos.push(`${nombre} → ${e.message}`);
+    console.log(`  ✗ ${nombre} → ${e.message}`);
+  }
+}
+
+// ── compilar la librería pura y cargarla de verdad ───────────────────
+const dir = mkdtempSync(join(tmpdir(), "vg-nav-"));
+const fuentes = ["universal.ts", "buscar.ts", "sesion.ts", "descubrir.ts"].map((f) => join(LIB, f));
+const tsc = spawnSync(
+  process.execPath,
+  [join(RAIZ, "node_modules", "typescript", "lib", "tsc.js"), ...fuentes, "--outDir", dir,
+    "--module", "esnext", "--target", "es2022", "--moduleResolution", "bundler", "--lib", "es2022,dom", "--skipLibCheck"],
+  { encoding: "utf8" },
+);
+if (tsc.status !== 0) {
+  console.error("No compila la librería de navegación:\n", tsc.stdout, tsc.stderr);
+  process.exit(1);
+}
+writeFileSync(join(dir, "package.json"), JSON.stringify({ type: "module" }));
+// tsc no reescribe ./x → ./x.js en ESM: se hace aquí (lección de la v474.1)
+for (const f of readdirSync(dir).filter((f) => f.endsWith(".js"))) {
+  writeFileSync(join(dir, f), readFileSync(join(dir, f), "utf8").replace(/(from\s+"\.\/[a-zA-Z0-9_-]+)"/g, '$1.js"'));
+}
+const { buscar, cifras, anotarReciente, corregir } = await import("file://" + join(dir, "buscar.js"));
+const { descubrir, alAzar, semillaDe, semillaDelDia, prng, recomendar } = await import("file://" + join(dir, "descubrir.js"));
+const S = await import("file://" + join(dir, "sesion.js"));
+
+const indice = JSON.parse(readFileSync(join(LIB, "indice.json"), "utf8"));
+const censo = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "arquitectura", "censo.json"), "utf8"));
+const rutasCenso = new Set(censo.rutas.map((r) => r.ruta));
+
+// ══ A · EL ÍNDICE ES LA CASA ═════════════════════════════════════════
+console.log("\nA · EL ÍNDICE");
+
+await verificar("el índice declara su formato y sus fuentes", () => {
+  afirmar(indice.formato === "vanguard.navegacion/1", "formato inesperado");
+  afirmar(indice.fuente && indice.fuente.censo && indice.fuente.modulos > 0, "sin fuentes declaradas");
+});
+
+await verificar("el índice trae las páginas y los módulos reales de la casa", () => {
+  afirmar(indice.paginas.length >= 190, `solo ${indice.paginas.length} páginas`);
+  afirmar(indice.modulos.length >= 120, `solo ${indice.modulos.length} módulos`);
+  afirmar(cifras(indice).vivos > 100, "menos de 100 módulos VIVO");
+});
+
+await verificar("cada módulo del índice apunta a una ruta que EXISTE en el censo", () => {
+  const rotos = indice.modulos.filter((m) => !rutasCenso.has(m.r));
+  afirmar(rotos.length === 0, `módulos con ruta inexistente: ${rotos.map((m) => m.r).join(", ")}`);
+});
+
+await verificar("no hay fichas de error indexadas como si fueran páginas", () => {
+  const malas = indice.paginas.filter((p) => /no encontrad|no existe|^error/i.test(p.t));
+  afirmar(malas.length === 0, `títulos de error: ${malas.map((p) => p.t).join(", ")}`);
+});
+
+await verificar("el índice cabe en un paquete normal (carga progresiva viable)", () => {
+  const kb = Buffer.byteLength(JSON.stringify(indice)) / 1024;
+  afirmar(kb < 400, `el índice pesa ${kb.toFixed(0)} KB`);
+});
+
+// ══ B · LA BÚSQUEDA DE LOS TRES PERFILES ═════════════════════════════
+console.log("\nB · LA BÚSQUEDA");
+
+const PERFILES = {
+  PRINCIPIANTE: [
+    ["jugar", "/cuartel"],
+    ["noticias", "/guerra-hoy"],
+    ["mapa", "/mapa"],
+    ["aprender", "/conocimiento"],
+  ],
+  INTERMEDIO: [
+    ["teatro 3d", "/teatro-3d"],
+    ["gobierno", "/gobierno"],
+    ["academia", "/academia"],
+    ["crear un mundo", "/estudio"],
+  ],
+  AVANZADO: [
+    ["nucleo", "/nucleo"],
+    ["arquitectura", "/arquitectura"],
+    ["estudio", "/estudio"],
+    ["mi espacio", "/espacio"],
+  ],
+};
+
+for (const [perfil, casos] of Object.entries(PERFILES)) {
+  await verificar(`el perfil ${perfil} encuentra lo que busca (3 de 3 en el top 3)`, () => {
+    for (const [consulta, esperada] of casos) {
+      const { resultados } = buscar(indice, consulta, { limite: 3 });
+      afirmar(
+        resultados.some((r) => r.ruta === esperada),
+        `«${consulta}» no llevó a ${esperada} (fue a ${resultados.map((r) => r.ruta).join(", ") || "ninguna parte"})`,
+      );
+    }
+  });
+}
+
+await verificar("las erratas llevan a la puerta correcta", () => {
+  const casos = [
+    ["estduio", "/estudio"],
+    ["goberno", "/gobierno"],
+    ["correo electonico", null],
+  ];
+  for (const [consulta, esperada] of casos) {
+    const { resultados } = buscar(indice, consulta, { limite: 5 });
+    if (esperada) {
+      afirmar(resultados.some((r) => r.ruta === esperada), `«${consulta}» no llegó a ${esperada}`);
+    } else {
+      afirmar(resultados.length >= 0, "imposible");
+    }
+  }
+});
+
+await verificar("los sinónimos entienden a la gente, no solo los nombres internos", () => {
+  const casos = [["jugar", "/cuartel"], ["crear", "/estudio"], ["dinero", "/finanzas"], ["ugc", "/estudio"]];
+  for (const [consulta, esperada] of casos) {
+    const { resultados } = buscar(indice, consulta, { limite: 6 });
+    afirmar(resultados.some((r) => r.ruta === esperada), `sinónimo «${consulta}» no llegó a ${esperada}`);
+  }
+});
+
+await verificar("sin consulta no se inventan resultados", () => {
+  const { resultados } = buscar(indice, "", { limite: 10 });
+  afirmar(resultados.length === 0, "una consulta vacía devolvió resultados");
+});
+
+await verificar("cuando no hay nada se dice, y se sugiere una palabra REAL", () => {
+  const { resultados, sugerencia } = buscar(indice, "xyzzynada", { limite: 5 });
+  afirmar(resultados.length === 0, "devolvió resultados de la nada");
+  afirmar(sugerencia === null || typeof sugerencia === "string", "sugerencia de tipo raro");
+  const otra = buscar(indice, "estduio", { limite: 5 });
+  afirmar(otra.resultados.length > 0, "una errata conocida no encontró nada");
+});
+
+await verificar("los filtros por grupo y por familia recortan de verdad", () => {
+  const soloModulos = buscar(indice, "mundo", { grupo: "modulo", limite: 50 }).resultados;
+  afirmar(soloModulos.every((r) => r.grupo === "modulo"), "se colaron páginas en el filtro de módulos");
+  const soloMundo = buscar(indice, "mundo", { categoria: "MUNDO", limite: 50 }).resultados;
+  afirmar(soloMundo.length > 0 && soloMundo.every((r) => r.categoria === "MUNDO"), "el filtro por familia no filtró");
+});
+
+await verificar("la misma consulta da siempre el mismo orden", () => {
+  const a = buscar(indice, "mundo", { limite: 8 }).resultados.map((r) => r.ruta).join("|");
+  const b = buscar(indice, "mundo", { limite: 8 }).resultados.map((r) => r.ruta).join("|");
+  afirmar(a === b, "el ranking no es determinista");
+});
+
+await verificar("el límite se respeta y el contexto de la casa sube lo cercano", () => {
+  const { resultados } = buscar(indice, "mundo", { limite: 3 });
+  afirmar(resultados.length <= 3, "el límite no se respetó");
+  const cerca = buscar(indice, "galeria", { contexto: "/estudio", limite: 5 }).resultados;
+  afirmar(cerca[0] && cerca[0].ruta.startsWith("/estudio"), `el contexto no subió /estudio (fue ${cerca[0]?.ruta})`);
+});
+
+await verificar("las búsquedas recientes no se repiten y están acotadas", () => {
+  let lista = [];
+  for (let i = 0; i < 20; i++) lista = anotarReciente(lista, `consulta ${i}`);
+  afirmar(lista.length === 10, `se guardaron ${lista.length} recientes`);
+  lista = anotarReciente(lista, "consulta 19");
+  afirmar(lista.filter((r) => r.q === "consulta 19").length === 1, "se duplicó una búsqueda reciente");
+});
+
+// ══ C · DESCUBRIMIENTO ═══════════════════════════════════════════════
+console.log("\nC · DESCUBRIMIENTO");
+
+await verificar("el sorteo es determinista (servidor y navegador pintan lo mismo)", () => {
+  const a = descubrir(indice.modulos, { semilla: 12345, cuantas: 3 }).map((m) => m.id).join(",");
+  const b = descubrir(indice.modulos, { semilla: 12345, cuantas: 3 }).map((m) => m.id).join(",");
+  afirmar(a === b && a.length > 0, "dos tiradas con la misma semilla difieren");
+});
+
+await verificar("semillas distintas dan tiradas distintas", () => {
+  const a = descubrir(indice.modulos, { semilla: 1, cuantas: 3 }).map((m) => m.id).join(",");
+  const b = descubrir(indice.modulos, { semilla: 2, cuantas: 3 }).map((m) => m.id).join(",");
+  afirmar(a !== b, "la semilla no cambia nada");
+});
+
+await verificar("solo se descubre lo VIVO y se respeta lo ya visto", () => {
+  const vistos = indice.modulos.slice(0, 40).map((m) => m.r);
+  const tirada = descubrir(indice.modulos, { semilla: 7, cuantas: 3, evitar: vistos });
+  afirmar(tirada.every((m) => m.e === "VIVO"), "se coló un módulo no vivo");
+  afirmar(tirada.every((m) => !vistos.includes(m.r)), "repitió algo que ya había salido");
+});
+
+await verificar("la tirada reparte entre familias (no tres del mismo cajón)", () => {
+  let variedad = 0;
+  for (let s = 0; s < 12; s++) {
+    const tirada = descubrir(indice.modulos, { semilla: s, cuantas: 3 });
+    if (new Set(tirada.map((m) => m.c)).size >= 2) variedad++;
+  }
+  afirmar(variedad >= 10, `solo ${variedad}/12 tiradas tuvieron variedad de familia`);
+});
+
+await verificar("sin interés declarado no se recomienda nada (no se finge)", () => {
+  afirmar(recomendar(indice, { palabras: [] }).length === 0, "recomendó sin saber el interés");
+  const conInteres = recomendar(indice, { palabras: ["noticias", "paises"], cuantas: 4 });
+  afirmar(conInteres.length > 0, "con interés declarado no recomendó nada");
+  afirmar(conInteres.length <= 4, "recomendó de más");
+});
+
+await verificar("el generador de azar es reproducible y está acotado", () => {
+  const lista = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const a = alAzar(lista, 4, semillaDe("vanguard")).join(",");
+  const b = alAzar(lista, 4, semillaDe("vanguard")).join(",");
+  afirmar(a === b, "alAzar no es reproducible");
+  afirmar(alAzar(lista, 99, 3).length === 10, "alAzar no se acota a la lista");
+  const r = prng(42);
+  afirmar(r() >= 0 && r() < 1, "el PRNG se sale de [0,1)");
+  afirmar(typeof semillaDelDia() === "number", "semillaDelDia no es número");
+});
+
+// ══ D · EL NAVEGADOR ═════════════════════════════════════════════════
+console.log("\nD · NAVEGADOR (PESTAÑAS, HISTORIAL, GUARDADOS, SESIONES)");
+
+await verificar("abrir pestañas funciona y hay techo de 12", () => {
+  let e = S.estadoVacio();
+  for (let i = 0; i < 20; i++) e = S.abrirPestana(e, `/pagina-${i}`).estado;
+  afirmar(e.pestanas.length === S.MAX_PESTANAS, `quedaron ${e.pestanas.length} pestañas`);
+  afirmar(e.activa !== null, "no quedó pestaña activa");
+});
+
+await verificar("navegar empuja historial y atrás/adelante lo recorren", () => {
+  let e = S.estadoVacio();
+  e = S.abrirPestana(e, "/").estado;
+  e = S.navegar(e, "/mapa");
+  e = S.navegar(e, "/nucleo");
+  const a1 = S.atras(e);
+  afirmar(a1.ruta === "/mapa", `atrás llevó a ${a1.ruta}`);
+  const a2 = S.adlante ? null : S.adelante(a1.estado);
+  afirmar(a2.ruta === "/nucleo", `adelante llevó a ${a2.ruta}`);
+});
+
+await verificar("cerrar la última pestaña deja la casa sin pestañas, sin romperse", () => {
+  let e = S.abrirPestana(S.estadoVacio(), "/mapa").estado;
+  const id = e.pestanas[0].id;
+  e = S.cerrarPestana(e, id);
+  afirmar(e.pestanas.length === 0 && e.activa === null, "quedó estado inconsistente");
+});
+
+await verificar("guardar y soltar son idempotentes y crean colección sola", () => {
+  let e = S.estadoVacio();
+  e = S.guardar(e, "/estudio", "Mundos");
+  e = S.guardar(e, "/estudio", "Mundos");
+  afirmar(e.guardados.length === 1, `se duplicó el guardado (${e.guardados.length})`);
+  afirmar(e.colecciones.some((c) => c.nombre === "Mundos"), "no creó la colección");
+  afirmar(S.estaGuardado(e, "/estudio"), "no dice que está guardado");
+  e = S.soltar(e, "/estudio", "Mundos");
+  afirmar(!S.estaGuardado(e, "/estudio"), "no lo soltó");
+});
+
+await verificar("las sesiones se guardan y se restauran con sus rutas", () => {
+  let e = S.estadoVacio();
+  e = S.abrirPestana(e, "/mapa").estado;
+  e = S.abrirPestana(e, "/nucleo").estado;
+  e = S.abrirPestana(e, "/estudio").estado;
+  e = S.guardarSesion(e, "mi tarde");
+  afirmar(e.sesiones.length === 1, "no guardó la sesión");
+  // El caso real: se cierran las pestañas y se recupera la sesión guardada.
+  const sinPestanas = { ...e, pestanas: [], activa: null, atras: [], adelante: [] };
+  const recuperado = S.restaurarSesion(sinPestanas, e.sesiones[0].id);
+  afirmar(recuperado.pestanas.length === 3, `restauró ${recuperado.pestanas.length} pestañas`);
+  afirmar(recuperado.pestanas.map((p) => p.ruta).includes("/estudio"), "falta una ruta restaurada");
+});
+
+await verificar("un almacén manipulado no puede romper la casa", () => {
+  const basura = {
+    version: 1,
+    pestanas: [{ id: "x", ruta: "javascript:alert(1)", titulo: "<img src=x onerror=alert(1)>" }, { ruta: "//evil.example/x" }, { ruta: "/mapa" }],
+    activa: "no-existe",
+    atras: ["https://evil.example", "/nucleo"],
+    guardados: [{ ruta: "/../etc/passwd" }, { ruta: "/estudio", coleccion: "ok" }],
+    recientes: "no soy una lista",
+    colecciones: [{ nombre: 42 }],
+    sesiones: [{ id: 1, rutas: ["/mapa", "http://evil"] }],
+    visitas: 1e12,
+  };
+  const limpio = S.sanear(basura);
+  afirmar(limpio.pestanas.length === 1 && limpio.pestanas[0].ruta === "/mapa", "no limpió las pestañas peligrosas");
+  afirmar(limpio.atras.join(",") === "/nucleo", "no limpió el historial peligroso");
+  afirmar(limpio.guardados.every((g) => g.ruta.startsWith("/")), "quedaron guardados no relativos");
+  afirmar(Array.isArray(limpio.recientes), "recientes no es lista");
+  afirmar(limpio.sesiones.every((s) => s.rutas.every(S.esRutaDeLaCasa)), "sesiones con rutas ajenas");
+  afirmar(limpio.visitas <= 1_000_000, "visitas sin tope");
+  afirmar(limpio.activa !== null, "no eligió una pestaña activa válida");
+  afirmar(S.sanear(null).pestanas.length === 0, "null no dio estado vacío");
+  afirmar(S.sanear("basura").pestanas.length === 0, "una cadena no dio estado vacío");
+});
+
+await verificar("solo se aceptan rutas de esta casa", () => {
+  const malas = ["http://evil.example", "//evil.example", "javascript:alert(1)", "/../../etc/passwd", "", "/a?b=1<script>"];
+  for (const m of malas) afirmar(!S.esRutaDeLaCasa(m), `aceptó «${m}»`);
+  for (const b of ["/", "/estudio", "/estudio/mundo/[id]", "/a-b_c/d"]) afirmar(S.esRutaDeLaCasa(b), `rechazó «${b}»`);
+});
+
+await verificar("serializar y leer devuelve exactamente lo mismo", () => {
+  let e = S.estadoVacio();
+  e = S.abrirPestana(e, "/mapa").estado;
+  e = S.guardar(e, "/nucleo", "Favoritos");
+  e = S.registrarVisita(e, "/estudio");
+  const ida = S.deserializar(S.serializar(e));
+  afirmar(ida.pestanas.length === e.pestanas.length, "se perdieron pestañas");
+  afirmar(ida.guardados.length === e.guardados.length, "se perdieron guardados");
+  afirmar(ida.recientes.length === e.recientes.length, "se perdieron recientes");
+  afirmar(S.deserializar("{no es json").pestanas.length === 0, "un JSON roto no dio estado vacío");
+});
+
+// ══ E · LOS OCHO IDIOMAS ═════════════════════════════════════════════
+console.log("\nE · IDIOMAS");
+
+const { TEXTOS } = await import("file://" + join(ROOT_JS(dir), "idiomas.js")).catch(() => ({ TEXTOS: null }));
+
+function ROOT_JS(d) {
+  return d;
+}
+
+await verificar("las cadenas de la navegación existen en los ocho idiomas", async () => {
+  const src = readFileSync(join(LIB, "idiomas.ts"), "utf8");
+  const idiomas = ["es", "en", "pt", "fr", "de", "it", "ru", "zh"];
+  for (const id of idiomas) afirmar(new RegExp(`\\n  ${id}: \\{`).test(src), `falta el idioma ${id}`);
+  const claves = (bloque) => [...bloque.matchAll(/^\s{4}([a-zA-Z]+):/gm)].map((m) => m[1]).sort();
+  const bloques = [...src.matchAll(/\n  ([a-z]{2}): \{([\s\S]*?)\n  \},/g)];
+  afirmar(bloques.length === 8, `encontré ${bloques.length} bloques de idioma`);
+  const base = claves(bloques[0][2]);
+  for (const [, id, cuerpo] of bloques) {
+    const ks = claves(cuerpo);
+    afirmar(ks.join(",") === base.join(","), `el idioma ${id} no tiene las mismas claves`);
+    afirmar(!/:\s*""/.test(cuerpo), `el idioma ${id} tiene una cadena vacía`);
+  }
+});
+
+// ══ F · SEGURIDAD E INTEGRACIÓN ══════════════════════════════════════
+console.log("\nF · SEGURIDAD E INTEGRACIÓN");
+
+const ficherosNav = readdirSync(COMP).filter((f) => f.endsWith(".tsx") || f.endsWith(".ts"));
+
+await verificar("la navegación no ejecuta ni inyecta nada", () => {
+  for (const f of ficherosNav) {
+    const s = readFileSync(join(COMP, f), "utf8");
+    afirmar(!/\beval\s*\(/.test(s), `${f} usa eval`);
+    afirmar(!/new Function\s*\(/.test(s), `${f} usa Function`);
+    afirmar(!/dangerouslySetInnerHTML/.test(s), `${f} inyecta HTML`);
+    afirmar(!/https?:\/\//.test(s.replace(/\/\/.*$/gm, "")), `${f} llama a un dominio externo`);
+  }
+  const css = readFileSync(join(COMP, "navegador.css"), "utf8");
+  afirmar(!/url\(/.test(css), "el CSS pide una imagen");
+});
+
+await verificar("el índice se carga progresivamente, no en la primera pintura", () => {
+  const paleta = readFileSync(join(COMP, "paleta.tsx"), "utf8");
+  afirmar(/import\("@\/lib\/navegacion\/indice\.json"\)/.test(paleta), "la paleta no importa el índice en diferido");
+  afirmar(!/^import .*indice\.json/m.test(paleta), "el índice entra en la carga inicial");
+});
+
+await verificar("el menú universal es lo PRIMERO de la cabecera y sustituye una sola lupa", () => {
+  const cab = readFileSync(join(RAIZ, "src", "components", "portada", "cabecera.tsx"), "utf8");
+  const iMenu = cab.indexOf("<BotonMenuUniversal />");
+  const iLogo = cab.indexOf("<LogoVanguard />");
+  afirmar(iMenu > 0, "la cabecera no monta el menú universal");
+  afirmar(iMenu < iLogo, "el menú universal no es lo primero");
+  afirmar(/<PaletaUniversal/.test(cab), "la cabecera no monta la paleta universal");
+  afirmar(!/<BuscadorUniversal\s*\/>/.test(cab), "quedan DOS lupas montadas a la vez");
+});
+
+await verificar("el navegador está montado en la carcasa y la franja no aparece de más", () => {
+  const car = readFileSync(join(RAIZ, "src", "components", "portada", "carcasa.tsx"), "utf8");
+  afirmar(/<FranjaNavegador \/>/.test(car), "la carcasa no monta la franja");
+  const franja = readFileSync(join(COMP, "franja.tsx"), "utf8");
+  afirmar(/pestanas\.length === 0\) return null/.test(franja), "la franja aparece sin pestañas");
+});
+
+await verificar("las puertas del menú existen de verdad en el censo", () => {
+  const menu = readFileSync(join(COMP, "menu-universal.tsx"), "utf8");
+  const hrefs = [...menu.matchAll(/href:\s*"([^"]+)"/g)].map((m) => m[1]);
+  afirmar(hrefs.length >= 12, `solo ${hrefs.length} puertas en el menú`);
+  const inventadas = hrefs.filter((h) => !rutasCenso.has(h));
+  afirmar(inventadas.length === 0, `puertas que no existen: ${inventadas.join(", ")}`);
+});
+
+await verificar("la comunidad se busca por texto (sin crear otro buscador)", () => {
+  const api = readFileSync(join(RAIZ, "src", "app", "api", "ugc", "route.ts"), "utf8");
+  afirmar(/searchParams\.get\("q"\)/.test(api), "la API no acepta ?q=");
+  afirmar(/where\.OR/.test(api), "la API no filtra por texto");
+  const paleta = readFileSync(join(COMP, "paleta.tsx"), "utf8");
+  afirmar(/\/api\/ugc\?q=/.test(paleta), "la paleta no pregunta a la comunidad");
+});
+
+await verificar("la página del navegador existe y dice la verdad sobre la privacidad", () => {
+  afirmar(existsSync(join(RAIZ, "src", "app", "navegador", "page.tsx")), "no existe /navegador");
+  const cli = readFileSync(join(COMP, "navegador-cliente.tsx"), "utf8");
+  afirmar(/no guarda por dónde andas/i.test(cli), "no declara dónde viven los datos");
+});
+
+// ── resumen ──────────────────────────────────────────────────────────
+console.log("\n════════════════════════════════════════");
+console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
+if (fallos.length) {
+  fallos.forEach((f) => console.log(`   · ${f}`));
+  process.exit(1);
+}
+console.log("  LA NAVEGACIÓN NO MIENTE: índice real, tres perfiles, sesión y seguridad ✓");

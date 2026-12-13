@@ -16,6 +16,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Cabecera, BarraMovil } from "./cabecera";
+// v475.0 · la franja del navegador: pestañas, atrás y adelante. No aparece
+// hasta que la persona abre su primera pestaña (la navegación normal no paga
+// peaje) y vive en el navegador, nunca en un servidor.
+import { FranjaNavegador } from "@/components/navegador/franja";
+import "@/components/navegador/navegador.css";
 import { moduloDe, portadaDe } from "./modulos";
 
 // v432.0 UN SOLO MUNDO: /cuartel sale de la lista — el juego deja de ser «otro
@@ -168,6 +173,7 @@ export function Carcasa() {
     <div className="vx vx-carcasa">
       <Cabecera />
       <NavegacionRebirth />
+      <FranjaNavegador />
       <Pestanas ruta={ruta ?? ""} />
       <TeletipoVivo />
       <BarraMovil />

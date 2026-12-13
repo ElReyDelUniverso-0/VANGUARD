@@ -18,7 +18,14 @@ import { SigiloVivo } from "@/components/vanguard/simbolos-vivos";
 // viva. Busca las 155 salas del cuartel, las 46 puertas de los módulos y los
 // cables en vivo. Antes el icono de lupa llevaba a /guerra-hoy: una lupa que
 // no buscaba. Ahora busca.
-import { BuscadorUniversal } from "@/components/vanguard/buscador-universal";
+// v475.0 · LA NAVEGACIÓN UNIVERSAL — el primer botón de la cabecera abre el
+// menú con TODO (cinco familias, 124 módulos, lo tuyo, lo que se puede crear)
+// y la lupa del ⌘K pasa a buscar en el índice completo de la casa (196
+// páginas + 124 módulos + las creaciones de la gente). El ⌘K de v403.8 sigue
+// entero en el árbol (nada se borra en esta casa): esta paleta lo SUPERA
+// porque mira todo lo que existe, no solo las salas y los cables.
+import { PaletaUniversal } from "@/components/navegador/paleta";
+import { BotonMenuUniversal } from "@/components/navegador/menu-universal";
 import { BotonMenuAdictivo } from "./menu-adictivo";
 import { BotonCyberRadio } from "@/components/vanguard/cyber-radio-modal";
 // v436.0 · el muelle de una sola fila: lo que no cabe, en una hoja
@@ -128,6 +135,9 @@ export function Cabecera({ ruta: rutaFija }: { ruta?: string } = {}) {
   return (
     <header className="vx-cab" data-oculta={oculta ? "1" : "0"}>
       <div className="vx-wrap vx-cab-in">
+        {/* v475.0: lo primero que se ve. El menú universal no es una lista más:
+            es la puerta al índice completo y al descubrimiento al azar. */}
+        <BotonMenuUniversal />
         <Link href="/" aria-label="VANGUARD — portada">
           <LogoVanguard />
         </Link>
@@ -145,7 +155,7 @@ export function Cabecera({ ruta: rutaFija }: { ruta?: string } = {}) {
           <BotonMenuAdictivo />
           <BotonCyberRadio />
           <Reloj />
-          <BuscadorUniversal />
+          <PaletaUniversal compacto />
           {/* v432.0 ZONA CERO: el ojo de Vanguard, a un toque desde cualquier sala */}
           <Link href="/zona-cero" className="vx-zc-ojo" data-on={ruta.startsWith("/zona-cero") ? "1" : "0"} aria-label="Zona Cero: el ojo de Vanguard" title="Zona Cero">
             <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden>
