@@ -181,11 +181,13 @@ export const ESPACIOS: Espacio[] = [
     color: "#f472b6",
     icono: "hammer",
     detecta: {
-      rutas: ["/herramientas", "/servicios", "/novedades", "/nucleo", "/voz"],
+      rutas: ["/herramientas", "/servicios", "/novedades", "/nucleo", "/voz", "/estudio"],
       salas: ["agenteia", "obras", "creador", "studios", "mapascrea", "armeria", "maps", "taller", "estudio", "atelier", "experimental", "arquitecto", "nueva", "fusion", "agente", "novedades"],
       constelaciones: ["creadores", "hangar", "nueva"],
     },
     herramientas: [
+      { id: "estudio-mundos", nombre: "El Estudio", href: "/estudio", icono: "hammer", desc: "Crea un mundo desde una plantilla: terreno, objetos, lógica visual, prueba y publicación", desde: "v474.0" },
+      { id: "estudio-galeria", nombre: "Mundos de la comunidad", href: "/estudio/galeria", icono: "layout-grid", desc: "Descubre, juega y remezcla mundos publicados en Vanguard", desde: "v474.0" },
       { id: "herramientas", nombre: "Herramientas", href: "/herramientas", icono: "wrench", desc: "Los útiles de la casa: crear, convertir, medir" },
       { id: "servicios", nombre: "Servicios", href: "/servicios", icono: "briefcase", desc: "Lo que la casa hace por ti, con su precio y su letra pequeña" },
       { id: "agenteia", nombre: "Modo agente", href: "/cuartel?sala=agenteia", icono: "bot", desc: "El agente que crea contigo: juegos, escenarios e informes" },

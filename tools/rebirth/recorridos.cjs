@@ -1,0 +1,32 @@
+// Requires playwright in NODE_PATH or the invoking environment. Run against the isolated preview.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+(async () => {
+ const browser = await chromium.launch({headless:true,args:['--no-sandbox']});
+ const page = await browser.newPage({viewport:{width:1440,height:1000}});
+ const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+ const base=process.env.REBIRTH_URL || 'http://127.0.0.1:3000';
+ await page.goto(base,{waitUntil:'domcontentloaded'});
+ await page.getByRole('heading',{name:'La curiosidad abre universos.'}).waitFor();
+ assert.equal(await page.locator('.rb-space').count(),8);
+ assert.equal(await page.locator('.rb-destination').count(),12);
+ await page.getByRole('button',{name:'Maps',exact:true}).click();
+ assert.match(page.url(),/espacio=maps/);
+ await page.reload(); await page.waitForTimeout(300);
+ assert.equal(await page.getByRole('button',{name:'Maps',exact:true}).getAttribute('aria-pressed'),'true');
+ await page.getByRole('button',{name:'Todo',exact:true}).click();
+ await page.locator('.rb-dest-foot button').first().click();
+ await page.reload(); await page.waitForTimeout(300);
+ await page.getByRole('button',{name:/Guardados \(1\)/}).click();
+ assert.equal(await page.locator('.rb-destination').count(),1);
+ await page.getByRole('button',{name:'Todo',exact:true}).click();
+ await page.getByLabel('Buscar en Vanguard',{exact:true}).fill('xyznoexiste');
+ assert.equal(await page.locator('.rb-empty').count(),1);
+ assert.equal(await page.locator('form[role=search]').getAttribute('action'),'/buscar');
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(base); await page.waitForTimeout(300);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.deepEqual(errors,[]);
+ console.log('Rebirth UI: desktop, mobile, filters, reload, saved library, empty search and GET contract PASS.');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

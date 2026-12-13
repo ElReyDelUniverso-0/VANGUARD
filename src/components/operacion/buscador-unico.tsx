@@ -55,6 +55,7 @@ const INDICE: Hit[] = (() => {
 
 export function BuscadorUnico() {
   const [q, setQ] = useState("");
+  useEffect(() => { setQ(new URLSearchParams(window.location.search).get("q") ?? ""); }, []);
   const [cables, setCables] = useState<{ titulo: string; href: string; fuente?: string }[]>([]);
   const [buscando, setBuscando] = useState(false);
   const t = plano(q.trim());
