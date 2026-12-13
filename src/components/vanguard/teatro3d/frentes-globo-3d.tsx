@@ -13,6 +13,11 @@ import Globe, { type GlobeInstance } from "globe.gl";
 import worldPaths from "@/lib/world-paths.json";
 import type { FrenteVivo3D } from "@/lib/teatro-total-data";
 import { esDispositivoMovilOLigero } from "./glb-engine";
+// v472.1: las pieles del planeta vienen de la FUENTE ÚNICA (v237).
+// Antes se escribían a mano contra una carpeta que no existe: el globo
+// pedía sus texturas y recibía 404 (verificado en producción). Los tres
+// archivos reales llevan años en /assets/globe/.
+import { TEXTURAS_VISTA, TEXTURA_RELIEVE_ORIGINAL } from "@/lib/globe-assets";
 
 type CapaGlobo = "satelite" | "nocturno" | "topografico";
 
@@ -119,25 +124,30 @@ export function FrentesGlobo3D({
       .width(width)
       .height(altura)
       .backgroundColor("#04070f")
-      .globeImageUrl("/assets/env/earth-blue-marble.jpg")
-      .bumpImageUrl("/assets/env/earth-topology.png")
+      .globeImageUrl(TEXTURAS_VISTA.satelite)
+      .bumpImageUrl(TEXTURA_RELIEVE_ORIGINAL)
       .showAtmosphere(true)
       .atmosphereColor("#38bdf8")
       .atmosphereAltitude(0.18)
       .showGraticules(true);
 
-    // Material Phong realista con máscara de océanos para brillo solar real
-    const loader = new THREE.TextureLoader();
-    loader.load("/assets/env/earth-water.png", (waterTex) => {
+    // Material Phong realista del planeta.
+    // v472.1 · LA MÁSCARA QUE NO EXISTE, DECLARADA: esta casa pedía una máscara
+    // de océanos para el brillo solar (earth-water.png). Ese archivo nunca
+    // estuvo en el repo y no se va a inventar: sin máscara el especular se
+    // aplicaría igual al mar y al continente, y el planeta quedaría con brillo
+    // de plástico. Se ajusta el material sin máscara —piel NASA real, brillo
+    // bajo y bump del relieve real— en vez de fingir una capa que no hay.
+    // (Regla de la casa: se declara la ausencia, no se disimula.)
+    {
       const mat = globe.globeMaterial() as THREE.MeshPhongMaterial;
-      if (mat && "specularMap" in mat) {
-        mat.specularMap = waterTex;
-        mat.specular = new THREE.Color("#2b6cb0");
-        mat.shininess = 18;
+      if (mat && "bumpScale" in mat) {
+        mat.specular = new THREE.Color("#152a45");
+        mat.shininess = 6;
         mat.bumpScale = 6;
         mat.needsUpdate = true;
       }
-    });
+    }
 
     // Fronteras geopolíticas vectoriales sutiles sobre el globo satelital
     globe
@@ -195,17 +205,17 @@ export function FrentesGlobo3D({
     if (!globe) return;
     if (capa === "satelite") {
       globe
-        .globeImageUrl("/assets/env/earth-blue-marble.jpg")
+        .globeImageUrl(TEXTURAS_VISTA.satelite)
         .atmosphereColor("#38bdf8")
         .polygonStrokeColor(() => "rgba(255, 201, 77, 0.32)");
     } else if (capa === "nocturno") {
       globe
-        .globeImageUrl("/assets/env/earth-night.jpg")
+        .globeImageUrl(TEXTURAS_VISTA.noche)
         .atmosphereColor("#22c55e")
         .polygonStrokeColor(() => "rgba(61, 220, 151, 0.35)");
     } else {
       globe
-        .globeImageUrl("/assets/env/earth-topology.png")
+        .globeImageUrl(TEXTURA_RELIEVE_ORIGINAL)
         .atmosphereColor("#ffc94d")
         .polygonStrokeColor(() => "rgba(56, 189, 248, 0.45)");
     }

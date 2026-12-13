@@ -13,6 +13,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { Water } from "three/examples/jsm/objects/Water.js";
+import { normalesDeAgua } from "./texturas-procedurales";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { BiomaTeatro, ModoSensor, TeatroMundial, TipoUnidad3D } from "@/lib/teatro-total-data";
@@ -939,10 +940,12 @@ export function TerrenoGuerra3D({
     let waterTex: THREE.Texture | null = null;
     if (teatro.agua) {
       const wGeo = new THREE.PlaneGeometry(MUNDO_SIZE - 0.1, MUNDO_SIZE - 0.1);
-      waterTex = new THREE.TextureLoader().load("/assets/env/waternormals.jpg", (t) => {
-        t.wrapS = THREE.RepeatWrapping;
-        t.wrapT = THREE.RepeatWrapping;
-      });
+      // v472.1 · EL AGUA SIN ASSET — /assets/env/waternormals.jpg nunca existió
+      // (404 desde que se escribió esta línea: Water.js recibía una textura
+      // muerta y el mar salía sin ondulación). Las normales se GENERAN por
+      // código —cero assets externos, ley de la casa— y el mar ondula de
+      // verdad sin pedirle nada al servidor.
+      waterTex = normalesDeAgua();
       waterObj = new Water(wGeo, {
         textureWidth: 512,
         textureHeight: 512,

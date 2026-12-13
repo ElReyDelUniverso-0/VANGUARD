@@ -77,32 +77,26 @@ export function aplicarEntornoPBR(
   scene: THREE.Scene,
   tipo: "studio" | "outdoor" = "studio"
 ): () => void {
-  let vivo = true;
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
 
-  // Entorno inmediato cero-espera mientras carga el HDRI local
+  // v472.1: este entorno RoomEnvironment ES el entorno final del teatro (antes
+  // era un relleno «mientras cargaba el HDRI local», que nunca llegaba)
   const fallbackRoom = new RoomEnvironment();
   let envRT: THREE.WebGLRenderTarget | null = pmrem.fromScene(fallbackRoom, 0.04);
   fallbackRoom.dispose();
   scene.environment = envRT.texture;
   scene.environmentIntensity = tipo === "studio" ? 0.95 : 0.72;
 
-  const hdrUrl = tipo === "studio" ? "/assets/env/studio.hdr" : "/assets/env/outdoor.hdr";
-  loadHDRICached(hdrUrl)
-    .then((tex) => {
-      if (!vivo) return;
-      tex.mapping = THREE.EquirectangularReflectionMapping;
-      const nextRT = pmrem.fromEquirectangular(tex);
-      if (envRT) envRT.dispose();
-      envRT = nextRT;
-      scene.environment = envRT.texture;
-      scene.environmentIntensity = tipo === "studio" ? 1.15 : 0.85;
-    })
-    .catch(() => undefined);
+  // v472.1 · EL HDRI QUE NO EXISTE, DECLARADO: aquí se pedían studio.hdr y
+  // outdoor.hdr de una carpeta (public/assets/env/) que nunca estuvo en el
+  // repo — dos peticiones 404 por escena, y el `.catch` las tragaba en
+  // silencio. No se inventa un HDRI: el entorno REAL de la casa es el que ya
+  // se construye arriba con RoomEnvironment (PMREM, cero espera, cero red),
+  // que es lo que el usuario veía de todos modos. La función loadHDRICached
+  // se conserva para el día en que el Dueño aporte un HDRI propio.
 
   return () => {
-    vivo = false;
     if (envRT) {
       envRT.dispose();
       envRT = null;

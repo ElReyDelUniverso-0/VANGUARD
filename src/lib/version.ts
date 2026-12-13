@@ -7821,9 +7821,27 @@
 // metodología en /noticia/[id] y el reporte de errores por página (reusa
 // /api/denuncias, sin tablas nuevas) — más el estado de sala único del
 // departamento de Experiencia. 214/214 páginas con enlaces, cero huérfanas.
-export const APP_VERSION = "v473.0";
-export const APP_CODENAME = "LOS DEPARTAMENTOS EN PIE";
-export const APP_VERSION_ANTERIOR = "v472.0"; // LA COBERTURA TOTAL
+// ── v473.1 EL PLANETA CON PIEL — las siete texturas que se pedían a una
+// carpeta que no existe. Verificado en producción, no supuesto: las siete
+// rutas de /assets/env/ devolvían 404 (earth-blue-marble, earth-topology,
+// earth-night, earth-water, studio.hdr, outdoor.hdr, waternormals). El globo
+// de /teatro-3d se quedaba sin piel y el agua del terreno sin ondulación, con
+// siete peticiones muertas por visita. ① Las tres pieles NASA que SÍ existen
+// se piden por la fuente única de v237 (src/lib/globe-assets.ts) en vez de
+// escribirse a mano: /assets/globe/ responde 200 y pesa 213 KB. ② La máscara
+// de océanos earth-water.png no existe en el repo: se declara la ausencia y
+// el material se ajusta sin inventar la capa (regla de la casa: no se finge).
+// ③ El agua genera sus normales por código (teatro3d/texturas-procedurales.ts)
+// en vez de pedir waternormals.jpg: cero assets externos, mismo patrón en
+// cada visita. ④ Los dos HDRI de glb-engine.ts se retiran con su POR QUÉ
+// escrito: el entorno real del teatro siempre fue el RoomEnvironment local.
+// Cero rutas nuevas, cero rutas borradas, cero tablas, cero secretos.
+export const APP_VERSION = "v473.1";
+export const APP_CODENAME = "EL PLANETA CON PIEL";
+export const APP_VERSION_ANTERIOR = "v473.0"; // LOS DEPARTAMENTOS EN PIE
+// (anterior) export const APP_VERSION = "v473.0";
+// (anterior) export const APP_CODENAME = "LOS DEPARTAMENTOS EN PIE";
+// (anterior) export const APP_VERSION_ANTERIOR = "v472.0"; // LA COBERTURA TOTAL
 // (anterior) export const APP_VERSION = "v472.0";
 // (anterior) export const APP_CODENAME = "LA COBERTURA TOTAL";
 // (anterior) export const APP_VERSION_ANTERIOR = "v471.0"; // EL TALLER Y LAS FUENTES

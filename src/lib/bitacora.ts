@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v473.1",
+    nombre: "EL PLANETA CON PIEL — las siete texturas que no existían",
+    tipo: "tecno",
+    hitos: [
+      "Verificado en producción antes de tocar código: las siete rutas de /assets/env/ (earth-blue-marble, earth-topology, earth-night, earth-water, studio.hdr, outdoor.hdr y waternormals) devolvían 404. La carpeta nunca estuvo en el repo: el globo de /teatro-3d se quedaba sin piel y el mar sin ondulación, con siete peticiones muertas por visita.",
+      "Las tres pieles NASA que sí existen se piden por la fuente única de la casa (src/lib/globe-assets.ts, ley v237) en vez de literales a mano. La máscara de océanos, que no existe en el repo, se declara ausente en el propio código y el material se ajusta sin inventar la capa: la casa no finge lo que no tiene.",
+      "El agua del terreno deja de pedir waternormals.jpg y genera sus normales por código (teatro3d/texturas-procedurales.ts): suma determinista de ondas en mosaico, 256 px, mismo patrón en cada visita y cero red. Los dos HDRI de glb-engine.ts se retiran con su POR QUÉ escrito: el entorno real del teatro siempre fue el RoomEnvironment local que ya se construía.",
+      "Cero rutas nuevas y cero rutas borradas, cero tablas, cero cambios en D1, cero secretos en el repo. Typecheck acotado de los cuatro ficheros tocados sin errores; arquitectura 15/15 y núcleo 30/30 en verde. El build completo y la publicación los juzga el workflow de Cloudflare.",
+    ],
+  },
+  {
     version: "v473.0",
     nombre: "LOS DEPARTAMENTOS EN PIE — modernización honesta y las seis piezas de los departamentos (MISIÓN 002 · FASES 4+5)",
     tipo: "tecno",
