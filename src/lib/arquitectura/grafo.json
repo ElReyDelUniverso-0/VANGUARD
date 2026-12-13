@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 105,
+      "enlacesSalientes": 109,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -646,6 +646,15 @@
       "api": 0
     },
     {
+      "id": "components/cine",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 8,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/historia",
       "tipo": "ruta",
       "rutas": 1,
@@ -718,15 +727,6 @@
       "api": 0
     },
     {
-      "id": "app/page.tsx",
-      "tipo": "ruta",
-      "rutas": 0,
-      "enlacesSalientes": 7,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/atlas",
       "tipo": "ruta",
       "rutas": 1,
@@ -751,15 +751,6 @@
       "enlacesSalientes": 3,
       "enlacesEntrantes": 4,
       "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "components/cine",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 7,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
       "api": 0
     },
     {
@@ -904,6 +895,15 @@
       "enlacesSalientes": 2,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "components/experiencia",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 6,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -1067,15 +1067,6 @@
       "enlacesEntrantes": 5,
       "paginas": 0,
       "api": 2
-    },
-    {
-      "id": "components/experiencia",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "app/comunidad",
@@ -1861,6 +1852,15 @@
       "api": 0
     },
     {
+      "id": "components/mapas",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "lib/descubrimiento",
       "tipo": "soporte",
       "rutas": 0,
@@ -2255,15 +2255,6 @@
       "enlacesEntrantes": 2,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "components/mapas",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "app/tecnologia",

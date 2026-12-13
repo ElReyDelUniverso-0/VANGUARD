@@ -7,7 +7,7 @@
   "bienConectadas": 209,
   "huerfanas": [],
   "paginasConReferencias": 222,
-  "mediaReferencias": 14.12,
+  "mediaReferencias": 14.05,
   "rutas": [
     {
       "ruta": "/",
@@ -1534,12 +1534,12 @@
     {
       "ruta": "/archivo-mundial",
       "tipo": "pagina",
-      "referencias": 24,
+      "referencias": 23,
       "desde": [
         "app/herramientas/page.tsx",
         "app/mundos/page.tsx",
-        "app/page.tsx",
-        "app/redaccion/page.tsx"
+        "app/redaccion/page.tsx",
+        "components/portada/areas.ts"
       ]
     },
     {
@@ -1855,12 +1855,12 @@
     {
       "ruta": "/conflictos",
       "tipo": "pagina",
-      "referencias": 27,
+      "referencias": 26,
       "desde": [
         "app/mundos/[iso]/page.tsx",
         "app/mundos/page.tsx",
-        "app/page.tsx",
-        "app/redaccion/page.tsx"
+        "app/redaccion/page.tsx",
+        "components/experiencia/entrada.tsx"
       ]
     },
     {
@@ -2087,7 +2087,7 @@
     {
       "ruta": "/cuartel",
       "tipo": "pagina",
-      "referencias": 45,
+      "referencias": 44,
       "desde": [
         "app/constelacion/[clave]/page.tsx",
         "app/cuartel/layout.tsx",
@@ -2303,7 +2303,7 @@
     {
       "ruta": "/en-vivo",
       "tipo": "pagina",
-      "referencias": 55,
+      "referencias": 54,
       "desde": [
         "app/centinela/page.tsx",
         "app/cronica/page.tsx",
@@ -2492,7 +2492,7 @@
     {
       "ruta": "/guerra-hoy",
       "tipo": "pagina",
-      "referencias": 57,
+      "referencias": 56,
       "desde": [
         "app/audios/page.tsx",
         "app/conflicto/[tag]/page.tsx",
@@ -2645,12 +2645,12 @@
     {
       "ruta": "/lectura/[clave]",
       "tipo": "pagina",
-      "referencias": 22,
+      "referencias": 21,
       "desde": [
         "app/noticia/[id]/page.tsx",
-        "app/page.tsx",
         "app/redaccion/page.tsx",
-        "components/portada/cabecera.tsx"
+        "components/portada/cabecera.tsx",
+        "components/portada/carcasa.tsx"
       ]
     },
     {
@@ -2892,7 +2892,7 @@
     {
       "ruta": "/mapas",
       "tipo": "pagina",
-      "referencias": 58,
+      "referencias": 57,
       "desde": [
         "app/espacio/page.tsx",
         "app/mapas/indice/page.tsx",
@@ -2914,12 +2914,12 @@
     {
       "ruta": "/mapas/taller",
       "tipo": "pagina",
-      "referencias": 9,
+      "referencias": 8,
       "desde": [
         "app/mapas/indice/page.tsx",
         "app/mapas/page.tsx",
-        "app/page.tsx",
-        "app/redaccion/page.tsx"
+        "app/redaccion/page.tsx",
+        "components/mapas/escaparate-taller.tsx"
       ]
     },
     {
@@ -3081,7 +3081,7 @@
     {
       "ruta": "/modulos",
       "tipo": "pagina",
-      "referencias": 19,
+      "referencias": 18,
       "desde": [
         "app/constelacion/[clave]/page.tsx",
         "app/inteligencia/page.tsx",
@@ -3176,7 +3176,7 @@
     {
       "ruta": "/mundo",
       "tipo": "pagina",
-      "referencias": 59,
+      "referencias": 58,
       "desde": [
         "app/audios/emisora-cliente.tsx",
         "app/audios/page.tsx",
@@ -3275,12 +3275,12 @@
     {
       "ruta": "/novedades",
       "tipo": "pagina",
-      "referencias": 30,
+      "referencias": 29,
       "desde": [
         "app/descubrir/descubrir-cliente.tsx",
-        "app/page.tsx",
         "app/redaccion/page.tsx",
-        "components/ciencia/piezas.tsx"
+        "components/ciencia/piezas.tsx",
+        "components/cine/cine-disparador.tsx"
       ]
     },
     {
@@ -3686,12 +3686,12 @@
     {
       "ruta": "/trailer",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 6,
       "desde": [
-        "app/page.tsx",
         "app/redaccion/page.tsx",
         "components/descubrimiento/descubrimiento.tsx",
-        "components/portada/modulos.ts"
+        "components/portada/modulos.ts",
+        "components/portada/pie.tsx"
       ]
     },
     {
@@ -3741,7 +3741,7 @@
     {
       "ruta": "/vertigo",
       "tipo": "pagina",
-      "referencias": 27,
+      "referencias": 26,
       "desde": [
         "app/dark-history/page.tsx",
         "app/en-vivo/sala-en-vivo.tsx",
@@ -3785,12 +3785,12 @@
     {
       "ruta": "/war-humanity",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 6,
       "desde": [
-        "app/page.tsx",
         "app/redaccion/page.tsx",
         "components/guerra/tira-war-humanity.tsx",
-        "components/portada/areas.ts"
+        "components/portada/areas.ts",
+        "components/portada/modulos.ts"
       ]
     },
     {
@@ -3807,7 +3807,7 @@
     {
       "ruta": "/zona-cero",
       "tipo": "pagina",
-      "referencias": 42,
+      "referencias": 41,
       "desde": [
         "app/conflicto/[tag]/page.tsx",
         "app/cuaderno/page.tsx",
