@@ -1,7 +1,7 @@
 {
   "base": "c1618e7c47f71c32ae70051cce754bcd7bf5243d",
   "nota": "Censo de archivos, no prueba funcional. route.ts y route.js pueden coexistir; ver censo de arquitectura para URL normalizadas y rutas especiales.",
-  "paginas": 218,
+  "paginas": 219,
   "endpoints": 149,
   "rutas": [
     {
@@ -2684,6 +2684,7 @@
         "@/lib/descubrimiento/guias",
         "@/lib/descubrimiento/destacados",
         "@/lib/version",
+        "@/components/mision003/categorias",
         "./descubrir-cliente",
         "./descubrir.css"
       ]
@@ -2795,6 +2796,23 @@
         "@/lib/editorial",
         "@/lib/editorial/areas",
         "@/lib/editorial/calendario"
+      ]
+    },
+    {
+      "ruta": "/empezar",
+      "tipo": "pagina",
+      "archivo": "src/app/empezar/page.tsx",
+      "estado": "inventariado; funcionalidad no certificada por presencia de archivo",
+      "imports": [
+        "next",
+        "next/link",
+        "@/lib/descubrimiento/fichas",
+        "@/lib/descubrimiento/guias",
+        "@/lib/mision003/intereses",
+        "@/lib/mision003/embudo",
+        "@/lib/site",
+        "./empezar-cliente",
+        "./empezar.css"
       ]
     },
     {
@@ -4510,6 +4528,7 @@
       "archivo": "src/app/redaccion/page.tsx",
       "estado": "inventariado; funcionalidad no certificada por presencia de archivo",
       "imports": [
+        "@/components/mision003/aviso-empezar",
         "@/components/rebirth/navegacion",
         "next",
         "next/link",

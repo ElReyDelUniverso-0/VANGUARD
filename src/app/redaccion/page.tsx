@@ -1,3 +1,4 @@
+import { AvisoEmpezar } from '@/components/mision003/aviso-empezar';
 import { NavegacionRebirth } from '@/components/rebirth/navegacion';
 // ═══════════════════════════════════════════════════════════════════
 // v400.0 EL REDISEÑO — LA PORTADA NUEVA.
@@ -400,6 +401,7 @@ export default async function Portada() {
 
       <Pie />
       <BarraMovil ruta="/" />
+      <AvisoEmpezar />
     </div>
   );
 }

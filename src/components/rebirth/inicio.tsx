@@ -46,7 +46,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
   return <div className="rb">
     <header className="rb-header">
       <a className="rb-brand" href="/" aria-label="Vanguard, inicio"><span aria-hidden="true">◉</span> VANGUARD<small>THE CONNECTED UNIVERSE</small></a>
-      <nav aria-label="Navegación principal"><a href="#espacios">Universo</a><a href="#descubrir">Descubrir</a><a href="/estudio">Crear ↗</a><a href="/creadores">Comunidad</a></nav>
+      <nav aria-label="Navegación principal"><a href="#espacios">Universo</a><a href="#descubrir">Descubrir</a><a href="/estudio">Crear ↗</a><a href="/creadores">Comunidad</a><a href="/empezar">Primeros pasos</a></nav>
       <a className="rb-profile" href="/perfil">Mi perfil <span aria-hidden="true">↗</span></a>
     </header>
     <main id="rebirth-contenido">
