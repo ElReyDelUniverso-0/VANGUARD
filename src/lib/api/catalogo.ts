@@ -556,6 +556,8 @@ export const RUTAS_INVENTARIADAS: string[] = [
   "/api/media/[id]",
   "/api/memes",
   "/api/mi-universo",
+  // v473.2 · MISIÓN 003 — la medida agregada del embudo (tabla m3_medida, se crea sola).
+  "/api/mision003/medida",
   "/api/memes/[id]",
   "/api/mente",
   "/api/mente/chat",

@@ -19,7 +19,7 @@
       "id": "lib/api",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 126,
+      "enlacesSalientes": 127,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -2032,6 +2032,15 @@
       "api": 1
     },
     {
+      "id": "api/mision003",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "api/mp",
       "tipo": "ruta",
       "rutas": 1,
@@ -2309,15 +2318,6 @@
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
-    },
-    {
-      "id": "api/mision003",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 1,
-      "paginas": 0,
-      "api": 1
     },
     {
       "id": "components/radio",

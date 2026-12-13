@@ -1074,9 +1074,10 @@
     {
       "ruta": "/api/mision003/medida",
       "tipo": "api",
-      "referencias": 1,
+      "referencias": 2,
       "desde": [
-        "app/medida/page.tsx"
+        "app/medida/page.tsx",
+        "lib/api/catalogo.ts"
       ]
     },
     {
