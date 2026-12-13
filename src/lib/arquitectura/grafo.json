@@ -19,7 +19,7 @@
       "id": "lib/api",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 127,
+      "enlacesSalientes": 125,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -445,6 +445,15 @@
       "enlacesSalientes": 6,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "components/experiencia",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 10,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -895,15 +904,6 @@
       "enlacesSalientes": 2,
       "enlacesEntrantes": 4,
       "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "components/experiencia",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 6,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
       "api": 0
     },
     {
@@ -1780,6 +1780,15 @@
       "api": 1
     },
     {
+      "id": "api/mision003",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 3,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "app/medida",
       "tipo": "ruta",
       "rutas": 1,
@@ -1790,6 +1799,15 @@
     },
     {
       "id": "api/mundial",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 3,
+      "paginas": 0,
+      "api": 1
+    },
+    {
+      "id": "api/mundo",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -2050,25 +2068,7 @@
       "api": 1
     },
     {
-      "id": "api/mision003",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 2,
-      "paginas": 0,
-      "api": 1
-    },
-    {
       "id": "api/mp",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 2,
-      "paginas": 0,
-      "api": 1
-    },
-    {
-      "id": "api/mundo",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
@@ -2643,11 +2643,6 @@
     },
     {
       "desde": "lib/api",
-      "hacia": "api/creadores",
-      "n": 7
-    },
-    {
-      "desde": "lib/api",
       "hacia": "api/live",
       "n": 7
     },
@@ -2724,6 +2719,11 @@
     {
       "desde": "lib/api",
       "hacia": "api/auth",
+      "n": 5
+    },
+    {
+      "desde": "lib/api",
+      "hacia": "api/creadores",
       "n": 5
     },
     {
@@ -2948,7 +2948,7 @@
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 177
+        "consumidores": 180
       },
       {
         "ruta": "/api/news",
@@ -2971,11 +2971,11 @@
         "consumidores": 8
       },
       {
-        "ruta": "/api/geo-tablero",
+        "ruta": "/api/creadores/obras",
         "consumidores": 7
       },
       {
-        "ruta": "/api/visits",
+        "ruta": "/api/creadores/obras/[id]",
         "consumidores": 7
       }
     ]

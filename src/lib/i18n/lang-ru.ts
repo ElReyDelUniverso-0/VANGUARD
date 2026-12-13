@@ -664,6 +664,12 @@ const RU: Dict = {
   "simbolos.portada.cta": "Зал символов",
   "simbolos.volver": "Боевой порядок",
 
+
+  // v476.0 LAS CINEMÁTICAS — el cromo de las escenas (saltar/repetir/fuente).
+  "cine.saltar": "Пропустить",
+  "cine.repetir": "Повторить",
+  "cine.fuente": "Источник",
+  "cine.cargando": "Измерение…",
 };
 
 export default RU;

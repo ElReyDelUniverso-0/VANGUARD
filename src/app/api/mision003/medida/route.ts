@@ -22,6 +22,25 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 const PASOS = new Set(["llega", "elige", "abre", "usa", "vuelve", "insignia"]);
 
+// v476.0 LAS CINEMÁTICAS SE MIDEN — y se miden con la MISMA tabla, sin una
+// tabla nueva: el paso es el nombre de la escena y su desenlace.
+//   cine-ojo            la escena del ojo empezó a correr
+//   cine-ojo-fin        llegó al final sola
+//   cine-ojo-salta-3    la saltaron en el segundo 3
+// Así el Dueño puede ver, sin añadir nada a D1, qué escena se aguanta y cuál
+// se salta — que es la única pregunta honesta que se le hace a una cinemática.
+const ESCENAS = new Set(["ojo", "costura", "nombres", "pulso", "camara", "forja", "telar", "antorchas"]);
+const RE_CINE = /^cine(?:-(ojo|costura|nombres|pulso|camara|forja|telar|antorchas))?(?:-(fin|salta-\d{1,2}))?$/;
+
+function esPasoCine(p: string): boolean {
+  const m = RE_CINE.exec(p);
+  if (!m) return false;
+  // cine-salta-… y cine-fin exigen escena nombrada: la casa no manda genéricos
+  if ((m[2] || "") && !m[1]) return false;
+  if (m[1] && !ESCENAS.has(m[1])) return false;
+  return true;
+}
+
 type D1Like = {
   prepare(sql: string): {
     bind(...v: unknown[]): { run(): Promise<unknown>; all<T = Record<string, unknown>>(): Promise<{ results?: T[] }> };
@@ -59,7 +78,7 @@ export async function POST(req: Request) {
     const cuerpo = (await req.json()) as { eventos?: { fila?: string; ts?: number }[] };
     const pasos = (cuerpo.eventos ?? [])
       .map((e) => String(e.fila ?? "").replace(/^m3-/, "").toLowerCase())
-      .filter((p) => PASOS.has(p));
+      .filter((p) => PASOS.has(p) || esPasoCine(p));
 
     if (!pasos.length) return NextResponse.json({ ok: true, aceptados: 0 });
 

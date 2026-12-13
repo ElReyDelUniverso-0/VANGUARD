@@ -1,5 +1,11 @@
 import type { Metadata } from 'next';
 import { RebirthHome } from '@/components/rebirth/inicio';
+// v476.0 LAS CINEMÁTICAS CON ELEMENTOS DE VERDAD — la franja del pulso (fija,
+// viva, con los cables reales de /api/mundo) y la entrada del ojo, que se ve
+// UNA vez por aparato y salta sola con prefers-reduced-motion.
+import { CineOjo } from '@/components/experiencia/cine/ojo';
+import { CinePulso } from '@/components/experiencia/cine/pulso';
+import { cifrasDeLaCasa } from '@/lib/experiencia/cine';
 import { CATALOGO } from '@/lib/mi-universo/catalogo';
 // v475.0 · LA PORTADA TAMBIÉN SE NAVEGA: esta portada nueva no monta la
 // cabecera clásica, así que aquí se monta la capa universal (menú + ⌘K +
@@ -23,7 +29,11 @@ export default function Home() {
         <PaletaUniversal compacto />
       </div>
       <FranjaNavegador />
+      {/* el pulso: nueve teatros, sus cables de 24 h y la hora de la última señal */}
+      <CinePulso />
       <RebirthHome catalogo={CATALOGO} />
+      {/* el ojo: 4,2 s, una sola vez, con las cifras reales de la casa */}
+      <CineOjo cifras={cifrasDeLaCasa()} />
     </>
   );
 }

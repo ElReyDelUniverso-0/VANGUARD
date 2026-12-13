@@ -103,6 +103,12 @@ export const useLangStore = create<LangState>()(
 type Dict = Record<string, string>;
 
 const ES: Dict = {
+  // v476.0 LAS CINEMÁTICAS — el cromo de las escenas (saltar/repetir/fuente).
+  "cine.saltar": "Saltar",
+  "cine.repetir": "Repetir",
+  "cine.fuente": "Fuente",
+  "cine.cargando": "Midiendo…",
+
   "common.loading": "Cargando módulo...",
   "common.retry": "Reintentar ahora",
   "common.close": "Cerrar",

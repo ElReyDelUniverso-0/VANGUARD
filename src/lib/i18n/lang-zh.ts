@@ -664,6 +664,12 @@ const ZH: Dict = {
   "simbolos.portada.cta": "符号之厅",
   "simbolos.volver": "战斗序列",
 
+
+  // v476.0 LAS CINEMÁTICAS — el cromo de las escenas (saltar/repetir/fuente).
+  "cine.saltar": "跳过",
+  "cine.repetir": "重播",
+  "cine.fuente": "来源",
+  "cine.cargando": "正在测量…",
 };
 
 export default ZH;

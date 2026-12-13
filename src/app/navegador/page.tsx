@@ -3,6 +3,10 @@
 // navegador de la persona: aquí no hay cuentas ni servidor recordando nada.
 import type { Metadata } from "next";
 import { NavegadorCliente } from "@/components/navegador/navegador-cliente";
+// v476.0 EL TELAR DE LAS LENGUAS — la misma palabra en los ocho diccionarios
+// reales de la casa, tejida delante de quien mira.
+import { CineTelar } from "@/components/experiencia/cine/telar";
+import { lenguasDeLaCasa } from "@/lib/experiencia/cine";
 
 export const metadata: Metadata = {
   title: "El navegador — pestañas, historial y guardados | VANGUARD",
@@ -14,6 +18,9 @@ export const metadata: Metadata = {
 export default function NavegadorPage() {
   return (
     <main>
+      <div className="mx-auto max-w-5xl px-4 pt-6">
+        <CineTelar lenguas={lenguasDeLaCasa()} />
+      </div>
       <NavegadorCliente />
     </main>
   );

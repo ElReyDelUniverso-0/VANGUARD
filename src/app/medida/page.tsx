@@ -34,6 +34,48 @@ const NOMBRE: Record<string, string> = {
 
 const ORDEN = ["llega", "elige", "abre", "usa", "vuelve", "insignia"];
 
+// v476.0 LAS CINEMÁTICAS, MEDIDAS — cada escena avisa al empezar, al terminar
+// y al saltar (con el segundo). Aquí se suman las tres cosas y se ve lo único
+// que importa: cuántos la aguantan y a qué segundo se cansan.
+const CINE_NOMBRE: Record<string, string> = {
+  ojo: "El ojo que nunca duerme",
+  costura: "La costura del mundo",
+  nombres: "Los nombres",
+  pulso: "El pulso de la casa",
+  camara: "La cámara oscura",
+  forja: "La forja",
+  telar: "El telar de las lenguas",
+  antorchas: "El salón de antorchas",
+};
+
+function cineDe(total: Record<string, number>) {
+  return Object.keys(CINE_NOMBRE)
+    .map((id) => {
+      const vistas = total[`cine-${id}`] ?? 0;
+      const fin = total[`cine-${id}-fin`] ?? 0;
+      let saltos = 0;
+      let segundos = 0;
+      for (const [k, n] of Object.entries(total)) {
+        const m = new RegExp(`^cine-${id}-salta-(\\d{1,2})$`).exec(k);
+        if (m) {
+          saltos += n;
+          segundos += Number(m[1]) * n;
+        }
+      }
+      const desenlaces = fin + saltos;
+      return {
+        id,
+        nombre: CINE_NOMBRE[id],
+        vistas,
+        fin,
+        saltos,
+        medio: saltos ? Math.round((segundos / saltos) * 10) / 10 : null,
+        pctSalta: desenlaces ? Math.round((saltos * 100) / desenlaces) : null,
+      };
+    })
+    .filter((x) => x.vistas > 0);
+}
+
 export default function MedidaPage() {
   const [ag, setAg] = useState<Agregado | null>(null);
   const [error, setError] = useState(false);
@@ -53,6 +95,7 @@ export default function MedidaPage() {
   const total = ag?.total ?? {};
   const llegan = total.llega ?? 0;
   const pct = (paso: string) => (llegan > 0 ? Math.round(((total[paso] ?? 0) * 100) / llegan) : 0);
+  const cine = cineDe(total);
 
   return (
     <main className="m3c-pag">
@@ -116,6 +159,40 @@ export default function MedidaPage() {
                   </li>
                 ))}
               </ul>
+              <h3 className="m3c-reto-titulo" style={{ marginTop: 22 }}>
+                Las cinemáticas
+              </h3>
+              {cine.length === 0 ? (
+                <p className="m3c-tenue">
+                  Todavía no hay cinemáticas medidas: el aviso llega cuando
+                  alguien abre una escena. No se rellena con cifras de ejemplo.
+                </p>
+              ) : (
+                <table className="m3d-tabla">
+                  <thead>
+                    <tr>
+                      <th>Escena</th>
+                      <th>Vistas</th>
+                      <th>Terminadas</th>
+                      <th>Saltadas</th>
+                      <th>Se saltan</th>
+                      <th>Segundo medio</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cine.map((c) => (
+                      <tr key={c.id}>
+                        <td>{c.nombre}</td>
+                        <td>{c.vistas}</td>
+                        <td>{c.fin}</td>
+                        <td>{c.saltos}</td>
+                        <td>{c.pctSalta === null ? "—" : `${c.pctSalta}%`}</td>
+                        <td>{c.medio === null ? "—" : `${c.medio} s`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
             </>
           )}
         </section>

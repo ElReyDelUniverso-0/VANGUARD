@@ -664,6 +664,12 @@ const DE: Dict = {
   "simbolos.portada.cta": "Die Halle der Zeichen",
   "simbolos.volver": "Die Schlachtordnung",
 
+
+  // v476.0 LAS CINEMÁTICAS — el cromo de las escenas (saltar/repetir/fuente).
+  "cine.saltar": "Überspringen",
+  "cine.repetir": "Wiederholen",
+  "cine.fuente": "Quelle",
+  "cine.cargando": "Messung…",
 };
 
 export default DE;

@@ -7,7 +7,7 @@
   "bienConectadas": 209,
   "huerfanas": [],
   "paginasConReferencias": 222,
-  "mediaReferencias": 14.05,
+  "mediaReferencias": 14.07,
   "rutas": [
     {
       "ruta": "/",
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 177,
+      "referencias": 180,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -493,23 +493,23 @@
     {
       "ruta": "/api/creadores/obras",
       "tipo": "api",
-      "referencias": 6,
+      "referencias": 7,
       "desde": [
         "components/creadores/obra.tsx",
         "components/creadores/publicar.tsx",
         "components/creadores/vitrina.tsx",
-        "lib/api/catalogo.ts"
+        "components/experiencia/cine/forja.tsx"
       ]
     },
     {
       "ruta": "/api/creadores/obras/[id]",
       "tipo": "api",
-      "referencias": 6,
+      "referencias": 7,
       "desde": [
         "components/creadores/obra.tsx",
         "components/creadores/publicar.tsx",
         "components/creadores/vitrina.tsx",
-        "lib/api/catalogo.ts"
+        "components/experiencia/cine/forja.tsx"
       ]
     },
     {
@@ -1074,9 +1074,10 @@
     {
       "ruta": "/api/mision003/medida",
       "tipo": "api",
-      "referencias": 2,
+      "referencias": 3,
       "desde": [
         "app/medida/page.tsx",
+        "components/experiencia/cine/marco.tsx",
         "lib/api/catalogo.ts"
       ]
     },
@@ -1102,9 +1103,10 @@
     {
       "ruta": "/api/mundo",
       "tipo": "api",
-      "referencias": 2,
+      "referencias": 3,
       "desde": [
         "app/mundo/mundo-3d-vivo.tsx",
+        "components/experiencia/cine/pulso.tsx",
         "lib/api/catalogo.ts"
       ]
     },
@@ -1969,7 +1971,7 @@
     {
       "ruta": "/creadores",
       "tipo": "pagina",
-      "referencias": 29,
+      "referencias": 30,
       "desde": [
         "app/comunidad/comunidad-cliente.tsx",
         "app/creadores/publicar/page.tsx",
@@ -2001,7 +2003,7 @@
     {
       "ruta": "/creadores/obra/[id]",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
         "app/comunidad/comunidad-cliente.tsx",
         "components/creadores/comun.tsx",
@@ -2023,7 +2025,7 @@
     {
       "ruta": "/creadores/publicar",
       "tipo": "pagina",
-      "referencias": 10,
+      "referencias": 11,
       "desde": [
         "app/mapas/indice/page.tsx",
         "app/mapas/taller/page.tsx",
@@ -3176,7 +3178,7 @@
     {
       "ruta": "/mundo",
       "tipo": "pagina",
-      "referencias": 58,
+      "referencias": 60,
       "desde": [
         "app/audios/emisora-cliente.tsx",
         "app/audios/page.tsx",

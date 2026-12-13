@@ -664,6 +664,12 @@ const FR: Dict = {
   "simbolos.portada.cta": "La salle des symboles",
   "simbolos.volver": "L'ordre de bataille",
 
+
+  // v476.0 LAS CINEMÁTICAS — el cromo de las escenas (saltar/repetir/fuente).
+  "cine.saltar": "Passer",
+  "cine.repetir": "Rejouer",
+  "cine.fuente": "Source",
+  "cine.cargando": "Mesure…",
 };
 
 export default FR;

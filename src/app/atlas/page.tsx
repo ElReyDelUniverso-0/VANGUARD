@@ -15,6 +15,10 @@ import { POR_ISO2 } from "@/lib/geo-paises";
 // v403.0 — EL PESO DEL MUNDO: las naciones del atlas, medidas en una escala.
 // La sala tenía 32.340 letras y un solo visual; el pilar 2 pide ver, no leer.
 import { GraficoBarras } from "@/components/vanguard/grafico-barras";
+// v476.0 LOS NOMBRES — 249 nombres reales que vuelan a su coordenada y forman
+// el mapamundi. Sin canvas y sin una sola cifra escrita a mano.
+import { CineNombres } from "@/components/experiencia/cine/nombres";
+import { nombresDelAtlas } from "@/lib/experiencia/cine";
 
 // v294.0 EL ATLAS DEL PLANETA — el censo fuera de la cola: las cinco
 // cabezas restantes del almacén (imperio, conquest, hooks, social,
@@ -215,6 +219,11 @@ export default function AtlasPage() {
             </Link>
             ); esta sala es el archivo completo, servido sin JavaScript.
           </p>
+
+          {/* v476.0 LOS NOMBRES QUE SON UN MAPA */}
+          <div className="mt-10">
+            <CineNombres atlas={nombresDelAtlas()} />
+          </div>
 
           {/* LAS NACIONES — agrupadas por región en el orden de la fuente */}
           <section id="paises" className="mt-10" aria-label="Las naciones del planeta">
