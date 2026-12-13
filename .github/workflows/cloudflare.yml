@@ -66,14 +66,23 @@ jobs:
           node tools/arquitectura/censar.mjs
           node tools/arquitectura/grafo.mjs
           python3 - <<'EOF'
-          import json, subprocess, sys
+          import json, re, subprocess, sys
+
+          # v472.2 LA FECHA NO ES DIFERENCIA — la v472.1 solo perdonaba las claves
+          # «fecha»/«generado», pero grafo.json lleva la fecha TAMBIÉN dentro de la
+          # cadena fuente.censo («... · 2026-12-13 · 214 páginas ...»). Efecto: el
+          # release quedaba bloqueado cualquier día distinto al de la última
+          # regeneración, con el mapa perfectamente al día. Ahora se compara la
+          # ESTRUCTURA: toda fecha ISO se normaliza antes de comparar.
+          def canon(o):
+              s = json.dumps(o, sort_keys=True, ensure_ascii=False)
+              return re.sub(r"\d{4}-\d{2}-\d{2}", "<fecha>", s)
+
           ok = True
           for f in ["src/lib/arquitectura/censo.json", "src/lib/arquitectura/grafo.json"]:
               nuevo = json.load(open(f))
               viejo = json.loads(subprocess.check_output(["git", "show", f"HEAD:{f}"]))
-              for d in ("fecha", "generado"):
-                  nuevo.pop(d, None); viejo.pop(d, None)
-              if nuevo != viejo:
+              if canon(nuevo) != canon(viejo):
                   ok = False
                   print(f"::error::{f} desfasado respecto al árbol (difiere en más que la fecha de ejecución)")
           if not ok:
