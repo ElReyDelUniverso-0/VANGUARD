@@ -165,7 +165,14 @@ export async function GET(req: Request) {
     // motivo, y las páginas que lo consumen enseñan su estado de error.
     console.error("ugc GET error", e);
     return NextResponse.json(
-      { items: [], stats: { total: 0, today: 0, pending: 0, kinds: {} }, error: "El archivo de la comunidad no respondió" },
+      {
+        items: [],
+        stats: { total: 0, today: 0, pending: 0, kinds: {} },
+        error: "El archivo de la comunidad no respondió",
+        // TEMPORAL (se retira en el commit siguiente): el motivo exacto, para
+        // poder arreglarlo sin acceso a los registros de Cloudflare.
+        detalle: String((e as Error)?.message ?? e).slice(0, 240),
+      },
       { status: 503 },
     );
   }
