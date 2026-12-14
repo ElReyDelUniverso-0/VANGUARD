@@ -53,8 +53,16 @@ function Grupo<K extends string>({
 }
 
 export function ControlesAjustes({ a, set }: { a: Ajustes; set: <K extends keyof Ajustes>(k: K, v: Ajustes[K]) => void }) {
-  const ahora = pantallaActual(a);
-  const ligeroSiendo = a.ligero === "si" || (a.ligero === "auto" && pareceLigero());
+  // Server and first client render must match; device detection is client-only.
+  const [aparato, setAparato] = useState<{pantalla: "grande" | "pequena"; ligero: boolean} | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 760px)");
+    const actualizar = () => setAparato({pantalla: pantallaActual(a), ligero: a.ligero === "si" || (a.ligero === "auto" && pareceLigero())});
+    actualizar(); mq.addEventListener("change", actualizar);
+    return () => mq.removeEventListener("change", actualizar);
+  }, [a]);
+  const ahora = aparato?.pantalla ?? "detectando";
+  const ligeroSiendo = aparato?.ligero;
   return (
     <>
       <Grupo
@@ -68,7 +76,7 @@ export function ControlesAjustes({ a, set }: { a: Ajustes; set: <K extends keyof
         ]}
       />
       <Grupo
-        titulo={`Rendimiento · modo ligero ${ligeroSiendo ? "encendido" : "apagado"}`}
+        titulo={`Rendimiento · modo ligero ${ligeroSiendo === undefined ? "detectando" : ligeroSiendo ? "encendido" : "apagado"}`}
         valor={a.ligero}
         onElegir={(v) => set("ligero", v)}
         opciones={[

@@ -111,6 +111,7 @@ import { Aurora } from "@/components/vida/aurora";
 import { IntroVanguard } from "@/components/intro/intro-vanguard";
 import { CineVanguard } from "@/components/cine/cine-vanguard";
 import "@/components/intro/intro-vanguard.css";
+import "./movil-legible.css";
 import "./oscuridad.css"; // v442.0 — la última hoja de la casa
 import { Orbita } from "@/components/vida/orbita";
 import { Clasificacion } from "@/components/operacion/clasificacion";
