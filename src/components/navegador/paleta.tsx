@@ -245,12 +245,24 @@ export function PaletaUniversal({ compacto = false }: { compacto?: boolean }) {
       <button
         ref={disparadorRef}
         type="button"
-        className={compacto ? "nv-lupa nv-lupa-compacta" : "nv-lupa"}
+        // v476.1 · EL DUEÑO ABRE LA PUERTA: en la cabecera esta lupa ocupa el
+        // sitio exacto de la lupa clásica (`vx-ico`, mismo icono, misma tecla),
+        // pero detrás ya no está el ⌘K de v403.8 (155 salas y 46 puertas):
+        // está el índice entero — 197 páginas, 125 módulos y las creaciones
+        // de la gente. Una sola lupa, la buena.
+        className={compacto ? "nv-lupa-compacta vx-ico" : "nv-lupa"}
         onClick={abrir}
-        aria-label={t.search}
+        aria-label={`${t.search} · ${t.searchHint}`}
         title={`${t.search} · ${t.searchHint}`}
       >
-        <span aria-hidden="true">⌕</span>
+        {compacto ? (
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.6-3.6" strokeLinecap="round" />
+          </svg>
+        ) : (
+          <span aria-hidden="true">⌕</span>
+        )}
         <em className="nv-lupa-tecla" aria-hidden="true">⌘K</em>
       </button>
 

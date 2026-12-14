@@ -700,3 +700,39 @@ nos llene de curiosidad y explorar más Vanguard». Se ejecuta tal cual:
 este worklog en cada release.
 
 — Arena (agente)
+
+
+---
+
+## v476.1 · LA MISMA LUPA, MÁS ADENTRO
+
+**El Dueño dijo sí.** En v476.0 revirtió el menú universal «lo primero»: la portada
+vuelve a ser la presentación y la cabecera vuelve a su lupa clásica. Lo que quedó
+colgando fue la puerta: el índice entero existía y no había forma de abrirlo sin
+saber la URL. La decisión de esta versión es la más pequeña y la más útil:
+
+- **La misma lupa, más adentro.** `cabecera.tsx`: `<BuscadorUniversal/>` →
+  `<PaletaUniversal compacto/>`. Mismo sitio, mismo icono (el SVG de la casa, 17 px),
+  misma tecla ⌘K, misma altura de 38 px y mismo oro al pasar el ratón. Lo único que
+  cambia es lo que hay detrás: 197 páginas, 125 módulos y las creaciones de la gente,
+  en vez de 155 salas y 46 puertas.
+- **Una sola lupa, no dos.** La prueba de integración falla si alguien vuelve a montar
+  las dos a la vez. Lo que se superó se declara, no se duplica.
+- **Nada se borró.** El componente de la lupa clásica sigue en el árbol y sigue montado
+  en `/travesia`; la cabecera no gana botones; la portada del Dueño sigue sin capas.
+- **Y el feed respira.** `curarFechas()` en `/api/ugc`: cuando Prisma encuentra una
+  fila con `createdAt` guardado como entero (o una de 2,4 MB que no cabe), normaliza
+  la fecha en D1 y reintenta; si aun así falla, responde **503 honesto**. Antes: 503 /
+  0 piezas en el muro, la comunidad y el «para ti». Ahora: 21 piezas, `?q=mundo` → 2,
+  `?kind=decreto` → 21.
+
+**Suites:** navegación **41/0** (una prueba nueva para el encaje visual de la lupa) ·
+estudio 39/0 · arquitectura 15/0 · núcleo 30/0 · plataforma 12/0 · typecheck acotado
+(navegación + portada) sin errores · índice cotejado con el árbol en el CI.
+
+**Pendiente declarado:** los dos almacenes de favoritos antiguos siguen sin unificar;
+los tres perfiles están probados con aserciones sobre el motor real, no con personas.
+
+**Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
+
+— Arena (agente)

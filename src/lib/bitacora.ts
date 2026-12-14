@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.1",
+    nombre: "LA MISMA LUPA, MÁS ADENTRO — la cabecera del Dueño, con el índice entero detrás",
+    tipo: "nav",
+    hitos: [
+      "El Dueño conservó su cabecera y su lupa, y ahí estaba el problema: la lupa de arriba buscaba en 155 salas y 46 puertas, mientras 197 páginas de la casa seguían invisibles. Ahora la lupa ocupa el MISMO sitio, con el mismo icono, el mismo tamaño y la misma tecla ⌘K — y detrás está el índice completo: las 197 páginas del censo, los 125 módulos del Núcleo y las creaciones de la gente. No hay dos lupas: hay una, y es la buena.",
+      "Nada se borró y nadie perdió su casa: la cabecera no gana botones nuevos, la presentación sigue intacta sin capas encima, y la lupa clásica de v403.8 sigue viva y montada donde ya estaba, en /travesia. La prueba de integración vigila las dos cosas: que haya UNA lupa en la cabecera y que la clásica siga existiendo en el árbol.",
+      "Y el feed de la casa vuelve a latir: una sola fila con la fecha guardada como número entero tumbaba el muro, la comunidad, el «para ti» y la búsqueda de creaciones. El endpoint se cura solo —normaliza la fecha torcida y reintenta— y si algo vuelve a fallar lo dice con un 503 honesto en vez de fingir que no hay nada.",
+    ],
+  },
+  {
     version: "v475.0",
     nombre: "EL ÍNDICE VIVO — todo lo que buscas, todo lo que puedes descubrir",
     tipo: "tecno",

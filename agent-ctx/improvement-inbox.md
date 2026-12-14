@@ -1512,3 +1512,9 @@ Stage Summary:
 - Un solo ⌘K montado: si alguien vuelve a montar BuscadorUniversal en la cabecera, habrá DOS lupas (la prueba de integración lo detecta).
 - Los almacenes de favoritos siguen siendo dos de antes (vg171-favoritos del riel y vanguard.rebirth.favoritos.v1 de la portada nueva). El navegador usa el suyo (vg475-navegador) para pestañas/historial/colecciones. Declarado, no unificado: unificarlos requiere decisión del Dueño porque cambian qué ve cada pantalla.
 - Pendiente consciente: los módulos del índice son los del Núcleo (125); las «herramientas» internas de cada página (botones, calculadoras dentro de una sala) no son entidades navegables y no se indexan como si lo fueran.
+
+## v476.1 · LA MISMA LUPA, MÁS ADENTRO
+- Decisión del Dueño (dicha en el chat, no en el repo): conservar cabecera y lupa, pero con el índice entero detrás. Una lupa, no dos: si alguien quiere volver a la clásica, se cambia una línea en `cabecera.tsx` y `buscador-universal.tsx` sigue intacto (montado en `/travesia`).
+- El disparador compacto reusa `.vx-ico` (38 px, transparente, oro al pasar) y el SVG de 17 px: cualquier icono nuevo de cabecera debe usar esa clase para no desentonar.
+- `curarFechas()` en `/api/ugc` es autocuración de datos, no un parche de lectura: normaliza en D1 la primera vez y luego la consulta es normal. Si el feed vuelve a fallar con `recortado: true`, es señal de que algo pesa megas — no un fallo de fecha.
+- Sigue SIN hacerse, a propósito: unificar `vg171-favoritos` + `vanguard.rebirth.favoritos.v1` + `vg475-navegador` (cambia qué ve cada pantalla); y probar los tres perfiles con personas reales.

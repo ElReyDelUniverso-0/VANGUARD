@@ -22,7 +22,12 @@ import { SigiloVivo } from "@/components/vanguard/simbolos-vivos";
 // cabecera no le gusta — la cabecera vuelve a SU menú de siempre (el clásico,
 // con su lupa y su ⌘K v403.8 que busca salas y cables). Nada se borra: el
 // índice universal sigue vivo en /navegador, /buscar y /directorio.
-import { BuscadorUniversal } from "@/components/vanguard/buscador-universal";
+// v476.1 · LA MISMA LUPA, MÁS ADENTRO: el Dueño pidió conservar su cabecera y
+// su lupa. Se conservan — mismo sitio, mismo icono, misma tecla ⌘K — y lo que
+// cambia es lo que hay detrás: la Paleta Universal mira el índice completo
+// (197 páginas + 125 módulos + creaciones) en vez de solo las salas del
+// cuartel. La lupa clásica no se borra: sigue viva y montada en /travesia.
+import { PaletaUniversal } from "@/components/navegador/paleta";
 import { BotonMenuAdictivo } from "./menu-adictivo";
 import { BotonCyberRadio } from "@/components/vanguard/cyber-radio-modal";
 // v436.0 · el muelle de una sola fila: lo que no cabe, en una hoja
@@ -149,7 +154,7 @@ export function Cabecera({ ruta: rutaFija }: { ruta?: string } = {}) {
           <BotonMenuAdictivo />
           <BotonCyberRadio />
           <Reloj />
-          <BuscadorUniversal />
+          <PaletaUniversal compacto />
           {/* v432.0 ZONA CERO: el ojo de Vanguard, a un toque desde cualquier sala */}
           <Link href="/zona-cero" className="vx-zc-ojo" data-on={ruta.startsWith("/zona-cero") ? "1" : "0"} aria-label="Zona Cero: el ojo de Vanguard" title="Zona Cero">
             <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden>

@@ -386,14 +386,36 @@ await verificar("el índice se carga progresivamente, no en la primera pintura",
   afirmar(!/^import .*indice\.json/m.test(paleta), "el índice entra en la carga inicial");
 });
 
-await verificar("v476.0 · la cabecera vuelve a SU menú clásico con una sola lupa (el Dueño revirtió el mandato v475.0)", () => {
+await verificar("v476.1 · UNA sola lupa en la cabecera, y es la que mira toda la casa (el Dueño abre la puerta)", () => {
   const cab = readFileSync(join(RAIZ, "src", "components", "portada", "cabecera.tsx"), "utf8");
-  afirmar(/<BuscadorUniversal\s*\/>/.test(cab), "la cabecera no monta la lupa clásica");
+  // El Dueño conservó SU cabecera: no hay botón de menú universal montado ahí.
   afirmar(!/<BotonMenuUniversal\s*\/>/.test(cab), "el menú universal volvió a montarse en la cabecera");
-  afirmar(!/<PaletaUniversal/.test(cab), "la paleta universal volvió: DOS lupas a la vez");
-  // El índice universal no se borra: sigue vivo y a un gesto.
+  // Y conservó UNA lupa, no dos: la clásica deja el sitio, no se suma.
+  afirmar(/<PaletaUniversal\s+compacto\s*\/>/.test(cab), "la cabecera no monta la paleta universal");
+  afirmar(!/<BuscadorUniversal\s*\/>/.test(cab), "DOS lupas a la vez en la cabecera");
+  afirmar(/import \{ PaletaUniversal \} from "@\/components\/navegador\/paleta"/.test(cab), "la cabecera no importa la paleta");
+  // Nada se borró: la lupa clásica sigue viva y montada en otra casa.
+  const travesia = readFileSync(join(RAIZ, "src", "components", "travesia", "travesia.tsx"), "utf8");
+  afirmar(/<BuscadorUniversal\s*\/>/.test(travesia), "la lupa clásica desapareció de la casa");
+  afirmar(existsSync(join(RAIZ, "src", "components", "vanguard", "buscador-universal.tsx")), "se borró el componente de la lupa clásica");
+  // Y la portada del Dueño sigue intacta: la presentación, sin capas encima.
+  const portada = readFileSync(join(RAIZ, "src", "app", "page.tsx"), "utf8");
+  afirmar(!/BotonMenuUniversal|FranjaNavegador|nv-capa-portada/.test(portada), "la capa del menú universal volvió a montarse sobre la presentación");
+  afirmar(/RebirthHome/.test(portada), "la presentación dejó de montarse");
+  // El navegador de pestañas sigue vivo a un gesto.
   const nav = readFileSync(join(RAIZ, "src", "app", "navegador", "page.tsx"), "utf8");
   afirmar(/NavegadorCliente/.test(nav), "el navegador de pestañas dejó de montarse");
+});
+
+await verificar("v476.1 · la lupa nueva no se nota extraña: usa el icono y la tecla de la casa", () => {
+  const paleta = readFileSync(join(COMP, "paleta.tsx"), "utf8");
+  afirmar(/nv-lupa-compacta vx-ico/.test(paleta), "el disparador compacto no usa la clase de los iconos de la cabecera");
+  afirmar(/<svg[^>]*viewBox="0 0 24 24"/.test(paleta), "el disparador compacto no dibuja la lupa de la casa");
+  afirmar(/nv-lupa-tecla/.test(paleta), "el disparador no muestra la tecla ⌘K");
+  const css = readFileSync(join(COMP, "navegador.css"), "utf8");
+  afirmar(/\.nv-lupa-compacta \{/.test(css), "la lupa compacta no tiene estilo propio");
+  afirmar(/\.nv-lupa-compacta:focus-visible/.test(css), "la lupa compacta no se puede recorrer con el teclado a la vista");
+  afirmar(/\.nv-lupa-compacta svg \{[^}]*width: 17px/.test(css), "la lupa compacta no mide como los iconos de la cabecera (17px)");
 });
 
 await verificar("el navegador está montado en la carcasa y la franja no aparece de más", () => {
