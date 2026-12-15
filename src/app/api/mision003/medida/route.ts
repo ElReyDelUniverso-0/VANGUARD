@@ -28,8 +28,8 @@ const PASOS = new Set([
   "vuelve",
   "insignia",
   // v476.6 VN-3 MEDICIÓN — la búsqueda se mide HONESTA: solo «cuántas veces»
-  // y si hubo resultado. El texto de lo buscado JAMÁS sale del aparato (sin
-  // PII, sin intereses con nombre): «busca» = hubo resultados y «busca-vacia»
+  // y si hubo resultado. La consulta va al endpoint de búsqueda, no a esta
+  // medición: «busca» = hubo resultados y «busca-vacia»
   // = buscaron y no encontraron — el hueco más valioso de la casa.
   "busca",
   "busca-vacia",

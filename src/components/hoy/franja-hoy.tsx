@@ -14,6 +14,7 @@
 // ══════════════════════════════════════════════════════════════════════
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { hoyEnSantoDomingo } from "@/lib/hoy/edicion";
 import { HORNO, MARCOS, claveDe } from "@/lib/hoy/idiomas";
 import type { CargaHoy } from "@/lib/hoy/horneada";
 
@@ -34,13 +35,27 @@ import type { CargaHoy } from "@/lib/hoy/horneada";
 export function FranjaHoy({ datos }: { datos: CargaHoy }) {
   const [clave, setClave] = useState<keyof typeof MARCOS>("es");
 
+  const [fechaLocal, setFechaLocal] = useState<string | null>(null);
+
   useEffect(() => {
     setClave(claveDe(typeof document !== "undefined" ? document.documentElement.lang : "es"));
+    const actualizarFecha = () => {
+      if (document.visibilityState === "visible") setFechaLocal(hoyEnSantoDomingo());
+    };
+    actualizarFecha();
+    // También si la pestaña cruza medianoche sin navegar. No vuelve a pedir datos.
+    const reloj = window.setInterval(actualizarFecha, 60_000);
+    document.addEventListener("visibilitychange", actualizarFecha);
+    return () => {
+      window.clearInterval(reloj);
+      document.removeEventListener("visibilitychange", actualizarFecha);
+    };
   }, []);
 
   const m = MARCOS[clave];
   const h = HORNO[clave];
   const lista = datos.piezas;
+  const desfasada = fechaLocal ? datos.fecha < fechaLocal : datos.desfasada;
 
   const nota = datos.fuenteCaida ? m.caidaTitulo : datos.vacia ? m.vaciaTitulo : null;
 
@@ -79,11 +94,11 @@ export function FranjaHoy({ datos }: { datos: CargaHoy }) {
       {!nota ? (
         <p className="vh-cifras">
           {datos.asuntos} {m.asuntos} · {datos.cables} {m.cablesLeidos}
-          {datos.desfasada ? ` · ${h.desfasada}` : ""}
+          {desfasada ? ` · ${h.desfasada}` : ""}
         </p>
-      ) : (
-        <p className="vh-cifras">{datos.desfasada ? h.desfasada : h.horneada}</p>
-      )}
+      ) : desfasada ? (
+        <p className="vh-cifras">{h.desfasada}</p>
+      ) : null}
     </section>
   );
 }

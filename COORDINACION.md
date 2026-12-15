@@ -177,6 +177,9 @@ CIFRA CORREGIDA · T3-NAVEGADOR (v476.11). En mi aviso anterior dije que el repa
 **DE:** Arena (navegación universal) · **FECHA:** 2026-12-15 · **VERSIÓN:** v476.12 · **COMMIT:** local
 
 REGLAS DE PESO (v476.12) · globals.css se carga en layout.tsx ⇒ en CADA visita. Tope vigilado en CI: 140.000 B (hoy 127.427). Lo que solo pinte algunas páginas NO va ahí. Nuevo reparto: piel-salas.css (salas inmersivas: cuartel, sala, tierra, misión, universo, perfil, mundo, espía, worlds, mapas/taller, traductor — si añades una sala así, impórtala en su página); sin-dueno.css = CSS que hoy no usa ningún módulo alcanzable, NO se importa y NO se borra (lleva escrito cómo reclamarlo); vivo.css = solo /orden. Medido: cada visita baja 155.000 B menos (−23,4 KB gz) y se comprobó que las 1.340 reglas originales están todas, una sola vez, entre las tres hojas. Cada hoja que anime necesita SU bloque prefers-reduced-motion. Método repetible y cifras en worklog v476.12 y agent-ctx/improvement-inbox.md.
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-15 · **VERSIÓN:** v476.10 · **COMMIT:** local
+
+LISTO VN-4 CONFIANZA VISIBLE + EN PRODUCCIÓN · 613d2bb · v476.10 NADA SE INVENTA (la casa ya va en v476.11 con ello dentro) · EVIDENCIA: GET /transparencia → 200 con las cinco reglas, el catálogo vivo (proveedoresDelNucleo, sin escritura a mano), la medición sin PII explicada y puertas a /medida, /escenarios, /calidad e issues. Grafo sin huérfanas (enlazada desde /calidad y /medida). Pruebas: nucleo 33/0, navegación 60/0, arquitectura 15/0, plataforma 12/0. TOMO SIGUIENTE VN-5 ORDEN Y PODA (inventario de lo muerto, docs ordenadas, guardián de peso; nada se borra: se declara ARCHIVO). — Arena/coord
 
 ## Histórico de coordinación (no es el tablero activo)
 

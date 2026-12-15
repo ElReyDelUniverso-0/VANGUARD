@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FiltroPaises } from "./filtro-paises";
 import {
   PAISES_ATLAS,
   PERSONAS_ATLAS,
@@ -219,57 +220,62 @@ export default function AtlasPage() {
           {/* LAS NACIONES — agrupadas por región en el orden de la fuente */}
           <section id="paises" className="mt-10" aria-label="Las naciones del planeta">
             <h2 className="text-lg font-bold text-zinc-100">LAS NACIONES DEL PLANETA</h2>
-            {REGIONES.map((reg) => (
-              <div key={reg} className="mt-5">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
-                  {`${reg} ×${PAISES_ATLAS.filter((p) => p.region === reg).length}`}
-                </p>
-                <div className="mt-2 grid gap-3 sm:grid-cols-2">
-                  {PAISES_ATLAS.filter((p) => p.region === reg).map((p) => {
-                    const g = POR_ISO2.get(p.id) ?? null;
-                    return (
-                    <article
-                      key={p.id}
-                      id={`pais-${p.id}`}
-                      className="scroll-mt-24 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4"
-                      aria-label={p.nombre}
-                    >
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                        {p.capital}
-                      </p>
-                      <h3 className="mt-1 text-sm font-semibold text-zinc-100">{p.nombre}</h3>
-                      <p className="mt-2 font-mono text-[11px] text-cyan-hud">
-                        población: {fmtMillones(p.poblacion)} · superficie: {fmtKm2(p.superficie)}
-                      </p>
-                      <p className="mt-1 text-xs text-zinc-400">
-                        <span className="text-zinc-500">idiomas:</span> {p.idiomas}
-                      </p>
-                      <p className="mt-1 text-xs text-zinc-400">
-                        <span className="text-zinc-500">moneda:</span> {p.moneda}
-                      </p>
-                      <p className="mt-1 text-xs text-zinc-400">
-                        <span className="text-zinc-500">gobierno:</span> {p.gobierno}
-                      </p>
-                      <p className="mt-1 text-xs text-zinc-400">
-                        <span className="text-zinc-500">líder:</span> {p.lider}
-                      </p>
-                      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">{p.dato}</p>
-                      {g && (
-                        <p className="mt-2">
-                          <Link
-                            href={`/tierra?volar=${g.lat.toFixed(4)},${g.lng.toFixed(4)}&pais=${g.num}`}
-                            className="text-cyan-400 underline"
-                          >
-                            ver en el planeta (VANGUARD EARTH) →
-                          </Link>
-                        </p>
-                      )}
-                    </article>
-                    );
-                  })}
+            <FiltroPaises listaId="atlas-lista-paises" />
+            <div id="atlas-lista-paises">
+              {REGIONES.map((reg) => (
+                <div key={reg} className="mt-5" data-atlas-region>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
+                    {`${reg} ×${PAISES_ATLAS.filter((p) => p.region === reg).length}`}
+                  </p>
+                  <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                    {PAISES_ATLAS.filter((p) => p.region === reg).map((p) => {
+                      const g = POR_ISO2.get(p.id) ?? null;
+                      return (
+                        <article
+                          key={p.id}
+                          id={`pais-${p.id}`}
+                          data-atlas-ficha={`${p.nombre} ${p.capital}`}
+                          data-atlas-siglas={`${p.id} ${g?.iso3.toLowerCase() ?? ""}`}
+                          className="scroll-mt-24 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4"
+                          aria-label={p.nombre}
+                        >
+                          <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                            {p.capital}
+                          </p>
+                          <h3 className="mt-1 text-sm font-semibold text-zinc-100">{p.nombre}</h3>
+                          <p className="mt-2 font-mono text-[11px] text-cyan-hud">
+                            población: {fmtMillones(p.poblacion)} · superficie: {fmtKm2(p.superficie)}
+                          </p>
+                          <p className="mt-1 text-xs text-zinc-400">
+                            <span className="text-zinc-500">idiomas:</span> {p.idiomas}
+                          </p>
+                          <p className="mt-1 text-xs text-zinc-400">
+                            <span className="text-zinc-500">moneda:</span> {p.moneda}
+                          </p>
+                          <p className="mt-1 text-xs text-zinc-400">
+                            <span className="text-zinc-500">gobierno:</span> {p.gobierno}
+                          </p>
+                          <p className="mt-1 text-xs text-zinc-400">
+                            <span className="text-zinc-500">líder:</span> {p.lider}
+                          </p>
+                          <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">{p.dato}</p>
+                          {g && (
+                            <p className="mt-2">
+                              <Link
+                                href={`/tierra?volar=${g.lat.toFixed(4)},${g.lng.toFixed(4)}&pais=${g.num}`}
+                                className="text-cyan-400 underline"
+                              >
+                                ver en el planeta (VANGUARD EARTH) →
+                              </Link>
+                            </p>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </section>
 
           {/* LAS PERSONAS — agrupadas por categoría en el orden de la fuente */}

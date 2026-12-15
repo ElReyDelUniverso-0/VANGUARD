@@ -533,6 +533,17 @@ await verificar("dos medios con el mismo asunto sí son confirmación — y se c
   afirmar(/2 medios distintos/.test(H.porQueImporta(primero)), "la explicación no cuenta los medios");
 });
 
+await verificar("la edición corta el día a medianoche de Santo Domingo, no a medianoche UTC", () => {
+  const antes = "2026-12-15T03:59:59.999Z";
+  const despues = "2026-12-15T04:00:00.000Z";
+  afirmar(H.hoyEnSantoDomingo(Date.parse(antes)) === "2026-12-14", "el día cambió antes de medianoche local");
+  afirmar(H.hoyEnSantoDomingo(Date.parse(despues)) === "2026-12-15", "el día no cambió a medianoche local");
+  const notas = [cable({ id: "antes", fecha: antes }), cable({ id: "despues", fecha: despues })];
+  afirmar(H.edicionDelDia(notas, "2026-12-14").piezas[0]?.id === "antes", "perdió un cable de la noche local");
+  afirmar(H.edicionDelDia(notas, "2026-12-15").piezas[0]?.id === "despues", "la edición nueva absorbió cables de ayer");
+  afirmar(H.fechaDe("2026-12-15T00:00:00-04:00") === "2026-12-15" && H.fechaDe("sin fecha") === "", "fecha con zona o inválida mal resuelta");
+});
+
 await verificar("el artículo original conserva la atribución y sobrevive a la hornada", () => {
   const fecha = "2026-12-11";
   const titular = "El banco central sube los tipos de interés en la reunión de diciembre";

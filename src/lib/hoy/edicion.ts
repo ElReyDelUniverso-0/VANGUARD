@@ -98,7 +98,9 @@ export function parecido(a: string, b: string): number {
 const MISMO_ASUNTO = 0.34;
 
 export function fechaDe(iso: string): string {
-  return String(iso || "").slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return fechaValida(iso) ? iso : "";
+  const instante = Date.parse(iso);
+  return Number.isFinite(instante) ? hoyEnSantoDomingo(instante) : "";
 }
 
 export function fechaValida(s: string): boolean {
@@ -108,14 +110,15 @@ export function fechaValida(s: string): boolean {
 }
 
 /** La fecha de HOY en la zona del Dueño — la URL de la edición no depende del servidor. */
+const FORMATO_DIA = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Santo_Domingo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 export function hoyEnSantoDomingo(instante = Date.now()): string {
-  const f = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Santo_Domingo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });
-  return f.format(new Date(instante)); // en-CA ya da AAAA-MM-DD
+  return FORMATO_DIA.format(instante); // en-CA ya da AAAA-MM-DD
 }
 
 /** Acepta únicamente un enlace absoluto de lectura, sin credenciales. */

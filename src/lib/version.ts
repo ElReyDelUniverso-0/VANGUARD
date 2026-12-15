@@ -6705,6 +6705,7 @@
 // ═══════════════════════════════════════════════════════════════════
 // (versión anterior) export const APP_VERSION = "v416.0";
 // (codename anterior) export const APP_CODENAME = "EL PESO EN SU SITIO";
+// (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
 // «aproximadamente 10 FPS» en una animación que giraba.
@@ -7947,7 +7948,7 @@
 // ═══════════════════════════════════════════════════════════════════
 // (anterior) export const APP_VERSION = "v476.2";
 // (anterior) export const APP_CODENAME = "EL TABLÓN";
-// (anterior) export const APP_VERSION_ANTERIOR = "v476.9"; // EL RELEVO DE LA CASA
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.11"; // relevo de la casa
 // (anterior) export const APP_VERSION = "v476.4";
 // (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
@@ -7975,6 +7976,8 @@
 // de bajar 11.966 B (1.509 B gz) que no usan. Nada se borró: la otra mitad está
 // en su hoja, con su propio guardián de movimiento reducido. El menú universal
 // sigue declarado y sigue sin montarse (reversión del Dueño en v476.0).
+// (anterior) export const APP_VERSION = "v476.11";
+// (anterior) export const APP_CODENAME = "LA LUPA LIGERA";
 // ── v476.12 EL PESO EN SU SITIO — la hoja de todos, adelgazada a lo suyo.
 // `globals.css` se carga en `layout.tsx`: cada visita a cada página la baja
 // entera. Medido con el grafo de imports real de la casa (dinámicos incluidos),

@@ -14,11 +14,15 @@ name: Cloudflare — construir y publicar la casa (Workers & Pages)
 on:
   push:
     branches: [main]
+    paths-ignore: [COORDINACION.md]
+  # 07:17 en Santo Domingo (UTC−4). Evitar el inicio de hora, donde hay más cola.
+  schedule:
+    - cron: '17 11 * * *'
   workflow_dispatch: {}
 
 concurrency:
   group: cloudflare-produccion
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   construir-y-publicar:
@@ -139,6 +143,18 @@ jobs:
       - name: "Hornear la edición del día (fuera del Worker: sin techo de CPU)"
         run: node tools/hoy/hornear.mjs
         continue-on-error: true
+
+      - name: Conservar la edición pública si la hornada programada falló
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          node - <<'JS'
+          const data = require('./src/lib/hoy/edicion-horneada.json');
+          const edad = Date.now() - data.generado;
+          if (!Number.isFinite(edad) || edad < 0 || edad >= 15 * 60_000 || data.fuenteCaida || !(data.mediosVivos > 0)) {
+            console.error('::error::La hornada programada no es nueva o no respondió ningún medio. Se conserva el sitio que ya está en producción.');
+            process.exit(1);
+          }
+          JS
 
       - name: Construir con OpenNext
         run: npx opennextjs-cloudflare build
