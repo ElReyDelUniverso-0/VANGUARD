@@ -8023,9 +8023,6 @@
 // src/lib/espia.ts y escribe src/lib/espia/horneada.json; la sala solo LEE.
 // Cero red, cero BD, cero 1102. La frescura se dice: `generado` viaja en el
 // dato. Y lo que no llegó se declara: fuente en «SIN SEÑAL», no relleno.
-export const APP_VERSION = "v476.17";
-export const APP_CODENAME = "LA SALA QUE RESPIRA";
-export const APP_VERSION_ANTERIOR = "v476.16"; // LA FUENTE VERDADERA
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
@@ -8331,6 +8328,9 @@ export const APP_VERSION_ANTERIOR = "v476.16"; // LA FUENTE VERDADERA
 // (anterior) export const APP_VERSION = "v476.16";
 // (anterior) export const APP_CODENAME = "LA FUENTE VERDADERA";
 // (anterior) export const APP_VERSION_ANTERIOR = "v476.13";
+export const APP_VERSION = "v476.17";
+export const APP_CODENAME = "LA SALA QUE RESPIRA";
+export const APP_VERSION_ANTERIOR = "v476.16";
 export const APP_VERSION_LABEL = `${APP_VERSION} · ${APP_CODENAME}`;
 // v361.0 EL MAPA QUE EXPLICA — cuadragesima-cuarta ronda del autociclo, FASE 2
 // del mandato del Dueño: «también haz mapas como animados explicando conflictos
