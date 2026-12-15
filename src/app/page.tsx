@@ -16,6 +16,17 @@ export const metadata: Metadata = {
   description: 'Explora, crea y conecta. Conocimiento, mundos, mapas, simuladores y creadores en un solo universo.',
   alternates: { canonical: '/' },
 };
+// v476.6 · LA ENTRADA VIVA: al pie de la presentación, la edición del día.
+// No es una capa ni un menú (D1 sigue intacto): es contenido, pedido cuando el
+// navegador está libre, con sus estados honestos. La portada sigue estática.
+import { FranjaHoy } from "@/components/hoy/franja-hoy";
+
 export default function Home() {
-  return <><RebirthHome catalogo={CATALOGO} /><IntroUmbral datos={datosDelUmbral()} /></>;
+  return (
+    <>
+      <RebirthHome catalogo={CATALOGO} />
+      <FranjaHoy />
+      <IntroUmbral datos={datosDelUmbral()} />
+    </>
+  );
 }

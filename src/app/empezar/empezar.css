@@ -334,3 +334,29 @@
   .m3-interes { transition: none; }
   .m3-interes:hover { transform: none; }
 }
+
+/* Primer contacto: acciones sin JavaScript antes de la guía opcional. */
+.m3-regreso{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px;color:#e6edf3;text-decoration:none;font-size:.9rem}
+.m3-cabecera{padding-top:clamp(22px,5vw,50px)}
+.m3-h1{font-family:var(--vx-marca,system-ui),sans-serif;font-size:clamp(2.15rem,6vw,4.25rem)}
+.m3-h1 em{color:#e8c56a}
+.m3-atajos,.m3-pie-catalogo{max-width:980px;margin:0 auto;padding:20px}
+.m3-atajos-cab{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.m3-atajos-cab h2{margin:0;font:650 1.25rem/1.2 system-ui,sans-serif;color:#e6edf3}
+.m3-atajos-cab a{display:inline-flex;align-items:center;min-height:44px;color:#e8c56a;text-decoration:underline;text-underline-offset:.22em}
+.m3-atajos-lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.m3-atajo{display:grid;position:relative;grid-template-columns:1fr auto;align-content:start;gap:8px;min-height:100%;padding:15px;border:1px solid #31404c;border-top-color:#e8c56a;border-radius:8px;background:var(--vx-card,#0d1118);color:#e6edf3;text-decoration:none}
+.m3-atajo:hover{border-color:#e8c56a;background:var(--vx-bg2,#0a0d13)}
+.m3-atajo-signo{font-size:1.28rem;line-height:1;color:#e8c56a}
+.m3-atajo-verbo{grid-column:1/-1;color:#e8c56a;font-size:.7rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+.m3-atajo strong{grid-column:1/-1;font-size:1rem;line-height:1.23}
+.m3-atajo-detalle{grid-column:1/-1;color:#b2c1ce;font-size:.88rem;line-height:1.42}
+.m3-atajo-ir{grid-column:2;grid-row:1;color:#e8c56a}
+.m3-pag :is(a,button):focus-visible,.m3-titulo:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+#m3-guia,.m3-titulo{scroll-margin-top:76px}
+@media(max-width:760px){
+  .m3-atajos-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m3-pag :is(.m3-atajos-cab a,.m3-regreso,.m3-libre,.m3-abrir,.m3-interes){min-height:44px!important}
+  .m3-pag :is(.m3-libre,.m3-abrir){font-size:.95rem}
+}
+@media(max-width:390px){.m3-atajo{padding:11px;gap:6px}}

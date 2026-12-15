@@ -13,7 +13,7 @@
 // correo, ni nombre, ni cuenta. Todo lo que recuerda vive en su aparato.
 // ═══════════════════════════════════════════════════════════════════════════
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Ficha } from "@/lib/descubrimiento/fichas";
 import { leer, progresoVacio, type Progreso } from "@/lib/descubrimiento/progreso";
@@ -38,13 +38,24 @@ export function EmpezarCliente() {
   const [progreso, setProgreso] = useState<Progreso>(() => progresoVacio(0));
   const [interes, setInteres] = useState<string | null>(null);
   const [listo, setListo] = useState(false);
+  const moverFoco = useRef(false);
+  const cambiarEtapa = useCallback((n: Etapa) => {
+    moverFoco.current = true;
+    setEtapa(n);
+  }, []);
+  useEffect(() => {
+    if (moverFoco.current) {
+      moverFoco.current = false;
+      document.getElementById(`m3-p${etapa}`)?.focus();
+    }
+  }, [etapa]);
 
   // Todo se lee en el navegador: el servidor no sabe nada de ti (ni falta).
   useEffect(() => {
     const m = marcarPaso("llega");
     setMedida(m);
     setProgreso(leer());
-    if (m.interes) {
+    if (m.interes || m.porLibre) {
       setInteres(m.interes);
       setEtapa(2);
     }
@@ -56,13 +67,13 @@ export function EmpezarCliente() {
     const m = fijarInteres(id, id === null);
     setMedida(m);
     setInteres(id);
-    setEtapa(2);
+    cambiarEtapa(2);
     enviarSenal("elige");
-  }, []);
+  }, [cambiarEtapa]);
 
   const recomendadas = useMemo<Ficha[]>(
-    () => (interes ? recomendarPorInteres(interes, progreso, 3) : []),
-    [interes, progreso],
+    () => etapa === 2 ? recomendarPorInteres(interes, progreso, 3) : [],
+    [etapa, interes, progreso],
   );
 
   const interesElegido = interesPorId(interes);
@@ -84,10 +95,10 @@ export function EmpezarCliente() {
   // depende de lo que el aparato recuerda (tu interés, tus insignias) se ajusta
   // después de montar. `listo` sigue gobernando el paso 3.
   return (
-    <div className="m3-envoltorio">
+    <div className="m3-envoltorio" id="m3-guia">
       <ol className="m3-pasos" aria-label="Pasos de la incorporación">
         {([1, 2, 3] as Etapa[]).map((n) => (
-          <li key={n} className={n === etapa ? "m3-paso m3-paso--aqui" : n < etapa ? "m3-paso m3-paso--hecho" : "m3-paso"}>
+          <li key={n} aria-current={n === etapa ? "step" : undefined} className={n === etapa ? "m3-paso m3-paso--aqui" : n < etapa ? "m3-paso m3-paso--hecho" : "m3-paso"}>
             <span className="m3-paso-num">{n}</span>
             <span className="m3-paso-txt">
               {n === 1 ? "Qué te trae aquí" : n === 2 ? "Por dónde empezar" : "Dónde estás"}
@@ -99,7 +110,7 @@ export function EmpezarCliente() {
       {/* ─────────────────────────── PASO 1 ─────────────────────────── */}
       {etapa === 1 && (
         <section className="m3-panel" aria-labelledby="m3-p1">
-          <h2 id="m3-p1" className="m3-titulo">¿Qué te trae aquí hoy?</h2>
+          <h2 id="m3-p1" tabIndex={-1} className="m3-titulo">¿Qué te trae aquí hoy?</h2>
           <p className="m3-sub">
             Una respuesta y ya está: no hay formulario, no hay cuenta, no hay correo. Se puede cambiar
             cuando quieras y no se guarda en ningún servidor.
@@ -133,13 +144,13 @@ export function EmpezarCliente() {
       {/* ─────────────────────────── PASO 2 ─────────────────────────── */}
       {etapa === 2 && (
         <section className="m3-panel" aria-labelledby="m3-p2">
-          <h2 id="m3-p2" className="m3-titulo">
+          <h2 id="m3-p2" tabIndex={-1} className="m3-titulo">
             {interesElegido ? `Empezar por aquí: ${interesElegido.titulo.toLowerCase()}` : "Tres puertas para empezar"}
           </h2>
           <p className="m3-sub">
             {interesElegido
-              ? "Estas salas son las que responden a lo que buscas y ninguna está pisada todavía. Elige una y empieza por su primer paso."
-              : "Elegiste ir por libre (y me parece bien). Estas son tres puertas grandes de la casa, por si apetece."}
+              ? "Elegimos salas para tu interés, con preferencia por las que todavía no has visitado."
+              : "No hace falta elegir un tema. Puedes empezar por cualquiera de estas salas."}
           </p>
 
           <div className="m3-fichas">
@@ -163,10 +174,10 @@ export function EmpezarCliente() {
           </div>
 
           <div className="m3-salidas">
-            <button type="button" className="m3-libre" onClick={() => setEtapa(1)}>
+            <button type="button" className="m3-libre" onClick={() => cambiarEtapa(1)}>
               ← Cambiar lo que busco
             </button>
-            <button type="button" className="m3-libre" onClick={() => setEtapa(3)}>
+            <button type="button" className="m3-libre" onClick={() => cambiarEtapa(3)}>
               Ya sé por dónde voy →
             </button>
           </div>
@@ -176,7 +187,7 @@ export function EmpezarCliente() {
       {/* ─────────────────────────── PASO 3 ─────────────────────────── */}
       {etapa === 3 && (
         <section className="m3-panel" aria-labelledby="m3-p3">
-          <h2 id="m3-p3" className="m3-titulo">Dónde estás (y qué te queda)</h2>
+          <h2 id="m3-p3" tabIndex={-1} className="m3-titulo">Dónde estás (y qué te queda)</h2>
           <p className="m3-sub">
             Esto vive solo en este aparato. No hay rachas, ni premios por entrar todos los días, ni
             avisos para que vuelvas: una insignia se gana una vez y no se pierde nunca.

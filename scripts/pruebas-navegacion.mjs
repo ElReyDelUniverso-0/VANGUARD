@@ -636,6 +636,41 @@ await verificar("v476.4 · el contrato de identidad se cumple de verdad (se ejec
   afirmar(/IDENTIDAD\.md/.test(tablero), "el tablero no remite al contrato (aceptación de T7)");
 });
 
+// ══ I · LA ENTRADA VIVA Y LA ÚLTIMA LUPA (v476.6) ════════════════════
+console.log("\nI · LA ENTRADA VIVA");
+
+await verificar("la portada se actualiza SIN dejar de ser estática y SIN capas de menú (D1 + velocidad)", () => {
+  const portada = readFileSync(join(RAIZ, "src", "app", "page.tsx"), "utf8");
+  afirmar(/FranjaHoy/.test(portada), "la portada no monta la franja de hoy");
+  afirmar(/force-static/.test(portada), "la portada dejó de ser estática para mostrar la edición");
+  afirmar(!/nv-capa-portada|BotonMenuUniversal|PaletaUniversal/.test(portada), "se coló una capa de menú en la portada");
+  const franja = readFileSync(join(RAIZ, "src", "components", "hoy", "franja-hoy.tsx"), "utf8");
+  afirmar(/requestIdleCallback/.test(franja), "la franja bloquea la primera pintura");
+  afirmar(/\/api\/hoy/.test(franja), "la franja no pide la edición a su puerta");
+  for (const estado of ["fuenteCaida", "vacia", "franjaError"]) {
+    afirmar(franja.includes(estado), `la franja no declara el estado «${estado}»`);
+  }
+  afirmar(!/dark:|className="hoy-/.test(franja), "la franja se apoya en clases de otra hoja");
+});
+
+await verificar("la puerta /api/hoy sirve la edición corta, con caché de borde y sin datos inventados", () => {
+  const api = readFileSync(join(RAIZ, "src", "app", "api", "hoy", "route.ts"), "utf8");
+  afirmar(/slice\(0, 3\)/.test(api), "no limita a 3 titulares");
+  afirmar(/s-maxage=300/.test(api), "no declara caché de borde (coste de CPU por visita)");
+  afirmar(/edicionDelDia/.test(api), "no usa el motor de la edición");
+  afirmar(!/Math\.random|noticias: \[/.test(api), "fabrica contenido en la API");
+  const censoApi = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "arquitectura", "censo.json"), "utf8"));
+  afirmar(censoApi.rutas.some((r) => r.ruta === "/api/hoy"), "el censo no conoce /api/hoy");
+});
+
+await verificar("la última sala sin buscador ya lo tiene (y su marco no se toca)", () => {
+  const pag = readFileSync(join(RAIZ, "src", "app", "conocimiento", "page.tsx"), "utf8");
+  afirmar(/PaletaUniversal/.test(pag), "/conocimiento sigue sin lupa");
+  afirmar(/kg-lupa-fija/.test(pag), "la lupa no tiene su sitio reservado");
+  const explorador = readFileSync(join(RAIZ, "src", "components", "conocimiento", "explorador.tsx"), "utf8");
+  afirmar(!/PaletaUniversal/.test(explorador), "se metió la lupa DENTRO del marco del explorador");
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

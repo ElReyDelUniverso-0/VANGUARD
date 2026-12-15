@@ -2,17 +2,17 @@
   "version": "v412.0",
   "fecha": "2026-12-15",
   "paginas": 224,
-  "rutasApi": 149,
-  "total": 373,
+  "rutasApi": 150,
+  "total": 374,
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 14.04,
+  "mediaReferencias": 14.08,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 154,
+      "referencias": 155,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -43,12 +43,12 @@
     {
       "ruta": "/academia",
       "tipo": "pagina",
-      "referencias": 26,
+      "referencias": 27,
       "desde": [
         "app/academia/cursos/[slug]/page.tsx",
         "app/academia/ejercicios/page.tsx",
         "app/cuaderno/page.tsx",
-        "components/conocimiento/academia.tsx"
+        "app/empezar/page.tsx"
       ]
     },
     {
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 180,
+      "referencias": 181,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -793,6 +793,15 @@
         "app/estado/page.tsx",
         "components/vanguard/connection-watchdog.tsx",
         "lib/agentes-autonomos.ts"
+      ]
+    },
+    {
+      "ruta": "/api/hoy",
+      "tipo": "api",
+      "referencias": 2,
+      "desde": [
+        "components/hoy/franja-hoy.tsx",
+        "lib/api/catalogo.ts"
       ]
     },
     {
@@ -1569,12 +1578,12 @@
     {
       "ruta": "/atlas",
       "tipo": "pagina",
-      "referencias": 34,
+      "referencias": 35,
       "desde": [
+        "app/empezar/page.tsx",
         "app/labs/page.tsx",
         "app/mapas/page.tsx",
-        "app/mundos/[iso]/page.tsx",
-        "app/navegacion/navegacion-sala.tsx"
+        "app/mundos/[iso]/page.tsx"
       ]
     },
     {
@@ -2392,12 +2401,12 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 14,
+      "referencias": 15,
       "desde": [
         "app/creadores/page.tsx",
+        "app/empezar/page.tsx",
         "app/estudio/galeria/page.tsx",
-        "app/estudio/mundo/[id]/page.tsx",
-        "components/estudio/estudio.tsx"
+        "app/estudio/mundo/[id]/page.tsx"
       ]
     },
     {
@@ -2537,21 +2546,23 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 5,
       "desde": [
+        "app/empezar/page.tsx",
         "app/hoy/[fecha]/page.tsx",
         "app/hoy/edicion-vista.tsx",
-        "components/rebirth/inicio.tsx"
+        "components/hoy/franja-hoy.tsx"
       ]
     },
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 5,
       "desde": [
+        "app/empezar/page.tsx",
         "app/hoy/edicion-vista.tsx",
         "app/hoy/page.tsx",
-        "components/rebirth/inicio.tsx"
+        "components/hoy/franja-hoy.tsx"
       ]
     },
     {
@@ -3286,7 +3297,7 @@
     {
       "ruta": "/noticia/[id]",
       "tipo": "pagina",
-      "referencias": 34,
+      "referencias": 35,
       "desde": [
         "app/audios/emisora-cliente.tsx",
         "app/conflicto/[tag]/page.tsx",

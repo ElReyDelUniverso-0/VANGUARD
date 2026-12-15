@@ -20,7 +20,7 @@ export const MARCOS = {
     limitesTexto: "Solo medios en español de la lista de la casa. Los resúmenes son del medio, no nuestros. Ninguna cifra se corrige ni se completa por nuestra cuenta, y ninguna noticia se publica sin enlace a su fuente.",
     generada: "Edición generada",
     fuenteDe: "Fuente",
-    abrir: "Abrir la ficha", indice: "Índice de la casa",
+    abrir: "Abrir la ficha", indice: "Índice de la casa", franjaError: "La edición no cargó. Abre /hoy para intentarlo de nuevo.",
   },
   en: {
     kicker: "The daily edition",
@@ -39,7 +39,7 @@ export const MARCOS = {
     limitesTexto: "Spanish-language outlets from the house list only. Summaries belong to the outlet, not to us. No figure is corrected or completed on our own, and no story is published without a link to its source.",
     generada: "Edition generated",
     fuenteDe: "Source",
-    abrir: "Open the record", indice: "House index",
+    abrir: "Open the record", indice: "House index", franjaError: "The edition did not load. Open /hoy to try again.",
   },
   pt: {
     kicker: "A edição do dia",
@@ -58,7 +58,7 @@ export const MARCOS = {
     limitesTexto: "Apenas meios em espanhol da lista da casa. Os resumos são do meio, não nossos. Nenhum número é corrigido ou completado por nós.",
     generada: "Edição gerada",
     fuenteDe: "Fonte",
-    abrir: "Abrir a ficha", indice: "Índice da casa",
+    abrir: "Abrir a ficha", indice: "Índice da casa", franjaError: "A edição não carregou. Abre /hoy para tentar de novo.",
   },
   fr: {
     kicker: "L'édition du jour",
@@ -77,7 +77,7 @@ export const MARCOS = {
     limitesTexto: "Médias en espagnol de la liste de la maison uniquement. Les résumés appartiennent au média, pas à nous. Aucun chiffre n'est corrigé ni complété par nos soins.",
     generada: "Édition générée",
     fuenteDe: "Source",
-    abrir: "Ouvrir la fiche", indice: "Index de la maison",
+    abrir: "Ouvrir la fiche", indice: "Index de la maison", franjaError: "L'édition n'a pas chargé. Ouvrez /hoy pour réessayer.",
   },
   de: {
     kicker: "Die Ausgabe des Tages",
@@ -96,7 +96,7 @@ export const MARCOS = {
     limitesTexto: "Nur spanischsprachige Medien von der Hausliste. Zusammenfassungen gehören dem Medium, nicht uns. Keine Zahl wird von uns korrigiert oder ergänzt.",
     generada: "Ausgabe erstellt",
     fuenteDe: "Quelle",
-    abrir: "Datensatz öffnen", indice: "Hausindex",
+    abrir: "Datensatz öffnen", indice: "Hausindex", franjaError: "Die Ausgabe wurde nicht geladen. Öffne /hoy erneut.",
   },
   it: {
     kicker: "L'edizione del giorno",
@@ -115,7 +115,7 @@ export const MARCOS = {
     limitesTexto: "Solo testate in spagnolo della lista della casa. I riassunti sono della testata, non nostri. Nessuna cifra viene corretta o completata da noi.",
     generada: "Edizione generata",
     fuenteDe: "Fonte",
-    abrir: "Apri la scheda", indice: "Indice della casa",
+    abrir: "Apri la scheda", indice: "Indice della casa", franjaError: "L'edizione non si è caricata. Apri /hoy per riprovare.",
   },
   ru: {
     kicker: "Выпуск дня",
@@ -134,7 +134,7 @@ export const MARCOS = {
     limitesTexto: "Только испаноязычные издания из списка дома. Резюме принадлежат изданию, а не нам. Ни одна цифра не исправляется и не дополняется нами.",
     generada: "Выпуск создан",
     fuenteDe: "Источник",
-    abrir: "Открыть карточку", indice: "Индекс дома",
+    abrir: "Открыть карточку", indice: "Индекс дома", franjaError: "Выпуск не загрузился. Откройте /hoy и попробуйте снова.",
   },
   zh: {
     kicker: "每日版",
@@ -153,7 +153,7 @@ export const MARCOS = {
     limitesTexto: "仅限本宅名单中的西语媒体。摘要属于媒体本身，不属我们。任何数字都不由我们更正或补全。",
     generada: "版本生成于",
     fuenteDe: "来源",
-    abrir: "打开记录", indice: "宅内索引",
+    abrir: "打开记录", indice: "宅内索引", franjaError: "版本未加载。打开 /hoy 重试。",
   },
 } as const;
 

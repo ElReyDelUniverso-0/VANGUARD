@@ -29,6 +29,16 @@ export const BITACORA: EntradaBitacora[] = [
     ],
   },
   {
+    version: "v476.6",
+    nombre: "LA ENTRADA VIVA — la portada enseña el día, y la última sala sin buscador ya lo tiene",
+    tipo: "nav",
+    hitos: [
+      "El Dueño pidió entrar y ver la casa viva. La portada es la presentación y es estática — dos cosas que no se tocan —, así que la frescura no entra por el HTML: entra al pie, cuando el navegador está libre, con tres titulares de la edición del día, su fuente y su sello de confirmación. Si el día está vacío lo dice; si las fuentes no responden, lo dice; si no carga, lo dice. Nunca una fila de huecos vacíos disfrazada de noticias.",
+      "Y la casa se queda sin rincones ciegos: /conocimiento era el último explorador a pantalla completa sin la lupa de la casa. No se le tocó ni una línea de su marco: se le colgó la misma lupa (⌘K) en una esquina, para que desde la enciclopedia también se pueda saltar a cualquiera de las 224 páginas.",
+      "Nada de esto abre una capa encima de la presentación ni un menú nuevo: es contenido, y la prueba vigila que la portada siga estática, sin capas, y que la franja no bloquee la primera pintura.",
+    ],
+  },
+  {
     version: "v476.4",
     nombre: "EL CONTRATO DE IDENTIDAD — las estéticas dejan de pelearse",
     tipo: "nav",
