@@ -1,5 +1,14 @@
 name: Vanguard Studio — aplicación real
 on:
+  pull_request:
+    paths:
+      - 'src/components/estudio/**'
+      - 'src/lib/estudio/**'
+      - 'src/components/portada/modulos.ts'
+      - 'src/app/estudio/page.tsx'
+      - 'tools/rendimiento/*studio*'
+      - 'tsconfig.studio.json'
+      - '.github/workflows/studio-unificado.yml'
   workflow_dispatch: {}
 permissions:
   contents: read
