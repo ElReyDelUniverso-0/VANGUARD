@@ -107,8 +107,10 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
     const id = setTimeout(() => {
       try {
         guardarSesion(localStorage, mundo, versiones);
+        setBloqueado(false);
         setGuardado(new Date().toLocaleTimeString());
       } catch {
+        setGuardado("");
         setBloqueado(true);
       }
     }, 700);
@@ -180,8 +182,11 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
       setBiblioteca(guardarMundo(localStorage, mundo));
       guardarSesion(localStorage, mundo, v);
       setGuardado(new Date().toLocaleTimeString());
+      setBloqueado(false);
       setAviso(t.saved);
     } catch {
+      setGuardado("");
+      setAviso("");
       setBloqueado(true);
     }
   }
@@ -363,7 +368,7 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
             </>
           )}
 
-          {bloqueado && <div className="vg-est-error" style={{ marginTop: 12 }}>{t.limits}</div>}
+          {bloqueado && <div className="vg-est-error" style={{ marginTop: 12 }}>{t.storageFail}</div>}
           <p className="vg-est-nota" style={{ marginTop: 16 }}>{t.limits}</p>
         </div>
       </div>
@@ -398,10 +403,11 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
         </button>
         <button className="vg-est-btn principal" onClick={() => setPublicando(true)}>{t.publish}</button>
         <span className="vg-est-nota" style={{ marginLeft: 4 }}>
-          {guardado ? `${t.saved} · ${guardado}` : t.autosave}
+          {bloqueado ? t.unsaved : guardado ? `${t.saved} · ${guardado}` : t.autosave}
         </span>
       </header>
 
+      {bloqueado && <div role="alert" className="vg-est-error" style={{margin:"8px 12px",fontSize:16,lineHeight:1.5}}>{t.storageFail}</div>}
       {aviso && (
         <div className="vg-est-hud" style={{ margin: "8px 12px 0" }}>
           <span className="vg-est-msg">{aviso}</span>

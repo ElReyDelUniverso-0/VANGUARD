@@ -3,6 +3,7 @@
 // Lo que el creador ESCRIBE (nombres, textos) no se traduce jamás.
 export const TEXTOS = {
   es: {
+    storageFail: "No se pudo guardar en este navegador: almacenamiento bloqueado o sin espacio. Exporta tu mundo antes de salir.",
     title: "El Estudio", subtitle: "Crea tu mundo. Pruébalo. Publícalo.",
     intro: "Elige una plantilla, cambia lo que quieras y publica una experiencia jugable. Todo se queda en tu navegador hasta que tú decidas publicar.",
     template: "Elige un punto de partida", blank: "Empezar de cero", importJson: "Importar un mundo (JSON)",
@@ -28,6 +29,7 @@ export const TEXTOS = {
     limits: "Todo lo que crees se ejecuta en un intérprete cerrado: sin código, sin red, sin acceso a la casa.",
   },
   en: {
+    storageFail: "Could not save in this browser: storage is blocked or full. Export your world before leaving.",
     title: "The Studio", subtitle: "Build your world. Test it. Publish it.",
     intro: "Pick a template, change anything and publish a playable experience. Everything stays in your browser until you decide to publish.",
     template: "Choose a starting point", blank: "Start from scratch", importJson: "Import a world (JSON)",
@@ -53,6 +55,7 @@ export const TEXTOS = {
     limits: "Everything you create runs in a closed interpreter: no code, no network, no access to the house.",
   },
   pt: {
+    storageFail: "Não foi possível salvar neste navegador: armazenamento bloqueado ou cheio. Exporte seu mundo antes de sair.",
     title: "O Estúdio", subtitle: "Crie seu mundo. Teste. Publique.",
     intro: "Escolha um modelo, mude o que quiser e publique uma experiência jogável. Tudo fica no seu navegador até você decidir publicar.",
     template: "Escolha um ponto de partida", blank: "Começar do zero", importJson: "Importar um mundo (JSON)",
@@ -78,6 +81,7 @@ export const TEXTOS = {
     limits: "Tudo o que você cria roda em um interpretador fechado: sem código, sem rede, sem acesso à casa.",
   },
   fr: {
+    storageFail: "Enregistrement impossible dans ce navigateur : stockage bloqué ou plein. Exportez votre monde avant de partir.",
     title: "Le Studio", subtitle: "Créez votre monde. Testez-le. Publiez-le.",
     intro: "Choisissez un modèle, changez ce que vous voulez et publiez une expérience jouable. Tout reste dans votre navigateur jusqu'à la publication.",
     template: "Choisissez un point de départ", blank: "Partir de zéro", importJson: "Importer un monde (JSON)",
@@ -103,6 +107,7 @@ export const TEXTOS = {
     limits: "Tout ce que vous créez tourne dans un interpréteur fermé : sans code, sans réseau, sans accès à la maison.",
   },
   de: {
+    storageFail: "Speichern im Browser nicht möglich: Speicher gesperrt oder voll. Exportiere deine Welt vor dem Verlassen.",
     title: "Das Studio", subtitle: "Baue deine Welt. Teste sie. Veröffentliche sie.",
     intro: "Wähle eine Vorlage, ändere alles und veröffentliche ein spielbares Erlebnis. Alles bleibt im Browser, bis du veröffentlichst.",
     template: "Wähle einen Ausgangspunkt", blank: "Bei null anfangen", importJson: "Welt importieren (JSON)",
@@ -128,6 +133,7 @@ export const TEXTOS = {
     limits: "Alles läuft in einem geschlossenen Interpreter: kein Code, kein Netz, kein Zugriff auf das Haus.",
   },
   it: {
+    storageFail: "Impossibile salvare nel browser: memoria bloccata o piena. Esporta il tuo mondo prima di uscire.",
     title: "Lo Studio", subtitle: "Crea il tuo mondo. Provalo. Pubblicalo.",
     intro: "Scegli un modello, cambia ciò che vuoi e pubblica un'esperienza giocabile. Tutto resta nel browser finché non decidi di pubblicare.",
     template: "Scegli un punto di partenza", blank: "Partire da zero", importJson: "Importa un mondo (JSON)",
@@ -153,6 +159,7 @@ export const TEXTOS = {
     limits: "Tutto gira in un interprete chiuso: niente codice, niente rete, nessun accesso alla casa.",
   },
   ru: {
+    storageFail: "Не удалось сохранить в браузере: хранилище заблокировано или заполнено. Экспортируйте мир перед выходом.",
     title: "Студия", subtitle: "Создай свой мир. Проверь его. Опубликуй.",
     intro: "Выберите шаблон, измените что угодно и опубликуйте играбельный опыт. Всё остаётся в браузере до публикации.",
     template: "Выберите отправную точку", blank: "Начать с нуля", importJson: "Импортировать мир (JSON)",
@@ -178,6 +185,7 @@ export const TEXTOS = {
     limits: "Всё работает в закрытом интерпретаторе: без кода, без сети, без доступа к дому.",
   },
   zh: {
+    storageFail: "无法在此浏览器中保存：存储已被阻止或已满。离开前请导出你的世界。",
     title: "创作工坊", subtitle: "创造你的世界，测试它，发布它。",
     intro: "选择一个模板，随心修改，发布可玩的体验。在你决定发布之前，一切都留在浏览器里。",
     template: "选择一个起点", blank: "从零开始", importJson: "导入世界（JSON）",

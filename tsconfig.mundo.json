@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"incremental":false,"plugins":[],"types":["node","next"]},"include":["next-env.d.ts","src/app/mundo/mundo-3d-vivo.tsx","src/components/mapas/taller-mapa.tsx","src/components/estudio/estudio.tsx"],"exclude":["node_modules"]}
