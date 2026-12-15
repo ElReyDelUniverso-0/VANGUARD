@@ -88,3 +88,11 @@ Storage & Databases → D1 → *vanguard* → *Metrics*:
 
 Si aparece cualquiera de los tres, ya se cruzó una pared: la respuesta es el punto 4
 ($5) o adelgazar el punto 1.
+
+### Horario y fecha de «Hoy»
+
+- Una hornada automática se programa a las **07:17 en Santo Domingo** (`11:17 UTC`) en `cloudflare.yml`, además de los despliegues de producto. GitHub Actions puede demorar o saltar una ejecución; el horario no es un SLA.
+- El horario automático no cancela una publicación en marcha. Si la hornada automática no es nueva o ningún medio respondió, esa ejecución no publica: se conserva el Worker existente. Un cambio que solo edita `COORDINACION.md` no vuelve a construir el sitio.
+- La edición agrupa por fecha de **Santo Domingo**. Entre medianoche y la hornada, `/hoy` muestra la última edición disponible con un aviso visible. La portada conserva su HTML estático y actualiza solo ese aviso en el navegador, sin peticiones.
+- `/api/hoy` sigue siendo una instantánea estática: `desfasada` se refiere a `fechaEvaluada` (día local de evaluación). Para detectar el cambio de día sin una nueva hornada, se compara `fecha` con el día local actual. `horneada` es el instante real de preparación.
+- Comprobación de operación: abrir Actions y verificar una ejecución `schedule` con despliegue exitoso; consultar `/api/hoy` y confirmar que `fechaEvaluada` es la fecha local y `horneada` corresponde a la ejecución. Si falló la hornada o la ejecución no se inició, revisarla antes de usar `workflow_dispatch` en `main`.

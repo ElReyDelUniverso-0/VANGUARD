@@ -1,19 +1,9 @@
 import { NextResponse } from "next/server";
 import { cargaDeHoy } from "@/lib/hoy/horneada";
 
-// ══════════════════════════════════════════════════════════════════════
-// v476.6 · /api/hoy — la edición del día en 3 titulares, para la entrada
-//
-// La portada es estática a propósito (D1: es la presentación; y velocidad:
-// no puede costar CPU por visita). Así que la frescura NO entra por el HTML:
-// entra por esta puerta pequeña, que la portada pide después de pintarse.
-//
-// Contrato del payload — deliberadamente corto (3 asuntos, sin párrafos):
-//   { fecha, cables, asuntos, vacia, fuenteCaida, piezas: [{id,titulo,fuente,fuentes,confianza}] }
-// Cache: 5 minutos en el borde, porque la edición es diaria y los cables
-// cambian por minutos, no por segundos. Protege los 10 ms de CPU de Workers.
-// ══════════════════════════════════════════════════════════════════════
-
+// El dato se publica con el build. `desfasada` describe `fechaEvaluada`,
+// no la hora de la petición. Para saber si caducó después de medianoche,
+// compara `fecha` con el día de Santo Domingo de la consulta.
 export const dynamic = "force-static";
 
 export async function GET() {
