@@ -12,7 +12,7 @@
 // alta en vez de servir la de ayer como si fuera la de hoy.
 // ══════════════════════════════════════════════════════════════════════
 import bruto from "./edicion-horneada.json";
-import { hoyEnSantoDomingo, type Edicion } from "./edicion";
+import { enlaceOriginal, hoyEnSantoDomingo, type Edicion } from "./edicion";
 
 export type Horneado = {
   generado: number;
@@ -62,6 +62,31 @@ export function edicionHorneada(fecha: string): Edicion | null {
 /** La edición más nueva que haya en el horno (nunca inventa una). */
 export function edicionMasNueva(): Edicion | null {
   return HORNEADO.dias?.[0] ?? null;
+}
+
+/**
+ * Solo las fichas enlazadas por la ventana reciente de Hoy. Sin leer RSS,
+ * descodificar IDs como URLs ni consultar la base durante el prerender.
+ */
+export function fichasHorneadas(horneado = HORNEADO) {
+  const fichas = new Map<string, {
+    id: string; title: string; source: string; url: string;
+    publishedAt: Date; conflictTag: string | null; summary: string | null;
+  }>();
+  for (const dia of (horneado.dias ?? []).slice(0, 4)) {
+    for (const pieza of dia.piezas.slice(0, 8)) {
+      const url = enlaceOriginal(pieza.urlOriginal);
+      const publicada = Date.parse(pieza.fecha);
+      if (!url || !Number.isFinite(publicada) || !pieza.titulo.trim() || !pieza.fuente.trim() ||
+          !/^[A-Za-z0-9_-]{16,1024}$/.test(pieza.id) || fichas.has(pieza.id)) continue;
+      fichas.set(pieza.id, {
+        id: pieza.id, title: pieza.titulo, source: pieza.fuente, url,
+        publishedAt: new Date(publicada), conflictTag: pieza.conflicto,
+        summary: pieza.resumenOriginal?.trim() || null,
+      });
+    }
+  }
+  return fichas;
 }
 
 /**

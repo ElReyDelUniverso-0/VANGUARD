@@ -16,6 +16,7 @@ import { VozCable } from "./voz-cable";
 import { ReporteError } from "@/components/vanguard/reporte-error";
 // v474.0 EL ARCHIVO QUE NUNCA CALLA — los cables vivos también son cables
 import { buscarNota } from "@/lib/portada/notas";
+import { fichasHorneadas } from "@/lib/hoy/horneada";
 // v218.0 EL NÚCLEO — enlaces contextuales calculados en el mismo render
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { enlacesDeCable } from "@/lib/nucleo/relaciones";
@@ -43,6 +44,15 @@ import { TEATROS } from "@/lib/teatros";
 // estático. Cloudflare la sirve sin despertar al Worker: cero CPU, cero
 // 1102. La frescura la da el workflow, que reconstruye cada 2 horas.
 export const revalidate = false;
+
+// Los cables de Hoy llevan HTML completo para que su ficha se pueda leer
+// sin JavaScript. No usar loading.tsx aquí: su Suspense de segmento puede dejar
+// el artículo (incluso prerenderizado) dentro de un div hidden hasta ejecutar JS.
+// Las demás URLs mantienen el camino y la resolución anterior.
+const FICHAS_HOY = fichasHorneadas();
+export function generateStaticParams() {
+  return [...FICHAS_HOY.keys()].map(id => ({ id }));
+}
 
 import { SITE_URL } from "@/lib/site"; // v403.6: una sola puerta
 
@@ -188,7 +198,15 @@ async function getCable(id: string): Promise<NewsRow | null> {
 // conserva su puerta a /lectura/<clave> (el formato «30 segundos»).
 async function resolverCable(
   id: string
-): Promise<{ it: NewsRow; vivo: boolean } | null> {
+): Promise<{ it: NewsRow; vivo: boolean; horneada?: true } | null> {
+  const instantanea = FICHAS_HOY.get(id);
+  if (instantanea) {
+    return {
+      it: { ...instantanea, imageUrl: null, tacticalTag: null, sourceCountry: null },
+      vivo: true,
+      horneada: true,
+    };
+  }
   const row = await getCable(id);
   if (row) return { it: row, vivo: false };
   try {
@@ -353,10 +371,14 @@ export default async function NoticiaPage({
   const it = r.it;
   const esVivo = r.vivo;
 
-  const [relacionadas, conteoTeatro] = await Promise.all([
-    getRelacionadas(id, it.conflictTag ?? null),
-    getConteoTeatro(it.conflictTag ?? null),
-  ]);
+  // Para las fichas horneadas no hay D1 ni RSS; no se inventan relacionados
+  // ni un recuento del teatro. Las demás conservan su consulta habitual.
+  const [relacionadas, conteoTeatro] = r.horneada
+    ? [[], 0] as const
+    : await Promise.all([
+      getRelacionadas(id, it.conflictTag ?? null),
+      getConteoTeatro(it.conflictTag ?? null),
+    ]);
   // v211.0 EL VÉRTIGO — la fórmula YouTube: el «SIGUIENTE» ya viene elegido
   // de la server page (mismo teatro primero, la lógica de LA LUPA) y el chip
   // client solo lo muestra cuando el lector ya pasó la mitad del artículo.
