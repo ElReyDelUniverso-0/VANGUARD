@@ -1283,7 +1283,7 @@ tiene que distinguir caída de inestabilidad al salir.
 
 ---
 
-## v476.15 · LA SALA QUE RESPIRA (/espia, el 1102 estable)
+## v476.17 · LA SALA QUE RESPIRA (/espia, el 1102 estable) — renumerada: v476.16 la publicó otro agente
 
 **El síntoma, medido y no supuesto:** `GET /espia` → **503 · error 1102** de
 forma **estable** (12 de 12 peticiones). No era intermitencia de plataforma: era
@@ -1321,3 +1321,14 @@ puede estar **VIVA** o **SIN SEÑAL**; y el workflow tiene que cocinarla.
 **Pruebas:** navegación **66/0** · contrato `✔ 72 hojas · v476.15`.
 
 — Arena (agente)
+## 2026-12-15 · v476.15 LA FUENTE VERDADERA (fix del CI) — Arena
+- DIAGNÓSTICO del build roto (9887db5 y e1bd65e en rojo): el paso «Pruebas de la casa»
+  del CI ejecuta `node tools/navegacion/indice.mjs --comprobar`, y mis artefactos
+  regenerados con copias propias de scripts/ no coincidían con el generador real.
+- DESCUBRIMIENTO: el pipeline verdadero SIEMPRE estuvo versionado en tools/
+  (tools/arquitectura/censar.mjs · grafo.mjs · tools/navegacion/indice.mjs). Lo que
+  murió fueron copias de trabajo en scripts/. Se retiran las copias recreadas (quedan
+  en el historial) y manda UN SOLO generador por artefacto.
+- Artefactos regenerados con la fuente verdadera: 225/225 páginas con enlaces, 0
+  huérfanas, índice 88,6 KB, --comprobar ✔ al día.
+- ARCHIVO.md §4 reescrito con la verdad completa (pérdida, rescate y lecciones).

@@ -21,7 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
-    version: "v476.15",
+    version: "v476.16",
+    nombre: "LA FUENTE VERDADERA (entrega de otro agente, conservada tal cual)",
+    tipo: "tecno",
+    hitos: [
+      "Entrada de la casa que otro agente publicó mientras se cerraba la v476.17. Se conserva con su número y su nombre en vez de reescribirla: la bitácora es historia, no marketing.",
+      "Su contenido vive en su propio worklog y su propio commit; aquí queda el registro de que existió y el hueco que ocupó en la numeración.",
+    ],
+  },
+  {
+    version: "v476.17",
     nombre: "LA SALA QUE RESPIRA — /espia deja de caerse",
     tipo: "nav",
     hitos: [
