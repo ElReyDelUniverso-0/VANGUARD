@@ -42,7 +42,7 @@ interface Resp {
 /**
  * v476.6 VN-3 MEDICIÓN — señal anónima de búsqueda al panel del Dueño.
  * SOLO manda «cuántas veces» y si hubo resultado (busca / busca-vacia):
- * el texto buscado jamás sale del aparato — sin PII, sin intereses con nombre.
+ * la consulta va al endpoint de búsqueda para responderla, no a medición.
  * Fail-soft de verdad: si la red falla o no hay sendBeacon, la búsqueda sigue.
  */
 function medirBusqueda(conResultados: boolean): void {
@@ -132,8 +132,8 @@ export function NucleoBusqueda({
           setResp(j);
           setEstado("idle");
           // v476.6 VN-3 MEDICIÓN — señal anónima al panel del Dueño: solo
-          // «cuántas veces» y si hubo resultado. El texto buscado NUNCA sale
-          // del aparato (sin PII). Fail-soft: medir jamás rompe una búsqueda.
+          // «cuántas veces» y si hubo resultado, sin copiar la consulta.
+          // Fail-soft: medir jamás rompe una búsqueda.
           medirBusqueda((j.resultados ?? []).length > 0);
         })
         .catch(() => {

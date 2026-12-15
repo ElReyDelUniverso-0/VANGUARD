@@ -154,6 +154,13 @@ async function parteA() {
     afirmar(medida.includes('href="/transparencia"'), "/medida no enlaza /transparencia");
   });
 
+  await verificar("transparencia distingue entregar una consulta de contar una búsqueda", () => {
+    const pagina = readFileSync(join(RAIZ, "src/app/transparencia/page.tsx"), "utf8").replace(/\s+/g, " ");
+    afirmar(pagina.includes("envía tu consulta al servidor de Vanguard"), "no explica quién procesa la consulta del Núcleo");
+    afirmar(pagina.includes("no se envía al sistema de medición"), "la consulta parece formar parte de los recuentos");
+    afirmar(!/jamás sale del aparato/i.test(pagina), "la página promete una búsqueda local que no existe");
+  });
+
   await verificar("cada ruta del censo existe de verdad en src/app/", () => {
     for (const r of rutas) {
       const rel = r === "/" ? "src/app/page.tsx" : `src/app${r}/page.tsx`;

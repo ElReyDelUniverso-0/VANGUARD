@@ -50,7 +50,7 @@ const REGLAS = [
   {
     titulo: "La medición respeta a quien entra",
     cuerpo:
-      "El panel /medida solo suma «cuántas veces»: sin IP, sin cookies de terceros, sin identificadores, sin intereses con nombre. El texto de lo buscado jamás sale del aparato de nadie.",
+      "El panel /medida solo muestra recuentos. Los eventos de medición de búsquedas indican si hubo resultados, sin incluir lo que escribiste.",
   },
 ];
 
@@ -100,7 +100,7 @@ export default function TransparenciaPage() {
         <p className="mt-3 max-w-2xl text-sm text-zinc-400">
           {fuentes.length} fuentes declaradas · {conBuscador} con buscador propio ·{" "}
           {sinBuscador} con el hueco declarado (sin buscador, y se dice). Esta lista
-          se genera del código de la casa en cada petición: no está escrita a mano.
+          se genera a partir del código de esta versión: no está escrita a mano.
         </p>
         <div className="mt-5 overflow-x-auto rounded-lg border border-amber/25">
           <table className="w-full text-left text-sm">
@@ -137,7 +137,7 @@ export default function TransparenciaPage() {
           <FuenteYFecha
             fuente="proveedoresDelNucleo() de src/lib/nucleo/busqueda.ts — el registro central de la casa (src/lib/nucleo/fuentes.ts)"
             publicado="2026-12-15"
-            nota="La lista se genera del código en cada petición; si una fuente se añade o se retira, esta tabla cambia con ella. Los estados son los del motor de búsqueda de verdad, no una promesa escrita aquí."
+            nota="La lista se genera a partir del código; si una versión añade o retira una fuente, esta tabla cambia con ella. Los estados son los del motor de búsqueda de verdad, no una promesa escrita aquí."
           />
         </div>
       </section>
@@ -155,10 +155,11 @@ export default function TransparenciaPage() {
             </p>
           </article>
           <article className="rounded-lg border border-amber/25 bg-zinc-950/60 p-5">
-            <h3 className="font-bold text-amber">Lo que JAMÁS se mide</h3>
+            <h3 className="font-bold text-amber">Lo que JAMÁS entra en el panel</h3>
             <p className="mt-2 text-sm text-zinc-300 leading-relaxed">
-              Ni IP, ni identificadores, ni cookies de terceros, ni el texto de lo
-              buscado, ni intereses con nombre. Y el panel es público:{" "}
+              Los recuentos no incluyen IP, identificadores ni consultas. La búsqueda del
+              Núcleo envía tu consulta al servidor de Vanguard para responderte. Esa consulta
+              no se envía al sistema de medición. El panel es público:{" "}
               <Link href="/medida" className="text-cyan-hud underline underline-offset-2">
                 /medida
               </Link>{" "}
