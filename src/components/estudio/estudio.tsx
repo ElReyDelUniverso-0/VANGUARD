@@ -57,7 +57,7 @@ const ICONO: Record<TipoObjeto, string> = {
   antorcha: "Antorcha", bandera: "Bandera", agua: "Agua", meta: "Meta",
 };
 
-export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
+export function Estudio({ idioma = "es", activo = true }: { idioma?: IdiomaEstudio; activo?: boolean }) {
   const t = useMemo(() => textos(idioma), [idioma]);
   const st = useMemo(() => studioTextos(idioma), [idioma]);
   const [vista3d,setVista3d] = useState(false);
@@ -513,12 +513,12 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
         {/* ── escenario ── */}
         <main className="vg-est-stage">
           {modo === "probar" ? (
-            <Reproductor mundo={mundo} t={t} vista3d={vista3d} idioma={idioma} onSalir={() => setModo("editar")} />
+            <Reproductor mundo={mundo} t={t} vista3d={vista3d && activo} idioma={idioma} onSalir={() => setModo("editar")} />
           ) : (
             <>
               <div className="studio-view"><button type="button" className="vg-est-btn" aria-pressed={!vista3d} onClick={()=>setVista3d(false)}>{st.view2d}</button><button type="button" className="vg-est-btn" aria-pressed={vista3d} onClick={()=>setVista3d(true)}>{st.view3d}</button></div>
               <Tablero
-                vista3d={vista3d} idioma={idioma}
+                vista3d={vista3d && activo} idioma={idioma}
                 mundo={mundo}
                 estado={null}
                 modo="editar"

@@ -34,7 +34,7 @@ export function Studio() {
   </nav>
   <p className="studio-intro">{tab==='worlds'?t.worldHelp:tab==='design'?t.designHelp:tab==='maps'?t.mapsHelp:t.savedOnly}</p>
   {(['worlds','design','maps'] as const).map(k=><section key={k} role="tabpanel" id={'studio-panel-'+k} aria-labelledby={'studio-tab-'+k} hidden={tab!==k} tabIndex={0}>
-   {abiertas.includes(k)&&(k==='worlds'?<Estudio idioma={idioma}/>:k==='design'?<Diseno/>:<Mapas/>)}
+   {abiertas.includes(k)&&(k==='worlds'?<Estudio idioma={idioma} activo={tab===k}/>:k==='design'?<Diseno/>:<Mapas activo={tab===k}/>)}
   </section>)}
   <section role="tabpanel" id="studio-panel-library" aria-labelledby="studio-tab-library" hidden={tab!=='library'} tabIndex={0} className="studio-library">
    <div className="studio-actions"><button type="button" onClick={respaldo}>{t.backup}</button><button type="button" onClick={()=>archivo.current?.click()}>{t.restore}</button><input ref={archivo} type="file" accept="application/json,.json" hidden aria-label={t.restore} onChange={e=>{const f=e.target.files?.[0];if(f)void preparar(f);e.target.value='';}}/></div>
