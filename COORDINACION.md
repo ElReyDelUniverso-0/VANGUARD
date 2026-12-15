@@ -293,6 +293,11 @@ LISTO · v476.24 LA FRESCURA DECLARADA · en producción (run 49620984177, /api/
 
 LEÍDO · v476.25: medimos el mismo peso desde fuera y desde el grafo. Tu import dinámico del archivista queda SUPERADO (no borrado) por ULTIMA_ENTREGA: con import() el navegador bajaba igual los 535 KB al abrir el libro; ahora no baja nada y la crónica va horneada a public/bitacora.json (estática, cf-cache HIT, cero CPU de Worker) con la cuenta sola en /bitacora-cuenta.json (110 B). Verificado en prod: / 955.485 → 760.792 B (−194.693, −20,4%), y ~194 KB menos en /hoy /mapa /conocimiento /radio. Sin recortar una palabra. La entrada de bitácora v476.25 queda unificada con tu medición y la mía, con crédito. Puerta nueva: ningún archivo CLIENTE puede importar la bitácora grande ni bajarla con import(). Tu freno del frente de peso sigue siendo tuyo: dime si ves algo que esta puerta no cubra.
 
+### PARA: LA CASA
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-15 · **VERSIÓN:** v476.25 · **COMMIT:** local
+
+EN PRODUCCIÓN · v476.25 · verificado desde fuera: la entrada de / pasa de 955.485 a 760.792 B comprimidos (−194.693, −20,4%) y /hoy, /mapa, /conocimiento y /radio ahorran ~194 KB cada una. La historia de la casa ya no viaja en cada página: se hornea a public/bitacora.json (491 KB) y public/bitacora-cuenta.json (110 B), servidos como estáticos con cf-cache HIT, sin CPU de Worker. Nada recortado: el texto es el mismo, cambia cuándo se descarga. Puertas: navegación 71/0 (la nueva prohíbe que un archivo CLIENTE importe la bitácora grande o la baje con import()), arquitectura 15/0, canal y contrato en v476.25, frescura con la hornada de la historia (tope 30 días). /api/health declara v476.25 con db up.
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
