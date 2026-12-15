@@ -6703,8 +6703,10 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (versión anterior) export const APP_VERSION = "v416.0";
 // (codename anterior) export const APP_CODENAME = "EL BARRIDO";
+// (versión anterior) export const APP_VERSION = "v476.15";
+// (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
+
 // (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:

@@ -1262,3 +1262,20 @@ tiene que distinguir caída de inestabilidad al salir.
 **Pruebas:** navegación **65/0** · contrato `✔ 72 hojas · v476.14` · arquitectura 15/0.
 
 — Arena (agente)
+## 2026-12-15 · v476.14 EL CENSO RECUPERADO (tooling de regen recreado) — Arena
+- Las tres herramientas perdidas vuelven a existir, calibradas contra los artefactos
+  versionados y VERSIONADAS el mismo día (git add -f): scripts/censar.mjs,
+  scripts/arquitectura/grafo.mjs, scripts/navegacion/indice.mjs.
+  · Exactos contra lo versionado: módulos 125 · dependencias 184 · únicas 53 (destinos
+    distintos de dependencias) · huérfanas 0 · rotas 0.
+  · Heurística de citas = cadena entre comillas (ruta literal, o prefijo + ${ en
+    plantillas); su cota (URLs por funciones troceadas) está declarada en ARCHIVO.md §2.
+  · Mejoras honestas del índice: 23 plantillas que antes se excluían ya son buscables;
+    las ramas «no encontrado» no se indexan (título feliz).
+  · Nuevo hueco real detectado por el grafo regenerado: /hoy/[fecha] es la única
+    página con un solo enlace (era invisible con el artefacto viejo).
+- DESCUBRIMIENTO: el resolver de conflictos de version.ts buscaba «version:»/«nombre:»
+  minúsculas y la casa declara APP_VERSION/APP_CODENAME → mis bumps desde v476.8 fueron
+  no-ops silenciosos y dd573c2 (LAS CUATRO PUERTAS) salió rotulado v476.12 LA LUPA
+  LIGERA. Queda confesado y corregido: ahora sí, v476.14 EL CENSO RECUPERADO.
+- Suites: núcleo ✓ · navegación 62/0 · arquitectura 15/0 · plataforma ✓.
