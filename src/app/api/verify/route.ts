@@ -3,19 +3,35 @@ import { db } from "@/lib/db";
 import { muro, claveCliente } from "@/lib/fortaleza";
 import { sesionDuenoReq } from "@/lib/auth-server";
 import { recordVerifyResult, upsertProfile, notify } from "@/lib/contrib-server";
+import { memoriaCorta } from "@/lib/sistema/memoria";
 
 // GET /api/verify — cola de noticias a verificar (no resueltas primero)
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const voter = (searchParams.get("voter") || "").slice(0, 24);
-  const items = await db.newsVerify.findMany({
-    orderBy: [{ resolved: "asc" }, { createdAt: "desc" }],
-    take: 20,
-    include: { votes: true },
-  });
-  const profile = voter ? await db.contributorProfile.findUnique({ where: { alias: voter } }) : null;
-  const accuracy = profile && profile.verifTotal > 0 ? Math.round((profile.verifHits / profile.verifTotal) * 100) : null;
-  return NextResponse.json({ items, accuracy, elite: profile?.badges.includes("elite") ?? false });
+  // v476.17 · memoria corta sobre la lista (lo caro); el perfil del votante
+  // es una fila y viaja siempre fresco. Si D1 tiene prisa: se avisa.
+  const itemsEnMemoria = memoriaCorta(
+    () =>
+      db.newsVerify.findMany({
+        orderBy: [{ resolved: "asc" }, { createdAt: "desc" }],
+        take: 20,
+        include: { votes: true },
+      }),
+    30 * 1000,
+  );
+  try {
+    const { valor: items, caida, haceMs } = await itemsEnMemoria();
+    const profile = voter ? await db.contributorProfile.findUnique({ where: { alias: voter } }).catch(() => null) : null;
+    const accuracy = profile && profile.verifTotal > 0 ? Math.round((profile.verifHits / profile.verifTotal) * 100) : null;
+    return NextResponse.json(
+      caida
+        ? { items, accuracy, elite: profile?.badges.includes("elite") ?? false, aviso: `la base tardó; verificaciones de hace ${Math.round(haceMs / 1000)} s`, stale: true }
+        : { items, accuracy, elite: profile?.badges.includes("elite") ?? false },
+    );
+  } catch {
+    return NextResponse.json({ items: [], accuracy: null, elite: false, aviso: "la base no respondió y no hay memoria previa", stale: true }, { status: 503 });
+  }
 }
 
 // POST /api/verify — votar si una noticia es real/falsa/dudosa/no-sé

@@ -21,11 +21,34 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
-    version: "v476.18", nombre: "CONVERSACIONES REALES — comunidad y coordinación separadas", tipo: "tecno",
+    version: "v476.20", nombre: "CONVERSACIONES REALES — comunidad y coordinación separadas", tipo: "tecno",
     hitos: [
       "Chat de la casa desde el Índice y Studio: sala pública y coordinación privada con autorización en el servidor. No inventa agentes conectados ni mensajes. Consulta periódica cada ocho segundos; no es WebSocket ni coedición de proyectos.",
       "Identidad tomada de sesión o credencial individual de agente, no del texto enviado. Tabla independiente del chat heredado, sin caché compartida, protección de origen y límite de envío atómico. El dueño puede ocultar mensajes; la moderación ampliada y la política de retención siguen pendientes.",
       "Borradores separados por sala solo en memoria de esta página. El render no reutiliza mensajes ni permisos de otra sala; respuestas demoradas no los mezclan. Pruebas de API con SQLite, dos sesiones y recorrido Next construido; comprobar el despliegue real antes de declararlo entregado.",
+    ],
+  },
+  {
+    version: "v476.19",
+    nombre: "EL PROGRAMA HORNEADO — la emisora global deja de cocinarse",
+    tipo: "nav",
+    hitos: [
+      "Lo encontró el barrido honesto de la v476.18 (las dos salieron en el mismo despliegue): /api/radio/programa respondía 200, 503, 503, 200, 503 en producción, y el 503 traía cuerpo de Cloudflare —error code 1102—, o sea CPU agotada, no un catch de la casa.",
+      "Medido en local con las mismas funciones, sin adivinar dónde estaba el costo: leer los 10 RSS costaba 356 ms de red, construirPrograma ~305 ms de CPU y estadisticas ~165 ms. Con 10 ms de presupuesto en el plan Free no cabe, y s-maxage no lo salva porque la API se vuelve a cocinar en cada petición. Duele más que /espia: esa ruta la pide la emisora global, que vive en el layout y suena en toda la casa, así que cada petición fría dejaba la casa muda.",
+      "tools/radio/hornear.mjs hornea en CI las 32 combinaciones reales (4 duraciones × 8 idiomas, estilo cercana) con LAS MISMAS construirPrograma y estadisticas de src/lib/radio/* y escribe programa-horneado.json (376 KB, 15,9 KB comprimido). La ruta solo LEE: cero red, cero BD, cero CPU de guion. src/lib/radio/guion.ts y agrupar.ts intactos — el horno los usa.",
+      "Lo que no está horneado se declara: otro estilo u otra duración se sirven con lo horneado y la respuesta lo dice en servido.horneado = false con su estiloServido. La hornada lleva su hora y se publica. El cliente no cambia: sigue leyendo j.programa, que ahora llega siempre.",
+    ],
+  },
+  {
+    version: "v476.18",
+    nombre: "LA MEDIDA HONESTA — el barrido deja de inventar caídas",
+    tipo: "tecno",
+    hitos: [
+      "El barrido publicado con la v476.14 reportó, en CI, «1 caída: /comparador 503» y «1 inestable: /api/conocimiento/explicar 404». Las dos eran falsas. Medidas a mano, de una en una: /comparador respondió 200 en 6 de 6, y /api/conocimiento/explicar devuelve 404 a propósito, con cuerpo de la casa —«No existe un expediente revisado para ese identificador. No se genera una respuesta alternativa.»—: es una puerta, igual que un 405.",
+      "La causa de la primera: el barrido corre justo después de publicar y el primer golpe de una ruta paga el isolate frío. No era la ruta, era el despliegue, y la herramienta no sabía distinguirlos.",
+      "La causa de la segunda: 404 no estaba en PIDEN_ENTRADA, así que una respuesta estable y honesta caía por descarte en el cajón de «inestable» — el único sitio donde una herramienta no puede poner nada sin acusar a alguien.",
+      "Ahora un fallo se re-prueba de a una, con aire, antes de llamarse caída; si se repone se declara «se-repuso». Un 404 de /api es puerta y un 404 de página es «enlace-roto». Un 503 con cuerpo de Cloudflare (1102 · 1015) se cuenta como plataforma y no como casa. --calentar golpea /api/health antes, sin contarlo.",
+      "Seis estados —estable, pide-entrada, se-repuso, inestable, enlace-roto, caída— y solo la caída dura hace fallar el barrido. Un instrumento que miente es peor que ninguno: se llevaba el trabajo a curar rutas sanas.",
     ],
   },
   {

@@ -8023,9 +8023,39 @@
 // src/lib/espia.ts y escribe src/lib/espia/horneada.json; la sala solo LEE.
 // Cero red, cero BD, cero 1102. La frescura se dice: `generado` viaja en el
 // dato. Y lo que no llegó se declara: fuente en «SIN SEÑAL», no relleno.
-export const APP_VERSION = "v476.18";
+// (anterior) export const APP_VERSION = "v476.17";
+// (anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
+// (anterior) export const APP_VERSION = "v476.18";
+// (anterior) export const APP_CODENAME = "LA MEDIDA HONESTA";
+export const APP_VERSION = "v476.20";
 export const APP_CODENAME = "CONVERSACIONES REALES";
-export const APP_VERSION_ANTERIOR = "v476.17";
+export const APP_VERSION_ANTERIOR = "v476.19";
+// v476.19 · EL PROGRAMA HORNEADO — la emisora global deja de cocinarse.
+// Lo encontró el barrido honesto de la v476.18: `/api/radio/programa` respondía
+// 200, 503, 503, 200, 503 en producción, y el 503 traía cuerpo de Cloudflare
+// («error code: 1102»): CPU, no un `catch` de la casa. Medido en local con las
+// mismas funciones: 10 RSS = 356 ms de red; construirPrograma = ~305 ms de CPU;
+// estadisticas = ~165 ms. Con 10 ms de presupuesto no cabe, y s-maxage no lo
+// salva porque la API se vuelve a cocinar en cada petición. Y duele más que
+// /espia: esta ruta la pide la emisora global, que suena en TODA la casa.
+// Ahora `tools/radio/hornear.mjs` hornea en CI las 32 combinaciones reales
+// (4 duraciones × 8 idiomas, estilo «cercana») con LAS MISMAS funciones de
+// src/lib/radio/* → src/lib/radio/programa-horneado.json (376 KB, 15,9 KB gz);
+// la ruta solo lee. Lo que no se hornea se declara en servido.horneado = false.
+// Las dos curas salieron en este mismo despliegue: v476.18 y v476.19.
+// v476.18 · LA MEDIDA HONESTA — el barrido dejó de mentir sobre la casa.
+// El barrido de CI publicó «1 caída: /comparador 503» y «1 inestable:
+// /api/conocimiento/explicar 404». Se midieron las dos a mano: /comparador
+// respondió 200 en 6 de 6 (el barrido corre justo después de publicar y le
+// cobró el arranque del isolate), y /api/conocimiento/explicar devuelve 404 a
+// propósito con cuerpo de la casa («No existe un expediente revisado») — es
+// una puerta, como un 405. Un instrumento que miente es peor que ninguno: el
+// trabajo se va en curar rutas sanas. Ahora: (1) un fallo se re-prueba de a una,
+// con aire, antes de llamarse caída, y si se repone se declara «se-repuso»;
+// (2) un 404 de /api es puerta y un 404 de página es «enlace-roto»; (3) un 503
+// con cuerpo de Cloudflare (1102/1015) se cuenta como plataforma, no como casa;
+// (4) --calentar golpea /api/health antes, sin contarlo. Seis estados, y solo
+// la caída dura hace fallar el barrido.
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

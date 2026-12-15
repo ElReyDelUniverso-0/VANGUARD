@@ -851,6 +851,37 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
 });
 
 
+await verificar("v476.19 · el programa de la radio se sirve horneado (y lo que no, con memoria corta)", () => {
+  const ruta = readFileSync(join(RAIZ, "src", "app", "api", "radio", "programa", "route.ts"), "utf8");
+  // La hornada manda: se lee ANTES de cualquier camino que cocine.
+  // se compara dentro del manejador: los `import` van arriba y no son el camino
+  const cuerpo = ruta.slice(ruta.indexOf("export async function GET"));
+  const iHornada = cuerpo.indexOf("programaHorneado(");
+  const iCocina = cuerpo.indexOf("cocinarAhora(");
+  afirmar(iHornada > 0, "la ruta no lee la hornada: no hay de dónde servir sin cocinar");
+  afirmar(iHornada < iCocina, "la ruta cocina antes de mirar la hornada: el primer golpe de cada isolate volvería a dar 503 · 1102");
+  // El único camino que cocina va envuelto en memoria corta (la cura de la v476.17).
+  afirmar(/memoriaCortaConClaves\(\)/.test(ruta) && /programaDe\(/.test(ruta), "el respaldo construye el guion sin memoria corta: 10 RSS + guion en cada petición");
+  afirmar(/horneado: true/.test(ruta) && /horneado: false/.test(ruta) && /estiloServido/.test(ruta), "lo servido por respaldo debe declararse en `servido` (horneado: true|false), no disimularse");
+  // La hornada está viva y sana: 8 idiomas × 4 duraciones con guion real.
+  const h = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "radio", "programa-horneado.json"), "utf8"));
+  afirmar(h.programas && Object.keys(h.programas).length >= 8, "la hornada no tiene los 8 idiomas");
+  const es = h.programas.es;
+  afirmar(es && ["2", "5", "10", "15"].every((m) => Array.isArray(es[m]?.bloques) && es[m].bloques.length > 3), "a la hornada le faltan duraciones o vienen vacías");
+  // Y hay horno en CI, o la hornada se queda congelada para siempre.
+  afirmar(/tools\/radio\/hornear\.mjs/.test(readFileSync(join(RAIZ, ".github", "workflows", "cloudflare.yml"), "utf8")), "el CI no hornea el programa: la hornada se congelaría");
+});
+
+await verificar("v476.18 · LA MEDIDA HONESTA: el barrido no inventa caídas", () => {
+  const t = readFileSync(join(RAIZ, "tools", "casa", "barrido.mjs"), "utf8");
+  afirmar(/const esPuerta = .*404.*esApi/.test(t), "un 404 de la API vuelve a caer en «inestable»: ya se midió que /api/conocimiento/explicar devuelve 404 a propósito");
+  afirmar(/reintento = \{ codigo/.test(t) && /se-repuso/.test(t), "el barrido vuelve a llamar caída a un solo fallo sin re-probarlo (lo pagó /comparador durante el despliegue)");
+  afirmar(/esDeLaPlataforma/.test(t) && /1102/.test(t), "el barrido no distingue un 503 de Cloudflare de un 503 de la casa");
+  afirmar(/--calentar|args\.includes\("--calentar"\)/.test(t), "falta el calentado: sin él la primera ruta paga el isolate frío y se publica como caída");
+  afirmar(/rotos > 0/.test(t) && /enlace-roto/.test(t), "un 404 de página debe declararse enlace roto, no confundirse con una puerta");
+  afirmar(/process\.exit\(cuenta_por_estado\["caída"\]/.test(t), "solo la caída dura debe hacer fallar el barrido");
+});
+
 await verificar("v476.15 · la sala de espía ya no cocina en la petición (el 1102 estable, cerrado)", () => {
   const pag = readFileSync(join(RAIZ, "src", "app", "espia", "page.tsx"), "utf8");
   afirmar(/HORNEADA_ESPIA/.test(pag), "la sala no lee su hornada");
