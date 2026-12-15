@@ -1,5 +1,7 @@
 "use client";
 
+import type { FuenteConsultada } from "@/lib/nucleo/estado-fuentes";
+
 // ============================================================
 // v218.0 EL NÚCLEO — LA ISLA DE BÚSQUEDA GLOBAL
 // Client ligero que pregunta a /api/nucleo/busqueda (debounce
@@ -35,7 +37,7 @@ interface Resp {
   terminos?: string[];
   tipo?: string | null;
   resultados?: Rdo[];
-  fuentes?: { id: string; nombre: string; n: number; fallo?: boolean }[];
+  fuentes?: FuenteConsultada[];
   error?: string;
 }
 
@@ -247,12 +249,14 @@ export function NucleoBusqueda({
       {fuentes.length > 0 && (
         <div className="border-t border-zinc-800 px-4 py-2">
           <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600">
-            <Radio className="w-3 h-3" aria-hidden /> fuentes consultadas
+            <Radio className="w-3 h-3" aria-hidden /> fuentes de búsqueda
           </p>
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
             {fuentes.map((f) => (
               <span key={f.id} className="font-mono text-[9px] uppercase tracking-widest text-zinc-600">
-                {f.fallo ? (
+                {f.estado === "no_indexada" ? (
+                  <span>{f.nombre} · no indexada</span>
+                ) : f.fallo ? (
                   <span className="inline-flex items-center gap-1 text-zinc-700">
                     <AlertTriangle className="w-2.5 h-2.5" aria-hidden /> {f.nombre} sin respuesta
                   </span>

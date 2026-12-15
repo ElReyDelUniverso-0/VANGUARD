@@ -1,3 +1,5 @@
+import { resumirFuentes, type FuenteConsultada } from "./estado-fuentes";
+export type { FuenteConsultada } from "./estado-fuentes";
 import { CONCEPTOS as CONCEPTOS_GLOBALES } from "@/lib/conocimiento/indice";
 import { buscarLingua } from "@/lib/lingua/servidor"; // v420.0
 import { PUBLICACIONES as PUBLICACIONES_CIENCIA, TIPO_INFO as TIPO_INFO_CIENCIA } from "@/lib/ciencia/indice"; // v420.0
@@ -579,13 +581,6 @@ const PROVEEDORES: ProveedorBusqueda[] = [
 
 // ── EL MOTOR: pregunta única, respuestas unificadas ─────────
 
-export interface FuenteConsultada {
-  id: string;
-  nombre: string;
-  n: number;
-  fallo?: boolean;
-}
-
 export interface RespuestaBusquedaNucleo {
   ok: boolean;
   q: string;
@@ -594,7 +589,7 @@ export interface RespuestaBusquedaNucleo {
   /** v221: filtro por tipo aplicado (null = sin filtro). */
   tipo: TipoEntidad | null;
   resultados: ResultadoNucleo[];
-  fuentes: FuenteConsultada[]; // TODAS las públicas consultadas (honestidad)
+  fuentes: FuenteConsultada[]; // Todas las públicas, indicando cuáles sí se consultaron
   generado: string;
 }
 
@@ -636,8 +631,6 @@ export async function buscarEnNucleo(
     };
   }
 
-  const asientos = FUENTES_PUBLICAS.map<FuenteConsultada>((f) => ({ id: f.id, nombre: f.nombre, n: 0 }));
-
   const asentados = await Promise.allSettled(
     PROVEEDORES.map(async (prov) => {
       // GUARDA DE FRONTERA — un proveedor sin fuente pública declarada
@@ -660,11 +653,11 @@ export async function buscarEnNucleo(
     }
   }
 
-  for (const a of asientos) {
-    const lista = porOrigen.get(a.id);
-    if (lista) a.n = lista.length;
-    else a.fallo = true; // no respondió: se declara, jamás se inventa
-  }
+  const asientos = resumirFuentes(
+    FUENTES_PUBLICAS,
+    new Set(PROVEEDORES.map((p) => p.fuente.id)),
+    porOrigen,
+  );
 
   let resultados: ResultadoNucleo[] = [];
   // v226 EL TAMIZ: si hay filtro, la asamblea NO recorta — el tamiz

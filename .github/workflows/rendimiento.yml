@@ -24,7 +24,7 @@ jobs:
           cache: npm
       - run: rm -f bun.lock bun.lockb
       - run: npm ci --no-audit --no-fund
-      - run: node tools/rendimiento/probar-guardado.mjs && node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-estudio.mjs
+      - run: node tools/rendimiento/probar-fuentes.mjs && node tools/rendimiento/probar-guardado.mjs && node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-estudio.mjs
       - run: npx tsc -p tsconfig.mundo.json --noEmit
       - run: npx opennextjs-cloudflare build
       - name: Chromium de QA fuera del producto
