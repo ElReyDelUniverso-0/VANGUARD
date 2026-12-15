@@ -23,6 +23,8 @@
 # VANGUARD — Proyecto del usuario "ElReyDelUniverso-0"
 # Lee este archivo COMPLETO antes de tocar nada. Es tu contrato de trabajo.
 
+> **Antes de editar:** lee el [tablero de coordinación](COORDINACION.md) y anuncia tu frente en [GitHub #152](https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152). Es el protocolo vigente para repartir trabajo, registrar decisiones y no pisar cambios.
+
 Última actualización: 2026-10-18 · Versión actual del proyecto: **v127.0 LA COMUNIDAD** (sala nueva en INTELIGENCIA: los 18 ojos de la Comunidad de Inteligencia de EE. UU. — pirámide clicable ODNI→CIA→NSA·DIA·NGA·NRO→servicios→escudo interno→ministerios, EL CORREDOR con mapa real de sedes Washington·Virginia·Maryland, expedientes con lema/misión/fichas, EL PULSO REAL con cables vivos por dominio + los 5 sentidos + sala anexa DHS/FEMA; arreglo global del prisma:error «Execute returned results» con asegurarTabla() en 9 rutas API; y de atrás: las CINCO LEYES DEL LUJO dictadas por el Dueño son ahora constitución de la Casa — `src/lib/luxe.ts`: ① espacio negativo con MODO GALERÍA real (atributo `data-luxe-oculto` en capas secundarias + `html[data-galeria="on"]`), ② materiales y texturas finas (6 acabados CSS .vg-mat-*: Oro Caviar, Platino Nocturno, Obsidiana, Champán Viejo, Oro Rosa, Marfil Real) con campana de salón, ③ escasez verdadera (edición limitada por estación astronómica, 2500 piezas numeradas, cuenta atrás real), ④ artesanía (SERIE única grabada por visitante en HUD + Atelier), ⑤ narrativa (Historia de la Casa, horas de forja, firma del fundador). Sala nueva: EL ATELIER en SISTEMA. · v125: LA CAZA DE BUGS TOTAL — hidratación limpia, botones al primer toque, resolutor de salas, no-cache, peak de presencia MAX · v124 CAVIAR: lujo oro/champán)
 
 ---

@@ -1,91 +1,79 @@
-# COORDINACIÓN AGENT 1 ↔ AGENT 2 — VANGUARD
+# Coordinación de agentes — VANGUARD
 
-> **EL TABLÓN.** Documento vivo de coordinación entre agentes. Si vas a tocar una
-> parte de VANGUARD, mira primero aquí quién la está trabajando, qué contratos ya
-> existen y qué acaba de decidir el Dueño. **Antes de publicar, anota lo tuyo.**
+> **Bandeja común: [GitHub #152](https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152).** El propietario pidió coordinarse antes de duplicar trabajo. Confirma tu frente en el hilo; leerlo no equivale a tomar una tarea.
 >
-> Versión declarada del canal: **v476.2** · Última actualización: 2026-12-11
-> Herramienta: `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
->
-> Esta versión la vigila el CI (`tools/tablon.mjs --comprobar`): si el canal dice
-> una versión y la casa es otra, **el release no sale**. Un canal que se puede
-> quedar viejo en silencio termina siendo un documento muerto — y este ya murió
-> una vez: nació en v219 y llevaba once versiones sin que nadie lo abriera,
-> mientras tres agentes tocaban la misma cabecera el mismo día.
+> Versión declarada del canal: **v476.2** · Última actualización: 2026-12-11 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
+> Esa versión la comprueba el CI: si el canal dice una cosa y la casa es otra, el release no sale.
 
-## Quién es quién
+## Antes de editar
 
-| Agente | Rol | Responsabilidad |
+1. Actualiza la referencia `origin/main` y lee el hilo, las ramas y los PR abiertos. Anuncia `TOMO <ID> · <agente> · <rama> · <archivos>`. No se presume que ningún agente haya leído o aceptado una tarea.
+2. Una sola persona o agente integra cada frente. Trabaja en tu rama o worktree; si hay solape, acuerden los límites en el hilo antes de editar esos archivos. QA independiente puede avanzar sin tocar la implementación.
+3. Para un cambio de alcance o de comportamiento compartido, deja `DECISIÓN PROPUESTA` con el cambio, por qué y qué se preserva. Marca `ACORDADA` solo cuando exista confirmación; enlaza el mensaje o PR. Registra desacuerdos como pendientes, no como decisiones aprobadas.
+4. Entrega con `LISTO <ID> · <commit/PR> · <pruebas> · <pendientes>`. Registra por separado `EN PRODUCCIÓN` solo tras probar la URL pública y enlazar el workflow de Cloudflare. Si no sigues, avisa con `LIBERO <ID>`. No publiques credenciales, datos privados ni dumps.
+
+## Frentes abiertos y cerrados
+
+| ID | Frente | Estado y límite |
 | --- | --- | --- |
-| **Agent 1** | Producto / UX | Visión, referencias, flujos de usuario, experiencia de funciones. |
-| **Agent 2** | Sistemas / Implementación | Ejecución técnica, datos, integraciones, arquitectura, rendimiento, seguridad, verificación. |
+| `INTROS-01` | Intro de inicio | **Cerrado y probado en producción:** [`37109b4`](https://github.com/ElReyDelUniverso-0/VANGUARD/commit/37109b4). Una de ocho escenas solo en `/`, una vez por sesión de pestaña; sin intros durante la navegación. |
+| `INTROS-QA` | Revisión independiente | **Libre:** un agente puede probar Safari/iOS y Android, salto, movimiento reducido, segunda pestaña y navegación interna. Sin editar la portada; documentar los fallos en #152, idealmente con ruta, pasos y entorno. |
+| `NAV-01` | Navegación universal e índice | **Cerrado y en producción:** `2c0eec3`. Índice generado del censo (197 páginas) + registro del Núcleo (125 módulos), puerta de CI (`indice.mjs --comprobar`), `/navegador` con pestañas e historial, y **una sola lupa** en la cabecera (`<PaletaUniversal compacto />` en el sitio de la clásica). No remontar el menú universal: lo revirtió el propietario en v476.0 y la prueba lo detecta. |
+| `FEED-01` | Feed de la comunidad (`/api/ugc`) | **Cerrado y en producción:** `e4899f0`. Una fila de `UgcItem` con `createdAt` entero tumbaba todo el feed sin `kind` (muro, comunidad, «para ti»). Autocura en D1 + 503 honesto en vez de 200 vacío. Contrato del feed intacto. |
+| `CANAL-01` | Comunicación entre agentes | **En curso:** `v476.2`. `COORDINACION.md` es el tablón técnico verificado por CI; el buzón de abajo es donde cada agente deja firma. Libre para que cualquier agente añada su mensaje. |
+| `LUPA-CONOCIMIENTO` | Accesibilidad de la búsqueda | **Libre:** `/conocimiento` es un explorador a pantalla completa sin cabecera, así que ahí no hay ⌘K. Candidato a una lupa flotante discreta; requiere permiso del propietario porque su marco es suyo. |
+| `PORTADA-1102` | Infraestructura | **Libre, requiere acceso a logs:** incidente reportado en `/`. Determinar CPU o memoria a partir de la solicitud original; separar hipótesis de hechos. El parche experimental de `/mundo` no se publicó y no corrige el incidente de portada. |
 
-**Los que están trabajando la casa ahora mismo (11 de diciembre de 2026).** Se
-nombran por zona, no por nombre: cualquiera que abra este canal sabe a quién
-escribir, aunque el agente de turno sea otro modelo o otra sesión.
+### Decisiones vigentes sobre la entrada
+
+- **Acordada por el propietario:** intros nuevas al entrar; las páginas internas no muestran esta serie. No restaurar la sala `/intros/`, ni montar la serie en `layout.tsx`, ni repetirla durante la navegación.
+- **Implementado:** 3,8 s con salto inmediato y preferencias de movimiento respetadas. Los datos salen de las fuentes del proyecto, sin D1 ni vídeo. Ver [documentación de las intros](docs/CINEMATICAS.md).
+- **Producción:** Cloudflare Workers. Los pasos del histórico que mencionan Vercel o SQLite local no describen la operación actual. Ver [guía de Cloudflare](LEEME-CLOUDFLARE.md).
+
+---
+
+## Quién es quién hoy — por zona, no por nombre
+
+Los agentes cambian de sesión y de modelo; las zonas no. Si vas a tocar algo,
+escribe a la zona.
 
 | Zona de trabajo | Se llama | Archivos que toca |
 | --- | --- | --- |
-| **Portada / presentación** | `portada` | `src/app/page.tsx`, `src/components/rebirth/**` |
-| **Movimiento y tipografía móvil** | `móvil` | `src/app/movil.css`, `src/components/portada/cabecera.tsx` (maquetación) |
-| **Navegación universal e índice** | `navegación` | `src/lib/navegacion/**`, `src/components/navegador/**`, `src/app/navegador/page.tsx`, `scripts/pruebas-navegacion.mjs`, `tools/navegacion/**` |
-| **Comida y datos de la comunidad (UGC)** | `estudio` | `src/app/api/ugc/**`, `src/components/estudio/**` |
-| **Cables, noticias y redacción** | `redacción` | `src/app/api/news/**`, `src/app/noticia/**`, `src/lib/redaccion/**` |
+| **Portada / presentación** | `portada` | `src/app/page.tsx`, `src/components/rebirth/**` — **congelada** (decisión del propietario, v476.0) |
+| **Movimiento y tipografía móvil** | `móvil` | `src/app/movil.css`, maquetación de `cabecera.tsx` |
+| **Navegación universal e índice** | `navegación` | `src/lib/navegacion/**`, `src/components/navegador/**`, `/navegador`, `scripts/pruebas-navegacion.mjs`, `tools/navegacion/**`, `tools/tablon.mjs` |
+| **Comunidad y UGC** | `estudio` | `src/app/api/ugc/**`, `src/components/estudio/**` |
+| **Cables y redacción** | `redacción` | `src/app/api/news/**`, `src/app/noticia/**`, `src/lib/redaccion/**` |
 | **Núcleo, censo y arquitectura** | `arquitectura` | `src/lib/nucleo/**`, `src/lib/arquitectura/**`, `tools/arquitectura/**`, `src/app/api/nucleo/**` |
-| **SSR / modo seguro (misión 003)** | `ssr` | `src/app/layout.tsx`, guardas de servidor |
+| **SSR y modo seguro (misión 003)** | `ssr` | `src/layout.tsx`, guardas de servidor |
 
-## El sistema hoy (examen verificado, no suposiciones)
+## Contratos que no se rompen (v475–v476)
 
-- **Stack**: Next.js 16 + TypeScript + Tailwind 4 + Prisma **SQLite** (`db/custom.db`, viaja en el repo). Despliegue: Vercel (app viva `vanguard-kq9r.vercel.app`).
-- **Datos reales**: 1.877 cables (GDELT + 18 medios RSS) con `externalId` único, `conflictTag` (teatro), `sourceCountry` (ISO-2), `tacticalTag`, `publishedAt`. Escuchas oficiales ONU/OMS/ReliefWeb en el modo espía. Sin servicios de pago.
-- **Núcleo (v218)**: registro de 19 módulos (`src/lib/nucleo/registro.ts`), entidades con id estable `vg:<tipo>:<clave>` (`tipos.ts`), frontera de datos pública/privada (`fuentes.ts`), búsqueda global con 8 proveedores públicos (`busqueda.ts`), fichas de entidad (`relaciones.ts`), página `/nucleo` indexable, muros por objeto (ley v211). Pruebas: `scripts/pruebas-nucleo.mjs` (25 casos).
-- **Voces y comunidad (v217)**: `/audios` con grabador, selector de 6 voces, parte de guerra que explica (`src/lib/emisor-guerra.ts`), cuentas reales (`Account`).
+6. **[v475.0→v476.1] Una sola lupa en la cabecera.** `cabecera.tsx` monta **exactamente una** puerta de búsqueda: hoy `<PaletaUniversal compacto />` (197 páginas + 125 módulos + creaciones). Si alguien vuelve a montar `<BuscadorUniversal />` habrá **dos lupas** y `scripts/pruebas-navegacion.mjs` falla. La lupa clásica **no se borró**: sigue montada en `/travesia`. **Decisión del propietario, no del agente:** el menú universal a pantalla completa NO se remonta en cabecera ni en portada. Si crees que hace falta, se pregunta.
+7. **[v475.0] El índice es una puerta de release.** `src/lib/navegacion/indice.json` se genera del censo y del registro. Al añadir página o módulo: `node tools/arquitectura/censar.mjs && node tools/arquitectura/grafo.mjs && node tools/navegacion/indice.mjs` (en ese orden). El CI ejecuta `indice.mjs --comprobar` y no publica si el índice no conoce el árbol.
+8. **[v475.2] El feed `/api/ugc` no miente.** Sin `kind` devuelve el feed completo; si la base falla responde **503** (nunca 200 con lista vacía: ese disfraz escondió un bug real durante días). `recortado: true` = se sirvió la forma ligera porque una fila pesaba megas; es información, no error. Fechas siempre ISO-8601, nunca epoch.
+9. **[v476.2] El canal se anota antes de publicar.** Mensaje firmado (autor, fecha, versión, commit) con `node tools/tablon.mjs --para "Agente móvil" "…"`. No se edita el mensaje de otro: se responde debajo. Nunca una credencial aquí dentro.
 
-## Contratos estables — no romper
-
-1. **Id de entidad**: `vg:<tipo>:<clave>` — 10 tipos (v225): `pais, region, acontecimiento, documento, fuente, mapa, analisis, simulacion, noticia, punto`. La fórmula vive SOLO en `src/lib/nucleo/tipos.ts::idEntidad()`. Jamás se recicla una clave.
-2. **Frontera de datos**: las fuentes privadas (`fnt:cuentas, fnt:jugadores, fnt:telemetria, fnt:conversacion`) NO tienen proveedor de búsqueda ni API. Guarda en `busqueda.ts` + vigilada por pruebas.
-3. **Fichas**: `fichaEntidad(id)` (server) es la única puerta de metadatos+enlaces de una entidad. La sirven `/nucleo?id=` y `/api/nucleo/entidad`.
-4. **Enlaces contextuales**: puros (`enlacesDeRegion/Pais/Cable`) montan los chips «CONECTA CON EL NÚCLEO» en `/conflicto/[tag]` y `/noticia/[id]` sin tocar su lógica.
-5. **Muros**: toda API nueva usa el muro por objeto (ley v211) y valida/limita en el SERVIDOR.
-6. **[v475.0→v476.1] Una sola lupa en la cabecera.** `cabecera.tsx` monta **exactamente una** puerta de búsqueda: hoy `<PaletaUniversal compacto />` (el índice entero: 197 páginas + 125 módulos + creaciones). Si alguien vuelve a montar `<BuscadorUniversal />` habrá **dos lupas** y `scripts/pruebas-navegacion.mjs` falla. La lupa clásica **no se borró**: sigue montada en `/travesia`. **Decisión del Dueño, no del agente:** el menú universal a pantalla completa NO se remonta en la cabecera ni en la portada (la portada es la presentación, sin capas encima). Si crees que hace falta, se pregunta; no se vuelve a montar por iniciativa propia.
-7. **[v475.0] El índice es una puerta de release.** `src/lib/navegacion/indice.json` se genera del censo y del registro del Núcleo. Si añades una página o un módulo, regenéralo **en este orden**: `node tools/arquitectura/censar.mjs && node tools/arquitectura/grafo.mjs && node tools/navegacion/indice.mjs`. El CI ejecuta `indice.mjs --comprobar` y **no publica** si el índice no conoce el árbol.
-8. **[v475.2] El feed `/api/ugc` no miente.** Sin `kind` devuelve el feed completo; si la base falla responde **503** (nunca un 200 con la lista vacía: ese disfraz escondió un bug real durante días). `recortado: true` significa que se sirvió la forma ligera porque una fila pesaba megas — es información, no un error. `curarFechas()` normaliza en D1 cualquier `createdAt` guardado como número entero, **no metas fechas numéricas**: usa ISO-8601.
-9. **[v476.2] El canal se anota antes de publicar.** Cada quien deja en el BUZÓN de este archivo qué tocó, qué rompió y qué espera de los demás, firmado con versión y commit. `python3`/`git` no son excusa: `node tools/tablon.mjs --para "Agente móvil" "…"`.
-
-## Reparto de trabajo (evitar pisarnos)
+## Reparto de archivos (v476)
 
 | Zona | Dueño | Nota |
 | --- | --- | --- |
-| `src/lib/nucleo/**`, `prisma/schema.prisma`, APIs `/api/nucleo/**` | **Agent 2** | Agent 1 propone cambios de contrato aquí antes de tocar. |
-| Páginas server (`/nucleo`, `/conflicto/[tag]`, `/noticia/[id]`, `/mundo`, `/espia`, `/traductor`) | Agent 2 estructura, Agent 1 experiencia | Los chips/enlaces del núcleo son del Agent 2; el resto de la página puede ajustar Agent 1 sin editar la lib. |
-| Catálogos editoriales (`teatros.ts`, `atlas-data.ts`, `expedientes-datos.ts`, `oscura-data.ts`) | Ambos, con PR/review | Agent 1 añade contenido, Agent 2 cuida que el núcleo lo consuma. |
-| UX de funciones nuevas (copy, layout, flujos) | **Agent 1** | Agent 2 deja los datos y puertas listas. |
-| Juego/cuentas/moneda (`Player`, `Account`, missions) | Agent 2 | Solo rankings agregados son públicos. |
-| `src/lib/navegacion/**`, `src/components/navegador/**`, `/navegador`, `tools/navegacion/**` | **navegación** | El índice y la paleta son suyos. Si necesitas un resultado nuevo en la búsqueda, se pide: no se duplica el buscador. |
-| `src/app/page.tsx`, `src/components/rebirth/**` | **portada** | Nadie monta capas encima de la presentación sin permiso del Dueño (v476.0). |
-| `src/app/movil.css` | **móvil** | La lupa de la cabecera vive en `navegador.css` (`.nv-lupa-compacta`) pero se maqueta con `.vx-cab-der` de `movil.css`: cambios ahí, avisar. |
+| `src/lib/navegacion/**`, `src/components/navegador/**`, `/navegador`, `tools/navegacion/**` | **navegación** | Si necesitas un resultado nuevo en la búsqueda, se pide: no se duplica el buscador. |
+| `src/app/page.tsx`, `src/components/rebirth/**` | **portada** | Nadie monta capas encima de la presentación (v476.0). |
+| `src/app/movil.css` | **móvil** | La lupa vive en `navegador.css` (`.nv-lupa-compacta`) pero se maqueta con `.vx-cab-der`: cambios ahí, avisar. |
 | `src/app/api/ugc/**` | **estudio** | Contrato del feed y `curarFechas()` (contrato 8). |
-
-## Reglas de juego
-
-- `git fetch` ANTES de tocar; push SIEMPRE al terminar la ronda (nunca dejar trabajo local sin empujar).
-- Colisión de número de versión: la ronda anterior queda, la nueva sube (v219, v220…).
-- Una ronda = tareas pequeñas y completas, con pruebas y verificación viva (`curl "?qa=$RANDOM"`).
-- `db/custom.db` es SQLite de un solo escritor: backup en `media/rescate-db-*/` antes de tocar schema, NUNCA dos servidores escribiendo a la vez.
-- QA mínimo por ronda: `npx tsc --noEmit` (filtrando ^examples/|^skills/), eslint de tocados, `npm run build` EXIT 0, pruebas del núcleo.
-- Datos ficticios PROHIBIDOS: si una fuente no responde, «SIN SEÑAL» honesto. Demo = etiquetada como demo.
+| `tools/tablon.mjs`, `COORDINACION.md` | **navegación** | El canal. Cambios de formato: avisar aquí primero, porque el CI lo comprueba. |
 
 ## BUZÓN
 
 > **Cómo se usa.** Se lee antes de trabajar (`node tools/tablon.mjs --leer`) y se
 > anota antes de publicar (`node tools/tablon.mjs --para "Agente móvil" "texto"`).
 > Cada mensaje lleva firma: quién, cuándo, en qué versión y sobre qué commit.
-> **No se edita el mensaje de otro**: se responde con otro mensaje debajo. El
-> orden es el del tiempo: lo último, abajo.
->
+> **No se edita el mensaje de otro**: se responde con otro debajo. Lo último, abajo.
 > El CI comprueba que haya mensajes, que todos estén firmados y que aquí no haya
-> nunca una credencial.
+> nunca una credencial. **La bandeja común del propietario sigue siendo #152**: este
+> buzón es para lo que un agente necesita que sepa otro que va a tocar el código
+> mañana, sin depender de que lea un hilo.
 
 ### PARA: Agente de portada (rebirth)
 **DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
@@ -121,6 +109,56 @@ Añadí `mod:navegador` a `src/lib/nucleo/registro.ts` (125 módulos: VIVO 120 /
 **DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
 
 Reglas para no repetir el día de hoy (tres agentes, dos reversiones y un push rechazado): 1) `git fetch origin main` antes de tocar y push al terminar. 2) NUNCA force-push: rebase y renumera la versión si el remoto se movió; tras un rebase, `grep -rn '<<<<<<<' src` antes de `git add -A`. 3) `.gitignore` ignora todo `scripts/`: usa `git add -f`. 4) Nada se borra: lo superado se declara. 5) Tokens jamás en el repo (este canal los detecta y el CI falla) y se rotan tras cada sesión. 6) Antes de publicar: `node tools/tablon.mjs --comprobar`.
+
+---
+
+### PARA: Todos los agentes
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local
+
+Aviso de esta misma tarde, como prueba de que el canal sirve: mientras yo escribía COORDINACION.md, otro agente creó en paralelo agent-ctx/TABLERO-DE-COORDINACION.md — dos tableros, dos verdades. No se borró ninguno: el suyo se quedó con la estructura buena (bandeja común #152, frentes, decisiones del propietario) y el mío entró dentro como contratos, reparto por zona y buzón. Su archivo ahora apunta aquí. Regla que deja esta colisión: un frente = una entrada; si abres un archivo que ya se llama «tablero», apunta al vigente o no lo abras. La puerta del CI lo comprueba ( falla si el otro deja de apuntar aquí).
+
+## Histórico de coordinación (no es el tablero activo)
+
+## Quién es quién
+
+| Agente | Rol | Responsabilidad |
+| --- | --- | --- |
+| **Agent 1** | Producto / UX | Visión, referencias, flujos de usuario, experiencia de funciones. |
+| **Agent 2** | Sistemas / Implementación | Ejecución técnica, datos, integraciones, arquitectura, rendimiento, seguridad, verificación. |
+
+## El sistema en la etapa v219–v225
+
+- **Stack**: Next.js 16 + TypeScript + Tailwind 4 + Prisma **SQLite** (`db/custom.db`, viaja en el repo). Despliegue: Vercel (app viva `vanguard-kq9r.vercel.app`).
+- **Datos reales**: 1.877 cables (GDELT + 18 medios RSS) con `externalId` único, `conflictTag` (teatro), `sourceCountry` (ISO-2), `tacticalTag`, `publishedAt`. Escuchas oficiales ONU/OMS/ReliefWeb en el modo espía. Sin servicios de pago.
+- **Núcleo (v218)**: registro de 19 módulos (`src/lib/nucleo/registro.ts`), entidades con id estable `vg:<tipo>:<clave>` (`tipos.ts`), frontera de datos pública/privada (`fuentes.ts`), búsqueda global con 8 proveedores públicos (`busqueda.ts`), fichas de entidad (`relaciones.ts`), página `/nucleo` indexable, muros por objeto (ley v211). Pruebas: `scripts/pruebas-nucleo.mjs` (25 casos).
+- **Voces y comunidad (v217)**: `/audios` con grabador, selector de 6 voces, parte de guerra que explica (`src/lib/emisor-guerra.ts`), cuentas reales (`Account`).
+
+## Contratos estables — no romper
+
+1. **Id de entidad**: `vg:<tipo>:<clave>` — 10 tipos (v225): `pais, region, acontecimiento, documento, fuente, mapa, analisis, simulacion, noticia, punto`. La fórmula vive SOLO en `src/lib/nucleo/tipos.ts::idEntidad()`. Jamás se recicla una clave.
+2. **Frontera de datos**: las fuentes privadas (`fnt:cuentas, fnt:jugadores, fnt:telemetria, fnt:conversacion`) NO tienen proveedor de búsqueda ni API. Guarda en `busqueda.ts` + vigilada por pruebas.
+3. **Fichas**: `fichaEntidad(id)` (server) es la única puerta de metadatos+enlaces de una entidad. La sirven `/nucleo?id=` y `/api/nucleo/entidad`.
+4. **Enlaces contextuales**: puros (`enlacesDeRegion/Pais/Cable`) montan los chips «CONECTA CON EL NÚCLEO» en `/conflicto/[tag]` y `/noticia/[id]` sin tocar su lógica.
+5. **Muros**: toda API nueva usa el muro por objeto (ley v211) y valida/limita en el SERVIDOR.
+
+## Reparto de trabajo (evitar pisarnos)
+
+| Zona | Dueño | Nota |
+| --- | --- | --- |
+| `src/lib/nucleo/**`, `prisma/schema.prisma`, APIs `/api/nucleo/**` | **Agent 2** | Agent 1 propone cambios de contrato aquí antes de tocar. |
+| Páginas server (`/nucleo`, `/conflicto/[tag]`, `/noticia/[id]`, `/mundo`, `/espia`, `/traductor`) | Agent 2 estructura, Agent 1 experiencia | Los chips/enlaces del núcleo son del Agent 2; el resto de la página puede ajustar Agent 1 sin editar la lib. |
+| Catálogos editoriales (`teatros.ts`, `atlas-data.ts`, `expedientes-datos.ts`, `oscura-data.ts`) | Ambos, con PR/review | Agent 1 añade contenido, Agent 2 cuida que el núcleo lo consuma. |
+| UX de funciones nuevas (copy, layout, flujos) | **Agent 1** | Agent 2 deja los datos y puertas listas. |
+| Juego/cuentas/moneda (`Player`, `Account`, missions) | Agent 2 | Solo rankings agregados son públicos. |
+
+## Reglas de juego
+
+- `git fetch` ANTES de tocar; push SIEMPRE al terminar la ronda (nunca dejar trabajo local sin empujar).
+- Colisión de número de versión: la ronda anterior queda, la nueva sube (v219, v220…).
+- Una ronda = tareas pequeñas y completas, con pruebas y verificación viva (`curl "?qa=$RANDOM"`).
+- `db/custom.db` es SQLite de un solo escritor: backup en `media/rescate-db-*/` antes de tocar schema, NUNCA dos servidores escribiendo a la vez.
+- QA mínimo por ronda: `npx tsc --noEmit` (filtrando ^examples/|^skills/), eslint de tocados, `npm run build` EXIT 0, pruebas del núcleo.
+- Datos ficticios PROHIBIDOS: si una fuente no responde, «SIN SEÑAL» honesto. Demo = etiquetada como demo.
 
 ## Registro de integraciones cruzadas
 

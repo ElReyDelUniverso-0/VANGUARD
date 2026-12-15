@@ -107,10 +107,6 @@ import { Barrido } from "@/components/vida/barrido";
 import { Progreso } from "@/components/vida/progreso";
 // v421.9 VIDA — aurora, cortina de arranque y órbita (menú vivo)
 import { Aurora } from "@/components/vida/aurora";
-// v438.0 LA ENTRADA: la Cortina v422.3 se jubila — la entrada del logo la sustituye
-import { IntroVanguard } from "@/components/intro/intro-vanguard";
-import { CineVanguard } from "@/components/cine/cine-vanguard";
-import "@/components/intro/intro-vanguard.css";
 import "./movil-legible.css";
 import "./oscuridad.css"; // v442.0 — la última hoja de la casa
 import { Orbita } from "@/components/vida/orbita";
@@ -361,14 +357,6 @@ document.documentElement.setAttribute('data-vg-anim',n);}catch(e){document.docum
           }}
         />
         <AplicarAnimacion />
-        {/* v438.0 LA ENTRADA — el logo de VANGUARD, sus símbolos, el ojo y la voz
-            «¡VANGUARD!», ANTES de que cargue nada. HTML/CSS de servidor + un
-            guion vanilla; una vez por sesión y nunca eterna (ver el archivo). */}
-        <SinInterrupciones><IntroVanguard /></SinInterrupciones>
-        {/* v440.3 VANGUARD CINEMATIC EXPERIENCE — cinco piezas (ojo, V, planeta,
-            radar, portales) que aparecen cada una en SU momento mientras se
-            explora, nunca durante la entrada. La escena se carga perezosa. */}
-        <SinInterrupciones><CineVanguard /></SinInterrupciones>
         {/* ════════════════════════════════════════════════════════════
             v360.0 LA CASA QUE RESPIRA — el aire vive en TODA la casa.
             La aurora v16 solo existía en la portada SPA; las páginas

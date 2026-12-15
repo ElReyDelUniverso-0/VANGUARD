@@ -29,7 +29,8 @@ const VERSIONES = join(RAIZ, "src", "lib", "version.ts");
 const AGENTS = join(RAIZ, "AGENTS.md");
 
 const INI_BUZON = "## BUZÓN";
-const FIN_BUZON = "## Registro de integraciones cruzadas";
+// El buzón termina donde empieza la siguiente sección de nivel 2.
+const finDeBuzon = (texto, desde) => { const i = texto.indexOf("\n## ", desde + 1); return i < 0 ? texto.length : i + 1; };
 
 const leer = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "");
 // El reloj de la máquina no siempre es el del Dueño: TABLON_FECHA lo fija.
@@ -58,11 +59,8 @@ function anotar(para, texto, autor = "Arena (navegación universal)") {
     process.exit(1);
   }
   const ini = s.indexOf(INI_BUZON);
-  const fin = s.indexOf(FIN_BUZON);
-  if (ini < 0 || fin < 0 || fin < ini) {
-    console.error("✖ el canal no tiene sección de BUZÓN o le falta el registro");
-    process.exit(1);
-  }
+  if (ini < 0) { console.error("✖ el canal no tiene sección de BUZÓN"); process.exit(1); }
+  const fin = finDeBuzon(s, ini);
   const mensaje = [
     "",
     `### PARA: ${para}`,
@@ -80,11 +78,8 @@ function anotar(para, texto, autor = "Arena (navegación universal)") {
 function leerBuzon(cuantos = 3) {
   const s = leer(CANAL);
   const ini = s.indexOf(INI_BUZON);
-  const fin = s.indexOf(FIN_BUZON);
-  if (ini < 0 || fin < 0) {
-    console.error("✖ el canal no tiene BUZÓN");
-    process.exit(1);
-  }
+  if (ini < 0) { console.error("✖ el canal no tiene BUZÓN"); process.exit(1); }
+  const fin = finDeBuzon(s, ini);
   const cuerpo = s.slice(ini, fin);
   const bloques = cuerpo.split(/^### PARA: /m).slice(1);
   if (!bloques.length) {
@@ -114,7 +109,7 @@ function comprobar() {
   else if (mVer[1] !== vCasa) fallos.push(`el canal está en ${mVer[1]} y la casa en ${vCasa} — actualízalo antes de publicar`);
 
   // 2. Las secciones que lo hacen útil.
-  for (const sec of [INI_BUZON, FIN_BUZON, "## Quién es quién", "## Contratos estables — no romper", "## Reparto de trabajo (evitar pisarnos)"]) {
+  for (const sec of [INI_BUZON, "## Quién es quién", "## Contratos estables — no romper", "## Reparto de trabajo (evitar pisarnos)", "## Registro de integraciones cruzadas"]) {
     if (!s.includes(sec)) fallos.push(`falta la sección «${sec}»`);
   }
 
@@ -124,8 +119,7 @@ function comprobar() {
 
   // 4. Cada mensaje del buzón lleva firma completa (quién, cuándo, versión, commit).
   const ini = s.indexOf(INI_BUZON);
-  const fin = s.indexOf(FIN_BUZON);
-  const bloques = s.slice(ini, fin).split(/^### PARA: /m).slice(1);
+  const bloques = s.slice(ini, finDeBuzon(s, ini)).split(/^### PARA: /m).slice(1);
   if (!bloques.length) fallos.push("el buzón está vacío: un canal sin mensajes no se lee");
   for (const [i, b] of bloques.entries()) {
     if (!/\*\*DE:\*\*/.test(b)) fallos.push(`mensaje ${i + 1}: sin autor`);
@@ -135,7 +129,15 @@ function comprobar() {
     if (/^### PARA:\s*$/m.test("### PARA: " + b)) fallos.push(`mensaje ${i + 1}: sin destinatario`);
   }
 
-  // 5. Un canal es un sitio público del repo: nunca un token.
+  // 5. Un solo tablero. Si otro archivo se presenta como tablero, debe apuntar aquí.
+  const otro = join(RAIZ, "agent-ctx", "TABLERO-DE-COORDINACION.md");
+  if (existsSync(otro) && !leer(otro).includes("COORDINACION.md")) {
+    fallos.push("agent-ctx/TABLERO-DE-COORDINACION.md no apunta a COORDINACION.md: dos tableros, dos verdades");
+  }
+  // 5b. La bandeja común que fijó el propietario sigue citada.
+  if (!/#152|issues\/152/.test(s)) fallos.push("el canal no cita la bandeja común #152 del propietario");
+
+  // 6. Un canal es un sitio público del repo: nunca un token.
   if (/(ghp_|gho_|cfut_|sk-[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE KEY)/.test(s)) {
     fallos.push("hay algo con pinta de credencial escrita en el canal — quítalo y rótalo");
   }

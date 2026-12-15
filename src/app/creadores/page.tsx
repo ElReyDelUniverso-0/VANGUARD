@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { AccesoTaller } from "@/components/taller/acceso";
 import { Vitrina } from "@/components/creadores/vitrina";
-// v476.0 LA FORJA — el yunque y las chispas son el decorado; lo que se enciende
-// al final son las obras REALES aprobadas, traídas de /api/creadores/obras.
-import { CineForja } from "@/components/experiencia/cine/forja";
 
 // v406.1 LA FORJA — el ecosistema de creadores de VANGUARD.
 export const metadata: Metadata = {
@@ -18,9 +15,6 @@ export default function CreadoresPage() {
   return (
     <main className="min-h-screen bg-[#06080c]">
       <AccesoTaller />
-      <div className="max-w-5xl mx-auto px-4 sm:px-5 pt-8">
-        <CineForja />
-      </div>
       <Vitrina />
     
         {/* v472.0 LA COBERTURA (MISIÓN 002) — puertas conectadas: ida y vuelta */}

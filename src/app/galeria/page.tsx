@@ -3,10 +3,6 @@ import Link from "next/link";
 import { IMAGENES_REALES } from "@/lib/imagenes-data";
 import { jsonLdSeguro } from "@/lib/jsonld-seguro";
 import { Videoteca, type ClipVideoteca } from "@/components/vanguard/videoteca";
-// v476.0 LA CÁMARA OSCURA — el agujero de alfiler que invierte el mundo, con una
-// fotografía REAL de la fototeca y su crédito a la vista.
-import { CineCamaraOscura } from "@/components/experiencia/cine/camara-oscura";
-import { fotoDeLaCamara } from "@/lib/experiencia/cine";
 
 // v298.0 LA FOTOTECA DEL PLANETA — la capa REAL del aparato (v98 ORO
 // TOTAL) gana su sala server. La «Queda» de la v297 pedía clasificación
@@ -60,7 +56,6 @@ const ULTIMA = FOTOS[FOTOS.length - 1];
 const lineaGaleria = `La fototeca del planeta — ${FOTOS.length} fotografías reales servidas localmente en ${CATS.length} categorías, de «${PRIMERA.label}» a «${ULTIMA.label}»`;
 
 export default function GaleriaPage() {
-  const camara = fotoDeLaCamara();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -110,11 +105,6 @@ export default function GaleriaPage() {
           </p>
 
           {/* EL ARCHIVO POR CATEGORÍAS — en el orden de la fuente */}
-          {/* v476.0 LA CÁMARA OSCURA — la foto real, revelada al derecho */}
-          <div className="mt-10">
-            <CineCamaraOscura foto={camara.foto} total={camara.total} />
-          </div>
-
           <section className="mt-10" aria-label="El archivo por categorías">
             <h2 className="text-lg font-bold text-zinc-100">EL ARCHIVO POR CATEGORÍAS</h2>
             <div className="mt-3 flex flex-wrap gap-2">

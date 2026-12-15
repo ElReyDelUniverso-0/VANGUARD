@@ -1,6 +1,6 @@
 {
   "version": "v412.0",
-  "fecha": "2026-12-13",
+  "fecha": "2026-12-15",
   "paginas": 222,
   "rutasApi": 149,
   "total": 371,
@@ -12,7 +12,7 @@
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 152,
+      "referencias": 153,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -2316,7 +2316,7 @@
     {
       "ruta": "/entrar",
       "tipo": "pagina",
-      "referencias": 16,
+      "referencias": 15,
       "desde": [
         "app/mi-universo/universo-cliente.tsx",
         "components/descubrimiento/descubrimiento.tsx",
