@@ -111,3 +111,6 @@
 #vanguard-rebirth .pc-feedback:not(:empty){margin-top:12px;color:#dfc18c;font-size:13px}
 
 @media(max-width:760px){#vanguard-rebirth .pc-editorial{grid-row:1}#vanguard-rebirth .pc-main-column{grid-row:2}}
+/* Mesure visuelle: les pseudo-éléments fixes du body teintaient les nouvelles et rayaient le texte.
+   Uniquement la nouvelle entrée; aucun changement dans les autres salles ni dans l'œil. */
+body:has(#vanguard-rebirth)::before,body:has(#vanguard-rebirth)::after{content:none!important;display:none!important}
