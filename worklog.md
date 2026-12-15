@@ -736,3 +736,10 @@ los tres perfiles están probados con aserciones sobre el motor real, no con per
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
+## 🤝 TABLERO DE COORDINACIÓN DE AGENTES — 2026-12-13
+Por orden del Dueño se abre `agent-ctx/TABLERO-DE-COORDINACION.md`: decisiones
+del Dueño como ley (la portada es la presentación, v476.0 CONGELADA), reparto de
+trabajo en 8 tareas para reclamar (datos, «Hoy en VANGUARD», velocidad, medición,
+confianza, poda, identidad, comunidad), lo ya hecho (no rehacer) y el protocolo
+anti-colisiones (rebase, versiones, append-only, suites antes de push). Todo
+agente nuevo: leed el tablero antes de trabajar.
