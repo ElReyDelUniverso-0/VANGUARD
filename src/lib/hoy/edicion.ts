@@ -34,6 +34,8 @@ export type Pieza = {
   titulo: string;
   resumen: string;
   fuente: string;
+  /** Artículo del cable principal; puede faltar en hornadas anteriores. */
+  urlOriginal?: string;
   /** cuántos cables distintos cubren el mismo asunto */
   cobertura: number;
   /** medios distintos que lo publican */
@@ -116,6 +118,18 @@ export function hoyEnSantoDomingo(instante = Date.now()): string {
   return f.format(new Date(instante)); // en-CA ya da AAAA-MM-DD
 }
 
+/** Acepta únicamente un enlace absoluto de lectura, sin credenciales. */
+export function enlaceOriginal(valor: unknown): string | undefined {
+  if (typeof valor !== "string" || !/^https?:\/\//i.test(valor) || /[\s\u0000-\u001f\u007f\\]/.test(valor)) return;
+  try {
+    const url = new URL(valor);
+    if (!url.hostname || url.username || url.password) return;
+    return url.href;
+  } catch {
+    return;
+  }
+}
+
 /**
  * Agrupa los cables de un día en asuntos. Determinista: el mismo material
  * produce siempre la misma edición (nada de Math.random, nada de reloj).
@@ -155,6 +169,7 @@ export function agruparAsuntos(notas: NotaHoy[], fecha: string, tope = 8): Pieza
       titulo: principal.titulo,
       resumen: (conResumen.resumen || "").trim(),
       fuente: principal.fuente,
+      urlOriginal: enlaceOriginal(principal.url),
       cobertura: grupo.length,
       fuentes,
       fecha: principal.fecha,

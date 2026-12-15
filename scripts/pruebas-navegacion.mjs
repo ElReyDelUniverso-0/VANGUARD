@@ -533,6 +533,29 @@ await verificar("dos medios con el mismo asunto sí son confirmación — y se c
   afirmar(/2 medios distintos/.test(H.porQueImporta(primero)), "la explicación no cuenta los medios");
 });
 
+await verificar("el artículo original conserva la atribución y sobrevive a la hornada", () => {
+  const fecha = "2026-12-11";
+  const titular = "El banco central sube los tipos de interés en la reunión de diciembre";
+  const url = "https://example.org/medio/articulo?id=42&lang=es#nota";
+  const principal = cable({ id: "nuevo", titulo: titular, fuente: "Medio A", fecha: fecha + "T10:00:00Z", url });
+  const otro = cable({ id: "otro", titulo: titular, fuente: "Medio B", url: "https://example.net/otro",
+    resumen: "Un resumen de otro cable que no debe cambiar a qué artículo enlaza el titular principal." });
+  const [pieza] = JSON.parse(JSON.stringify(H.edicionDelDia([otro, principal], fecha))).piezas;
+  afirmar(pieza.urlOriginal === url && pieza.fuente === "Medio A" && pieza.id === "nuevo", "se perdió el vínculo o se atribuyó al medio equivocado");
+  const [sinUrl] = JSON.parse(JSON.stringify(H.edicionDelDia([otro, { ...principal, url: undefined }], fecha))).piezas;
+  afirmar(!("urlOriginal" in sinUrl), "se inventó un enlace tomando otro medio");
+});
+
+await verificar("el enlace directo solo acepta HTTP(S) absoluto sin credenciales y tiene ocho etiquetas", () => {
+  for (const valor of [undefined, null, 42, "", "/nota", "//ejemplo.org", "https:ejemplo.org",
+    "https:///", "https://persona:secreto@ejemplo.org/nota", "javascript:alert(1)",
+    "data:text/html,nota", "https://ejemplo.org/nota\n", "https://ejemplo.org\\nota"]) {
+    afirmar(H.enlaceOriginal(valor) === undefined, "aceptó una URL inválida");
+  }
+  afirmar(H.enlaceOriginal("http://ejemplo.org/nota") === "http://ejemplo.org/nota", "rechazó HTTP absoluto");
+  afirmar(IDIOMAS_MARCO.length === 8 && IDIOMAS_MARCO.every((k) => MARCOS[k].original?.trim()), "faltan etiquetas traducidas");
+});
+
 await verificar("la importancia se MIDE: más medios primero, y ningún asunto se repite", () => {
   const notas = [
     cable({ id: "a1", titulo: "Acuerdo migratorio firmado entre dos países vecinos en la cumbre", fuente: "El País" }),
