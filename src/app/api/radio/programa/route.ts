@@ -73,12 +73,6 @@ const programaDe = memoriaCortaConClaves();
 
 async function cocinarAhora(estilo: EstiloRadio, min: number, idioma: IdiomaVozId) {
   return programaDe(`${min}·${estilo}·${idioma}`, async () => {
-  // v476.17 · el guion se construye una vez cada 5 minutos por combinación
-  // (min·estilo·idioma) y se comparte, CON sus cables leídos dentro: el golpe
-  // frío de /api/radio/programa (RSS + guion) costaba tanta CPU que la
-  // plataforma lo tiraba (503 · 1102, ver barrido v476.14).
-  const programaDe = memoriaCortaConClaves();
-  const { programa, e } = (await programaDe(`${min}·${estilo}·${idioma}`, async () => {
     let notas: Nota[] = [];
     try {
       notas = await obtenerNotas();
@@ -151,11 +145,6 @@ export async function GET(req: Request) {
         : {}),
     };
   }
-    return { programa: p, e: estadisticas(notas, ahora) };
-  })) as {
-    programa: unknown;
-    e: { cables: number; asuntos: number; medios: number; repetidos: number; regiones: Array<string | number> };
-  };
 
   return NextResponse.json(
     {
