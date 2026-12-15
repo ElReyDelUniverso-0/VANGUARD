@@ -6703,8 +6703,12 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (versión anterior) export const APP_VERSION = "v416.0";
+// (codename anterior) export const APP_CODENAME = "EL BARRIDO";
+// (versión anterior) export const APP_VERSION = "v476.15";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
+
+// (versión anterior) export const APP_VERSION = "v476.16";
+// (codename anterior) export const APP_CODENAME = "LA FUENTE VERDADERA";
 // (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
@@ -7998,9 +8002,17 @@
 // deja de viajar en una visita normal son otros ~85.000 B. Se comprobó regla a
 // regla que ninguna se perdió (todas están en el resto, en su hoja de ruta o en
 // sin-dueno.css). Nada se borró.
-export const APP_VERSION = "v476.13";
-export const APP_CODENAME = "EL REPARTO DE ARRIBA";
-export const APP_VERSION_ANTERIOR = "v476.12"; // EL PESO EN SU SITIO
+// ── v476.14 EL BARRIDO — la casa, medida de una en una.
+// Probando la casa a mano salió lo que ninguna prueba veía: la MISMA ruta
+// devolvía 200 en una pasada y 503 · error 1102 en la siguiente. La causa
+// medida: con el plan Free, varias peticiones simultáneas comparten los 10 ms
+// de CPU del isolate — con 12 en paralelo hasta /api/health devuelve 1102.
+// `tools/casa/barrido.mjs` recorre el censo real de rutas, de una en una, N
+// vueltas, y clasifica: estable · pide-entrada (400/401/403/405/422, que no es
+// fallo) · inestable · caída. Solo las caídas hacen fallar. Primer barrido
+// completo (317 rutas, 2 vueltas): 272 estables · 27 piden entrada · 18
+// inestables · 0 caídas. Se publica con el número, no con la impresión.
+// Y el despliegue deja su propio barrido en el log, como aviso declarado.
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
@@ -8303,6 +8315,9 @@ export const APP_VERSION_ANTERIOR = "v476.12"; // EL PESO EN SU SITIO
 // smoke producción: /escudo/detector 200 con catálogo horneado ·
 // /.well-known/security.txt 200 · /estado 200 · /api/health ok:true ·
 // sitemap con el bolsillo · cero librería nueva.
+export const APP_VERSION = "v476.16";
+export const APP_CODENAME = "LA FUENTE VERDADERA";
+export const APP_VERSION_ANTERIOR = "v476.13";
 export const APP_VERSION_LABEL = `${APP_VERSION} · ${APP_CODENAME}`;
 // v361.0 EL MAPA QUE EXPLICA — cuadragesima-cuarta ronda del autociclo, FASE 2
 // del mandato del Dueño: «también haz mapas como animados explicando conflictos

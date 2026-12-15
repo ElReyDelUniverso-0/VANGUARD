@@ -1665,3 +1665,17 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - Cada `-rutas.css` que anime necesita su bloque `prefers-reduced-motion`.
 - Lo que no usa ningún módulo alcanzable va a `sin-dueno.css` (no se importa,
   no se borra, se documenta su origen).
+
+## v476.14 · CÓMO SE MIDE LA CASA (leer antes de «arreglar» un 503)
+- **El techo es del instante, no de la ruta.** Con el plan Free, peticiones
+  simultáneas comparten los 10 ms de CPU del isolate: 12 en paralelo hacen que
+  hasta `/api/health` devuelva `1102`. Doce seguidas: todas 200.
+- **Nunca midas la salud de la casa en paralelo**: marca como caída lo que solo
+  coincidió en el tiempo. `node tools/casa/barrido.mjs` va de una en una a
+  propósito; `--paralelo N` sirve para medir el techo de la plataforma.
+- **Un 400/405 no es un fallo**: es una puerta que pide datos o método. El
+  barrido los cuenta aparte («pide-entrada»).
+- **Solo las caídas duras hacen fallar** el barrido. Las inestables se publican
+  con su nombre en el worklog.
+- Si una ruta tuya sale **inestable**: casi siempre es CPU o BD dentro de la
+  petición. Mira el patrón del horno (v476.9) o la memoria corta (v476.7).
