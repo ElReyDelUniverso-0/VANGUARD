@@ -1,0 +1,9 @@
+/* Scoped to the map editor. Inline legacy styles remain desktop defaults.
+   Mobile overrides deliberately win over those inline pixel sizes. */
+@media (max-width:760px){
+  html body #vg-map-editor button,html body #vg-map-editor a{min-height:44px!important;min-width:44px!important;font-size:16px!important;line-height:1.4!important;display:inline-flex;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere;}
+  html body #vg-map-editor input:not([type=file]),html body #vg-map-editor textarea{font-size:16px!important;min-height:44px!important;line-height:1.5!important;}
+  html body #vg-map-editor label{font-size:13px!important;line-height:1.5;letter-spacing:.04em!important;}
+  html body #vg-map-editor section>p,html body #vg-map-editor [role=status]{font-size:16px!important;line-height:1.6!important;}
+  html body #vg-map-editor button:focus-visible,html body #vg-map-editor a:focus-visible,html body #vg-map-editor input:focus-visible,html body #vg-map-editor textarea:focus-visible{outline:2px solid #ffc58b;outline-offset:3px;}
+}

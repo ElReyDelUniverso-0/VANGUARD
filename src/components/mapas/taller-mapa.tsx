@@ -13,6 +13,7 @@
 // propia pantalla, no en una nota al pie.
 // ═══════════════════════════════════════════════════════════════════
 import dynamic from "next/dynamic";
+import "./taller-movil.css";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent as EventoReact } from "react";
@@ -303,7 +304,7 @@ export function TallerMapa() {
   const punto = doc.puntos.find((p) => p.id === seleccion) ?? null;
 
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <div id="vg-map-editor" className="vg-map-editor" style={{ display: "grid", gap: 14 }}>
       {/* barra de mandos */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
         {(["2d", "3d"] as const).map((v) => (
@@ -501,8 +502,9 @@ export function TallerMapa() {
         {/* lo que llevas puesto */}
         <div style={{ display: "grid", gap: 10, alignContent: "start" }}>
           <div style={{ border: `1px solid ${borde}`, borderRadius: 4, padding: 12, background: "#0a1017" }}>
-            <label style={etiqueta}>Nombre del mapa</label>
+            <label htmlFor="vg-map-name" style={etiqueta}>Nombre del mapa</label>
             <input
+              id="vg-map-name"
               value={doc.nombre}
               onChange={(e) => cambiar({ nombre: e.target.value.slice(0, 120) })}
               style={campo}
@@ -592,18 +594,20 @@ export function TallerMapa() {
               <p style={{ margin: "0 0 8px", fontFamily: "ui-monospace, monospace", fontSize: 10, letterSpacing: ".16em", color: colorDeTipo(punto.tipo) }}>
                 FICHA DEL PUNTO · {punto.lat.toFixed(3)}, {punto.lng.toFixed(3)}
               </p>
-              <label style={etiqueta}>Nombre</label>
-              <input value={punto.nombre} onChange={(e) => editarPunto(punto.id, { nombre: e.target.value.slice(0, 120) })} style={campo} />
-              <label style={etiqueta}>Qué es</label>
+              <label htmlFor="vg-map-point-name" style={etiqueta}>Nombre</label>
+              <input id="vg-map-point-name" value={punto.nombre} onChange={(e) => editarPunto(punto.id, { nombre: e.target.value.slice(0, 120) })} style={campo} />
+              <label htmlFor="vg-map-point-note" style={etiqueta}>Qué es</label>
               <textarea
+                id="vg-map-point-note"
                 value={punto.nota}
                 onChange={(e) => editarPunto(punto.id, { nota: e.target.value.slice(0, 600) })}
                 rows={3}
                 style={{ ...campo, resize: "vertical" }}
                 placeholder="Qué pasa aquí y por qué importa"
               />
-              <label style={etiqueta}>Fuente</label>
+              <label htmlFor="vg-map-point-source" style={etiqueta}>Fuente</label>
               <input
+                id="vg-map-point-source"
                 value={punto.fuente}
                 onChange={(e) => editarPunto(punto.id, { fuente: e.target.value.slice(0, 240) })}
                 style={campo}
