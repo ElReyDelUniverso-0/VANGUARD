@@ -891,6 +891,12 @@ await verificar("v476.25 · la historia de la casa no viaja en el paquete del cl
   afirmar(ligero.length < 6000, `el paquete ligero pesa ${ligero.length} B: dejó de ser ligero`);
   afirmar(!/from\s+["']@\/lib\/bitacora["']/.test(ligero), "el paquete ligero importa la bitácora grande: no sirve de nada");
 
+  // Un import DINÁMICO de la bitácora en la cadena de la entrada también la baja
+  // (más tarde, pero la baja): el archivista no puede pagar 535 KB por dos cadenas.
+  const agentes = readFileSync(join(RAIZ, "src", "lib", "agentes-autonomos.ts"), "utf8");
+  afirmar(!/import\(\s*["']@\/lib\/bitacora["']\s*\)/.test(agentes), "agentes-autonomos vuelve a bajar la bitácora entera con un import dinámico: para dos cadenas existe ULTIMA_ENTREGA");
+  afirmar(/ULTIMA_ENTREGA/.test(agentes), "el archivista dejó de leer la última entrega del paquete ligero");
+
   // Y el trazador de cadenas tiene que seguir diciendo que la entrada está limpia.
   const r = spawnSync(process.execPath, [join(RAIZ, "tools", "peso", "cadena.mjs"), "--lib", "bitacora"], { encoding: "utf8" });
   afirmar(r.status === 0, `la entrada vuelve a arrastrar la bitácora: ${(r.stdout || "").split("\n").filter((l) => l.includes("→")).join(" / ")}`);

@@ -13,6 +13,7 @@
 //   · EL CURADOR lee la EDICIÓN LIMITADA vigente (edicionVigente())
 //     y reporta las unidades que quedan del lote de la estación.
 // ============================================================
+import { ULTIMA_ENTREGA } from "@/lib/bitacora/ultima";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 // v133: la cerradura del storage (v132) — nada escribe antes de rehidratar
@@ -290,12 +291,18 @@ export function instalarMotorAgentes(): MotorDetener {
       } else if (a.id === "cartografo") {
         detalle = "34 pines sobre sus sedes reales";
       } else if (a.id === "archivista") {
-        // v133: el detalle ya no se declara — se LEE de la bitácora real
-        // v476.25: import dinámico — la bitácora entera (535 KB) solo se baja
-        // cuando el archivista abre el libro, nunca en el HTML crítico.
+        // v133: el detalle ya no se declara — se LEE de la bitácora real.
+        // v476.25 (dos intentos, el segundo gana): otro agente sacó la bitácora
+        // del HTML crítico con un import DINÁMICO. Era un avance real —pero el
+        // navegador seguía bajando los 535 KB en cuanto el archivista abría el
+        // libro—. Este camino no baja NADA: `ULTIMA_ENTREGA` se deriva de
+        // version.ts, y por construcción eso es exactamente lo que dice
+        // `bitacoraViva()[0]` (si la versión viva no tiene hito escrito, la
+        // bitácora lo genera con ese mismo par). La historia completa sigue
+        // disponible a petición en /bitacora.json, que es un estático.
+        // Lo superado no se borra: el hallazgo del otro agente queda escrito aquí.
         try {
-          const { bitacoraViva } = await import("@/lib/bitacora");
-          const ultima = bitacoraViva()[0];
+          const ultima = ULTIMA_ENTREGA;
           detalle = ultima
             ? `bitácora al día · ${ultima.version} «${ultima.nombre}»`
             : "bitácora en silencio — esperando el primer hito";
