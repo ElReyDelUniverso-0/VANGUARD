@@ -851,17 +851,25 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
 });
 
 
-await verificar("v476.19 · el programa de la radio se hornea, no se cocina en la petición", () => {
+await verificar("v476.19 · el programa de la radio se sirve horneado (y lo que no, con memoria corta)", () => {
   const ruta = readFileSync(join(RAIZ, "src", "app", "api", "radio", "programa", "route.ts"), "utf8");
-  afirmar(!/obtenerNotas/.test(ruta), "la ruta vuelve a leer los 10 RSS dentro de la petición (eso costaba 356 ms de red y ~305 ms de CPU de guion)");
-  afirmar(!/construirPrograma\(/.test(ruta), "la ruta vuelve a construir el guion en la petición: ~305 ms de CPU con 10 ms de presupuesto = 503 · 1102");
-  afirmar(/programaHorneado\(/.test(ruta), "la ruta no lee la hornada: no hay de dónde servir sin cocinar");
-  afirmar(/servido\.horneado/.test(ruta) && /estiloServido/.test(ruta), "lo que no está horneado debe declararse, no servirse como si lo estuviera");
+  // La hornada manda: se lee ANTES de cualquier camino que cocine.
+  // se compara dentro del manejador: los `import` van arriba y no son el camino
+  const cuerpo = ruta.slice(ruta.indexOf("export async function GET"));
+  const iHornada = cuerpo.indexOf("programaHorneado(");
+  const iCocina = cuerpo.indexOf("cocinarAhora(");
+  afirmar(iHornada > 0, "la ruta no lee la hornada: no hay de dónde servir sin cocinar");
+  afirmar(iHornada < iCocina, "la ruta cocina antes de mirar la hornada: el primer golpe de cada isolate volvería a dar 503 · 1102");
+  // El único camino que cocina va envuelto en memoria corta (la cura de la v476.17).
+  afirmar(/memoriaCortaConClaves\(\)/.test(ruta) && /programaDe\(/.test(ruta), "el respaldo construye el guion sin memoria corta: 10 RSS + guion en cada petición");
+  afirmar(/horneado: true/.test(ruta) && /horneado: false/.test(ruta) && /estiloServido/.test(ruta), "lo servido por respaldo debe declararse en `servido` (horneado: true|false), no disimularse");
+  // La hornada está viva y sana: 8 idiomas × 4 duraciones con guion real.
   const h = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "radio", "programa-horneado.json"), "utf8"));
   afirmar(h.programas && Object.keys(h.programas).length >= 8, "la hornada no tiene los 8 idiomas");
   const es = h.programas.es;
   afirmar(es && ["2", "5", "10", "15"].every((m) => Array.isArray(es[m]?.bloques) && es[m].bloques.length > 3), "a la hornada le faltan duraciones o vienen vacías");
-  afirmar(/tools\/radio\/hornear\.mjs/.test(readFileSync(join(RAIZ, ".github", "workflows", "cloudflare.yml"), "utf8")), "el CI no hornea el programa: la hornada se quedaría congelada");
+  // Y hay horno en CI, o la hornada se queda congelada para siempre.
+  afirmar(/tools\/radio\/hornear\.mjs/.test(readFileSync(join(RAIZ, ".github", "workflows", "cloudflare.yml"), "utf8")), "el CI no hornea el programa: la hornada se congelaría");
 });
 
 await verificar("v476.18 · LA MEDIDA HONESTA: el barrido no inventa caídas", () => {

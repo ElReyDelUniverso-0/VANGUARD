@@ -26,9 +26,16 @@
 //
 // Ahora `tools/radio/hornear.mjs` hornea en CI las 32 combinaciones reales
 // (4 duraciones × 8 idiomas) con LAS MISMAS funciones de `src/lib/radio/*` y
-// esta ruta solo LEE `src/lib/radio/programa-horneado.json`: cero red, cero BD,
-// cero CPU de guion. Lo que no está horneado se sirve con lo horneado y se
-// declara en `servido.horneado = false`; la hornada lleva su hora y se enseña.
+// esta ruta sirve, por defecto, lo horneado: cero red, cero BD, cero CPU de
+// guion, NI EN EL PRIMER GOLPE. La hornada lleva su hora y se enseña.
+//
+// ── DOS CURAS QUE SE SUMAN, NO QUE SE PISAN ────────────────────────────────
+// La v476.17 de otro agente (SIETE ESTABLES) puso aquí memoria corta de 5 min
+// por combinación (`memoriaCortaConClaves`, `src/lib/sistema/memoria.ts`). Eso
+// ya salvaba el segundo golpe, pero no el primero de cada isolate —el que da
+// 1102—. Se conserva como RESPALDO para lo que el horno no cuece: otro estilo,
+// otra duración o un idioma nuevo. Orden de servicio: hornada → memoria corta.
+// Y lo que se sirve por respaldo se declara en `servido`, nunca se disimula.
 // ═══════════════════════════════════════════════════════════════════
 
 import { NextResponse } from "next/server";
@@ -40,40 +47,104 @@ import {
   horneados,
   programaHorneado,
 } from "@/lib/radio/horneada";
+import { estadisticas } from "@/lib/radio/agrupar";
+import { construirPrograma, type EstiloRadio } from "@/lib/radio/guion";
+import { obtenerNotas, type Nota } from "@/lib/portada/notas";
+import { memoriaCortaConClaves } from "@/lib/sistema/memoria";
 
-// La hornada se refresca en CI; aquí no hace falta revalidar nada.
-export const revalidate = false;
+export const revalidate = 300;
 
-const ESTILOS = ["serena", "cercana", "filosa"];
+const ESTILOS: EstiloRadio[] = ["serena", "cercana", "filosa"];
 const MINUTOS = [2, 5, 10, 15];
 /** el que el horno cuece — el mismo por defecto de la casa */
 const ESTILO_HORNEADO = (PROGRAMA_HORNEADO as { estilo?: string }).estilo ?? "cercana";
+
+type Cifras = {
+  cables: number;
+  asuntos: number;
+  medios: number;
+  repetidos: number;
+  regiones: number;
+  regionTop: string | null;
+};
+
+/** Respaldo: la memoria corta de la v476.17, para lo que no está horneado. */
+const programaDe = memoriaCortaConClaves();
+
+async function cocinarAhora(estilo: EstiloRadio, min: number, idioma: IdiomaVozId) {
+  return programaDe(`${min}·${estilo}·${idioma}`, async () => {
+    let notas: Nota[] = [];
+    try {
+      notas = await obtenerNotas();
+    } catch {
+      notas = [];
+    }
+    const ahora = Date.now();
+    const programa = construirPrograma(notas, {
+      estilo,
+      objetivoMs: min * 60_000,
+      conResumen: true,
+      conFuentes: true,
+      ahora,
+      idioma,
+    });
+    const e = estadisticas(notas, ahora);
+    return {
+      programa,
+      cifras: {
+        cables: e.cables,
+        asuntos: e.asuntos,
+        medios: e.medios,
+        repetidos: e.repetidos,
+        regiones: e.regiones.length,
+        regionTop: e.regiones[0]?.region ?? null,
+      } satisfies Cifras,
+    };
+  });
+}
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const minBruto = Number(url.searchParams.get("min"));
   const min = MINUTOS.includes(minBruto) ? minBruto : 5;
   const estiloBruto = url.searchParams.get("estilo");
-  const estilo = estiloBruto && ESTILOS.includes(estiloBruto) ? estiloBruto : "cercana";
+  const estilo = estiloBruto && ESTILOS.includes(estiloBruto as EstiloRadio)
+    ? (estiloBruto as EstiloRadio)
+    : "cercana";
   const langBruto = (url.searchParams.get("lang") || "es").slice(0, 2).toLowerCase();
   const idioma: IdiomaVozId = esIdiomaVoz(langBruto) ? langBruto : "es";
 
-  // Lo horneado para esa duración e idioma. Si no está, la casa lo dice en vez
-  // de inventarlo: se sirve lo que sí hay y `servido.horneado` queda en false.
-  const programa = programaHorneado(idioma, min);
-  const servido = {
-    horneado: programa !== null && estilo === ESTILO_HORNEADO,
-    generado: generadoIso(),
-    estiloServido: ESTILO_HORNEADO,
-    ...(estilo !== ESTILO_HORNEADO
-      ? { aviso: `el estilo «${estilo}» no se hornea; se sirve «${ESTILO_HORNEADO}» y se declara aquí` }
-      : {}),
-    ...(programa === null
-      ? { aviso: `la duración de ${min} min o el idioma «${idioma}» no se hornearon; se sirve el programa por defecto` }
-      : {}),
-  };
+  // 1) LO HORNEADO MANDA. Cero red, cero BD, cero guion: ni el primer golpe cocina.
+  const hornado = programaHorneado(idioma, min) as Record<string, unknown> | null;
+  const usarHornada = hornado !== null && estilo === ESTILO_HORNEADO;
 
-  const e = PROGRAMA_HORNEADO.cifras;
+  let programa: unknown;
+  let cifras: Cifras;
+  let servido: Record<string, unknown>;
+
+  if (usarHornada) {
+    programa = hornado;
+    cifras = PROGRAMA_HORNEADO.cifras as Cifras;
+    servido = { horneado: true, de: "horno", generado: generadoIso() };
+  } else {
+    // 2) RESPALDO: la memoria corta de la v476.17 (una construcción cada 5 min).
+    // Se declara lo que se sirvió y por qué: la casa no disimula.
+    const cocido = await cocinarAhora(estilo, min, idioma);
+    programa = cocido.programa;
+    cifras = cocido.cifras;
+    servido = {
+      horneado: false,
+      de: "memoria-corta",
+      generado: generadoIso(),
+      estiloServido: estilo,
+      ...(estilo !== ESTILO_HORNEADO
+        ? { aviso: `el estilo «${estilo}» no se hornea: se cocina por memoria corta (5 min)` }
+        : {}),
+      ...(hornado === null
+        ? { aviso: `la duración de ${min} min o el idioma «${idioma}» no se hornearon: se cocina por memoria corta (5 min)` }
+        : {}),
+    };
+  }
 
   return NextResponse.json(
     {
@@ -91,15 +162,8 @@ export async function GET(req: Request) {
       minutos: min,
       servido,
       horneados: horneados(),
-      programa: programa ?? programaHorneado(idioma, 5),
-      cifras: {
-        cables: e.cables,
-        asuntos: e.asuntos,
-        medios: e.medios,
-        repetidos: e.repetidos,
-        regiones: e.regiones,
-        regionTop: e.regionTop,
-      },
+      programa,
+      cifras,
     },
     {
       headers: {
