@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.24",
+    nombre: "LA FRESCURA DECLARADA — que lo horneado no se enrancie en silencio (renumerada: v476.23 la publicó otro agente)",
+    tipo: "tecno",
+    hitos: [
+      "Los dos hornos (radio y sala de espía) corren en CI con continue-on-error a propósito: si los medios o la base no responden, la casa publica igual y la sala declara la hora de su hornada. Esa tolerancia tenía un modo de fallo feo: si los hornos fallan varios días seguidos, la casa seguiría sirviendo una radio y un radar de hace semanas, con la hora a la vista y nadie mirándola.",
+      "tools/casa/frescura.mjs mide la edad de cada hornada y, pasados 7 días, sale con 1 y el CI no publica. No es un aviso: un aviso no impide nada. Cloudflare conserva la versión anterior, así que no hay caída — solo se impide empeorarla publicando contenido rancio.",
+      "La tolerancia de los hornos se conserva: un día malo de los medios no tumba el despliegue. Lo que deja de ser tolerante es la frescura, y solo después de una semana.",
+      "Probado en los tres caminos, sin creerse a sí mismo: hornada de hoy (0), hornada de hace 20 días (1) y fichero ausente (1). La puerta del CI comprueba además que la frescura NO lleve continue-on-error, porque si lo llevara volvería a enranciarse en silencio.",
+    ],
+  },
+  {
     version: "v476.22",
     nombre: "LA MISMA CUENTA, SIN REPETIRLA — la radio deja de costar 30 veces más",
     tipo: "tecno",

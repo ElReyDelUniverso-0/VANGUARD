@@ -165,6 +165,17 @@ jobs:
         run: node tools/radio/hornear.mjs
         continue-on-error: true
 
+      # Los dos hornos de arriba llevan continue-on-error a propósito: si los
+      # medios o la base no responden, la casa publica igual y la sala declara su
+      # hora. Pero eso tiene un modo de fallo feo: si los hornos fallan todos los
+      # días, la casa serviría una radio y una sala de espía de hace semanas, con
+      # la hora a la vista y nadie mirándola. Esta puerta NO es un aviso: mide la
+      # edad de cada hornada y, si alguna pasa de 7 días, no publica. No se queda
+      # fuera de servicio (Cloudflare conserva la versión anterior); se impide
+      # empeorarla con contenido rancio.
+      - name: "Frescura de lo horneado (bloquea si una hornada pasa de 7 días)"
+        run: node tools/casa/frescura.mjs --max-dias 7
+
       - name: Conservar la edición pública si la hornada programada falló
         if: ${{ github.event_name == 'schedule' }}
         run: |

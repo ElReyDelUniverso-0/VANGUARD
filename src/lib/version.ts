@@ -8361,9 +8361,24 @@
 // (anterior) export const APP_VERSION_ANTERIOR = "v476.13";
 // (anterior) export const APP_VERSION = "v476.21";
 // (anterior) export const APP_CODENAME = "CONVERSACIONES REALES";
-export const APP_VERSION = "v476.22";
-export const APP_CODENAME = "LA MISMA CUENTA, SIN REPETIRLA";
-export const APP_VERSION_ANTERIOR = "v476.21"; // CONVERSACIONES REALES
+// (anterior) export const APP_VERSION = "v476.22";
+// (anterior) export const APP_CODENAME = "LA MISMA CUENTA, SIN REPETIRLA";
+// (anterior, renumerado) export const APP_VERSION = "v476.23";
+export const APP_VERSION = "v476.24";
+export const APP_CODENAME = "LA FRESCURA DECLARADA";
+export const APP_VERSION_ANTERIOR = "v476.23"; // IDENTIDAD ÚTIL (de otro agente)
+// v476.24 · LA FRESCURA DECLARADA (renumerada: v476.23 la publicó otro agente) — que lo horneado no se enrancie en silencio.
+// Los hornos de la radio y de la sala de espía corren en CI con
+// continue-on-error: si los medios o la base fallan, la casa publica igual y la
+// sala declara la hora de su hornada. Esa tolerancia tiene un modo de fallo feo:
+// si los hornos fallan varios días seguidos, la casa serviría una radio y un
+// radar de hace semanas —con su hora a la vista y nadie mirándola—. Ahora
+// `tools/casa/frescura.mjs` mide la edad de cada hornada y, pasados 7 días, NO
+// publica: Cloudflare se queda con la versión anterior, así que no hay caída,
+// solo se impide empeorarla con contenido rancio. La tolerancia de los hornos se
+// conserva (un día sin medios no tumba el despliegue); lo que deja de ser un
+// aviso es la frescura. Probado a mano en los tres caminos: fresca (0), 20 días
+// (1) y fichero ausente (1).
 // v476.22 · LA MISMA CUENTA, SIN REPETIRLA — el costo de la radio, arreglado, no escondido.
 // La v476.19 horneó el programa porque construir el guion costaba ~470 ms de CPU
 // por combinación. Hornear fue correcto, pero tapaba el problema de fondo. Con
