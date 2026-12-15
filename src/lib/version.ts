@@ -8025,11 +8025,12 @@
 // dato. Y lo que no llegó se declara: fuente en «SIN SEÑAL», no relleno.
 // (anterior) export const APP_VERSION = "v476.17";
 // (anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
-// (anterior) export const APP_VERSION = "v476.18";
-// (anterior) export const APP_CODENAME = "LA MEDIDA HONESTA";
-export const APP_VERSION = "v476.19";
-export const APP_CODENAME = "EL PROGRAMA HORNEADO";
-export const APP_VERSION_ANTERIOR = "v476.18"; // LA MEDIDA HONESTA
+// (anterior) export const APP_VERSION = "v476.19";
+// (anterior) export const APP_CODENAME = "EL PROGRAMA HORNEADO";
+export const APP_VERSION = "v476.20";
+export const APP_CODENAME = "LA ENTRADA QUE SE EXPLICA";
+export const APP_VERSION_ANTERIOR = "v476.19"; // EL PROGRAMA HORNEADO
+// v476.20 · LA ENTRADA QUE SE EXPLICA — la portada dice qué es Vanguard.
 // v476.19 · EL PROGRAMA HORNEADO — la emisora global deja de cocinarse.
 // Lo encontró el barrido honesto de la v476.18: `/api/radio/programa` respondía
 // 200, 503, 503, 200, 503 en producción, y el 503 traía cuerpo de Cloudflare

@@ -1422,3 +1422,21 @@ horneado y la respuesta lo dice en `servido.horneado = false` +
 (anterior v476.18) y la bitácora conserva las dos entradas: la historia es
 historia, no marketing.
 
+
+---
+Task ID: portada-texto-2026-12-15
+Agent: Arena (auditoría externa)
+Task: El Dueño entró en Vanguard y dijo que no entendía la primera pantalla; pidió cambiarla. Aprobó poner textos que expliquen qué es el sitio.
+
+Work Log:
+- Leído en local el texto visible de la portada: la primera pantalla no contenía las palabras noticias, conflictos ni mapas.
+- Cambiados cuatro textos del bloque de cabecera en src/components/rebirth/inicio.tsx (frase pequeña, titular, descripción y botón principal). Sin cambios de clases, estilos ni demás botones.
+- El botón principal apunta a /hoy en vez de a #espacios.
+- Actualizado tools/rebirth/recorridos.cjs, que esperaba el titular anterior.
+- Versión subida a v476.20 en src/lib/version.ts y entrada añadida en src/lib/bitacora.ts.
+- Versión revisada del contrato de identidad en docs/IDENTIDAD.md: al subir a v476.20 la comprobación pedía una revisión (tres versiones sin revisar). La parte medible del contrato pasa y este cambio no toca la identidad.
+
+Stage Summary:
+- La portada sigue congelada para todo lo demás: no se monta nada encima y no se toca rebirth/** más allá de esas líneas.
+- Los textos de esa cabecera solo existen en español; no pasan por src/lib/i18n.ts.
+- Comprobado en local con node tools/tablon.mjs --comprobar, node tools/identidad/contrato.mjs --comprobar y node tools/navegacion/indice.mjs --comprobar. La compilación completa la hace el CI al publicar.
