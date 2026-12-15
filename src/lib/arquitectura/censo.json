@@ -1,13 +1,13 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-15",
-  "paginas": 224,
+  "paginas": 225,
   "rutasApi": 150,
-  "total": 374,
+  "total": 375,
   "bienConectadas": 211,
   "huerfanas": [],
-  "paginasConReferencias": 224,
-  "mediaReferencias": 14.09,
+  "paginasConReferencias": 225,
+  "mediaReferencias": 14.05,
   "rutas": [
     {
       "ruta": "/",
@@ -1612,12 +1612,12 @@
     {
       "ruta": "/calidad",
       "tipo": "pagina",
-      "referencias": 11,
+      "referencias": 12,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/torre/page.tsx",
-        "components/ciencia/piezas.tsx",
-        "components/portada/modulos.ts"
+        "app/transparencia/page.tsx",
+        "components/ciencia/piezas.tsx"
       ]
     },
     {
@@ -2337,12 +2337,12 @@
     {
       "ruta": "/escenarios",
       "tipo": "pagina",
-      "referencias": 32,
+      "referencias": 33,
       "desde": [
         "app/labs/page.tsx",
         "app/motores/disuasion/page.tsx",
-        "app/ver-guerra/page.tsx",
-        "app/zona-cero/page.tsx"
+        "app/transparencia/page.tsx",
+        "app/ver-guerra/page.tsx"
       ]
     },
     {
@@ -2959,9 +2959,10 @@
     {
       "ruta": "/medida",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 2,
       "desde": [
-        "app/empezar/empezar-cliente.tsx"
+        "app/empezar/empezar-cliente.tsx",
+        "app/transparencia/page.tsx"
       ]
     },
     {
@@ -3726,6 +3727,15 @@
         "components/descubrimiento/descubrimiento.tsx",
         "components/portada/modulos.ts",
         "components/portada/pie.tsx"
+      ]
+    },
+    {
+      "ruta": "/transparencia",
+      "tipo": "pagina",
+      "referencias": 2,
+      "desde": [
+        "app/calidad/page.tsx",
+        "app/medida/page.tsx"
       ]
     },
     {

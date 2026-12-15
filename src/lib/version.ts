@@ -6704,7 +6704,7 @@
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
 // (versión anterior) export const APP_VERSION = "v416.0";
-// (codename anterior) export const APP_CODENAME = "EL MUNDO EN CIFRAS";
+// (codename anterior) export const APP_CODENAME = "NADA SE INVENTA";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
 // «aproximadamente 10 FPS» en una animación que giraba.
@@ -7947,7 +7947,7 @@
 // ═══════════════════════════════════════════════════════════════════
 // (anterior) export const APP_VERSION = "v476.2";
 // (anterior) export const APP_CODENAME = "EL TABLÓN";
-// (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.9"; // EL RELEVO DE LA CASA
 // (anterior) export const APP_VERSION = "v476.4";
 // (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
@@ -7964,7 +7964,8 @@
 // ocho idiomas. Cero rutas nuevas, cero rutas borradas, cero tablas, cero
 // secretos, cero assets externos. La memoria corta de v476.7 se conserva
 // declarada para el día que el plan suba de CPU.
-export const APP_VERSION = "v476.9";
+// (anterior) export const APP_VERSION = "v476.9";
+export const APP_VERSION = "v476.10";
 export const APP_CODENAME = "LA EDICIÓN HORNEADA";
 export const APP_VERSION_ANTERIOR = "v476.8"; // LA MEDICIÓN HONESTA
 // (anterior) export const APP_VERSION = "v475.0";

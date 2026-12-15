@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-15",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 224 páginas · 150 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 225 páginas · 150 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 109,
+      "enlacesSalientes": 108,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -349,15 +349,6 @@
       "api": 0
     },
     {
-      "id": "app/zona-cero",
-      "tipo": "ruta",
-      "rutas": 2,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 8,
-      "paginas": 2,
-      "api": 0
-    },
-    {
       "id": "api/centro",
       "tipo": "ruta",
       "rutas": 6,
@@ -391,6 +382,15 @@
       "enlacesSalientes": 12,
       "enlacesEntrantes": 0,
       "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/zona-cero",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 8,
+      "paginas": 2,
       "api": 0
     },
     {
@@ -556,6 +556,15 @@
       "api": 0
     },
     {
+      "id": "app/calidad",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/demografia",
       "tipo": "ruta",
       "rutas": 1,
@@ -638,15 +647,6 @@
     },
     {
       "id": "app/descubrir",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/calidad",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 4,
@@ -1051,6 +1051,15 @@
       "api": 3
     },
     {
+      "id": "app/medida",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 2,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "lib/mision003",
       "tipo": "soporte",
       "rutas": 0,
@@ -1076,6 +1085,15 @@
       "enlacesEntrantes": 5,
       "paginas": 0,
       "api": 2
+    },
+    {
+      "id": "app/transparencia",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 2,
+      "paginas": 1,
+      "api": 0
     },
     {
       "id": "app/comunidad",
@@ -1796,15 +1814,6 @@
       "enlacesEntrantes": 3,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "app/medida",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 1,
-      "paginas": 1,
-      "api": 0
     },
     {
       "id": "api/mundial",
@@ -2894,6 +2903,7 @@
       "app/catalogo",
       "app/centinela",
       "app/comparador",
+      "app/comunidad",
       "app/config",
       "app/conflicto",
       "app/conflictos",
@@ -2908,6 +2918,7 @@
       "app/demografia",
       "app/descubrir",
       "app/divisas",
+      "app/empezar",
       "app/en-vivo",
       "app/escenarios",
       "app/espacio",
@@ -2919,6 +2930,7 @@
       "app/labs",
       "app/lingua",
       "app/mapas",
+      "app/medida",
       "app/metodologia",
       "app/mundo",
       "app/mundos",
@@ -2935,6 +2947,7 @@
       "app/sistema",
       "app/torre",
       "app/traductor",
+      "app/transparencia",
       "app/ver-guerra",
       "app/voz",
       "app/zona-cero"
@@ -2943,11 +2956,6 @@
       "app/desastres",
       "app/global-danger",
       "app/tierra"
-    ],
-    [
-      "app/comunidad",
-      "app/empezar",
-      "app/medida"
     ],
     [
       "app/escudo",
@@ -2978,8 +2986,7 @@
       "/ciencia/disciplina/[id]",
       "/ciencia/idea/[id]",
       "/comunidad",
-      "/conocimiento/enciclopedia/categoria/[id]",
-      "/medida"
+      "/conocimiento/enciclopedia/categoria/[id]"
     ],
     "apiMasUsadas": [
       {
