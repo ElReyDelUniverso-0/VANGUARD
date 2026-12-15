@@ -1,6 +1,4 @@
-// =====================================================    ],
-  },
-  {
+// =====================================================
 // v110.0 MATRIZ 2100 — BITÁCORA DE VANGUARD
 // "Configura las secciones ACTUALIZACIONES que nunca se pusieron"
 // — RESUELTO: registro oficial y honesto de la evolución del
@@ -10,9 +8,7 @@
 // version.ts es la fuente única; si la versión en marcha no
 // tiene entrada, bitacoraViva() la antepone automáticamente
 // (ningún release volverá a ser invisible en la bitácora).
-// =====================================================    ],
-  },
-  {
+// =====================================================
 
 import { APP_VERSION, APP_CODENAME } from "@/lib/version";
 
@@ -25,7 +21,6 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
-<<<<<<< HEAD
     version: "v476.9",
     nombre: "LA EDICIÓN HORNEADA — el techo de 10 ms, resuelto de raíz",
     tipo: "tecno",
@@ -38,23 +33,20 @@ export const BITACORA: EntradaBitacora[] = [
   },
   {
     version: "v476.8", nombre: "VANGUARD STUDIO — crear en una sola mesa", tipo: "tecno",
-=======
-    version: "v476.7",
-    nombre: "LA EDICIÓN EN MEMORIA — el 1102 de producción, cazado y cerrado",
-    tipo: "tecno",
-    hitos: [
-      "Minutos después de publicar la entrada viva, producción devolvió «error 1102» (límite de CPU de Cloudflare Workers) en /hoy de un día concreto mientras otro día respondía bien. El código era el mismo: lo caro no era la fecha, era que CADA visita volvía a leer y parsear los diez canales RSS para reconstruir el archivo del día.",
-      "La edición ahora tiene memoria corta: se calcula una vez cada cinco minutos y se comparte entre visitas; si diez peticiones llegan a la vez, solo una va a la red. Nunca se sirve nada de hace más de cinco minutos, y el fallo de una fuente se recuerda para poder decirlo en voz alta en vez de fingir una casa vacía.",
-      "Y una prueba nueva con 400 cables del mismo día para que el agrupamiento no pueda volverse lento sin que nadie se entere. El límite de CPU dejó de ser una lotería.",
-    ],
-  },
-  {
-    version: "v476.7", nombre: "VANGUARD STUDIO — crear en una sola mesa", tipo: "tecno",
->>>>>>> origin/main
     hitos: [
       "Studio reúne mundos y juegos, diseño y medios, mapas y biblioteca con los editores reales de Vanguard. Las rutas y los proyectos anteriores se conservan; el índice tiene una entrada propia al estudio unificado.",
       "El mismo mundo y el mismo motor de lógica se ven en plano2D o escena3D bajo demanda. Explorador buscable, posición de piezas, deshacer/rehacer, versiones y controles táctiles de prueba. Las vistas3D se liberan al ocultar su pestaña.",
       "Un respaldo portable reúne las tres bibliotecas guardadas. Importación validada, con confirmación, sin sobrescribir IDs y con rollback si falla el almacenamiento. No publica sin consentimiento. Primera etapa: no incluye multijugador, física libre ni scripts arbitrarios.",
+    ],
+  },
+  {
+    version: "v476.7",
+    nombre: "LA EDICIÓN EN MEMORIA — primer intento contra el 1102",
+    tipo: "tecno",
+    hitos: [
+      "Minutos después de publicar la entrada viva, producción devolvió «error 1102» (límite de CPU de Cloudflare Workers) en /hoy de un día concreto mientras otro día respondía bien. Lo caro no era la fecha: era que CADA visita volvía a leer y parsear los diez canales RSS para reconstruir el archivo del día.",
+      "Se le dio memoria corta por isolate (5 minutos, una sola lectura en vuelo, fallo recordado). Ahorraba CPU en un isolate caliente, pero el primer visitante de cada isolate seguía pagando: insuficiente. La v476.9 lo saca del camino de la petición con el horno.",
+      "El código se conserva declarado y probado: es el camino barato para volver a la edición viva el día que el plan del Worker suba de CPU.",
     ],
   },
   {
