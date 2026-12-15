@@ -13,7 +13,7 @@
 //   F · seguridad estática e integración con la casa que ya existía
 // ══════════════════════════════════════════════════════════════════════
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, existsSync, writeFileSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -816,6 +816,29 @@ await verificar("v476.12 · EL PESO EN SU SITIO: globals.css no lleva lo que sol
   // vivo.css: solo /orden
   afirmar(!/import\s+["'][^"']*vivo\.css["']/.test(readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8")), "vivo.css volvió al layout");
   afirmar(/vivo\.css/.test(readFileSync(join(RAIZ, "src", "app", "orden", "page.tsx"), "utf8")), "/orden perdió su piel viva");
+});
+
+
+await verificar("v476.13 · EL REPARTO DE ARRIBA: el layout no carga lo que solo pinta una página", () => {
+  const layout = readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8");
+  const hojas = [...layout.matchAll(/import "\.\/([^"]+\.css)"/g)].map((m) => m[1]);
+  afirmar(hojas.length >= 10, `el layout solo declara ${hojas.length} hojas: algo se perdió`);
+  let total = 0;
+  for (const h of hojas) {
+    total += statSync(join(RAIZ, "src", "app", h)).size;
+    afirmar(!h.endsWith("-rutas.css"), `la hoja de ruta ${h} volvió al layout: la bajaría todo el mundo`);
+    afirmar(h !== "sin-dueno.css", "la hoja sin dueño volvió al layout");
+  }
+  // Presupuesto medido el día del reparto: 453.319 B. Tope con aire: 490.000 B.
+  afirmar(total <= 490_000, `las hojas del layout suman ${total} B (tope 490.000): cada visita lo paga`);
+  // Cada hoja de ruta la importa al menos una página.
+  const dir = join(RAIZ, "src", "app");
+  for (const f of readdirSync(dir).filter((n) => n.endsWith("-rutas.css"))) {
+    const usada = spawnSync("git", ["grep", "-l", f, "--", "src/app"], { cwd: RAIZ, encoding: "utf8" }).stdout.trim();
+    afirmar(usada.length > 0, `${f} no la importa ninguna página: CSS que no llega a nadie`);
+    afirmar(/prefers-reduced-motion/.test(readFileSync(join(dir, f), "utf8")),
+      `${f} anima y no respeta a quien pide menos movimiento`);
+  }
 });
 
 console.log("\n════════════════════════════════════════");

@@ -12,6 +12,8 @@ import { articulosDeArea } from "@/lib/editorial";
 import { AREAS_EDITORIALES, AREA_POR_CLAVE, puertasClasicas } from "@/lib/editorial/areas";
 import { cola, ESTADO_ES } from "@/lib/editorial/calendario";
 import type { ClaveArea } from "@/lib/editorial/tipos";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
 
 export const dynamicParams = false;
 

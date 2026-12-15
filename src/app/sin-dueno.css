@@ -1634,3 +1634,506 @@ html[data-wgl-hud="1"] .vg141-modo-ui { display: none !important; }
   .vg214-ritual { animation: none; }
   .vg214-paso { animation: none; }
 }
+
+/* ══ v476.13 · llegadas de otras hojas globales (mismo criterio: sin dueño alcanzable) ══ */
+
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .barrido-map-vert,
+html[data-vg-anim="reducidas"] .barrido-map-vert::before,
+html[data-vg-anim="reducidas"] .barrido-map-vert::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .boot-globe::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .boot-globe::before { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .iv-giro-eje,
+html[data-vg-anim="reducidas"] .iv-giro-eje::before,
+html[data-vg-anim="reducidas"] .iv-giro-eje::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .nomina-pulso,
+html[data-vg-anim="reducidas"] .nomina-pulso::before,
+html[data-vg-anim="reducidas"] .nomina-pulso::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .pulse-ring,
+html[data-vg-anim="reducidas"] .pulse-ring::before,
+html[data-vg-anim="reducidas"] .pulse-ring::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .text-gradient-crisis,
+html[data-vg-anim="reducidas"] .text-gradient-crisis::before,
+html[data-vg-anim="reducidas"] .text-gradient-crisis::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .text-gradient-ocaso,
+html[data-vg-anim="reducidas"] .text-gradient-ocaso::before,
+html[data-vg-anim="reducidas"] .text-gradient-ocaso::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .tv-live-dot,
+html[data-vg-anim="reducidas"] .tv-live-dot::before,
+html[data-vg-anim="reducidas"] .tv-live-dot::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v100-frente,
+html[data-vg-anim="reducidas"] .v100-frente::before,
+html[data-vg-anim="reducidas"] .v100-frente::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-barrido,
+html[data-vg-anim="reducidas"] .v110-barrido::before,
+html[data-vg-anim="reducidas"] .v110-barrido::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-blanco,
+html[data-vg-anim="reducidas"] .v110-blanco::before,
+html[data-vg-anim="reducidas"] .v110-blanco::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-blip,
+html[data-vg-anim="reducidas"] .v110-blip::before,
+html[data-vg-anim="reducidas"] .v110-blip::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-coche,
+html[data-vg-anim="reducidas"] .v110-coche::before,
+html[data-vg-anim="reducidas"] .v110-coche::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-cubo,
+html[data-vg-anim="reducidas"] .v110-cubo::before,
+html[data-vg-anim="reducidas"] .v110-cubo::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-flota,
+html[data-vg-anim="reducidas"] .v110-flota::before,
+html[data-vg-anim="reducidas"] .v110-flota::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-haz,
+html[data-vg-anim="reducidas"] .v110-haz::before,
+html[data-vg-anim="reducidas"] .v110-haz::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-nieve,
+html[data-vg-anim="reducidas"] .v110-nieve::before,
+html[data-vg-anim="reducidas"] .v110-nieve::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-onda,
+html[data-vg-anim="reducidas"] .v110-onda::before,
+html[data-vg-anim="reducidas"] .v110-onda::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-onda-crece,
+html[data-vg-anim="reducidas"] .v110-onda-crece::before,
+html[data-vg-anim="reducidas"] .v110-onda-crece::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-orbita,
+html[data-vg-anim="reducidas"] .v110-orbita::before,
+html[data-vg-anim="reducidas"] .v110-orbita::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-pagina,
+html[data-vg-anim="reducidas"] .v110-pagina::before,
+html[data-vg-anim="reducidas"] .v110-pagina::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-paquete,
+html[data-vg-anim="reducidas"] .v110-paquete::before,
+html[data-vg-anim="reducidas"] .v110-paquete::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-parpadeo,
+html[data-vg-anim="reducidas"] .v110-parpadeo::before,
+html[data-vg-anim="reducidas"] .v110-parpadeo::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-polvo,
+html[data-vg-anim="reducidas"] .v110-polvo::before,
+html[data-vg-anim="reducidas"] .v110-polvo::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-subio,
+html[data-vg-anim="reducidas"] .v110-subio::before,
+html[data-vg-anim="reducidas"] .v110-subio::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-teletipo,
+html[data-vg-anim="reducidas"] .v110-teletipo::before,
+html[data-vg-anim="reducidas"] .v110-teletipo::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v110-ventana,
+html[data-vg-anim="reducidas"] .v110-ventana::before,
+html[data-vg-anim="reducidas"] .v110-ventana::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v116-carga,
+html[data-vg-anim="reducidas"] .v116-carga::before,
+html[data-vg-anim="reducidas"] .v116-carga::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v116-meteoro,
+html[data-vg-anim="reducidas"] .v116-meteoro::before,
+html[data-vg-anim="reducidas"] .v116-meteoro::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v116-nube,
+html[data-vg-anim="reducidas"] .v116-nube::before,
+html[data-vg-anim="reducidas"] .v116-nube::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v116-reflejo,
+html[data-vg-anim="reducidas"] .v116-reflejo::before,
+html[data-vg-anim="reducidas"] .v116-reflejo::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v117-floco,
+html[data-vg-anim="reducidas"] .v117-floco::before,
+html[data-vg-anim="reducidas"] .v117-floco::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v117-gota,
+html[data-vg-anim="reducidas"] .v117-gota::before,
+html[data-vg-anim="reducidas"] .v117-gota::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v117-niebla,
+html[data-vg-anim="reducidas"] .v117-niebla::before,
+html[data-vg-anim="reducidas"] .v117-niebla::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v117-relampago,
+html[data-vg-anim="reducidas"] .v117-relampago::before,
+html[data-vg-anim="reducidas"] .v117-relampago::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-aurora,
+html[data-vg-anim="reducidas"] .v123-aurora::before,
+html[data-vg-anim="reducidas"] .v123-aurora::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-ave,
+html[data-vg-anim="reducidas"] .v123-ave::before,
+html[data-vg-anim="reducidas"] .v123-ave::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-ave::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-ave::before { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-coche-a,
+html[data-vg-anim="reducidas"] .v123-coche-a::before,
+html[data-vg-anim="reducidas"] .v123-coche-a::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-coche-b,
+html[data-vg-anim="reducidas"] .v123-coche-b::before,
+html[data-vg-anim="reducidas"] .v123-coche-b::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-corona,
+html[data-vg-anim="reducidas"] .v123-corona::before,
+html[data-vg-anim="reducidas"] .v123-corona::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v123-dron,
+html[data-vg-anim="reducidas"] .v123-dron::before,
+html[data-vg-anim="reducidas"] .v123-dron::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .v134-intro-pulso,
+html[data-vg-anim="reducidas"] .v134-intro-pulso::before,
+html[data-vg-anim="reducidas"] .v134-intro-pulso::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg-dial-0,
+html[data-vg-anim="reducidas"] .vg-dial-0::before,
+html[data-vg-anim="reducidas"] .vg-dial-0::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg-dial-1,
+html[data-vg-anim="reducidas"] .vg-dial-1::before,
+html[data-vg-anim="reducidas"] .vg-dial-1::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg-dial-2,
+html[data-vg-anim="reducidas"] .vg-dial-2::before,
+html[data-vg-anim="reducidas"] .vg-dial-2::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg-dial-3,
+html[data-vg-anim="reducidas"] .vg-dial-3::before,
+html[data-vg-anim="reducidas"] .vg-dial-3::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg-dial-4,
+html[data-vg-anim="reducidas"] .vg-dial-4::before,
+html[data-vg-anim="reducidas"] .vg-dial-4::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg-dial-5,
+html[data-vg-anim="reducidas"] .vg-dial-5::before,
+html[data-vg-anim="reducidas"] .vg-dial-5::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg-dial-6,
+html[data-vg-anim="reducidas"] .vg-dial-6::before,
+html[data-vg-anim="reducidas"] .vg-dial-6::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg140-cursor,
+html[data-vg-anim="reducidas"] .vg140-cursor::before,
+html[data-vg-anim="reducidas"] .vg140-cursor::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg140-hint,
+html[data-vg-anim="reducidas"] .vg140-hint::before,
+html[data-vg-anim="reducidas"] .vg140-hint::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg141-modo-salir,
+html[data-vg-anim="reducidas"] .vg141-modo-salir::before,
+html[data-vg-anim="reducidas"] .vg141-modo-salir::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg145-scan,
+html[data-vg-anim="reducidas"] .vg145-scan::before,
+html[data-vg-anim="reducidas"] .vg145-scan::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg148-ctxperdido-aro,
+html[data-vg-anim="reducidas"] .vg148-ctxperdido-aro::before,
+html[data-vg-anim="reducidas"] .vg148-ctxperdido-aro::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg156-holo-ico,
+html[data-vg-anim="reducidas"] .vg156-holo-ico::before,
+html[data-vg-anim="reducidas"] .vg156-holo-ico::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg179-barras i,
+html[data-vg-anim="reducidas"] .vg179-barras i::before,
+html[data-vg-anim="reducidas"] .vg179-barras i::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg179-nucleo-gira,
+html[data-vg-anim="reducidas"] .vg179-nucleo-gira::before,
+html[data-vg-anim="reducidas"] .vg179-nucleo-gira::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vg179-onda,
+html[data-vg-anim="reducidas"] .vg179-onda::before,
+html[data-vg-anim="reducidas"] .vg179-onda::after { animation: none !important; }
+/* origen: animaciones-generadas.css */
+
+html[data-vg-anim="reducidas"] .vx-esq,
+html[data-vg-anim="reducidas"] .vx-esq::before,
+html[data-vg-anim="reducidas"] .vx-esq::after { animation: none !important; }
+/* origen: operacion.css */
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   7 · LA APERTURA — protocolo de acceso, no tráiler
+   ═══════════════════════════════════════════════════════════════════ */
+.vida-cortina {
+  background: #040506;
+  cursor: default;
+}
+/* origen: operacion.css */
+
+.vida-cortina-marca {
+  font-family: var(--op-mono);
+  font-size: clamp(20px, 4.4vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--op-steel);
+  animation: op-acceso 0.45s steps(4) both;
+}
+/* origen: operacion.css */
+
+.vida-cortina-lema {
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  color: #8b979c;
+  animation: op-acceso 0.4s steps(3) 0.2s both;
+}
+/* origen: operacion.css */
+
+.vida-cortina-mods li {
+  font-family: var(--op-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: #6e7a80;
+  animation: op-acceso 0.3s steps(2) both;
+}
+/* origen: operacion.css */
+
+.vida-cortina-linea {
+  border-radius: 0;
+  height: 1px;
+  background: var(--op-red);
+  animation: op-carga 1.25s steps(20) forwards;
+}
+/* origen: operacion.css */
+
+.vida-cortina-salta {
+  font-family: var(--op-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.3em;
+  color: #4b5559;
+}
+/* origen: vida.css */
+
+
+/* Cifras tabulares: los números dejan de bailar cuando se actualizan. */
+.vx-cifra,
+[data-cifra],
+time,
+.vida-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+/* origen: vida.css */
+
+
+/* Enlaces de la casa: subrayado que crece, sin tocar el color de marca */
+.vida-enlace {
+  position: relative;
+  text-decoration: none;
+  background-image: linear-gradient(90deg, var(--vida-2), var(--vida-1));
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* origen: vida.css */
+
+.vida-enlace:hover {
+  background-size: 100% 1.5px;
+}
+/* origen: vida.css */
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   9 · LA CORTINA — el arranque en tres tiempos (marca → lema → módulos)
+   ═══════════════════════════════════════════════════════════════════ */
+.vida-cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 60% at 50% 40%, rgba(124, 92, 255, 0.26), transparent 70%),
+    radial-gradient(50% 50% at 78% 74%, rgba(34, 211, 238, 0.16), transparent 72%),
+    #04050c;
+  animation: vida-cortina-fuera 0.55s ease 1.35s forwards;
+  cursor: pointer;
+}
+/* origen: vida.css */
+
+.vida-cortina-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0 24px;
+  text-align: center;
+}
+/* origen: vida.css */
+
+.vida-cortina-marca {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 7.4vw, 66px);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  background: linear-gradient(100deg, #fff 12%, var(--vida-2) 42%, var(--vida-1) 62%, var(--vida-3) 88%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vida-brillo 1.5s ease forwards;
+}
+/* origen: vida.css */
+
+.vida-cortina-lema {
+  margin: 10px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  animation: vida-subir 0.7s ease 0.25s backwards;
+}
+/* origen: vida.css */
+
+.vida-cortina-mods {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 62vw;
+}
+/* origen: vida.css */
+
+.vida-cortina-mods li {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--vida-2) 75%, #fff);
+  opacity: 0;
+  animation: vida-flash 0.5s ease forwards;
+}
+/* origen: vida.css */
+
+.vida-cortina-linea {
+  margin: 20px auto 0;
+  height: 2px;
+  width: min(260px, 62vw);
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--vida-2), var(--vida-1), transparent);
+  transform-origin: left;
+  animation: vida-linea 1.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+/* origen: vida.css */
+
+.vida-cortina-salta {
+  margin: 12px 0 0;
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.28);
+  animation: vida-subir 0.6s ease 0.8s backwards;
+}
+/* origen: vida.css */
+
+[data-vg-anim="desactivadas"] .vida-cortina {
+  display: none !important;
+}
+/* origen: vida.css */
+
+[data-vg-anim="reducidas"] .vida-cortina {
+  animation-duration: 0.2s;
+  animation-delay: 0.5s;
+}
+/* origen: pantallas.css */
+
+  html[data-vx-pantalla="pequena"] table, html[data-vx-pantalla="pequena"] .vx-tabla, html[data-vx-pantalla="pequena"] pre { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }

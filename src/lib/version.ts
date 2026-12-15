@@ -6704,7 +6704,7 @@
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
 // (versión anterior) export const APP_VERSION = "v416.0";
-// (codename anterior) export const APP_CODENAME = "EL PESO EN SU SITIO";
+// (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 // (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
@@ -7990,9 +7990,17 @@
 //     envía;
 //   · `vivo.css` (12.822 B) solo lo pinta /orden → se carga ahí.
 // Resultado: cada visita baja 155.000 B menos (−23,4 KB gz). Nada se borró.
-export const APP_VERSION = "v476.12";
-export const APP_CODENAME = "EL PESO EN SU SITIO";
-export const APP_VERSION_ANTERIOR = "v476.11"; // LA LUPA LIGERA
+// ── v476.13 EL REPARTO DE ARRIBA — el mismo criterio, en las demás hojas.
+// Aplicado a animaciones-generadas, operación, vida, pantallas, un-solo-mundo y
+// animaciones: lo que solo pintan ciertas páginas se va a `<hoja>-rutas.css`
+// (importada por esas páginas) y lo que hoy no usa nadie, a sin-dueno.css. Las
+// 14 hojas del layout bajan de 657.923 B a 453.319 B (gz 108.254), y lo que
+// deja de viajar en una visita normal son otros ~85.000 B. Se comprobó regla a
+// regla que ninguna se perdió (todas están en el resto, en su hoja de ruta o en
+// sin-dueno.css). Nada se borró.
+export const APP_VERSION = "v476.13";
+export const APP_CODENAME = "EL REPARTO DE ARRIBA";
+export const APP_VERSION_ANTERIOR = "v476.12"; // EL PESO EN SU SITIO
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

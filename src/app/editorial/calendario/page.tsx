@@ -12,6 +12,8 @@ import { PortadaSala } from "@/components/vanguard/portada-sala";
 import { ARTICULOS, planDeRevisiones, FECHA_ES, TIPO_ES } from "@/lib/editorial";
 import { area } from "@/lib/editorial/areas";
 import {
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
   SEMANAS,
   VENTANA,
   calendario,

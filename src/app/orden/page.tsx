@@ -13,6 +13,9 @@ import { SalasDelCuartel } from "@/components/operacion/salas-del-cuartel";
 import { TOTAL_MODULOS, TOTAL_SALAS, ARBOL } from "@/lib/operacion/orden";
 // v476.12 · la piel viva de la casa solo se pinta aquí.
 import "@/app/vivo.css";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
 
 export const metadata: Metadata = {
   title: "Orden de batalla · toda la casa en un solo cuerpo",

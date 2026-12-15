@@ -5,6 +5,8 @@ import { PlayerPing } from "@/components/vanguard/player-ping";
 import { PresencePing, LiveTitle } from "@/components/vanguard/presence-ping";
 // v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
 import "@/app/piel-salas.css";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
 
 // v37 MISIÓN 100 — centro de mando directo para la campaña de enlaces.
 // El comandante la abre en el móvil: https://vanguard.vanguard-casa.workers.dev/mision

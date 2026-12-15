@@ -14,6 +14,8 @@ import { MODULOS, MODULOS_PUBLICOS } from "@/components/portada/modulos";
 // modulos.ts) y estas 156 son pestañas del cuartel, que no tienen ruta propia.
 import { MapaConstelaciones } from "@/components/vanguard/mapa-constelaciones";
 import { CONSTELACIONES, TOTAL_SALAS } from "@/lib/vanguard/mapa-salas";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
 
 const SALAS = MODULOS_PUBLICOS.reduce((t, m) => t + m.pestanas.length, 0); // hoy 115: no escribir el número a mano
 

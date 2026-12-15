@@ -9,6 +9,9 @@ import { jsonLdSeguro } from "@/lib/jsonld-seguro";
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import type { EnlaceContextual } from "@/lib/nucleo/tipos";
 import { EstadoLatido } from "./estado-latido";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
 
 const MODULO_ESTADO = MODULOS.find((m) => m.id === "estado")?.pestanas ?? [];
 

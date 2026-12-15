@@ -13,6 +13,8 @@ import { jsonLdSeguro } from "@/lib/jsonld-seguro";
 import { SITE_URL } from "@/lib/site";
 import { ARTICULOS, articulo, cuerpoDe, relacionados, minutosLectura, FECHA_ES, TIPO_ES } from "@/lib/editorial";
 import { area, puertasClasicas } from "@/lib/editorial/areas";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
 
 export const dynamicParams = false;
 

@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.13",
+    nombre: "EL REPARTO DE ARRIBA — el mismo criterio, en las catorce hojas del layout",
+    tipo: "nav",
+    hitos: [
+      "v476.12 adelgazó globals.css. Faltaban sus hermanas: animaciones-generadas (47 KB), operación (43), vida (41), pantallas (16), un-solo-mundo y animaciones. Todas se cargan en layout.tsx, así que todas las baja cada visita.",
+      "Mismo método, sin inventar: grafo de imports real con import() dinámico incluido, y para cada regla se miró qué módulos nombran sus clases y a qué páginas se llega desde ellos. Lo que solo pintan ciertas páginas se fue a seis hojas `<nombre>-rutas.css` que viajan con esas 31 páginas; lo que hoy no usa ningún módulo alcanzable se acumuló en sin-dueno.css, conservado entero.",
+      "Las catorce hojas del layout bajan de 657.923 B a 453.319 B, y una visita normal deja de bajar unos 85.000 B más. Se comprobó regla a regla —sin comentarios, normalizando espacios— que ninguna se perdió: todas están en el resto de su hoja, en su hoja de ruta o en sin-dueno.css. Cero reglas perdidas, y queda escrito.",
+      "Puerta nueva: el conjunto de hojas del layout no puede pasar de 490.000 B y ninguna hoja de ruta puede colarse en layout.tsx.",
+    ],
+  },
+  {
     version: "v476.12",
     nombre: "EL PESO EN SU SITIO — globals.css, adelgazada a lo que de verdad se pinta",
     tipo: "nav",

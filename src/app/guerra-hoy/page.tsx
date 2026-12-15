@@ -22,6 +22,9 @@ import { getFx, fmtFx } from "@/lib/fx";
 import { CentinelaParte } from "@/components/vanguard/centinela-parte";
 // v63.0 PRIMERA PÁGINA — datos estáticos de la biblioteca (server-safe)
 import { TEORIAS, ARMAS, CIVILIZACIONES, DOCS } from "@/lib/oscura-data";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
 
 // v35 IMPACTO TOTAL — PÁGINA SEO /guerra-hoy
 // La app vive en "/" (SPA cliente): poco contenido rastreable para Google.

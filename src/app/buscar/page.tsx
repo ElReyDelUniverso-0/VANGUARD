@@ -8,6 +8,9 @@
 // ═══════════════════════════════════════════════════════════════════
 import type { Metadata } from "next";
 import { BuscadorUnico } from "@/components/operacion/buscador-unico";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
 
 export const metadata: Metadata = {
   title: "Buscar en toda la casa · un solo buscador",

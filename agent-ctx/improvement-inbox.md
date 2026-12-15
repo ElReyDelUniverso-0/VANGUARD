@@ -1652,3 +1652,16 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
   módulos nombran cada clase → a qué páginas se llega desde ellos → mover solo lo
   que no toca el layout. Y comprobar el reparto por rangos de bytes, no
   reconstruyendo el archivo a mano.
+
+## v476.13 · HOJAS DE RUTA (`<nombre>-rutas.css`)
+- Cuando una hoja global tiene reglas que solo pintan ciertas páginas, se parten:
+  el resto se queda en la hoja global y lo movible va a `<nombre>-rutas.css`,
+  **importada por las páginas que lo pintan** (no por el layout).
+- Existen: `animaciones-generadas-rutas`, `animaciones-rutas`, `operacion-rutas`,
+  `pantallas-rutas`, `un-solo-mundo-rutas`, `vida-rutas`.
+- **Presupuesto de las hojas del layout: 490.000 B** (hoy 453.319 B). Si lo pasas,
+  el CI te para: mide primero con el grafo de imports.
+- Ninguna `-rutas.css` puede importarse en `layout.tsx`.
+- Cada `-rutas.css` que anime necesita su bloque `prefers-reduced-motion`.
+- Lo que no usa ningún módulo alcanzable va a `sin-dueno.css` (no se importa,
+  no se borra, se documenta su origen).

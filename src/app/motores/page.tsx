@@ -4,6 +4,11 @@ import { SimuladorMotores } from "@/components/vanguard/motores/SimuladorMotores
 import { Censo100Visor } from "@/components/vanguard/motores/Censo100Visor";
 import { Cabecera, BarraMovil } from "@/components/portada/cabecera";
 import { Pie } from "@/components/portada/pie";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
+import "@/app/un-solo-mundo-rutas.css";
+import "@/app/vida-rutas.css";
 
 export const metadata: Metadata = {
   title: "Motores & Algoritmos Globales · Vanguard",

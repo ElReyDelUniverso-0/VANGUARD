@@ -1160,3 +1160,47 @@ inmersiva tienen que cargarla; `/orden` tiene que cargar `vivo.css`.
   ellos. Tarea: recrear las herramientas validando que reproducen los artefactos.
   LECCIÓN GRABADA EN ARCHIVO.md: en este repo todo script nace con git add -f el mismo día.
 - Pruebas: núcleo (bloque v476.13 incluido) · navegación 61/0 · arquitectura 15/0 · plataforma 12/0.
+
+
+---
+
+## v476.13 · EL REPARTO DE ARRIBA (el mismo criterio, en las catorce hojas)
+
+`v476.12` adelgazó `globals.css`. Sus hermanas del layout seguían enteras:
+`animaciones-generadas` (47 KB), `operación` (43), `vida` (41), `pantallas` (16),
+`un-solo-mundo` y `animaciones`. Todas se cargan en `layout.tsx` ⇒ todas las baja
+**cada visita**.
+
+**Mismo método, cero invención:** grafo de imports real (con `import()`
+dinámico), inverso clase→módulos, y para cada regla de cada hoja se calculó el
+conjunto de páginas que pueden pintarla.
+
+| hoja | queda (todas las páginas) | a su hoja de ruta | sin dueño hoy |
+|---|---|---|---|
+| animaciones-generadas.css | 9.541 B | 26.712 B | 10.899 B |
+| operacion.css | 18.683 B | 23.118 B | 1.405 B |
+| vida.css | 23.684 B | 14.571 B | 3.340 B |
+| pantallas.css | 13.109 B | 3.342 B | 213 B |
+| un-solo-mundo.css | 2.953 B | 1.768 B | — |
+| animaciones.css | 5.224 B | 1.141 B | — |
+
+Seis hojas nuevas `<nombre>-rutas.css`, importadas por **31 páginas** (las que de
+verdad las pintan), y lo sin dueño acumulado en `sin-dueno.css` (80.345 B, que no
+se importa en ningún sitio).
+
+**Medido:** las 14 hojas del layout pasan de **657.923 B** a **453.319 B**
+(gz 108.254). Una visita normal deja de bajar **unos 85.000 B más** de CSS, que
+se suman a los ~110.000 B de la v476.12.
+
+**Fidelidad comprobada regla a regla, sin comentarios y con espacios
+normalizados:** de las 694 reglas de las seis hojas, **ninguna se perdió** —
+todas están en el resto de su hoja, en su hoja de ruta o en `sin-dueno.css`
+(comprobado con multiconjuntos, no a ojo).
+
+**Puerta nueva:** las hojas del layout no pueden pasar de **490.000 B**; ninguna
+`-rutas.css` puede colarse en `layout.tsx`; cada `-rutas.css` tiene que estar
+importada por al menos una página y llevar su guardián de movimiento reducido.
+
+**Pruebas:** navegación **64/0** · contrato `✔ 72 hojas · v476.13` · arquitectura 15/0.
+
+— Arena (agente)

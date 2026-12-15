@@ -1,3 +1,5 @@
+/* ══ v476.13 · pantallas.css: solo lo que se pinta en todas partes (reparto medido) ══ */
+
 /* ═══════════════════════════════════════════════════════════════════
    v435.0 · LA VERSiÓN DE PANTALLA PEQUEÑA (y la de pantalla grande)
    
@@ -25,35 +27,17 @@ html[data-vx-pantalla="pequena"] {
   --vx-pad: 14px;
   --vx-letra: 15px;
 }
-  html[data-vx-pantalla="pequena"] .vx-cab-in { height: 54px; gap: 8px; padding: 0 12px; }
-  html[data-vx-pantalla="pequena"] .vx-nav { display: none !important; }
-  html[data-vx-pantalla="pequena"] .vx-cab-der { gap: 6px; }
-  html[data-vx-pantalla="pequena"] .vx-zc-ojo { display: none !important; }
-  html[data-vx-pantalla="pequena"] .vx-vivo-t { display: none !important; }
-  html[data-vx-pantalla="pequena"] .vx-cab { background: #050607; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  html[data-vx-pantalla="pequena"] .vx-tabbar { height: calc(58px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  html[data-vx-pantalla="pequena"] .vx-tabbar a { min-height: 52px; font-size: 11px; letter-spacing: .04em; }
   html[data-vx-pantalla="pequena"] .vx-pest-in { gap: 6px; padding: 0 10px; height: 46px; }
   html[data-vx-pantalla="pequena"] .vx-pest-lista { gap: 2px; -webkit-overflow-scrolling: touch; }
   html[data-vx-pantalla="pequena"] .vx-pest-lista a { min-height: 38px; padding: 8px 11px; font-size: 11.5px; white-space: nowrap; }
   html[data-vx-pantalla="pequena"] .vx-pest-mas { display: none !important; }
   html[data-vx-pantalla="pequena"] .vx-pest-mod { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
   html[data-vx-pantalla="pequena"] .vx-wrap { padding-left: 14px !important; padding-right: 14px !important; }
-  html[data-vx-pantalla="pequena"] .vx-hub-rejilla, html[data-vx-pantalla="pequena"] .vx-sala-rejilla, html[data-vx-pantalla="pequena"] .vx-rejilla, html[data-vx-pantalla="pequena"] .op-div-cuerpo, html[data-vx-pantalla="pequena"] .op-cuartel-rejilla, html[data-vx-pantalla="pequena"] .op-rescatadas ul, html[data-vx-pantalla="pequena"] .vx-modulos-rejilla, html[data-vx-pantalla="pequena"] .vx-mosaico { display: block !important; }
-  html[data-vx-pantalla="pequena"] .vx-hub-sala, html[data-vx-pantalla="pequena"] .vx-sala, html[data-vx-pantalla="pequena"] .op-mod, html[data-vx-pantalla="pequena"] .op-cuartel-c, html[data-vx-pantalla="pequena"] .op-rescatadas li { margin: 0 0 10px !important; width: auto !important; }
-  html[data-vx-pantalla="pequena"] .op-orden-titulo, html[data-vx-pantalla="pequena"] .op-buscar-titulo { font-size: 25px !important; line-height: 1.05; }
-  html[data-vx-pantalla="pequena"] .op-orden-lema, html[data-vx-pantalla="pequena"] .op-buscar-lema, html[data-vx-pantalla="pequena"] .op-div-lema { font-size: 13px !important; }
-  html[data-vx-pantalla="pequena"] .op-orden-buscador, html[data-vx-pantalla="pequena"] .op-buscar-caja { gap: 8px; padding: 0 10px; }
-  html[data-vx-pantalla="pequena"] .op-orden-buscador input, html[data-vx-pantalla="pequena"] .op-buscar-caja input { font-size: 16px !important; padding: 12px 0; }
-  html[data-vx-pantalla="pequena"] .op-orden-cuenta, html[data-vx-pantalla="pequena"] .op-buscar-cuenta, html[data-vx-pantalla="pequena"] .op-orden-buscador label, html[data-vx-pantalla="pequena"] .op-buscar-caja label { display: none !important; }
-  html[data-vx-pantalla="pequena"] .op-mod-salas li a, html[data-vx-pantalla="pequena"] .op-cuartel-c li a { font-size: 11.5px; padding: 8px 9px; min-height: 34px; }
-  html[data-vx-pantalla="pequena"] .op-buscar-grupo li a { padding: 12px 0 12px 10px !important; }
   html[data-vx-pantalla="pequena"] .op-sello { display: none !important; }
   html[data-vx-pantalla="pequena"] .vida-orbita { right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   html[data-vx-pantalla="pequena"] .vida-orbita-boton { width: 50px !important; height: 50px !important; }
   html[data-vx-pantalla="pequena"] .vida-orbita-anillo { width: calc(100vw - 24px) !important; max-height: 62vh; }
   html[data-vx-pantalla="pequena"] .vida-orbita-lista a { min-height: 44px; }
-  html[data-vx-pantalla="pequena"] table, html[data-vx-pantalla="pequena"] .vx-tabla, html[data-vx-pantalla="pequena"] pre { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   html[data-vx-pantalla="pequena"] .aurora-layer, html[data-vx-pantalla="pequena"] .vida-aurora, html[data-vx-pantalla="pequena"] .vida-foco, html[data-vx-pantalla="pequena"] .vida-barrido, html[data-vx-pantalla="pequena"] .op-radar, html[data-vx-pantalla="pequena"] .barrido, html[data-vx-pantalla="pequena"] .teletipo, html[data-vx-pantalla="pequena"] .vx-teletipo { display: none !important; }
   html[data-vx-pantalla="pequena"] *, html[data-vx-pantalla="pequena"] *::before, html[data-vx-pantalla="pequena"] *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   html[data-vx-pantalla="pequena"] body::after { opacity: .6; }
@@ -133,25 +117,9 @@ html[data-vx-ligero="1"] * {
 html[data-vx-densidad="compacta"] {
   --vx-pad: 10px;
 }
-html[data-vx-densidad="compacta"] .op-mod,
-html[data-vx-densidad="compacta"] .op-cuartel-c,
-html[data-vx-densidad="compacta"] .vx-hub-sala {
-  padding-top: 9px !important;
-  padding-bottom: 10px !important;
-}
 html[data-vx-letra="grande"] body {
   font-size: 17.5px;
   line-height: 1.7;
-}
-html[data-vx-letra="grande"] .op-mod-salas li a,
-html[data-vx-letra="grande"] .op-cuartel-c li a {
-  font-size: 12.5px !important;
-}
-html[data-vx-fondo="llano"] body::before,
-html[data-vx-fondo="llano"] body::after,
-html[data-vx-fondo="llano"] .aurora-layer,
-html[data-vx-fondo="llano"] .op-radar {
-  display: none !important;
 }
 
 /* ── 6 · EL PANEL DE AJUSTES ───────────────────────────────────────── */
@@ -276,13 +244,6 @@ html[data-vx-fondo="llano"] .op-radar {
   .op-ajustes {
     animation: none !important;
   }
-}
-
-/* la página /config usa el mismo lenguaje, en columna de lectura */
-.op-ajustes-pagina {
-  max-width: 720px;
-  padding: 8px 0 40px;
-  font-family: var(--op-mono);
 }
 .op-ajustes-pagina .op-ajustes-grupo {
   border-bottom: 1px solid var(--op-hair);

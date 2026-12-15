@@ -3,6 +3,11 @@ import { Cabecera, BarraMovil } from "@/components/portada/cabecera";
 import { Pie } from "@/components/portada/pie";
 import { CentroInformacionPerfecta } from "@/components/vanguard/informacion/CentroInformacionPerfecta";
 import Link from "next/link";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
+import "@/app/un-solo-mundo-rutas.css";
+import "@/app/vida-rutas.css";
 
 export const metadata: Metadata = {
   title: "Centro de Información Perfecta · Vanguard",

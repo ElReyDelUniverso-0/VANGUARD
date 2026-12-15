@@ -11,6 +11,8 @@ import { PUNTOS_HISTORICOS, PUNTOS_ACONTECIMIENTOS } from "@/lib/mapas-capas";
 import "@/components/earth/earth.css";
 // v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
 import "@/app/piel-salas.css";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
 
 // ═══════════════════════════════════════════════════════════════════
 // v416.0 · /tierra — VANGUARD EARTH SYSTEM.
