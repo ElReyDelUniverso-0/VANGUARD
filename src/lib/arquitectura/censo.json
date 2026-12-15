@@ -7,7 +7,7 @@
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 13.98,
+  "mediaReferencias": 14,
   "rutas": [
     {
       "ruta": "/",
@@ -2370,7 +2370,7 @@
     {
       "ruta": "/espia",
       "tipo": "pagina",
-      "referencias": 22,
+      "referencias": 23,
       "desde": [
         "app/en-vivo/page.tsx",
         "app/mundo/mundo-3d-vivo.tsx",
@@ -2568,7 +2568,7 @@
     {
       "ruta": "/infraestructura",
       "tipo": "pagina",
-      "referencias": 15,
+      "referencias": 16,
       "desde": [
         "app/infraestructura/explorador/page.tsx",
         "app/infraestructura/gran-obra/page.tsx",
@@ -2601,7 +2601,7 @@
     {
       "ruta": "/infraestructura/obra/[id]",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
         "app/infraestructura/explorador/page.tsx",
         "app/infraestructura/gran-obra/page.tsx",
@@ -3231,7 +3231,7 @@
     {
       "ruta": "/mundos",
       "tipo": "pagina",
-      "referencias": 77,
+      "referencias": 78,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",
@@ -3242,7 +3242,7 @@
     {
       "ruta": "/mundos/[iso]",
       "tipo": "pagina",
-      "referencias": 77,
+      "referencias": 78,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/atlas/page.tsx",
