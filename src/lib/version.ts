@@ -7951,9 +7951,11 @@
 // (anterior) export const APP_VERSION = "v476.4";
 // (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+// (anterior) export const APP_VERSION = "v476.8";
+// (anterior) export const APP_CODENAME = "LA MEDICIÓN HONESTA";
 export const APP_VERSION = "v476.8";
 export const APP_CODENAME = "LA MEDICIÓN HONESTA";
-export const APP_VERSION_ANTERIOR = "v476.7"; // VANGUARD STUDIO
+export const APP_VERSION_ANTERIOR = "v476.8"; // LA MEDICIÓN HONESTA
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

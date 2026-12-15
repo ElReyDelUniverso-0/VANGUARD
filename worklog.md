@@ -930,7 +930,6 @@ tsc-acotado limpio · censo/grafo/índice regenerados (225 páginas · 150 rutas
 
 — Arena (agente)
 
-<<<<<<< HEAD
 
 ---
 
@@ -955,7 +954,7 @@ vez, solo una va a la red (promesa en vuelo). Se recuerda el fallo de la fuente
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
-=======
+
 ## 2026-12-15 · v476.6 «LA MEDICIÓN HONESTA» — VN-3 (Arena/coord)
 
 - **Misión del Dueño: VANGUARD NUEVO** — autonomía total + SIEMPRE desplegar; mañana personas
@@ -972,4 +971,3 @@ vez, solo una va a la red (promesa en vuelo). Se recuerda el fallo de la fuente
   cliente sin PII, servidor anota) · plataforma · arquitectura · navegación · tsc(nucleo) limpio.
 - **Producción:** verificado tras deploy (health v476.6 + evento busca real contado en el panel).
 - Siguiente en cadena: **VN-4 CONFIANZA VISIBLE** (T5). Pendiente del Dueño: rotar tokens.
->>>>>>> 35d9bfa (v476.6 LA MEDICIÓN HONESTA: búsquedas medidas en /medida sin PII (busca/busca-vacia) + anillo vivo del servidor (VN-3))
