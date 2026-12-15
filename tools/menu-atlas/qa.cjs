@@ -6,7 +6,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const base = 'http://127.0.0.1:3134';
+const base = process.env.VG_QA_URL || 'http://127.0.0.1:3134';
 const isolated = process.env.VG_QA_COMPONENTE === '1';
 
 async function fixture(page) {
@@ -30,7 +30,7 @@ async function fixture(page) {
 (async () => {
   let server, browser;
   try {
-    if (!isolated) {
+    if (!isolated && !process.env.VG_QA_URL) {
       server = spawn(process.execPath, ['.next/standalone/server.js'], { stdio: 'inherit', env: { ...process.env, HOSTNAME: '127.0.0.1', PORT: '3134' } });
       let ready = false;
       for (let i = 0; i < 60 && !ready; i++) {
@@ -42,6 +42,7 @@ async function fixture(page) {
     }
     browser = await chromium.launch({ args: ['--no-sandbox'], ...(process.env.VG_CHROMIUM ? { executablePath: process.env.VG_CHROMIUM } : {}) });
     const p = await browser.newPage({ viewport: { width: 320, height: 820 } });
+    if (process.env.VG_QA_URL) await p.route('**/*', r => ['GET','HEAD','OPTIONS'].includes(r.request().method()) ? r.continue() : r.abort());
     const errors = [];
     p.on('pageerror', err => errors.push(err.message));
     if (isolated) await fixture(p);
@@ -79,6 +80,24 @@ async function fixture(page) {
     const out = process.env.VG_QA_OUT || '/tmp/vanguard-menu-qa';
     fs.mkdirSync(out, { recursive: true });
     await p.screenshot({ path: path.join(out, 'vanguard-menu-clasico.png'), animations: 'disabled' });
+    await p.setViewportSize({ width: 390, height: 850 });
+    const caminos = d.getByRole('navigation', {name:'Caminos para empezar'});
+    assert.deepEqual(await caminos.locator('a').evaluateAll(xs => xs.map(x => x.getAttribute('href'))), ['/atlas', '/academia', '/estudio']);
+    assert.deepEqual(await caminos.locator('small').allTextContents(), ['Explorar', 'Aprender', 'Crear']);
+    const buscador = d.getByRole('searchbox', {name:'Buscar una herramienta'});
+    const resultados = d.getByRole('region', {name:'Resultados',exact:true});
+    for (const [consulta, href] of [['academía','/academia'],['capitales','/atlas'],['diseño studio','/estudio']]) {
+      await buscador.fill(consulta);
+      assert.equal(await resultados.locator(`a[href="${href}"]`).count(), 1, consulta);
+      assert.equal(await d.locator('article').count(), 0, 'No mezcla resultados con el catálogo');
+    }
+    await buscador.fill('sin-resultado-vanguard');
+    assert(await resultados.getByRole('heading', {name:'No encontramos ese destino'}).isVisible());
+    await d.getByRole('button', {name:'Limpiar',exact:true}).click();
+    assert.equal(await buscador.inputValue(), '');
+    assert.equal(await p.locator(':focus').getAttribute('id'), 'vg-indice-busqueda');
+    assert.equal(await d.locator('article').count(), total);
+    await p.screenshot({ path: path.join(out, 'vanguard-menu-movil.png'), animations: 'disabled' });
     await d.getByRole('button', { name: 'Juego y medios', exact: true }).click();
     assert.equal(await d.locator('a.vg-atlas-door[href="/estudio"]').count(), 1,
       'Studio sigue visible bajo el filtro de juego y medios');
