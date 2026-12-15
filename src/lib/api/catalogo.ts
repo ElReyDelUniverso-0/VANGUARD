@@ -540,6 +540,7 @@ export const RUTAS_INVENTARIADAS: string[] = [
   "/api/geopolitics",
   "/api/goal",
   "/api/government",
+  "/api/hoy",
   "/api/indexnow",
   "/api/investigacion",
   "/api/juegos",
