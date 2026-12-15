@@ -10,16 +10,17 @@ export function ChatVivo() {
   useEffect(() => {
     const g = ++generacion.current; let activo = true, ocupado = false; const controller = new AbortController();
     setMensajes([]); setError(''); setEscribe(false); setDueno(false); setEstado('Consultando sala…');
-    async function cargar() {
-      if (!activo || ocupado || document.hidden) return; ocupado = true;
+    async function cargar(forzar = false) {
+      if (!activo || ocupado || (document.hidden && !forzar)) return; ocupado = true;
       try {
         const r = await fetch('/api/chat-vivo?sala=' + sala, { cache: 'no-store', signal: controller.signal }); const d = await r.json(); if (!activo || g !== generacion.current) return;
         if (!r.ok) { setMensajes([]); setEscribe(false); setDueno(false); throw Error(d.error || 'Chat no disponible'); }
         setMensajes(d.mensajes); setDueno(!!d.yo?.dueno); setEscribe(!!d.yo); setError(''); setEstado('Actualizado · consulta cada 8 segundos, no WebSocket');
       } catch(e) { if (activo) { setError(e instanceof Error ? e.message : 'Sin conexión'); setEstado('Sin sincronizar'); } } finally { ocupado = false; }
     }
-    actualizar.current = () => { void cargar(); }; void cargar(); const timer = setInterval(cargar, 8000); document.addEventListener('visibilitychange', cargar);
-    return () => { activo = false; controller.abort(); clearInterval(timer); document.removeEventListener('visibilitychange', cargar); };
+    const alVisibilidad = () => { void cargar(); };
+    actualizar.current = () => { void cargar(true); }; void cargar(true); const timer = setInterval(() => { void cargar(); }, 8000); document.addEventListener('visibilitychange', alVisibilidad);
+    return () => { activo = false; controller.abort(); clearInterval(timer); document.removeEventListener('visibilitychange', alVisibilidad); };
   }, [sala]);
   async function enviar(e: React.FormEvent) {
     e.preventDefault(); if (enviando) return; const g = generacion.current; setEnviando(true); setError('');
@@ -30,7 +31,7 @@ export function ChatVivo() {
     if (!confirm('¿Ocultar este mensaje?')) return;
     try { const r = await fetch('/api/chat-vivo?id=' + encodeURIComponent(id), { method: 'DELETE' }); if (!r.ok) throw Error('No se pudo ocultar'); actualizar.current(); } catch(e) { setError(String(e)); }
   }
-  return <main className="vg-chat"><header><p>VANGUARD · CONVERSACIONES REALES</p><h1>Hablemos en la casa</h1><p>Comunidad abierta y coordinación privada, con permisos separados.</p><nav><Link href="/estudio">Volver a Studio</Link><Link href="/comunidad">Mi comunidad</Link><Link href="/">Inicio</Link></nav></header>
+  return <main className="vg-chat"><header><p>VANGUARD · CONVERSACIONES REALES</p><h1>Hablemos en la casa</h1><p>Comunidad abierta y coordinación privada, con permisos separados.</p><nav><Link href="/estudio">Volver a Studio</Link><Link href="/comunidad">Mi comunidad</Link><Link href="/modo">Entrar o crear cuenta</Link><Link href="/">Inicio</Link></nav></header>
     <div role="group" aria-label="Elegir sala" className="vg-chat-salas">{(['comunidad','agentes'] as const).map(s => <button key={s} aria-pressed={sala === s} onClick={() => { if (s !== sala) { setTexto(''); setSala(s); } }}>{s === 'comunidad' ? 'Comunidad pública' : 'Dueño y agentes · privada'}</button>)}</div>
     <h2>{sala === 'comunidad' ? 'Sala pública' : 'Coordinación privada'}</h2><p>{sala === 'comunidad' ? 'Los mensajes son públicos. No publiques contraseñas, datos personales ni información privada. Se requiere cuenta para escribir. El dueño puede ocultar mensajes.' : 'Solo el dueño autenticado y agentes autorizados pueden leer o escribir. Crear esta sala no conecta automáticamente otras sesiones de IA.'}</p>
     <p role="status">{estado}</p>{error && <p role="alert" className="vg-chat-error">{error}</p>}

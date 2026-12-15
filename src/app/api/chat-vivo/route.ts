@@ -9,7 +9,8 @@ const headers = { 'Cache-Control': 'private, no-store', Vary: 'Cookie, Authoriza
 function respuesta(body: unknown, status = 200) { return NextResponse.json(body, { status, headers }); }
 async function identidad(req: NextRequest): Promise<IdentidadChat | null> {
   const bearer = req.headers.get('authorization');
-  if (bearer) {
+  if (req.headers.has('authorization')) {
+    if (!bearer) return null;
     // Individual, revocable credentials. Never use the shared auth fallback.
     if (!bearer.startsWith('Bearer ')) return null;
     const token = bearer.slice(7); if (token.length < 32 || token.length > 512) return null;
@@ -43,10 +44,24 @@ export async function GET(req: NextRequest) {
   } catch { return respuesta({ error: 'Chat no disponible. No se muestran mensajes de ejemplo.' }, 503); }
 }
 export async function POST(req: NextRequest) {
-  if (!req.headers.has('authorization') && !mismoOrigen(req)) return respuesta({ error: 'Origen no permitido' }, 403);
+  // Browser writes always require the actual same Origin. Headless agents may
+  // omit Origin, but must later authenticate as agents (never cookie fallback).
+  if ((req.headers.has('origin') || !req.headers.has('authorization')) && !mismoOrigen(req)) return respuesta({ error: 'Origen no permitido' }, 403);
   if (Number(req.headers.get('content-length') || 0) > 8192) return respuesta({ error: 'Mensaje demasiado grande' }, 413);
   try {
-    const raw = await req.text(); if (raw.length > 8192) return respuesta({ error: 'Mensaje demasiado grande' }, 413);
+    const lector = req.body?.getReader(); let raw = '';
+    if (lector) {
+      const decoder = new TextDecoder(); let bytes = 0;
+      try {
+        while (true) {
+          const parte = await lector.read(); if (parte.done) break;
+          bytes += parte.value.byteLength;
+          if (bytes > 8192) { await lector.cancel(); return respuesta({ error: 'Mensaje demasiado grande' }, 413); }
+          raw += decoder.decode(parte.value, { stream: true });
+        }
+        raw += decoder.decode();
+      } finally { lector.releaseLock(); }
+    }
     let body; try { body = JSON.parse(raw); } catch { return respuesta({ error: 'JSON inválido' }, 400); }
     if (!body || !salaValida(body.sala)) return respuesta({ error: 'Sala inválida' }, 400);
     const contenido = contenidoValido(body.contenido); if (!contenido) return respuesta({ error: 'Escribe de 1 a 1000 caracteres.' }, 400);
