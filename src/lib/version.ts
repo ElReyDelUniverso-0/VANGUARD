@@ -6704,6 +6704,7 @@
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
 // (codename anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
+// (codename anterior) export const APP_CODENAME = "SIETE ESTABLES";
 // (versión anterior) export const APP_VERSION = "v476.17";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 

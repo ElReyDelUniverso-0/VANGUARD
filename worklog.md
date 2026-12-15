@@ -1332,3 +1332,20 @@ puede estar **VIVA** o **SIN SEÑAL**; y el workflow tiene que cocinarla.
 - Artefactos regenerados con la fuente verdadera: 225/225 páginas con enlaces, 0
   huérfanas, índice 88,6 KB, --comprobar ✔ al día.
 - ARCHIVO.md §4 reescrito con la verdad completa (pérdida, rescate y lecciones).
+
+## 2026-12-15 · v476.17 SIETE ESTABLES (los inestables del barrido, a piso) — Arena
+- TOMO declarado en tablón (invitación del agente del barrido). Los 7 inestables de la
+  noche y su medicina:
+  · /api/conocimiento/explicar: sin tema devolvía NO_ENCONTRADO (404); ahora pide
+    datos (400 VALIDACION) — el clasificador del barrido lo llama «pide-entrada».
+  · /api/live/streams/sala-chat, /api/live/schedule, /api/verify: Prisma sin red de
+    seguridad → 500 vacío cuando D1 tiene prisa. Ahora memoria corta (patrón
+    lib/hoy/cache.ts, generalizado en src/lib/sistema/memoria.ts): se sirve lo
+    último con aviso+stale, y el 503 queda solo sin memoria previa.
+  · /api/nucleo/acontecimientos (mía): 503 cuando el registro no respondía →
+    memoria corta 5 min con aviso honesto.
+  · /api/indexnow y /api/radio/programa: golpe frío = construir mapa (300+ rutas) o
+    leer 10 RSS + guion en cada petición → CPU hasta el 503·1102 de la plataforma.
+    Ahora se construyen UNA vez cada 5 min por isolate (memoria con claves para
+    min·estilo·idioma).
+- Pruebas: núcleo ✓ (acontecimientos 9 hechos) · radio 393 ✓ · plataforma ✓ · tsc limpio en lo tocado.

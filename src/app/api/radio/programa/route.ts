@@ -23,6 +23,7 @@ import { obtenerNotas, type Nota } from "@/lib/portada/notas";
 import { construirPrograma, type EstiloRadio } from "@/lib/radio/guion";
 import { ORDEN_IDIOMAS, esIdiomaVoz, idiomaVoz, type IdiomaVozId } from "@/lib/voz/idiomas";
 import { estadisticas } from "@/lib/radio/agrupar";
+import { memoriaCortaConClaves } from "@/lib/sistema/memoria";
 
 export const revalidate = 300;
 
@@ -38,23 +39,29 @@ export async function GET(req: Request) {
   const langBruto = (url.searchParams.get("lang") || "es").slice(0, 2).toLowerCase();
   const idioma: IdiomaVozId = esIdiomaVoz(langBruto) ? langBruto : "es";
 
-  let notas: Nota[] = [];
-  try {
-    notas = await obtenerNotas();
-  } catch {
-    notas = [];
-  }
-
-  const ahora = Date.now();
-  const programa = construirPrograma(notas, {
-    estilo,
-    objetivoMs: min * 60_000,
-    conResumen: true,
-    conFuentes: true,
-    ahora,
-    idioma,
+  // v476.17 · el guion se construye una vez cada 5 minutos por combinación
+  // (min·estilo·idioma) y se comparte, CON sus cables leídos dentro: el golpe
+  // frío de /api/radio/programa (RSS + guion) costaba tanta CPU que la
+  // plataforma lo tiraba (503 · 1102, ver barrido v476.14).
+  const programaDe = memoriaCortaConClaves();
+  const { programa, e } = await programaDe(`${min}·${estilo}·${idioma}`, async () => {
+    let notas: Nota[] = [];
+    try {
+      notas = await obtenerNotas();
+    } catch {
+      notas = [];
+    }
+    const ahora = Date.now();
+    const p = construirPrograma(notas, {
+      estilo,
+      objetivoMs: min * 60_000,
+      conResumen: true,
+      conFuentes: true,
+      ahora,
+      idioma,
+    });
+    return { programa: p, e: estadisticas(notas, ahora) };
   });
-  const e = estadisticas(notas, ahora);
 
   return NextResponse.json(
     {
