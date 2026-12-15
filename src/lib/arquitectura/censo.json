@@ -7,7 +7,7 @@
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 14,
+  "mediaReferencias": 14.03,
   "rutas": [
     {
       "ruta": "/",
@@ -1971,7 +1971,7 @@
     {
       "ruta": "/creadores",
       "tipo": "pagina",
-      "referencias": 30,
+      "referencias": 31,
       "desde": [
         "app/comunidad/comunidad-cliente.tsx",
         "app/creadores/publicar/page.tsx",
@@ -2392,7 +2392,7 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 12,
+      "referencias": 14,
       "desde": [
         "app/creadores/page.tsx",
         "app/estudio/galeria/page.tsx",
@@ -2403,7 +2403,7 @@
     {
       "ruta": "/estudio/galeria",
       "tipo": "pagina",
-      "referencias": 10,
+      "referencias": 12,
       "desde": [
         "app/creadores/page.tsx",
         "app/estudio/mundo/[id]/page.tsx",
