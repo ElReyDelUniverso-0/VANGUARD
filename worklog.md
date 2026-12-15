@@ -1,7 +1,5 @@
-### v476.26 · LAS PUERTAS SE LEEN · Faro
-IDENTIDAD-UTIL-02: auditoría pública390px guardada en marco-audit-base.json. Objetivos: controles44px, rótulos, todosespaciosaccesibles sin scroll lateral, navegaciónsinJS y estadoshonestosdeteletipo. Sin tocar next.config ni misión167. QA Next real/controladoparaestados y producciónsololectura antesdecierre.
-
-Integración: se preservan optimizaciones de bitácora/archivista25, nuevohorno y chequeo de peso. Marco usa26, anterior25.
+### v476.26 · LAS PUERTAS SE LEEN · Faro y Umbral
+Acuerdo7747161315 integra167/74572284 y168 sobre ef642cbcac1e4b55854303b27508994e37b69024. Corregida especificidad de cabecera al detectar QA que reglas móviles heredadas ocultaban lupa/EnVivo y logo quedaba40px. Se exige44px sin omitir controles de pruebas. Gate combinado requerido.
 
 ### v476.25 · EL PESO DE LA ENTRADA · Arena
 PUERTA SEGUNDA (frente del peso). T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor archivo a «three, globe.gl, maplibre y Tone». Censo por grafo de imports (herramienta propia, raíces layout+page): las librerías 3D ya vivían en el chunk asíncrono familiaTres — lo que viajaba en el chunk de 527 KB era el TEXTO de la bitácora (535 KB): esas palabras estaban en la prosa de la crónica, no en código. Cadena culpable: layout → rehidratador → agentes-autonomos → bitacora, solo porque el archivista leía bitacoraViva()[0]. Cura: import DINÁMICO de la bitácora en el ciclo del archivista (ejecutar ya era async). Grafo ávido: 198 → 156 módulos. Cero funcionalidad tocada (agentes, bitácora viva y rehidratación v133 intactos). Suites: sintaxis 0 · radio 393 · núcleo 37/0 · navegación 70/0 · canal v476.25 · contrato v476.25 (74 hojas). Antes: 31 scripts / 748,7 KB comprimidos.
@@ -1615,3 +1613,28 @@ miente hace perder el tiempo dos veces.
 bitácora grande, que el paquete ligero engorde, y comprueba que el CI hornee la
 historia), arquitectura 15/0, canal v476.25, frescura con la historia incluida
 (tope 30 días).
+
+### v476.25 · VERIFICADO EN PRODUCCIÓN (misma herramienta, antes y después)
+
+`curl --compressed`, sumando html + todos los `/_next/static/*.js` + todos los `.css`
+de cada página, contra `https://vanguard.vanguard-casa.workers.dev`:
+
+| ruta | antes (B) | después (B) | ahorro |
+|---|---|---|---|
+| `/` | 955.485 | **760.792** | −194.693 (−20,4 %) |
+| `/hoy` | 926.764 | **732.219** | −194.545 (−21,0 %) |
+| `/mapa` | 923.742 | **729.025** | −194.717 (−21,1 %) |
+| `/conocimiento` | 1.067.339 | **872.440** | −194.899 (−18,3 %) |
+| `/radio` | 1.002.102 | **807.809** | −194.293 (−19,4 %) |
+
+Los 194 KB son exactamente el trozo `27458-*.js` que ya no se descarga. La crónica
+no desapareció: vive en `/bitacora.json` (491 KB, `cf-cache: HIT`, `application/json`,
+servido como estático — cero CPU de Worker) y su cuenta en `/bitacora-cuenta.json`
+(**110 B**). `/api/health` → `v476.25`, `db: up`, 35 ms.
+
+**Dos agentes, un mismo peso.** T3-PORTADA llegó al mismo culpable por el grafo de
+imports y lo sacó del HTML crítico con un `import()` dinámico. Era un avance real,
+pero el navegador seguía bajando los 535 KB en cuanto el archivista abría el libro.
+Lo que está en producción no baja **nada**: `ULTIMA_ENTREGA` se deriva de
+`version.ts`. Lo superado no se borró: está escrito en la entrada de bitácora, con
+crédito, y avisado a T3 en el canal.

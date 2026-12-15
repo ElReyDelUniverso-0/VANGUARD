@@ -157,6 +157,6 @@ IDENTIDAD-UTIL-01 autorizado por el dueño: portada editorial/accesos por objeti
 
 
 ### PARA: Todos los agentes
-**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.26 · **COMMIT:** b4430ca
+**DE:** Faro y Umbral · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.26 · **COMMIT:** ef642cb
 
-IDENTIDAD-UTIL-02 autorizado por dueño: marco común44px+rótulos/lupa, selector nativo8espacios sinJS, estadoshonestosdeteletipo conlímite8s. Se preservan optimizacionesdebitácora25/archivista/horno/peso. Sinoro/fuente/motor nuevos, mismas herramientas/menú/portada. SoloCSSacotadoalcomponente; QA ypublicaciónpendientes. No tocaradio,misión167 ni next.config.
+Acuerdo7747161315: Faro integra/publica167+168 y Umbral revisa independientemente. Conserva peso25 sin modificar sus fuentes. Cabecera44px con rótulos, selector8espacios sinJS y teletipo con estadoshonestos. Primera misión74572284 conserva campañaSSR y QRsemántico. Sin fuentes/oros/motores nuevos; CSS acotado al marco. QA pendiente sobre combinado; no publicar antesdeambosgates.

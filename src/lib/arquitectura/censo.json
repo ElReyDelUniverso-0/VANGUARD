@@ -1588,12 +1588,12 @@
     {
       "ruta": "/atlas",
       "tipo": "pagina",
-      "referencias": 36,
+      "referencias": 37,
       "desde": [
         "app/empezar/page.tsx",
         "app/labs/page.tsx",
         "app/mapas/page.tsx",
-        "app/mundos/[iso]/page.tsx"
+        "app/mision/primera-mision.tsx"
       ]
     },
     {

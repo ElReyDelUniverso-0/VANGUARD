@@ -44,6 +44,10 @@ jobs:
         env:
           PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
           QA_OUT: /tmp/identidad-evidence/marco
+      - run: node tools/mision-activacion/qa-next.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
+          QA_OUT: /tmp/identidad-evidence/mision
       - uses: actions/upload-artifact@v4
         if: always()
         with:
