@@ -7,7 +7,7 @@
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 14.08,
+  "mediaReferencias": 14.09,
   "rutas": [
     {
       "ruta": "/",
@@ -800,8 +800,8 @@
       "tipo": "api",
       "referencias": 2,
       "desde": [
-        "components/hoy/franja-hoy.tsx",
-        "lib/api/catalogo.ts"
+        "lib/api/catalogo.ts",
+        "lib/hoy/horneada.ts"
       ]
     },
     {
@@ -2547,7 +2547,7 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 6,
+      "referencias": 7,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/[fecha]/page.tsx",
@@ -2558,7 +2558,7 @@
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 6,
+      "referencias": 7,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/edicion-vista.tsx",

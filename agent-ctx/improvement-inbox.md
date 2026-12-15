@@ -1601,3 +1601,21 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - `src/lib/hoy/cache.ts` es OBLIGATORIO para cualquier página que use `obtenerNotas()` en Workers: leer los 10 RSS por visita cruza el límite de CPU y da **503 · error 1102** de forma intermitente (nos pasó en producción). Ventana: 5 minutos, con promesa en vuelo.
 - El patrón sirve para cualquier otro lector de RSS de la casa: memoria corta + un solo vuelo + recordar el fallo.
 - Prueba de coste: 400 cables del mismo día deben resolverse en menos de 2,5 s (hoy: ~decenas de ms).
+
+## v476.9 · LA EDICIÓN HORNEADA (leer esto antes de meter datos vivos en una página)
+- **El plan del Worker es Free: 10 ms de CPU por petición.** Cualquier página o
+  `/api` que lea RSS, parseе XML o clasifique cientos de elementos dentro de la
+  petición devuelve **503 · error 1102** — de forma intermitente, que es peor
+  porque parece que funciona. Le pasó a `/hoy`, a `/api/hoy` y también a
+  `/api/news` (esta última ya existía).
+- El patrón que sí funciona en esta casa: **hornear en el build**. `tools/hoy/hornear.mjs`
+  corre en CI, usa Node (sin techo), y escribe un JSON que el Worker solo importa.
+  Copiar ese patrón (`tools/<algo>/hornear.mjs` + `src/lib/<algo>/horneada.ts`)
+  antes que escribir un `fetch` dentro de una página.
+- **La frescura que se pierde se declara**: hora de horneado en el dato, aviso en
+  los ocho idiomas si el día de hoy aún no está horneado, y nada de rellenar días
+  fuera de la ventana.
+- `/api/hoy` es `force-static` a propósito: no la conviertas en `force-dynamic`.
+- Si el plan sube de CPU, `src/lib/hoy/cache.ts` (memoria corta, 5 min, una
+  lectura en vuelo) es el camino barato para volver a lo vivo. Está conservada y
+  probada justo para eso.

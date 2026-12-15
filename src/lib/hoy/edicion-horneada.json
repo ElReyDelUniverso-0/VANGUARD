@@ -1,0 +1,318 @@
+{
+ "generado": 1797302117229,
+ "ventanaHoras": 72,
+ "medios": 10,
+ "mediosVivos": 10,
+ "fuenteCaida": false,
+ "dias": [
+  {
+   "fecha": "2026-12-14",
+   "cables": 113,
+   "piezas": [
+    {
+     "id": "aHR0cHM6Ly93d3cuYmJjLmNvbS9tdW5kby9hcnRpY2xlcy9jdzV5MW1lZG52NTFv",
+     "titulo": "El nuevo gobierno de Israel aprueba investigar posibles fallas de seguridad en el ataque de Hamás del 7 de octubre de 2023",
+     "resumen": "Es la primera vez que Israel investigará los errores de las autoridades que no lograron impedir el mortal ataque liderado por Hamás.",
+     "fuente": "BBC Mundo",
+     "cobertura": 5,
+     "fuentes": [
+      "BBC Mundo",
+      "ABC",
+      "France 24",
+      "El País",
+      "La Vanguardia"
+     ],
+     "fecha": "2026-12-14T18:19:26.000Z",
+     "region": "oriente",
+     "conflicto": "gaza",
+     "confianza": "confirmado"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuZHcuY29tL2VzL21hcnJ1ZWNvcy1ub21icmEtcG9yLXByaW1lcmEtdmV6LXVuYS1lbWJhamFkb3JhLWFudGUtaXNyYWVsL2EtODAyMjUwNTI",
+     "titulo": "Marruecos nombra por primera vez una embajadora ante Israel",
+     "resumen": "El rey Mohamed VI, que ya el sábado había saludo a Gadi Eisenkot por haber asumido como primer ministro israelí, designó a Zineb Bentahila para el cargo.",
+     "fuente": "DW",
+     "cobertura": 4,
+     "fuentes": [
+      "DW",
+      "France 24",
+      "20minutos",
+      "El Mundo"
+     ],
+     "fecha": "2026-12-14T22:13:00.000Z",
+     "region": "oriente",
+     "conflicto": "gaza",
+     "confianza": "confirmado"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuYmJjLmNvbS9tdW5kby9hcnRpY2xlcy9ja3o3NHp6eGdycG5v",
+     "titulo": "Muere a los 94 años el cacique Raoni Metuktire, el líder indígena que hizo que al mundo le importara la Amazonía",
+     "resumen": "Raoni se convirtió en un ícono dentro y fuera de Brasil de la lucha de las comunidades indígenas por su territorio.",
+     "fuente": "BBC Mundo",
+     "cobertura": 3,
+     "fuentes": [
+      "BBC Mundo",
+      "20minutos",
+      "El Mundo"
+     ],
+     "fecha": "2026-12-14T22:08:49.000Z",
+     "region": "americas",
+     "conflicto": null,
+     "confianza": "confirmado"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuZWxtdW5kby5lcy9pbnRlcm5hY2lvbmFsLzIwMjYvMTIvMTQvNmIyMDQ1NjhmZGRkZmZiNTIzOGI0NWIyLmh0bWw",
+     "titulo": "El primer ministro británico responsabiliza a Rusia de un ciberataque al sector energético del Reino Unido",
+     "resumen": "El portavoz del Kremlin, Dmitry Peskov, rechazó las acusaciones como \"absolutamente infundadas\" y dijo que Moscú las rechaza \"con firmeza\"",
+     "fuente": "El Mundo",
+     "cobertura": 3,
+     "fuentes": [
+      "El Mundo",
+      "La Vanguardia",
+      "El País"
+     ],
+     "fecha": "2026-12-14T19:37:16.000Z",
+     "region": "europa",
+     "conflicto": "ucrania",
+     "confianza": "confirmado"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuMjBtaW51dG9zLmVzL2ludGVybmFjaW9uYWwvbXVlcmUtcGF1bC1tYXJ0aW4tZXgtcHJpbWVyLW1pbmlzdHJvLWNhbmFkYS1xdWUtaW1wdWxzby1jcmVhY2lvbi1nMjAtc2FuZW8tbGFzLWZpbmFuemFzLXBhaXNfNzA3MzMxOF8wLmh0bWw",
+     "titulo": "Muere Paul Martin, el ex primer ministro de Canadá que impulsó la creación del G20 y saneó las finanzas del país",
+     "resumen": "Considerado el artífice de la revolución fiscal canadiense, promovió la transformación del foro de ministros de Finanzas en una cumbre de líderes.",
+     "fuente": "20minutos",
+     "cobertura": 3,
+     "fuentes": [
+      "20minutos",
+      "El Mundo",
+      "La Vanguardia"
+     ],
+     "fecha": "2026-12-14T16:33:33.000Z",
+     "region": "americas",
+     "conflicto": null,
+     "confianza": "confirmado"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuYmJjLmNvbS9tdW5kby9hcnRpY2xlcy9jNnowa3p2bTI3ZHlv",
+     "titulo": "Putin asegura que la guerra de Ucrania \"no es una invasión ilegal\" en una desafiante intervención en la cumbre del G-20",
+     "resumen": "El presidente Vladimir Putin negó que Rusia hubiera invadido Ucrania, en una desafiante intervención durante la cumbre del G-20, organizada por Trump en su complejo de golf en Florida.",
+     "fuente": "BBC Mundo",
+     "cobertura": 2,
+     "fuentes": [
+      "BBC Mundo",
+      "La Vanguardia"
+     ],
+     "fecha": "2026-12-14T22:15:43.000Z",
+     "region": "europa",
+     "conflicto": "ucrania",
+     "confianza": "confirmado"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuMjBtaW51dG9zLmVzL2ludGVybmFjaW9uYWwvdW4tanVlei1vcmRlbmEtanV6Z2FyLWNvbW8tYWR1bHRvLWFkb2xlc2NlbnRlLWFjdXNhZG8tbWF0YXItZ29scGVzLXVuLW1pZ3JhbnRlLWNoaW5vLW51ZXZhLXlvcmtfNzA3MzQwM18wLmh0bWw",
+     "titulo": "Un juez ordena procesar como adulto al adolescente acusado de matar a golpes al cocinero chino en Nueva York",
+     "resumen": "El joven de 17 años se ha declarado no culpable de los cargos de asesinato y homicidio, mientras que los otros dos menores implicados serán procesados en un tribunal de familia.",
+     "fuente": "20minutos",
+     "cobertura": 2,
+     "fuentes": [
+      "20minutos",
+      "El Mundo"
+     ],
+     "fecha": "2026-12-14T18:35:25.000Z",
+     "region": "americas",
+     "conflicto": null,
+     "confianza": "confirmado"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuYWJjLmVzL2ludGVybmFjaW9uYWwvZ29iaWVybm8tZnJhbmNlcy1zb2JyZXZpdmUtY3VhdHJvLW1vY2lvbmVzLWNlbnN1cmEtc29sby0yMDI2MTIxNDE5MzIzNi1udC5odG1s",
+     "titulo": "El Gobierno francés sobrevive a cuatro mociones de censura en un solo día",
+     "resumen": "El primer ministro francés, Sébastien Lecornu, superó este lunes, gracias a la ultraderecha, cuatro mociones de censura contra su proyecto de presupuestos para 2027, el último de la presidencia del centroderechista Emmanuel Macron y que incluye un fuerte ajuste fiscal.La segunda economía de la Unión Europea está bajo presión para sanear sus endeudadas arcas públicas. El gobierno planteó un ajuste fiscal de 58.000 mil",
+     "fuente": "ABC",
+     "cobertura": 2,
+     "fuentes": [
+      "ABC",
+      "La Vanguardia"
+     ],
+     "fecha": "2026-12-14T18:34:00.000Z",
+     "region": "europa",
+     "conflicto": null,
+     "confianza": "confirmado"
+    }
+   ],
+   "vacia": false,
+   "fuenteCaida": false,
+   "generada": 1797302117229
+  },
+  {
+   "fecha": "2026-12-13",
+   "cables": 13,
+   "piezas": [
+    {
+     "id": "aHR0cHM6Ly93d3cuZWxtdW5kby5lcy9pbnRlcm5hY2lvbmFsLzIwMjYvMTIvMTMvNmIxZTg0OTFlNGQ0ZDhhMDJhOGI0NTliLmh0bWw",
+     "titulo": "Un G-20 a la medida de Donald Trump",
+     "resumen": "La cita se centrará en los intereses nacionales de EEUU y se reunirá con los líderes afines. Además vuelve a calentar el tema de la guerra de Ucrania invitando a Putin por videoconferencia y atancando a Zelenski",
+     "fuente": "El Mundo",
+     "cobertura": 1,
+     "fuentes": [
+      "El Mundo"
+     ],
+     "fecha": "2026-12-13T21:46:30.000Z",
+     "region": "europa",
+     "conflicto": "ucrania",
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuZWxtdW5kby5lcy9pbnRlcm5hY2lvbmFsLzIwMjYvMTIvMTMvNmIxZWZiMzdmYzZjODM5MjFmOGI0NTdhLmh0bWw",
+     "titulo": "El ex príncipe Andrés, investigado por posible abuso de cargo público en sus tratos con la Libia de Gadafi",
+     "resumen": "Los hechos se remontan al periodo 2001-2011, cuando el hermano menor del rey Carlos III era representante especial del Reino Unido para Comercio e Inversión",
+     "fuente": "El Mundo",
+     "cobertura": 1,
+     "fuentes": [
+      "El Mundo"
+     ],
+     "fecha": "2026-12-13T20:13:43.000Z",
+     "region": "europa",
+     "conflicto": null,
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuZHcuY29tL2VzL2FsZW1hbmlhLSVDMiVCRnRpZW5lLWZ1dHVyby1sYS1wcm9wdWVzdGEtZGUtZGVwb3J0YXItYS1sb3Mtc2luLXRlY2hvL2EtODAyMTI4MDU",
+     "titulo": "Alemania: ¿tiene futuro la propuesta de deportar a los sin techo?",
+     "resumen": "El número de personas sin hogar sigue aumentando en las ciudades grandes de Alemania. Las autoridades barajan soluciones, y una de ellas podría afectar a ciudadanos comunitarios.",
+     "fuente": "DW",
+     "cobertura": 1,
+     "fuentes": [
+      "DW"
+     ],
+     "fecha": "2026-12-13T19:15:00.000Z",
+     "region": "europa",
+     "conflicto": null,
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly9lbHBhaXMuY29tL2ludGVybmFjaW9uYWwvMjAyNi0xMi0xMy9pc3JhZWwtYW51bmNpYS1xdWUtZGV2b2x2ZXJhLWEtc3UtZW1iYWphZG9yLWEtZXNwYW5hLmh0bWw",
+     "titulo": "El nuevo Gobierno de Israel anuncia que volverá a tener embajador en Madrid",
+     "resumen": "El ministro de Exteriores asegura que el Ejecutivo de Sánchez dijo “mentiras” y frases “indignantes”, pero insiste en “enfrentar los conflictos” desde la diplomacia. También reabrirá la legación en Irlanda",
+     "fuente": "El País",
+     "cobertura": 1,
+     "fuentes": [
+      "El País"
+     ],
+     "fecha": "2026-12-13T18:47:27.000Z",
+     "region": "europa",
+     "conflicto": "gaza",
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuZWxtdW5kby5lcy9pbnRlcm5hY2lvbmFsLzIwMjYvMTIvMTMvNmIxZWI4Y2ZlODVlY2U2YjZjOGI0NThhLmh0bWw",
+     "titulo": "Serbia blinda su industria militar bajo la sombra del sabotaje ruso tras la tragedia en una fábrica de explosivos",
+     "resumen": "La explosión del sábado deja al menos 13 muertos y cerca de 1.800 heridos. En los últimos meses, los organismos de seguridad han alertado sobre las amenazas a las empresas de defensa europeas que suministran armas y municiones a Ucrania",
+     "fuente": "El Mundo",
+     "cobertura": 1,
+     "fuentes": [
+      "El Mundo"
+     ],
+     "fecha": "2026-12-13T18:29:43.000Z",
+     "region": "europa",
+     "conflicto": "ucrania",
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cuZWxtdW5kby5lcy9pbnRlcm5hY2lvbmFsLzIwMjYvMTIvMTMvNmIxZWQ0MThlODVlY2UyYzQ0OGI0NTc4Lmh0bWw",
+     "titulo": "Díaz-Canel copia a Maduro y asegura estar dispuesto a \"pagar el máximo precio\"",
+     "resumen": "\"Ninguna fuerza del mundo podrá ser capaz de vencernos\", afirma el presidente cubano en el pleno del Comité Central del Partido Comunista de Cuba",
+     "fuente": "El Mundo",
+     "cobertura": 1,
+     "fuentes": [
+      "El Mundo"
+     ],
+     "fecha": "2026-12-13T17:29:47.000Z",
+     "region": "americas",
+     "conflicto": "venezuela",
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly93d3cubGF2YW5ndWFyZGlhLmNvbS9pbnRlcm5hY2lvbmFsLzIwMjYxMjEzLzExNzA3NDI0L3BlbnNlLWhhYmlhLWVtcGV6YWRvLWd1ZXJyYS10ZXJyb3ItbWFkcnVnYWRhLWV4cGxvc2lvbmVzLXNlcmJpYS5odG1s",
+     "titulo": "“Pensé que había empezado la guerra”: el terror de una madrugada de explosiones en Serbia",
+     "resumen": "El recuento provisional deja por ahora trece muertos y unos 1800 heridos",
+     "fuente": "La Vanguardia",
+     "cobertura": 1,
+     "fuentes": [
+      "La Vanguardia"
+     ],
+     "fecha": "2026-12-13T16:34:32.000Z",
+     "region": "europa",
+     "conflicto": null,
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly9uZXdzLnVuLm9yZy9mZWVkL3ZpZXcvZXMvc3RvcnkvMjAyNi8xMi8xNTQyMjkw",
+     "titulo": "Deepfakes: Cuando demostrar la verdad es más difícil que fabricar una mentira",
+     "resumen": "Una estudiante en una fotografía sexualmente explícita que nunca se tomó. Unos padres que reciben un video del secuestro de su hija que nunca ocurrió. Un ministro de Relaciones Exteriores que parece pronunciar palabras que jamás dijo. Bienvenidos al mundo de los ultrafalsificados (deepfakes), donde ya no basta con ver algo con nuestros propios ojos o escucharlo con nuestros propios oídos para saber si es real.",
+     "fuente": "ONU Noticias",
+     "cobertura": 1,
+     "fuentes": [
+      "ONU Noticias"
+     ],
+     "fecha": "2026-12-13T12:00:00.000Z",
+     "region": "mundo",
+     "conflicto": null,
+     "confianza": "una-fuente"
+    }
+   ],
+   "vacia": false,
+   "fuenteCaida": false,
+   "generada": 1797302117229
+  },
+  {
+   "fecha": "2026-12-12",
+   "cables": 3,
+   "piezas": [
+    {
+     "id": "aHR0cHM6Ly9uZXdzLnVuLm9yZy9mZWVkL3ZpZXcvZXMvc3RvcnkvMjAyNi8xMi8xNTQyMjg0",
+     "titulo": "Marcela de Jesús Natalia, la valentía de alzar la voz y ser defensora",
+     "resumen": "La periodista y defensora indígena ñomndaa lucha con ahínco y empatía para que todas las mujeres puedan ejercer plenamente sus derechos. Una sociedad justa e incluyente es su mayor anhelo.",
+     "fuente": "ONU Noticias",
+     "cobertura": 1,
+     "fuentes": [
+      "ONU Noticias"
+     ],
+     "fecha": "2026-12-12T12:00:00.000Z",
+     "region": "mundo",
+     "conflicto": null,
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly9uZXdzLnVuLm9yZy9mZWVkL3ZpZXcvZXMvc3RvcnkvMjAyNi8xMi8xNTQyMjg2",
+     "titulo": "Ébola, hantavirus y el \"patógeno X\": quién coordina la respuesta cuando los virus traspasan fronteras",
+     "resumen": "Los virus no conocen fronteras, y la respuesta a una amenaza sanitaria tampoco puede detenerse en ellas. En \"Aguas internacionales\", el tercer episodio de Sin la ONU, un pasajero atrapado en cuarentena y una epidemióloga de la OMS cuentan cómo se coordina el mundo cuando un brote no entiende de países.",
+     "fuente": "ONU Noticias",
+     "cobertura": 1,
+     "fuentes": [
+      "ONU Noticias"
+     ],
+     "fecha": "2026-12-12T12:00:00.000Z",
+     "region": "mundo",
+     "conflicto": null,
+     "confianza": "una-fuente"
+    },
+    {
+     "id": "aHR0cHM6Ly9lbHBhaXMuY29tL2ludGVybmFjaW9uYWwvMjAyNi0xMi0xMi9xdWUtbGUtZXNwZXJhLWEtcGFsZXN0aW5hLWNvbi1lbC1udWV2by1nb2JpZXJuby1pc3JhZWxpLmh0bWw",
+     "titulo": "Poco pueden esperar de Eisenkot los palestinos",
+     "resumen": "El pacto que ha aupado a Eisenkot como nuevo primer ministro augura pocos cambios en los territorios ocupados",
+     "fuente": "El País",
+     "cobertura": 1,
+     "fuentes": [
+      "El País"
+     ],
+     "fecha": "2026-12-12T04:40:00.000Z",
+     "region": "oriente",
+     "conflicto": "gaza",
+     "confianza": "una-fuente"
+    }
+   ],
+   "vacia": false,
+   "fuenteCaida": false,
+   "generada": 1797302117229
+  }
+ ]
+}

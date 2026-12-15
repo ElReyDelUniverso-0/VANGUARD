@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { edicionDelDia, hoyEnSantoDomingo } from "@/lib/hoy/edicion";
-import type { Nota } from "@/lib/portada/notas";
-import { archivoDeLaEdicion } from "@/lib/hoy/cache";
+import { hoyEnSantoDomingo, type Edicion } from "@/lib/hoy/edicion";
+import { HORNEADO, diasHorneados, edicionHorneada, edicionMasNueva } from "@/lib/hoy/horneada";
 import { VistaEdicion } from "./edicion-vista";
 
 // v476.3 · HOY EN VANGUARD — la edición del día (T2 del Dueño).
@@ -12,9 +11,11 @@ import { VistaEdicion } from "./edicion-vista";
 // archivo vivo de la casa (los medios en español que ya alimentan la portada):
 // aquí no se escribe ni una línea de noticia propia.
 //
-// force-dynamic, no revalidate: la casa ya aprendió que las páginas que
-// dependen de datos vivos no se cachean por tiempo (v474).
-export const dynamic = "force-dynamic";
+// v476.9: la edición NO se calcula aquí. El plan del Worker es Free (10 ms de
+// CPU) y leer los diez RSS por petición daba 503 · error 1102 en producción.
+// Se cocina en CI (`tools/hoy/hornear.mjs`) y esta página solo lee el JSON: es
+// tan barata que no necesita `dynamic` ni `revalidate`. La frescura se declara
+// con la hora de horneado, no se supone.
 
 export const metadata: Metadata = {
   title: "HOY EN VANGUARD — la edición del día, con sus fuentes",
@@ -29,13 +30,18 @@ export const metadata: Metadata = {
 };
 
 export default async function HoyPage() {
-  const fecha = hoyEnSantoDomingo();
-  // v476.7: el archivo se calcula una vez cada 5 minutos, no en cada visita
-  // (la lectura de 10 RSS por visita cruzaba el límite de CPU de Workers: 1102).
-  const { notas, caida } = await archivoDeLaEdicion();
-  const edicion = edicionDelDia(notas, fecha, Date.now(), 8, caida);
+  const hoy = hoyEnSantoDomingo();
+  // Si hoy no está horneado se sirve la más nueva, con su fecha a la vista: la
+  // página nunca finge que la de ayer es la de hoy.
+  const edicion: Edicion = edicionHorneada(hoy) ?? edicionMasNueva() ?? {
+    fecha: hoy, cables: 0, piezas: [], vacia: true, fuenteCaida: true, generada: HORNEADO.generado ?? 0,
+  };
   const cabeceras = await headers();
   return (
-    <VistaEdicion edicion={edicion} notas={notas} aceptaLenguas={cabeceras.get("accept-language")} />
+    <VistaEdicion
+      edicion={edicion}
+      dias={diasHorneados()}
+      aceptaLenguas={cabeceras.get("accept-language")}
+    />
   );
 }

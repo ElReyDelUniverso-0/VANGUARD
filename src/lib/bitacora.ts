@@ -21,21 +21,22 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
-<<<<<<< HEAD
-    version: "v476.7",
-    nombre: "LA EDICIÓN EN MEMORIA — el 1102 de producción, cazado y cerrado",
+    version: "v476.9",
+    nombre: "LA EDICIÓN HORNEADA — el techo de 10 ms, resuelto de raíz",
     tipo: "tecno",
     hitos: [
-      "Minutos después de publicar la entrada viva, producción devolvió «error 1102» (límite de CPU de Cloudflare Workers) en /hoy de un día concreto mientras otro día respondía bien. El código era el mismo: lo caro no era la fecha, era que CADA visita volvía a leer y parsear los diez canales RSS para reconstruir el archivo del día.",
-      "La edición ahora tiene memoria corta: se calcula una vez cada cinco minutos y se comparte entre visitas; si diez peticiones llegan a la vez, solo una va a la red. Nunca se sirve nada de hace más de cinco minutos, y el fallo de una fuente se recuerda para poder decirlo en voz alta en vez de fingir una casa vacía.",
-      "Y una prueba nueva con 400 cables del mismo día para que el agrupamiento no pueda volverse lento sin que nadie se entere. El límite de CPU dejó de ser una lotería.",
-=======
-    version: "v476.7", nombre: "VANGUARD STUDIO — crear en una sola mesa", tipo: "tecno",
+      "Medido en producción: el plan del Worker es Free, 10 ms de CPU por petición. Leer y clasificar los diez canales RSS cuesta mucho más, así que /hoy, /hoy/<fecha> y /api/hoy devolvían 503 · error 1102 (y /api/news, que ya existía, también). No era la fecha: era el techo.",
+      "La casa ya tenía escrita la respuesta en docs/LIMITES-Y-TRAFICO.md: hornear en el build lo que no depende del minuto. Ahora la edición se cocina en CI con Node (sin techo de CPU) en src/lib/hoy/edicion-horneada.json, y el Worker solo LEE ese JSON: cero red, cero parseo, cero 1102. Se hornean los últimos 72 h; más allá no hay archivo, y la página lo dice en vez de inventarlo.",
+      "La frescura se paga y se declara: cada edición lleva su hora de horneado, y si la de hoy aún no está en el horno la casa lo avisa en los ocho idiomas. Antes del horno, la edición tuvo memoria corta por isolate (5 min, una sola lectura en vuelo); el código se conserva declarado para el día que el plan suba de CPU.",
+      "Prueba nueva con 400 cables del mismo día para que el agrupamiento no pueda volverse lento sin que nadie se entere.",
+    ],
+  },
+  {
+    version: "v476.8", nombre: "VANGUARD STUDIO — crear en una sola mesa", tipo: "tecno",
     hitos: [
       "Studio reúne mundos y juegos, diseño y medios, mapas y biblioteca con los editores reales de Vanguard. Las rutas y los proyectos anteriores se conservan; el índice tiene una entrada propia al estudio unificado.",
       "El mismo mundo y el mismo motor de lógica se ven en plano2D o escena3D bajo demanda. Explorador buscable, posición de piezas, deshacer/rehacer, versiones y controles táctiles de prueba. Las vistas3D se liberan al ocultar su pestaña.",
       "Un respaldo portable reúne las tres bibliotecas guardadas. Importación validada, con confirmación, sin sobrescribir IDs y con rollback si falla el almacenamiento. No publica sin consentimiento. Primera etapa: no incluye multijugador, física libre ni scripts arbitrarios.",
->>>>>>> origin/main
     ],
   },
   {

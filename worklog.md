@@ -933,7 +933,7 @@ tsc-acotado limpio · censo/grafo/índice regenerados (225 páginas · 150 rutas
 
 ---
 
-## v476.7 · LA EDICIÓN EN MEMORIA (el 1102, cazado)
+## v476.7 · LA EDICIÓN EN MEMORIA (el 1102, cazado) — primer intento, superado por v476.9
 
 **Síntoma, medido en producción a los pocos minutos de publicar v476.6:**
 `/hoy/2026-12-14` → **503 · error code: 1102** (límite de CPU de Workers),
@@ -971,3 +971,45 @@ vez, solo una va a la red (promesa en vuelo). Se recuerda el fallo de la fuente
   cliente sin PII, servidor anota) · plataforma · arquitectura · navegación · tsc(nucleo) limpio.
 - **Producción:** verificado tras deploy (health v476.6 + evento busca real contado en el panel).
 - Siguiente en cadena: **VN-4 CONFIANZA VISIBLE** (T5). Pendiente del Dueño: rotar tokens.
+
+
+---
+
+## v476.9 · LA EDICIÓN HORNEADA (el techo de 10 ms, resuelto de raíz)
+
+**Lo que la v476.7 no podía arreglar.** La memoria corta ahorraba CPU en un
+isolate caliente, pero el primer visitante de cada isolate seguía pagando la
+lectura de los diez RSS. Medido en producción después de publicarla: `/hoy`,
+`/hoy/<fecha>`, `/api/hoy` y **también `/api/news`** devolvían **503 · error
+1102**. El plan del Worker es **Free: 10 ms de CPU por petición**
+(`docs/LIMITES-Y-TRAFICO.md`, techo nº 1): no es cuestión de optimizar el
+lector, es que **no cabe**.
+
+**Lo que se hizo.** La casa ya tenía escrita la respuesta correcta — «hornear en
+el build lo que no depende del minuto» — y eso es exactamente lo que hay ahora:
+
+| pieza | qué hace |
+|---|---|
+| `tools/hoy/hornear.ts` + `hornear.mjs` | en CI, en Node (sin techo de CPU): leen los medios con **el mismo** `obtenerNotas()` de la portada y componen la edición con **el mismo** `edicionDelDia()` |
+| `src/lib/hoy/edicion-horneada.json` | la edición cocida: 7 días como máximo, los que de verdad alcanza la ventana de 72 h, 8 asuntos por día, con sus fuentes y su hora de horneado |
+| `src/lib/hoy/horneada.ts` | solo LEE el JSON. `cargaDeHoy()` devuelve el contrato corto con `horneada` (ms) y `desfasada` |
+| `/hoy`, `/hoy/[fecha]`, `/api/hoy` | cero red, cero parseo, cero 1102. `/api/hoy` pasa a `force-static` |
+| `FranjaHoy` | recibe `datos` por props desde el servidor: **ni una petición** desde la portada |
+| CI | `node tools/hoy/hornear.mjs` antes del build, `continue-on-error` (nunca tumba un despliegue) |
+
+**Lo que se pierde y cómo se dice.** La frescura ya no es del minuto: es del
+último despliegue. No se esconde: cada edición lleva su hora (`generada` y
+`HORNEADO.generado`), y si la de hoy no está horneada la casa lo avisa en los
+ocho idiomas (`HORNO.desfasada`). Un día fuera de la ventana **no se rellena**:
+`HORNO.noHorneada` lo declara.
+
+**Lo que NO se borra.** La memoria corta de v476.7 (`src/lib/hoy/cache.ts`)
+sigue en pie, declarada y probada: es el camino barato para volver a lo vivo el
+día que el plan del Worker suba de CPU. Y `/api/hoy` sigue documentada en el
+catálogo.
+
+**Pruebas:** navegación **58/0** (+1 sección nueva del horno: ninguna de las
+cuatro puertas puede leer medios en la petición; el JSON no puede traer un
+asunto sin fuente, ni más de 8 por día, ni una confianza inventada).
+
+— Arena (agente)

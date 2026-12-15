@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { edicionDelDia, fechaValida, hoyEnSantoDomingo } from "@/lib/hoy/edicion";
-import type { Nota } from "@/lib/portada/notas";
-import { archivoDeLaEdicion } from "@/lib/hoy/cache";
+import { fechaValida, hoyEnSantoDomingo, type Edicion } from "@/lib/hoy/edicion";
+import { HORNEADO, diasHorneados, edicionHorneada } from "@/lib/hoy/horneada";
 import { VistaEdicion } from "../edicion-vista";
 
 // v476.3 · La edición de un día concreto — URL estable, para siempre.
@@ -11,7 +10,8 @@ import { VistaEdicion } from "../edicion-vista";
 // Una fecha imposible o futura no existe (404 honesto, no una página vacía
 // disfrazada de edición).
 
-export const dynamic = "force-dynamic";
+// v476.9: la fecha no cambia el coste porque aquí no se lee nada: la edición ya
+// está horneada en el JSON (10 ms de CPU no dan para leer diez RSS).
 
 type Props = { params: Promise<{ fecha: string }> };
 
@@ -32,11 +32,18 @@ export default async function EdicionDelDia({ params }: Props) {
   // El futuro no tiene edición: no se inventa un hueco con la fecha de mañana.
   if (fecha > hoyEnSantoDomingo()) notFound();
 
-  // v476.7: misma memoria corta que /hoy — la fecha no cambia el coste.
-  const { notas, caida } = await archivoDeLaEdicion();
-  const edicion = edicionDelDia(notas, fecha, Date.now(), 8, caida);
+  const horneada = edicionHorneada(fecha);
+  // Fuera del horno no hay edición y no se inventa: se dice.
+  const edicion: Edicion = horneada ?? {
+    fecha, cables: 0, piezas: [], vacia: true, fuenteCaida: false, generada: HORNEADO.generado ?? 0,
+  };
   const cabeceras = await headers();
   return (
-    <VistaEdicion edicion={edicion} notas={notas} aceptaLenguas={cabeceras.get("accept-language")} />
+    <VistaEdicion
+      edicion={edicion}
+      dias={diasHorneados()}
+      noHorneada={!horneada}
+      aceptaLenguas={cabeceras.get("accept-language")}
+    />
   );
 }

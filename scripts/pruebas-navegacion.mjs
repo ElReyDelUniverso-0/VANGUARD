@@ -644,10 +644,11 @@ await verificar("la portada se actualiza SIN dejar de ser estática y SIN capas 
   afirmar(/FranjaHoy/.test(portada), "la portada no monta la franja de hoy");
   afirmar(/force-static/.test(portada), "la portada dejó de ser estática para mostrar la edición");
   afirmar(!/nv-capa-portada|BotonMenuUniversal|PaletaUniversal/.test(portada), "se coló una capa de menú en la portada");
+  afirmar(/cargaDeHoy/.test(portada), "la portada no hornea los datos de la franja en el servidor");
   const franja = readFileSync(join(RAIZ, "src", "components", "hoy", "franja-hoy.tsx"), "utf8");
-  afirmar(/requestIdleCallback/.test(franja), "la franja bloquea la primera pintura");
-  afirmar(/\/api\/hoy/.test(franja), "la franja no pide la edición a su puerta");
-  for (const estado of ["fuenteCaida", "vacia", "franjaError"]) {
+  afirmar(/datos: CargaHoy/.test(franja), "la franja no recibe la edición por props");
+  afirmar(!/fetch\(/.test(franja), "la franja volvió a pedir la edición al navegador (10 ms de CPU = 1102)");
+  for (const estado of ["fuenteCaida", "vacia", "desfasada"]) {
     afirmar(franja.includes(estado), `la franja no declara el estado «${estado}»`);
   }
   afirmar(!/dark:|className="hoy-/.test(franja), "la franja se apoya en clases de otra hoja");
@@ -655,9 +656,9 @@ await verificar("la portada se actualiza SIN dejar de ser estática y SIN capas 
 
 await verificar("la puerta /api/hoy sirve la edición corta, con caché de borde y sin datos inventados", () => {
   const api = readFileSync(join(RAIZ, "src", "app", "api", "hoy", "route.ts"), "utf8");
-  afirmar(/slice\(0, 3\)/.test(api), "no limita a 3 titulares");
+  afirmar(/cargaDeHoy/.test(api), "la API no lee la edición horneada");
   afirmar(/s-maxage=300/.test(api), "no declara caché de borde (coste de CPU por visita)");
-  afirmar(/edicionDelDia/.test(api), "no usa el motor de la edición");
+  afirmar(!/obtenerNotas|archivoDeLaEdicion|edicionDelDia/.test(api), "la API sigue cocinando la edición en la petición");
   afirmar(!/Math\.random|noticias: \[/.test(api), "fabrica contenido en la API");
   const censoApi = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "arquitectura", "censo.json"), "utf8"));
   afirmar(censoApi.rutas.some((r) => r.ruta === "/api/hoy"), "el censo no conoce /api/hoy");
@@ -671,17 +672,45 @@ await verificar("la última sala sin buscador ya lo tiene (y su marco no se toca
   afirmar(!/PaletaUniversal/.test(explorador), "se metió la lupa DENTRO del marco del explorador");
 });
 
-await verificar("v476.7 · la edición se calcula UNA vez cada 5 min (el 1102 de producción no vuelve)", () => {
+await verificar("v476.7 · la memoria corta sigue viva y declarada para el día que el plan suba de CPU", () => {
+  // v476.9 sacó la edición del camino de la petición (horno en CI), pero la
+  // memoria corta NO se borra: se conserva declarada. Si algún día el plan del
+  // Worker sube de CPU, este es el camino barato para volver a lo vivo.
   const cache = readFileSync(join(RAIZ, "src", "lib", "hoy", "cache.ts"), "utf8");
   afirmar(/VIDA_MS = 5 \* 60 \* 1000/.test(cache), "la memoria de la edición no dura 5 minutos");
   afirmar(/enVuelo/.test(cache), "no hay promesa en vuelo: diez peticiones = diez lecturas de RSS");
   afirmar(/caida: true/.test(cache), "el fallo de la fuente no se recuerda para poder decirlo");
-  // Las tres puertas usan la memoria; ninguna vuelve a leer los medios por su cuenta.
-  for (const f of [["src","app","hoy","page.tsx"], ["src","app","hoy","[fecha]","page.tsx"], ["src","app","api","hoy","route.ts"]]) {
+  afirmar(/export async function archivoDeLaEdicion/.test(cache), "la memoria corta ya no se puede usar");
+});
+
+await verificar("v476.9 · el Worker NO cocina la edición: la lee horneada (el 1102 no puede volver)", () => {
+  // El plan del Worker es Free: 10 ms de CPU. Cualquier lectura/parseo de RSS en
+  // la petición es un 503 garantizado. Estas tres puertas solo pueden LEER.
+  for (const f of [["src","app","hoy","page.tsx"], ["src","app","hoy","[fecha]","page.tsx"], ["src","app","api","hoy","route.ts"], ["src","app","page.tsx"]]) {
     const t = readFileSync(join(RAIZ, ...f), "utf8");
-    afirmar(/archivoDeLaEdicion/.test(t), `${f.join("/")} no usa la memoria corta`);
-    afirmar(!/obtenerNotas\(/.test(t), `${f.join("/")} sigue leyendo los medios en cada visita`);
+    afirmar(/horneada|horneados/.test(t), `${f.join("/")} no lee del horno`);
+    afirmar(!/obtenerNotas\(|archivoDeLaEdicion|from "@\/lib\/portada\/notas"/.test(t),
+      `${f.join("/")} sigue leyendo los medios dentro de la petición (1102)`);
   }
+  const json = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "hoy", "edicion-horneada.json"), "utf8"));
+  afirmar(typeof json.generado === "number" && json.generado > 0, "la horneada no dice cuándo se coció");
+  afirmar(json.ventanaHoras === 72, "la horneada no declara su ventana (72 h, la misma del archivo vivo)");
+  afirmar(Array.isArray(json.dias) && json.dias.length >= 1, "la horneada no trae ni un día");
+  afirmar(json.dias.length <= 7, "la horneada guarda más días de los que dice la casa");
+  for (const d of json.dias) {
+    afirmar(Array.isArray(d.piezas) && d.piezas.length <= 8, `${d.fecha} rompe el tope de 8 asuntos`);
+    afirmar(typeof d.cables === "number" && typeof d.vacia === "boolean", `${d.fecha} no declara cables/vacía`);
+    for (const p of d.piezas) {
+      afirmar(typeof p.titulo === "string" && p.titulo.length > 8, `${d.fecha}: asunto sin titular`);
+      afirmar(Array.isArray(p.fuentes) && p.fuentes.length >= 1, `${d.fecha}: asunto sin fuente`);
+      afirmar(p.confianza === "confirmado" || p.confianza === "una-fuente", `${d.fecha}: confianza inventada`);
+    }
+  }
+  // Y el horno existe de verdad y se puede repetir.
+  const horno = readFileSync(join(RAIZ, "tools", "hoy", "hornear.ts"), "utf8");
+  afirmar(/obtenerNotas/.test(horno), "el horno no usa el lector real de medios de la casa");
+  afirmar(/edicionDelDia/.test(horno), "el horno no usa el motor real de la edición");
+  afirmar(/fuenteCaida/.test(horno), "el horno no declara el fallo de las fuentes");
 });
 
 await verificar("v476.7 · el motor de la edición no explota con un día enorme (coste acotado)", () => {

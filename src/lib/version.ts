@@ -7953,8 +7953,19 @@
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
 // (anterior) export const APP_VERSION = "v476.8";
 // (anterior) export const APP_CODENAME = "LA MEDICIÓN HONESTA";
-export const APP_VERSION = "v476.8";
-export const APP_CODENAME = "LA MEDICIÓN HONESTA";
+// ── v476.9 LA EDICIÓN HORNEADA — el techo que nadie miraba.
+// Producción devolvía 503 · error 1102 en /hoy, /hoy/<fecha>, /api/hoy y
+// /api/news: el plan del Worker es Free, 10 ms de CPU por petición, y leer diez
+// RSS no cabe ahí. No se arregla optimizando el lector: se arregla sacándolo
+// del camino de la petición. `tools/hoy/hornear.mjs` (Node, en CI) compone la
+// edición y escribe `src/lib/hoy/edicion-horneada.json`; el Worker solo importa
+// ese JSON (cero red, cero parseo, cero 1102). Se hornean los últimos 72 h y
+// cada edición lleva su hora: si la de hoy no está en el horno, se dice en los
+// ocho idiomas. Cero rutas nuevas, cero rutas borradas, cero tablas, cero
+// secretos, cero assets externos. La memoria corta de v476.7 se conserva
+// declarada para el día que el plan suba de CPU.
+export const APP_VERSION = "v476.9";
+export const APP_CODENAME = "LA EDICIÓN HORNEADA";
 export const APP_VERSION_ANTERIOR = "v476.8"; // LA MEDICIÓN HONESTA
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";

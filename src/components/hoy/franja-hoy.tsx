@@ -14,65 +14,43 @@
 // ══════════════════════════════════════════════════════════════════════
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { MARCOS, claveDe } from "@/lib/hoy/idiomas";
+import { HORNO, MARCOS, claveDe } from "@/lib/hoy/idiomas";
+import type { CargaHoy } from "@/lib/hoy/horneada";
 
-type Pieza = { id: string; titulo: string; fuente: string; fuentes: number; confianza: "confirmado" | "una-fuente" };
-type Datos = { fecha: string; cables: number; asuntos: number; vacia: boolean; fuenteCaida: boolean; piezas: Pieza[] };
-type Estado = "esperando" | "cargando" | "listo" | "error";
+// ══════════════════════════════════════════════════════════════════════
+// v476.9 · LA FRANJA DE HOY — horneada, no pedida
+//
+// v476.6 la pedía a /api/hoy después de pintar. En producción eso dio
+// 503 · error 1102: el plan del Worker da 10 ms de CPU y leer los diez RSS no
+// cabe. Ahora la edición llega YA COCIDA desde el servidor (JSON del build):
+// cero peticiones, cero esqueleto, cero espera, y la frescura se declara con
+// su hora en vez de fingirse.
+//
+// Estados que se dicen en voz alta: 3 titulares · «hoy no hay edición» ·
+// «las fuentes no respondieron» · «la de hoy aún no está horneada».
+// Nunca una lista vacía disfrazada de noticias.
+// ══════════════════════════════════════════════════════════════════════
 
-export function FranjaHoy() {
-  const [datos, setDatos] = useState<Datos | null>(null);
-  const [estado, setEstado] = useState<Estado>("esperando");
+export function FranjaHoy({ datos }: { datos: CargaHoy }) {
   const [clave, setClave] = useState<keyof typeof MARCOS>("es");
 
   useEffect(() => {
     setClave(claveDe(typeof document !== "undefined" ? document.documentElement.lang : "es"));
   }, []);
 
-  useEffect(() => {
-    let vivo = true;
-    const pedir = () => {
-      if (!vivo) return;
-      setEstado("cargando");
-      fetch("/api/hoy", { headers: { accept: "application/json" } })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((d: Datos) => {
-          if (!vivo) return;
-          setDatos(d);
-          setEstado("listo");
-        })
-        .catch(() => vivo && setEstado("error"));
-    };
-    // Carga progresiva de verdad: primero lo que se ve, luego el resto.
-    const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-    const id = w.requestIdleCallback ? w.requestIdleCallback(pedir, { timeout: 2500 }) : window.setTimeout(pedir, 900);
-    return () => {
-      vivo = false;
-      const c = window as unknown as { cancelIdleCallback?: (h: number) => void };
-      if (w.requestIdleCallback && c.cancelIdleCallback) c.cancelIdleCallback(id);
-      else clearTimeout(id);
-    };
-  }, []);
-
   const m = MARCOS[clave];
-  const lista = datos?.piezas ?? [];
+  const h = HORNO[clave];
+  const lista = datos.piezas;
 
-  const nota =
-    estado === "error"
-      ? m.franjaError
-      : datos?.fuenteCaida
-        ? m.caidaTitulo
-        : datos?.vacia
-          ? m.vaciaTitulo
-          : null;
+  const nota = datos.fuenteCaida ? m.caidaTitulo : datos.vacia ? m.vaciaTitulo : null;
 
   return (
-    <section className="vh" aria-labelledby="vh-t" aria-busy={estado === "cargando" || estado === "esperando"}>
+    <section className="vh" aria-labelledby="vh-t">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="vh-cab">
         <p className="vh-kicker">
           <span className="vh-punto" aria-hidden="true" /> {m.kicker}
-          {datos?.fecha ? <time dateTime={datos.fecha}> · {datos.fecha}</time> : null}
+          <time dateTime={datos.fecha}> · {datos.fecha}</time>
         </p>
         <h2 id="vh-t" className="vh-titulo">{m.titulo}</h2>
         <Link className="vh-cta" href="/hoy">{m.abrir === "Abrir la ficha" ? "Leer la edición" : m.abrir} →</Link>
@@ -82,31 +60,30 @@ export function FranjaHoy() {
         <p className="vh-nota" role="status">{nota}</p>
       ) : (
         <ol className="vh-lista" aria-live="polite">
-          {(estado === "listo" ? lista : [null, null, null]).map((p, i) => (
-            <li key={p ? p.id : `hueco-${i}`} className="vh-item" data-hueco={p ? "0" : "1"}>
-              {p ? (
-                <>
-                  <Link className="vh-titular" href={`/noticia/${p.id}`}>{p.titulo}</Link>
-                  <p className="vh-pie">
-                    <span className="vh-fuente">{m.fuenteDe}: {p.fuente}</span>
-                    <span className="vh-sello" data-conf={p.confianza}>
-                      {p.confianza === "confirmado" ? `✓ ${p.fuentes} ${m.fuentes}` : `! ${m.unaFuente}`}
-                    </span>
-                  </p>
-                </>
-              ) : (
-                <span className="vh-esqueleto" aria-hidden="true" />
-              )}
+          {lista.map((p) => (
+            <li key={p.id} className="vh-item" data-hueco="0">
+              <>
+                <Link className="vh-titular" href={`/noticia/${p.id}`}>{p.titulo}</Link>
+                <p className="vh-pie">
+                  <span className="vh-fuente">{m.fuenteDe}: {p.fuente}</span>
+                  <span className="vh-sello" data-conf={p.confianza}>
+                    {p.confianza === "confirmado" ? `✓ ${p.fuentes} ${m.fuentes}` : `! ${m.unaFuente}`}
+                  </span>
+                </p>
+              </>
             </li>
           ))}
         </ol>
       )}
 
-      {datos && !nota ? (
+      {!nota ? (
         <p className="vh-cifras">
           {datos.asuntos} {m.asuntos} · {datos.cables} {m.cablesLeidos}
+          {datos.desfasada ? ` · ${h.desfasada}` : ""}
         </p>
-      ) : null}
+      ) : (
+        <p className="vh-cifras">{datos.desfasada ? h.desfasada : h.horneada}</p>
+      )}
     </section>
   );
 }

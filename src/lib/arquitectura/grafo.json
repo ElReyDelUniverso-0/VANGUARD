@@ -1753,15 +1753,6 @@
       "api": 1
     },
     {
-      "id": "components/hoy",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "api/indexnow",
       "tipo": "ruta",
       "rutas": 1,
@@ -2248,6 +2239,15 @@
       "api": 0
     },
     {
+      "id": "components/hoy",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "components/infraestructura",
       "tipo": "soporte",
       "rutas": 0,
@@ -2339,6 +2339,15 @@
     },
     {
       "id": "lib/agentes-autonomos.ts",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 1,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "lib/hoy",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 1,

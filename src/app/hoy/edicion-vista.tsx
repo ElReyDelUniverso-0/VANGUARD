@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import type { Edicion } from "@/lib/hoy/edicion";
-import { diasConEdicion, jsonLdEdicion, porQueImporta } from "@/lib/hoy/edicion";
-import { MARCOS, claveDe } from "@/lib/hoy/idiomas";
-import type { Nota } from "@/lib/portada/notas";
+import { jsonLdEdicion, porQueImporta } from "@/lib/hoy/edicion";
+import { HORNEADO } from "@/lib/hoy/horneada";
+import { HORNO, MARCOS, claveDe } from "@/lib/hoy/idiomas";
 
 // v476.3 · HOY EN VANGUARD — la vista de la edición (T2 del Dueño).
 // Server component puro: no hay estado, no hay menú nuevo, no hay capa encima
@@ -40,17 +40,22 @@ function horaLocal(ms: number, idioma: string): string {
 
 export function VistaEdicion({
   edicion,
-  notas,
+  dias,
+  noHorneada = false,
   aceptaLenguas,
 }: {
   edicion: Edicion;
-  notas: Nota[];
+  /** días que SÍ tienen edición horneada (no se promete lo que no hay) */
+  dias: string[];
+  /** ese día no está en el horno: se dice, no se rellena */
+  noHorneada?: boolean;
   aceptaLenguas?: string | null;
 }) {
   const clave = claveDe(aceptaLenguas);
   const m = MARCOS[clave];
+  const h = HORNO[clave];
   const idioma = INTL[clave] ?? "es-ES";
-  const otros = diasConEdicion(notas, 7).filter((d) => d !== edicion.fecha);
+  const otros = dias.filter((d) => d !== edicion.fecha).slice(0, 7);
 
   return (
     <main className="hoy">
@@ -69,11 +74,20 @@ export function VistaEdicion({
         <p className="hoy-sub">{m.sub}</p>
         <p className="hoy-cifras">
           <strong>{edicion.piezas.length}</strong> {m.asuntos} · <strong>{edicion.cables}</strong>{" "}
-          {m.cablesLeidos} · <span className="hoy-tenue">{m.generada} {horaLocal(edicion.generada, idioma)}</span>
+          {m.cablesLeidos} · <span className="hoy-tenue">{m.generada} {horaLocal(edicion.generada, idioma)} ·{" "}
+          {h.horneada} {horaLocal(HORNEADO.generado ?? 0, idioma)}</span>
         </p>
       </header>
 
-      {edicion.vacia ? (
+      {noHorneada ? (
+        <section className="hoy-vacia" aria-labelledby="hoy-horno-t">
+          <h2 id="hoy-horno-t">{m.vaciaTitulo}</h2>
+          <p>{h.noHorneada}</p>
+          <p>
+            <Link className="hoy-volver" href="/hoy">{m.irHoy} →</Link>
+          </p>
+        </section>
+      ) : edicion.vacia ? (
         <section className="hoy-vacia" aria-labelledby="hoy-vacia-t">
           <h2 id="hoy-vacia-t">{edicion.fuenteCaida ? m.caidaTitulo : m.vaciaTitulo}</h2>
           <p>{edicion.fuenteCaida ? m.caidaCuerpo : m.vaciaCuerpo}</p>

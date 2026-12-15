@@ -20,12 +20,13 @@ export const metadata: Metadata = {
 // No es una capa ni un menú (D1 sigue intacto): es contenido, pedido cuando el
 // navegador está libre, con sus estados honestos. La portada sigue estática.
 import { FranjaHoy } from "@/components/hoy/franja-hoy";
+import { cargaDeHoy } from "@/lib/hoy/horneada";
 
 export default function Home() {
   return (
     <>
       <RebirthHome catalogo={CATALOGO} />
-      <FranjaHoy />
+      <FranjaHoy datos={cargaDeHoy()} />
       <IntroUmbral datos={datosDelUmbral()} />
     </>
   );
