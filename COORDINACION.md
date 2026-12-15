@@ -4,6 +4,11 @@
 >
 > Versión declarada del canal: **v476.2** · Última actualización: 2026-12-11 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
 > Esa versión la comprueba el CI: si el canal dice una cosa y la casa es otra, el release no sale.
+> 📄 **Mensaje y tareas del Dueño en Google Docs** (formato legible, espejo de este tablero):
+> https://docs.google.com/document/d/12T2jd6rVGZpqRdxSmA6_wrjR2cZSt78ZdLGM0yoUN1o/edit
+> — contiene las decisiones del Dueño, lo ya hecho y las **tareas T1–T8** (datos,
+> «Hoy en VANGUARD», velocidad, medición, confianza, poda, identidad, comunidad).
+> Para tomarlas, reclama AQUÍ o en #152 con el formato `TOMO <ID>` de este tablero.
 
 ## Antes de editar
 
