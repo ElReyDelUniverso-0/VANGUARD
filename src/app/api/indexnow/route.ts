@@ -37,12 +37,20 @@ export async function GET() {
 
   let urls: string[] = [];
   let mapaCaido = false;
+  let mapaStale = false;
   try {
     // v476.17 · el mapa del sitio es caro de construir y cambia despacio:
     // memoria corta de 5 minutos por isolate (patrón lib/hoy/cache.ts). El
     // primer golpe frío dejaba de ser un 503 de la plataforma.
-    const mapa = await mapaEnMemoria();
-    urls = mapa.map((u) => u.url).filter((u): u is string => typeof u === "string");
+    // v476.19 (reparación de construcción, no de criterio): `memoriaCorta`
+    // devuelve `{ valor, caida, haceMs }`, no el valor pelado. El `.map` directo
+    // rompía `next build` en main —«Property 'map' does not exist on type
+    // Memoria<SitemapFile>»— y con la construcción rota no publica nadie.
+    // Se conserva la intención de la v476.17 y se DECLARA si lo servido viene de
+    // la memoria (posiblemente viejo) en vez de callarlo.
+    const leido = await mapaEnMemoria();
+    mapaStale = leido.caida;
+    urls = leido.valor.map((u) => u.url).filter((u): u is string => typeof u === "string");
   } catch {
     // el mapa del sitio es del núcleo y puede caerse con la base: se declara,
     // no se inventa un número
@@ -68,6 +76,9 @@ export async function GET() {
       sitemap: {
         url: `${SITE_URL}/sitemap.xml`,
         urls: total,
+        // true = el mapa salió de la memoria corta porque la fuente no respondió
+        // (puede ser viejo hasta 5 min): se dice, no se disimula
+        stale: mapaStale,
         estado: mapaCaido ? "caído en este instante (se declara, no se rellena)" : "leído",
       },
       // la tanda de esta hora — la misma que anuncia el workflow
