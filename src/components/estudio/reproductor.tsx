@@ -19,11 +19,15 @@ export function Reproductor({
   t,
   onSalir,
   alturaMaxima = 640,
+  vista3d = false,
+  idioma = "es",
 }: {
   mundo: Mundo;
   t: T;
   onSalir?: () => void;
   alturaMaxima?: number;
+  vista3d?: boolean;
+  idioma?: string;
 }) {
   const [estado, setEstado] = useState<Estado>(() => iniciarPartida(mundo));
   const contenedor = useRef<HTMLDivElement>(null);
@@ -34,6 +38,7 @@ export function Reproductor({
     const el = contenedor.current;
     if (!el) return;
     const manejar = (e: KeyboardEvent) => {
+      if (!el.checkVisibility() || (document.activeElement instanceof HTMLElement && document.activeElement.matches("input,textarea,select,[contenteditable=true]"))) return;
       const paso: Record<string, [number, number]> = {
         ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
         w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0],
@@ -54,6 +59,7 @@ export function Reproductor({
     <div ref={contenedor}>
       <div style={{ maxWidth: alturaMaxima, margin: "0 auto" }}>
         <Tablero
+          vista3d={vista3d} idioma={idioma}
           mundo={mundo}
           estado={estado}
           modo="probar"
@@ -68,6 +74,10 @@ export function Reproductor({
             }
           }}
         />
+      </div>
+
+      <div className="studio-view" role="group" aria-label={t.position} style={{justifyContent:"center",marginTop:10}}>
+        {([["↑",0,-1],["←",-1,0],["↓",0,1],["→",1,0]] as const).map(([simbolo,dx,dy])=><button key={simbolo} type="button" className="vg-est-btn" aria-label={t.position+" "+simbolo} onClick={()=>setEstado(actual=>moverJugador(mundo,actual,dx,dy))}>{simbolo}</button>)}
       </div>
 
       <div className="vg-est-hud">

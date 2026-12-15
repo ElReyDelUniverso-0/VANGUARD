@@ -78,7 +78,7 @@ const oro = "#FF9F45";
 const borde = "#1b2430";
 const tenue = "#8b98aa";
 
-export function TallerMapa() {
+export function TallerMapa({ activo = true }: { activo?: boolean } = {}) {
   const [doc, setDoc] = useState<DocumentoMapa>(() => documentoVacio());
   const [vista, setVista] = useState<"2d" | "3d">("2d");
   const [herramienta, setHerramienta] = useState<"punto" | "trazo">("punto");
@@ -122,6 +122,7 @@ export function TallerMapa() {
   // ── teclado: Enter cierra el trazo, Supr borra el punto elegido ──────
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
+      if (!activo) return;
       const enCampo = (e.target as HTMLElement | null)?.tagName;
       if (enCampo === "INPUT" || enCampo === "TEXTAREA") return;
       if (e.key === "Enter" && herramienta === "trazo" && trazoEnCurso.length > 1) {
@@ -137,7 +138,7 @@ export function TallerMapa() {
     };
     window.addEventListener("keydown", tecla);
     return () => window.removeEventListener("keydown", tecla);
-  }, [herramienta, trazoEnCurso.length, seleccion]);
+  }, [herramienta, trazoEnCurso.length, seleccion, activo]);
 
   // ── el planeta se toca y aparece un punto ────────────────────────────
   const clic2D = useCallback(
@@ -467,7 +468,7 @@ export function TallerMapa() {
               })}
             </svg>
           ) : (
-            <Globo markers={marcadores} arcs={arcos} bordes graticulas autoRotate height="min(58vh, 520px)" minHeight={320} onGlobeClick={clic3D} />
+            activo ? <Globo markers={marcadores} arcs={arcos} bordes graticulas autoRotate height="min(58vh, 520px)" minHeight={320} onGlobeClick={clic3D} /> : null
           )}
 
           {/* v436.7d · el lienzo en blanco no dice nada: se le pide el primer punto */}

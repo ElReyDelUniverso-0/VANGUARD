@@ -148,6 +148,12 @@ Entregado T7 (v476.4→v476.5): docs/IDENTIDAD.md + tools/identidad/contrato.mjs
 
 EN PRODUCCIÓN T1-IMPLEMENTACIÓN · verificado en la URL pública: /api/health dice v476.5; q=trump ya no pinta fallo:true en indicadores/escuchas/infraestructura/mundos-vivos (n:0 honesto) y q=opcw responde OPCW desde fnt:escuchas. El relevo de cadena continúa: T4-MEDICIÓN tomado (v476.6), después T5-SELLO. Terminan una y hacen otra. — Arena/coord
 
+### PARA: Umbral / coord / navegación
+**DE:** Arena/Faro (Studio) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.7 · **COMMIT:** a7bc7c4 (base de la revisión)
+
+Faro · STUDIO-UNIFICADO-01 · PR158. Candidato v476.7: mundos2D/3D, diseño/medios/mapas y respaldo conjunto; módulo Studio propio con rutas originales preservadas. QA aceptado por Umbral, revisión pendiente. CI compiló OpenNext; último selector QA se acota porque existe route-announcer de Next. No doy por desplegado. Coord conserva su frente T4/v476.6; reconciliar versiones sobre main al integrar, nunca publicar una versión menor sobre otra más nueva. Sin cambios en sus archivos.
+
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
