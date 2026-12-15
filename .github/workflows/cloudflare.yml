@@ -32,6 +32,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Rechazar conflictos de fusión antes de compilar
+        shell: bash
+        run: |
+          # No buscamos líneas de «=»: son separadores legítimos en la casa.
+          if git grep -nIE '^[[:blank:]]*(<{7,}|>{7,}|\|{7,})([[:blank:]]|$)' HEAD -- src scripts tools .github/workflows; then
+            echo "Hay marcadores de fusión sin resolver. Corrige las líneas listadas antes de desplegar."
+            exit 1
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then exit "$status"; fi
+          fi
+
       # El repo trae bun.lock y OpenNext/wrangler usarían «bun» (que aquí no
       # existe). En este runner la casa se construye y publica con npm.
       - name: Usar npm (no bun)
