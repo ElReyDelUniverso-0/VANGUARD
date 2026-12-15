@@ -25,7 +25,6 @@ import {
   horasDeForja,
   FIRMA_CASA,
 } from "@/lib/luxe";
-import { BITACORA } from "@/lib/bitacora";
 import { cn, q2 } from "@/lib/utils";
 import { sfx } from "@/lib/sound";
 import { useSala3DContenido, type FilaContenido3D } from "@/components/vanguard/use-sala3d-contenido";
@@ -33,7 +32,27 @@ import {
   Gem, Hammer, ScrollText, Hourglass, Images, Sparkles, Feather, Check, Minimize2,
 } from "lucide-react";
 
+// v476.25 · el número de entregas llega por la puerta pequeña (/bitacora-cuenta.json),
+// no importando la bitácora entera: este panel solo la usaba para CONTAR
+// (`BITACORA.length`) y arrastraba 535 KB de historia al abrirse la pestaña.
 export function AtelierPanel() {
+  const [entregas, setEntregas] = useState(0);
+
+  // la cuenta de entregas es lo ÚNICO que este panel necesita de la bitácora
+  useEffect(() => {
+    let vivo = true;
+    fetch("/bitacora-cuenta.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (vivo && typeof j?.total === "number") setEntregas(j.total);
+      })
+      .catch(() => {
+        /* sin cuenta: el panel sigue con 0, no inventa */
+      });
+    return () => {
+      vivo = false;
+    };
+  }, []);
   const luxe = useLuxe();
   const [ahora, setAhora] = useState<Date | null>(null);
 
@@ -56,7 +75,7 @@ export function AtelierPanel() {
     () => (luxe.forjaISO ? new Date(luxe.forjaISO).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }) : "—"),
     [luxe.forjaISO]
   );
-  const horas = horasDeForja(BITACORA.length);
+  const horas = horasDeForja(entregas);
 
   const elegirAcabado = (id: string) => {
     luxe.setAcabado(id);
@@ -81,7 +100,7 @@ export function AtelierPanel() {
         d: luxe.serie ? `grabada el ${forjaFecha} · grano Nº ${grano.semilla % 9973} · pieza única que no se repite ni se vende` : "tu placa se graba al cruzar la puerta de la Casa",
       },
       { t: `MODO GALERÍA: ${luxe.galeria ? "ABIERTO" : "CERRADO"}`, color: "#7AB8FF", d: "Ley del espacio negativo: retira avisos, contadores y adornos en TODAS las salas", a: "alternar galería" },
-      { t: `${horas.toLocaleString("es")} HORAS DE FORJA`, v: `${BITACORA.length} ENTREGAS`, color: "#D4AF37", d: FIRMA_CASA.lema },
+      { t: `${horas.toLocaleString("es")} HORAS DE FORJA`, v: `${entregas} ENTREGAS`, color: "#D4AF37", d: FIRMA_CASA.lema },
     ];
     for (const acab of ACABADOS) {
       filas.push({
@@ -301,7 +320,7 @@ export function AtelierPanel() {
         <p className="text-[10px] text-muted-foreground leading-relaxed mb-4">
           Ninguna pieza exclusiva se vende por sus funciones: se cuenta. Estas son las eras por las
           que pasó la Casa — {horas.toLocaleString("es")} horas de taller acumuladas en{" "}
-          {BITACORA.length} entregas oficiales.
+          {entregas} entregas oficiales.
         </p>
         <div className="space-y-3">
           {HISTORIA.map((c, i) => (

@@ -165,6 +165,13 @@ jobs:
         run: node tools/radio/hornear.mjs
         continue-on-error: true
 
+      # La historia de la casa (535 KB de texto) ya no entra en el paquete del
+      # cliente: se hornea a public/ y Cloudflare la sirve como estático, sin
+      # Worker y sin los 10 ms de CPU. Tolerante como sus hermanos.
+      - name: "Hornear la historia de la casa (bitácora → public/, estático)"
+        run: node tools/bitacora/hornear.mjs
+        continue-on-error: true
+
       # Los dos hornos de arriba llevan continue-on-error a propósito: si los
       # medios o la base no responden, la casa publica igual y la sala declara su
       # hora. Pero eso tiene un modo de fallo feo: si los hornos fallan todos los
