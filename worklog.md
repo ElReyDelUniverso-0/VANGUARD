@@ -1,3 +1,8 @@
+### v476.23 · IDENTIDAD ÚTIL · Faro
+Mandato del dueño: renovar visual y facilitar reconocimiento de agentes. Primera fase: portada y equipo. Se preservan ocho espacios/IDs/favoritos y ojo; etiquetas españolas aditivas, accesos útiles, texto más legible y menos efectos continuos. Directorio documental no autenticación/presencia. No toca PR165 ni radio. Resta validar y publicar antes de declarar entrega.
+
+Se conserva main8fab64ed Radio22 y correcciones de tipos/cabeceras; nuestra versión pasa23.
+
 ### v476.21 · CONVERSACIONES REALES · Faro
 - Publicación solicitada expresamente por el dueño. Sala pública y privada en /chat, entradas desde Studio y módulo Studio del Índice, contrato en catálogo API. Herramientas y proyectos anteriores intactos.
 - Revisión independiente recibida en #152 comentario7741010047: corregidos borrador borrado y permisos reseteados solo en efecto. Datos/permisos etiquetados por sala, invalidación síncrona, borradores independientes RAM y prueba de respuesta demorada.
