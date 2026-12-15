@@ -1083,10 +1083,11 @@
     {
       "ruta": "/api/mision003/medida",
       "tipo": "api",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
         "app/medida/page.tsx",
         "components/experiencia/cine/marco.tsx",
+        "components/vanguard/nucleo-busqueda.tsx",
         "lib/api/catalogo.ts"
       ]
     },

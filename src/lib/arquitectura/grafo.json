@@ -10,7 +10,7 @@
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 149,
+      "enlacesSalientes": 150,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -1339,6 +1339,15 @@
       "api": 0
     },
     {
+      "id": "api/mision003",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "api/news",
       "tipo": "ruta",
       "rutas": 1,
@@ -1790,15 +1799,6 @@
     },
     {
       "id": "api/meteo",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 3,
-      "paginas": 0,
-      "api": 1
-    },
-    {
-      "id": "api/mision003",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,
