@@ -111,7 +111,7 @@ export function BotonMenuAdictivo() {
               <label htmlFor="vg-indice-busqueda">Buscar una herramienta</label>
               <div className="vg-atlas-search-box">
                 <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8.5" cy="8.5" r="5"/><path d="m12 12 5 5"/></svg>
-                <input id="vg-indice-busqueda" ref={entrada} type="search" placeholder="Atlas, cursos, Studio…" maxLength={80} autoComplete="off" value={consulta} onChange={(e) => setConsulta(e.target.value)} />
+                <input id="vg-indice-busqueda" ref={entrada} type="search" placeholder="Atlas, cursos, Studio…" maxLength={80} autoComplete="off" value={consulta} onChange={(e) => setConsulta(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape" && !e.nativeEvent.isComposing) { e.preventDefault(); cerrarMenu(); } }} />
                 {consulta && <button type="button" onClick={() => { setConsulta(""); entrada.current?.focus(); }}>Limpiar</button>}
               </div>
               <p className="vg-atlas-sr" role="status">{consultaNormal ? `${resultados.length} destinos encontrados` : ""}</p>

@@ -97,6 +97,10 @@ async function fixture(page) {
     assert.equal(await buscador.inputValue(), '');
     assert.equal(await p.locator(':focus').getAttribute('id'), 'vg-indice-busqueda');
     assert.equal(await d.locator('article').count(), total);
+    await buscador.fill('studio');
+    await p.keyboard.press('Escape'); await d.waitFor({ state: 'hidden' });
+    await p.waitForFunction(() => document.activeElement?.classList.contains('vg-atlas-trigger'));
+    await t.click(); assert.equal(await buscador.inputValue(), '');
     await p.screenshot({ path: path.join(out, 'vanguard-menu-movil.png'), animations: 'disabled' });
     await d.getByRole('button', { name: 'Juego y medios', exact: true }).click();
     assert.equal(await d.locator('a.vg-atlas-door[href="/estudio"]').count(), 1,
