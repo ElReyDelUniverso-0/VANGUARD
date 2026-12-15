@@ -11,7 +11,7 @@ const FILTROS = [
   { id: "conflictos", label: "Conflictos y defensa", modulos: ["redaccion", "mundo", "gobierno"] },
   { id: "inteligencia", label: "Inteligencia y ciencia", modulos: ["saber", "mundo", "aliens", "gobierno"] },
   { id: "datos", label: "Datos y satélites", modulos: ["mundo", "finanzas", "mapa-casa"] },
-  { id: "juego", label: "Juego y medios", modulos: ["casa", "redaccion", "morbo", "critica"] },
+  { id: "juego", label: "Juego y medios", modulos: ["casa", "redaccion", "morbo", "critica", "studio"] },
 ];
 
 const SIGNOS: Record<string, string> = {

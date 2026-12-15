@@ -79,6 +79,9 @@ async function fixture(page) {
     const out = process.env.VG_QA_OUT || '/tmp/vanguard-menu-qa';
     fs.mkdirSync(out, { recursive: true });
     await p.screenshot({ path: path.join(out, 'vanguard-menu-clasico.png'), animations: 'disabled' });
+    await d.getByRole('button', { name: 'Juego y medios', exact: true }).click();
+    assert.equal(await d.locator('a.vg-atlas-door[href="/estudio"]').count(), 1,
+      'Studio sigue visible bajo el filtro de juego y medios');
     await d.getByRole('button', { name: 'Datos y satélites' }).click();
     assert.equal(await d.locator('article').count(), 3);
     await p.setViewportSize({ width: 320, height: 820 });
