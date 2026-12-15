@@ -11,8 +11,6 @@ import Link from "next/link";
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { useEffect, useState } from "react";
 import {
-// v476.13 · hojas de ruta: solo lo que esta página pinta.
-import "@/app/operacion-rutas.css";
   votacionDelDia,
   resultadosBase,
   aplicarVoto,
@@ -22,6 +20,8 @@ import "@/app/operacion-rutas.css";
   diaClave,
   type TuVotacion,
 } from "@/lib/votacion-dia";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
 
 export default function PageVotacion() {
   const [votacion] = useState(() => votacionDelDia());

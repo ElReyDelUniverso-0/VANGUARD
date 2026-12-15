@@ -12,8 +12,6 @@ import { PortadaSala } from "@/components/vanguard/portada-sala";
 import { ARTICULOS, planDeRevisiones, FECHA_ES, TIPO_ES } from "@/lib/editorial";
 import { area } from "@/lib/editorial/areas";
 import {
-// v476.13 · hojas de ruta: solo lo que esta página pinta.
-import "@/app/operacion-rutas.css";
   SEMANAS,
   VENTANA,
   calendario,
@@ -24,6 +22,8 @@ import "@/app/operacion-rutas.css";
   PASOS_VERIFICACION,
   INFORMES,
 } from "@/lib/editorial/calendario";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
 
 // v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
 // genera en el build (GitHub Actions, sin cronómetro) y sale como archivo
