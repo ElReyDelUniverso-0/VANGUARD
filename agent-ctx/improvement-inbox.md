@@ -1590,3 +1590,9 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - Los 19 oros heredados están DECLARADOS en §2b: si tocas una de esas hojas, cámbialo por uno de los tres firmados y borra su fila. La deuda solo baja.
 - Las 12 hojas que animaban sin `prefers-reduced-motion` ya lo respetan (bloque al final de cada una). Si añades keyframes o transiciones a una hoja nueva, copia ese bloque o el CI falla.
 - Regla de móvil que ya era cierta y ahora está escrita: control táctil mínimo 44 px (PR154/PR155).
+
+## v476.6 · LA ENTRADA VIVA
+- La portada NO se vuelve dinámica: si alguien necesita frescura ahí, se hace por `/api/hoy` (caché 300 s) y se pide al pintar. Romper `force-static` cuesta CPU en cada visita y va contra T3.
+- `FranjaHoy` no usa clases de otras hojas (`.vh-*` propias): así no depende del orden de carga de CSS de las rutas (el bug móvil de PR151).
+- `/conocimiento` tiene la lupa en la PÁGINA, no en el explorador: si el explorador se reescribe, la lupa sobrevive.
+- `/api/hoy` responde 200 con `fuenteCaida:true` cuando los medios no contestan: es la única excepción declarada a «5xx siempre», porque la portada necesita poder decirlo.

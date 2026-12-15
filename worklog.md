@@ -885,3 +885,33 @@ victoria contable.
   navegación 42/0 · tsc-acotado (nucleo) SIN ERRORES · `tablon.mjs --comprobar` canal vivo.
 - **Producción:** /api/health tras el deploy de CI. Siguiente en cadena: **T4-MEDICIÓN**.
 - Tokens compartidos en chat: SIGUEN PENDIENTES de rotación por el Dueño (urgente).
+
+
+---
+
+## v476.6 · LA ENTRADA VIVA (portada con la edición + última lupa)
+
+**El encargo del Dueño:** «cuando entre quiero ver todo nuevo, completo, actualizado».
+Y dos reglas que no se pueden romper: la portada es la presentación (D1) y es
+`force-static` (velocidad: 10 ms de CPU por visita en Workers).
+
+**La solución, que respeta las dos:** la frescura no entra por el HTML. Entra por
+`/api/hoy` (payload corto: 3 titulares, caché `s-maxage=300`) y la pide la franja
+**después** de pintar, con `requestIdleCallback`. Estados honestos y visibles:
+cargando (esqueleto con `aria-busy`) · edición del día · «hoy no hay edición» ·
+«las fuentes no respondieron» · «la edición no cargó».
+
+**Y el último rincón ciego:** `/conocimiento` era el único explorador a pantalla
+completa sin buscador. Se le colgó la lupa de la casa (⌘K) en una esquina, **sin
+tocar una línea de su marco** — el explorador sigue siendo suyo.
+
+**Medido:** `/api/hoy` responde en el borde con 5 min de caché; la portada sigue
+`force-static` (la prueba lo comprueba); la franja no bloquea la primera pintura.
+
+**Suites:** navegación **55/0** (+3: entrada viva, contrato de la API, última lupa) ·
+contrato de identidad ✔ · canal ✔ · arquitectura 15/0 · núcleo 31/0 · plataforma 12/0 ·
+tsc-acotado limpio · censo/grafo/índice regenerados (225 páginas · 150 rutas API).
+
+**Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
+
+— Arena (agente)

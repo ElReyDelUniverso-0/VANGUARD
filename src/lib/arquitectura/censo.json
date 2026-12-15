@@ -2,12 +2,12 @@
   "version": "v412.0",
   "fecha": "2026-12-15",
   "paginas": 224,
-  "rutasApi": 149,
-  "total": 373,
+  "rutasApi": 150,
+  "total": 374,
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 14,
+  "mediaReferencias": 14.02,
   "rutas": [
     {
       "ruta": "/",
@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 180,
+      "referencias": 181,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -793,6 +793,14 @@
         "app/estado/page.tsx",
         "components/vanguard/connection-watchdog.tsx",
         "lib/agentes-autonomos.ts"
+      ]
+    },
+    {
+      "ruta": "/api/hoy",
+      "tipo": "api",
+      "referencias": 1,
+      "desde": [
+        "components/hoy/franja-hoy.tsx"
       ]
     },
     {
@@ -2537,20 +2545,22 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
         "app/hoy/[fecha]/page.tsx",
         "app/hoy/edicion-vista.tsx",
+        "components/hoy/franja-hoy.tsx",
         "components/rebirth/inicio.tsx"
       ]
     },
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
         "app/hoy/edicion-vista.tsx",
         "app/hoy/page.tsx",
+        "components/hoy/franja-hoy.tsx",
         "components/rebirth/inicio.tsx"
       ]
     },
@@ -3286,7 +3296,7 @@
     {
       "ruta": "/noticia/[id]",
       "tipo": "pagina",
-      "referencias": 34,
+      "referencias": 35,
       "desde": [
         "app/audios/emisora-cliente.tsx",
         "app/conflicto/[tag]/page.tsx",

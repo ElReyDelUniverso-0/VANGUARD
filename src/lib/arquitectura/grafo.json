@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-15",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 224 páginas · 149 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 224 páginas · 150 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -340,6 +340,15 @@
       "api": 0
     },
     {
+      "id": "app/hoy",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 8,
+      "paginas": 2,
+      "api": 0
+    },
+    {
       "id": "components/conocimiento",
       "tipo": "soporte",
       "rutas": 0,
@@ -417,15 +426,6 @@
       "rutas": 2,
       "enlacesSalientes": 4,
       "enlacesEntrantes": 7,
-      "paginas": 2,
-      "api": 0
-    },
-    {
-      "id": "app/hoy",
-      "tipo": "ruta",
-      "rutas": 2,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 6,
       "paginas": 2,
       "api": 0
     },
@@ -1753,6 +1753,15 @@
       "api": 1
     },
     {
+      "id": "components/hoy",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "api/indexnow",
       "tipo": "ruta",
       "rutas": 1,
@@ -2327,6 +2336,15 @@
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
+    },
+    {
+      "id": "api/hoy",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 1,
+      "paginas": 0,
+      "api": 1
     },
     {
       "id": "lib/mercado-vivo.ts",
@@ -2957,7 +2975,7 @@
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 180
+        "consumidores": 181
       },
       {
         "ruta": "/api/news",
