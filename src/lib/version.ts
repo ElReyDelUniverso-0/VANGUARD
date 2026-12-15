@@ -6703,7 +6703,7 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (versión anterior) export const APP_VERSION = "v416.0";
+// (versión anterior) export const APP_VERSION = "v476.15";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 // (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
@@ -8001,6 +8001,9 @@
 export const APP_VERSION = "v476.13";
 export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 export const APP_VERSION_ANTERIOR = "v476.12"; // EL PESO EN SU SITIO
+export const APP_VERSION = "v476.14";
+export const APP_CODENAME = "EL CENSO RECUPERADO";
+export const APP_VERSION_ANTERIOR = "v476.12"; // LA LUPA LIGERA (y tras ella, sin rótulo, LAS CUATRO PUERTAS)
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
