@@ -15,6 +15,8 @@ import { MODOS } from "@/lib/modos";
 // v416.0 · LA CASA LIGERA — el nivel de animación también se elige aquí,
 // sin tener que abrir los ajustes del cuartel.
 import { SelectorAnimacion } from "@/components/anim/selector-animacion";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-rutas.css";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vanguard.vanguard-casa.workers.dev";

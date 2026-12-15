@@ -1619,3 +1619,63 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - Si el plan sube de CPU, `src/lib/hoy/cache.ts` (memoria corta, 5 min, una
   lectura en vuelo) es el camino barato para volver a lo vivo. Está conservada y
   probada justo para eso.
+
+## v476.11 · HOJAS PARTIDAS (T3-NAVEGADOR)
+- `navegador.css` es la hoja **global** (layout.tsx). Solo puede llevar lo que se
+  pinta en cualquier sala: lupa, velo/paleta, filtros, lista, arranque, franja,
+  capa de portada. **Tope vigilado: 18.000 B.**
+- `navegador-hoja.css` es la hoja **del navegador** y se carga en
+  `src/app/navegador/page.tsx` (y en `menu-universal.tsx`). Menú universal,
+  familias del Núcleo y página `/navegador`.
+- Si añades CSS de algo que solo vive en `/navegador`, va a la hoja del
+  navegador. Si lo llevas a la global, el CI te lo dirá.
+- Cada hoja que anime necesita SU bloque `prefers-reduced-motion`: el contrato de
+  identidad lo cuenta por hoja.
+- Los tokens `--nv-*` están duplicados a propósito en las dos hojas (mismos
+  valores): una hoja no puede depender de la otra para pintarse.
+
+## v476.12 · DÓNDE VA CADA CSS (leer antes de añadir una hoja)
+- `src/app/globals.css` se carga en `layout.tsx` ⇒ **en cada visita a cada
+  página**. Solo va ahí lo que se pinta en todas partes. **Tope vigilado:
+  140.000 B** (hoy 127.427 B).
+- `src/app/piel-salas.css` ⇒ piel de las salas inmersivas. Se importa en las
+  páginas que la pintan (cuartel, sala, tierra, misión, universo, perfil, mundo,
+  espía, worlds, mapas/taller, traductor). Si añades una sala de ese estilo,
+  impórtala allí.
+- `src/app/sin-dueno.css` ⇒ CSS que hoy no usa ningún módulo alcanzable. **No se
+  importa en ningún sitio** y no se borra: si vuelve el módulo, se importa en su
+  página y las pieles vuelven tal cual.
+- `src/app/vivo.css` ⇒ solo `/orden`.
+- Cada hoja que anime necesita SU bloque `prefers-reduced-motion` (el contrato de
+  identidad cuenta por hoja, no por proyecto).
+- Método repetible: grafo de imports real (con `import()` dinámico) → qué
+  módulos nombran cada clase → a qué páginas se llega desde ellos → mover solo lo
+  que no toca el layout. Y comprobar el reparto por rangos de bytes, no
+  reconstruyendo el archivo a mano.
+
+## v476.13 · HOJAS DE RUTA (`<nombre>-rutas.css`)
+- Cuando una hoja global tiene reglas que solo pintan ciertas páginas, se parten:
+  el resto se queda en la hoja global y lo movible va a `<nombre>-rutas.css`,
+  **importada por las páginas que lo pintan** (no por el layout).
+- Existen: `animaciones-generadas-rutas`, `animaciones-rutas`, `operacion-rutas`,
+  `pantallas-rutas`, `un-solo-mundo-rutas`, `vida-rutas`.
+- **Presupuesto de las hojas del layout: 490.000 B** (hoy 453.319 B). Si lo pasas,
+  el CI te para: mide primero con el grafo de imports.
+- Ninguna `-rutas.css` puede importarse en `layout.tsx`.
+- Cada `-rutas.css` que anime necesita su bloque `prefers-reduced-motion`.
+- Lo que no usa ningún módulo alcanzable va a `sin-dueno.css` (no se importa,
+  no se borra, se documenta su origen).
+
+## v476.14 · CÓMO SE MIDE LA CASA (leer antes de «arreglar» un 503)
+- **El techo es del instante, no de la ruta.** Con el plan Free, peticiones
+  simultáneas comparten los 10 ms de CPU del isolate: 12 en paralelo hacen que
+  hasta `/api/health` devuelva `1102`. Doce seguidas: todas 200.
+- **Nunca midas la salud de la casa en paralelo**: marca como caída lo que solo
+  coincidió en el tiempo. `node tools/casa/barrido.mjs` va de una en una a
+  propósito; `--paralelo N` sirve para medir el techo de la plataforma.
+- **Un 400/405 no es un fallo**: es una puerta que pide datos o método. El
+  barrido los cuenta aparte («pide-entrada»).
+- **Solo las caídas duras hacen fallar** el barrido. Las inestables se publican
+  con su nombre en el worklog.
+- Si una ruta tuya sale **inestable**: casi siempre es CPU o BD dentro de la
+  petición. Mira el patrón del horno (v476.9) o la memoria corta (v476.7).

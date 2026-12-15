@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { VistaUniverso } from "@/components/vanguard/panels/universo-diario-panel";
 import { UniversoCliente } from "./universo-cliente";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
 
 export const metadata: Metadata = {
   title: "El universo diario — créditos, colecciones, mercado y base personal",

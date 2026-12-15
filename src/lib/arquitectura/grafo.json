@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-15",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 224 páginas · 150 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 226 páginas · 151 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -10,7 +10,7 @@
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 150,
+      "enlacesSalientes": 149,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -19,7 +19,7 @@
       "id": "lib/api",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 126,
+      "enlacesSalientes": 127,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -46,8 +46,8 @@
       "id": "app/ciencia",
       "tipo": "ruta",
       "rutas": 13,
-      "enlacesSalientes": 22,
-      "enlacesEntrantes": 46,
+      "enlacesSalientes": 23,
+      "enlacesEntrantes": 47,
       "paginas": 13,
       "api": 0
     },
@@ -73,8 +73,8 @@
       "id": "app/conocimiento",
       "tipo": "ruta",
       "rutas": 9,
-      "enlacesSalientes": 16,
-      "enlacesEntrantes": 29,
+      "enlacesSalientes": 18,
+      "enlacesEntrantes": 30,
       "paginas": 9,
       "api": 0
     },
@@ -145,7 +145,7 @@
       "id": "app/creadores",
       "tipo": "ruta",
       "rutas": 6,
-      "enlacesSalientes": 5,
+      "enlacesSalientes": 6,
       "enlacesEntrantes": 23,
       "paginas": 6,
       "api": 0
@@ -169,15 +169,6 @@
       "api": 0
     },
     {
-      "id": "app/mapas",
-      "tipo": "ruta",
-      "rutas": 3,
-      "enlacesSalientes": 12,
-      "enlacesEntrantes": 12,
-      "paginas": 3,
-      "api": 0
-    },
-    {
       "id": "api/auth",
       "tipo": "ruta",
       "rutas": 6,
@@ -185,6 +176,15 @@
       "enlacesEntrantes": 23,
       "paginas": 0,
       "api": 6
+    },
+    {
+      "id": "app/mapas",
+      "tipo": "ruta",
+      "rutas": 3,
+      "enlacesSalientes": 11,
+      "enlacesEntrantes": 12,
+      "paginas": 3,
+      "api": 0
     },
     {
       "id": "app/editorial",
@@ -304,21 +304,21 @@
       "api": 0
     },
     {
-      "id": "app/estudio",
-      "tipo": "ruta",
-      "rutas": 3,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 11,
-      "paginas": 3,
-      "api": 0
-    },
-    {
       "id": "app/sistema",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 10,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/estudio",
+      "tipo": "ruta",
+      "rutas": 3,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 11,
+      "paginas": 3,
       "api": 0
     },
     {
@@ -331,28 +331,10 @@
       "api": 0
     },
     {
-      "id": "components/ciencia",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 13,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/hoy",
       "tipo": "ruta",
       "rutas": 2,
       "enlacesSalientes": 5,
-      "enlacesEntrantes": 8,
-      "paginas": 2,
-      "api": 0
-    },
-    {
-      "id": "app/zona-cero",
-      "tipo": "ruta",
-      "rutas": 2,
-      "enlacesSalientes": 4,
       "enlacesEntrantes": 8,
       "paginas": 2,
       "api": 0
@@ -391,6 +373,24 @@
       "enlacesSalientes": 12,
       "enlacesEntrantes": 0,
       "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "components/ciencia",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 12,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/zona-cero",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 8,
+      "paginas": 2,
       "api": 0
     },
     {
@@ -556,6 +556,15 @@
       "api": 0
     },
     {
+      "id": "app/calidad",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/demografia",
       "tipo": "ruta",
       "rutas": 1,
@@ -589,15 +598,6 @@
       "enlacesSalientes": 8,
       "enlacesEntrantes": 0,
       "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "app/datos",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
       "api": 0
     },
     {
@@ -646,15 +646,6 @@
       "api": 0
     },
     {
-      "id": "app/calidad",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
       "id": "app/catalogo",
       "tipo": "ruta",
       "rutas": 1,
@@ -670,6 +661,15 @@
       "enlacesSalientes": 8,
       "enlacesEntrantes": 0,
       "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "app/comunidad",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 3,
+      "paginas": 1,
       "api": 0
     },
     {
@@ -696,6 +696,15 @@
       "rutas": 1,
       "enlacesSalientes": 4,
       "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/chat",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 2,
       "paginas": 1,
       "api": 0
     },
@@ -742,6 +751,24 @@
       "enlacesSalientes": 3,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/datos",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "components/estudio",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -878,15 +905,6 @@
       "enlacesEntrantes": 6,
       "paginas": 0,
       "api": 2
-    },
-    {
-      "id": "components/estudio",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 6,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "app/trailer",
@@ -1051,6 +1069,15 @@
       "api": 3
     },
     {
+      "id": "app/medida",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 2,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "lib/mision003",
       "tipo": "soporte",
       "rutas": 0,
@@ -1078,11 +1105,11 @@
       "api": 2
     },
     {
-      "id": "app/comunidad",
+      "id": "app/transparencia",
       "tipo": "ruta",
       "rutas": 1,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 2,
       "paginas": 1,
       "api": 0
     },
@@ -1798,15 +1825,6 @@
       "api": 1
     },
     {
-      "id": "app/medida",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 1,
-      "paginas": 1,
-      "api": 0
-    },
-    {
       "id": "api/mundial",
       "tipo": "ruta",
       "rutas": 1,
@@ -1940,6 +1958,15 @@
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
+    },
+    {
+      "id": "api/chat-vivo",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 0,
+      "api": 1
     },
     {
       "id": "api/ciencia",
@@ -2590,7 +2617,7 @@
     {
       "desde": "app/ciencia",
       "hacia": "app/ciencia",
-      "n": 20
+      "n": 21
     },
     {
       "desde": "app/memoria",
@@ -2673,6 +2700,11 @@
       "n": 9
     },
     {
+      "desde": "app/conocimiento",
+      "hacia": "app/conocimiento",
+      "n": 9
+    },
+    {
       "desde": "components/portada",
       "hacia": "app/motores",
       "n": 9
@@ -2695,11 +2727,6 @@
     {
       "desde": "components/portada",
       "hacia": "app/ciencia",
-      "n": 7
-    },
-    {
-      "desde": "app/conocimiento",
-      "hacia": "app/conocimiento",
       "n": 7
     },
     {
@@ -2828,8 +2855,8 @@
       "n": 4
     },
     {
-      "desde": "app/estudio",
-      "hacia": "app/estudio",
+      "desde": "app/comunidad",
+      "hacia": "app/creadores",
       "n": 4
     },
     {
@@ -2894,10 +2921,12 @@
       "app/catalogo",
       "app/centinela",
       "app/comparador",
+      "app/comunidad",
       "app/config",
       "app/conflicto",
       "app/conflictos",
       "app/conocimiento",
+      "app/creadores",
       "app/crecimiento",
       "app/cronica",
       "app/cruce",
@@ -2908,6 +2937,7 @@
       "app/demografia",
       "app/descubrir",
       "app/divisas",
+      "app/empezar",
       "app/en-vivo",
       "app/escenarios",
       "app/espacio",
@@ -2919,6 +2949,7 @@
       "app/labs",
       "app/lingua",
       "app/mapas",
+      "app/medida",
       "app/metodologia",
       "app/mundo",
       "app/mundos",
@@ -2935,6 +2966,7 @@
       "app/sistema",
       "app/torre",
       "app/traductor",
+      "app/transparencia",
       "app/ver-guerra",
       "app/voz",
       "app/zona-cero"
@@ -2943,11 +2975,6 @@
       "app/desastres",
       "app/global-danger",
       "app/tierra"
-    ],
-    [
-      "app/comunidad",
-      "app/empezar",
-      "app/medida"
     ],
     [
       "app/escudo",
@@ -2975,16 +3002,12 @@
       "/sitemaps/[seccion]/sitemap.xml"
     ],
     "paginasDeUnEnlace": [
-      "/ciencia/disciplina/[id]",
-      "/ciencia/idea/[id]",
-      "/comunidad",
-      "/conocimiento/enciclopedia/categoria/[id]",
-      "/medida"
+      "/ciencia/idea/[id]"
     ],
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 181
+        "consumidores": 182
       },
       {
         "ruta": "/api/news",

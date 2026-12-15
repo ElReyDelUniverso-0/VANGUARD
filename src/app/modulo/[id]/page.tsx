@@ -11,6 +11,9 @@ import { PortadaSala } from "@/components/vanguard/portada-sala";
 import { HubModulo } from "@/components/portada/hub-modulo";
 import { ModulosRejilla } from "@/components/portada/modulos-rejilla";
 import { MODULOS, MODULOS_PUBLICOS } from "@/components/portada/modulos";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
 
 export const dynamicParams = false;
 

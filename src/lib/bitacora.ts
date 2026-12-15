@@ -21,6 +21,50 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.14",
+    nombre: "EL BARRIDO — la casa se mide a sí misma, de una en una",
+    tipo: "tecno",
+    hitos: [
+      "Probando la casa a mano salió lo que ninguna prueba veía: la MISMA ruta devolvía 200 en una pasada y 503 · error 1102 en la siguiente. Doce peticiones seguidas a /api/health: 200 las doce. Doce en paralelo: una devuelve 1102. Con el plan Free, las peticiones simultáneas comparten los 10 ms de CPU del isolate, así que el techo no es de la ruta: es del instante.",
+      "tools/casa/barrido.mjs recorre el censo real de rutas (sin inventar ninguna), de una en una por defecto, N vueltas, y clasifica con honestidad: estable · pide-entrada (400/401/403/405/422, una puerta que pide datos o método, no un fallo) · inestable · caída. Solo las caídas hacen fallar al programa.",
+      "Primer barrido completo publicado con su número: 317 rutas, 2 vueltas → 272 estables, 27 piden entrada, 18 inestables, 0 caídas. Las dieciocho inestables quedan nombradas en el worklog, no escondidas en un porcentaje.",
+      "El despliegue deja su propio barrido en el log del workflow, como aviso declarado: cada publicación lleva su registro de qué respondió ese día.",
+    ],
+  },
+  {
+    version: "v476.13",
+    nombre: "EL REPARTO DE ARRIBA — el mismo criterio, en las catorce hojas del layout",
+    tipo: "nav",
+    hitos: [
+      "v476.12 adelgazó globals.css. Faltaban sus hermanas: animaciones-generadas (47 KB), operación (43), vida (41), pantallas (16), un-solo-mundo y animaciones. Todas se cargan en layout.tsx, así que todas las baja cada visita.",
+      "Mismo método, sin inventar: grafo de imports real con import() dinámico incluido, y para cada regla se miró qué módulos nombran sus clases y a qué páginas se llega desde ellos. Lo que solo pintan ciertas páginas se fue a seis hojas `<nombre>-rutas.css` que viajan con esas 31 páginas; lo que hoy no usa ningún módulo alcanzable se acumuló en sin-dueno.css, conservado entero.",
+      "Las catorce hojas del layout bajan de 657.923 B a 453.319 B, y una visita normal deja de bajar unos 85.000 B más. Se comprobó regla a regla —sin comentarios, normalizando espacios— que ninguna se perdió: todas están en el resto de su hoja, en su hoja de ruta o en sin-dueno.css. Cero reglas perdidas, y queda escrito.",
+      "Puerta nueva: el conjunto de hojas del layout no puede pasar de 490.000 B y ninguna hoja de ruta puede colarse en layout.tsx.",
+    ],
+  },
+  {
+    version: "v476.12",
+    nombre: "EL PESO EN SU SITIO — globals.css, adelgazada a lo que de verdad se pinta",
+    tipo: "nav",
+    hitos: [
+      "globals.css se carga en layout.tsx: cada visita a cada página la baja entera. 283.113 B (67.428 B gz) para toda la casa, cuando muchas de sus reglas solo las pinta un puñado de salas inmersivas o ya no las pinta nadie.",
+      "Medido con el grafo de imports real (con import() dinámico incluido): de sus 1.340 reglas, 94.670 B solo se pintan en cuartel, sala, tierra, misión, universo, perfil, mundo, espía, worlds, mapas/taller y traductor, y 61.324 B no los usa HOY ningún módulo alcanzable. Las dos cosas salen del camino de la visita: la primera a piel-salas.css, que viaja con esas once páginas; la segunda a sin-dueno.css, conservada entera y declarada en voz alta.",
+      "vivo.css (12.822 B) solo lo pinta /orden: se carga allí y no en todas partes.",
+      "Cada visita baja 155.000 B menos (−23,4 KB gz) y no se borró ni una regla: el reparto se hizo por rangos de bytes y se comprobó que las 1.340 reglas del archivo original están todas, una sola vez, entre las tres hojas. Una hoja sin dueño no es una papelera: lleva escrito cómo reclamarla.",
+    ],
+  },
+  {
+    version: "v476.11",
+    nombre: "LA LUPA LIGERA — la hoja de la navegación, partida por donde se pinta",
+    tipo: "nav",
+    hitos: [
+      "navegador.css se carga en layout.tsx: todo lo que llevaba lo bajaba cada visita a CUALQUIER sala, incluida la portada. 26.979 B (5.131 B gz) para un menú que casi nunca se abre.",
+      "Medido antes de tocar: de sus clases, 57 no aparecen en ningún .tsx fuera de src/components/navegador/ — el botón y el menú universal, las familias del Núcleo y la página /navegador entera. Esas se van a navegador-hoja.css, que viaja con la página del navegador.",
+      "La hoja global baja a 15.013 B (3.622 B gz): cada visita a una sala deja de bajar 11.966 B (1.509 B gz) que no usa. Nada se borró: la otra mitad está entera en su hoja, con su propio guardián de movimiento reducido. El menú universal sigue declarado y sigue sin montarse (reversión del Dueño, v476.0).",
+      "Prueba nueva: la hoja global no puede volver a llevar nv-pag-, nv-menu- ni nv-familia-, y el navegador no puede quedarse sin su hoja.",
+    ],
+  },
+  {
     version: "v476.9",
     nombre: "LA EDICIÓN HORNEADA — el techo de 10 ms, resuelto de raíz",
     tipo: "tecno",

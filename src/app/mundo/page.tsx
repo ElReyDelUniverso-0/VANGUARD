@@ -7,6 +7,8 @@ import { BarraMundo } from "@/components/vanguard/barra-mundo";
 import { VanguardMarkSvg } from "@/components/vanguard/vanguard-mark-svg";
 import { IlustracionCabecera } from "@/components/vanguard/ilustracion-cabecera"; // v360 LA CASA ILUSTRADA
 import { Mundo3DVivo } from "./mundo-3d-vivo";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
 
 // v215.0 EL MUNDO — «Vanguard debe ser un mundo 3D donde se vea EN VIVO
 // las guerras de todo el mundo, ciudades y lugares importantes en 3D».

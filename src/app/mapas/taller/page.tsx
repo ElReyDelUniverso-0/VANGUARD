@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TallerMapa } from "@/components/mapas/taller-mapa";
 import { MiniMapa } from "@/components/mapas/mini-mapa";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
 
 // ═══════════════════════════════════════════════════════════════════
 // v436.7 · /mapas/taller — crear un mapa dentro de Vanguard

@@ -64,6 +64,12 @@ import { PortadaViva } from "@/components/experiencia/portada-viva";
 import { FocoAcademiaMotores } from "@/components/portada/foco-academia-motores";
 // v432.0 EL TRÁILER
 import { TrailerVanguard } from "@/components/trailer/trailer-vanguard";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
+import "@/app/un-solo-mundo-rutas.css";
+import "@/app/vida-rutas.css";
 
 
 // v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se

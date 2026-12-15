@@ -1,18 +1,18 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-15",
-  "paginas": 224,
-  "rutasApi": 150,
-  "total": 374,
-  "bienConectadas": 211,
+  "paginas": 226,
+  "rutasApi": 151,
+  "total": 377,
+  "bienConectadas": 212,
   "huerfanas": [],
-  "paginasConReferencias": 224,
-  "mediaReferencias": 14.09,
+  "paginasConReferencias": 226,
+  "mediaReferencias": 14.04,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 155,
+      "referencias": 156,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -164,12 +164,12 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 181,
+      "referencias": 182,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
-        "app/ciencia/metodo/page.tsx",
-        "app/datos/page.tsx"
+        "app/chat/sala.tsx",
+        "app/ciencia/metodo/page.tsx"
       ]
     },
     {
@@ -375,6 +375,15 @@
       "referencias": 2,
       "desde": [
         "components/vanguard/centro/centro-inteligencia.tsx",
+        "lib/api/catalogo.ts"
+      ]
+    },
+    {
+      "ruta": "/api/chat-vivo",
+      "tipo": "api",
+      "referencias": 2,
+      "desde": [
+        "app/chat/sala.tsx",
         "lib/api/catalogo.ts"
       ]
     },
@@ -1612,12 +1621,12 @@
     {
       "ruta": "/calidad",
       "tipo": "pagina",
-      "referencias": 11,
+      "referencias": 12,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/torre/page.tsx",
-        "components/ciencia/piezas.tsx",
-        "components/portada/modulos.ts"
+        "app/transparencia/page.tsx",
+        "components/ciencia/piezas.tsx"
       ]
     },
     {
@@ -1640,6 +1649,15 @@
         "app/resiliencia/page.tsx",
         "components/portada/modulos.ts",
         "components/travesia/travesia.tsx"
+      ]
+    },
+    {
+      "ruta": "/chat",
+      "tipo": "pagina",
+      "referencias": 2,
+      "desde": [
+        "components/estudio/studio.tsx",
+        "components/portada/modulos.ts"
       ]
     },
     {
@@ -1689,8 +1707,9 @@
     {
       "ruta": "/ciencia/disciplina/[id]",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 2,
       "desde": [
+        "app/ciencia/page.tsx",
         "app/ciencia/publicacion/[id]/page.tsx"
       ]
     },
@@ -1826,8 +1845,10 @@
     {
       "ruta": "/comunidad",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 3,
       "desde": [
+        "app/chat/sala.tsx",
+        "app/creadores/page.tsx",
         "app/empezar/empezar-cliente.tsx"
       ]
     },
@@ -1920,12 +1941,12 @@
     {
       "ruta": "/conocimiento/enciclopedia",
       "tipo": "pagina",
-      "referencias": 16,
+      "referencias": 17,
       "desde": [
+        "app/conocimiento/enciclopedia/[slug]/page.tsx",
         "app/inteligencia/page.tsx",
         "app/lingua/escrituras/[codigo]/page.tsx",
-        "app/lingua/page.tsx",
-        "components/ciencia/piezas.tsx"
+        "app/lingua/page.tsx"
       ]
     },
     {
@@ -1951,8 +1972,9 @@
     {
       "ruta": "/conocimiento/enciclopedia/categoria/[id]",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 2,
       "desde": [
+        "app/conocimiento/enciclopedia/[slug]/page.tsx",
         "lib/enciclopedia/indice.ts"
       ]
     },
@@ -1981,12 +2003,12 @@
     {
       "ruta": "/creadores",
       "tipo": "pagina",
-      "referencias": 31,
+      "referencias": 32,
       "desde": [
         "app/comunidad/comunidad-cliente.tsx",
+        "app/comunidad/page.tsx",
         "app/creadores/publicar/page.tsx",
-        "app/empezar/empezar-cliente.tsx",
-        "app/mapas/indice/page.tsx"
+        "app/empezar/empezar-cliente.tsx"
       ]
     },
     {
@@ -2337,12 +2359,12 @@
     {
       "ruta": "/escenarios",
       "tipo": "pagina",
-      "referencias": 32,
+      "referencias": 33,
       "desde": [
         "app/labs/page.tsx",
         "app/motores/disuasion/page.tsx",
-        "app/ver-guerra/page.tsx",
-        "app/zona-cero/page.tsx"
+        "app/transparencia/page.tsx",
+        "app/ver-guerra/page.tsx"
       ]
     },
     {
@@ -2402,12 +2424,12 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 15,
+      "referencias": 16,
       "desde": [
+        "app/chat/sala.tsx",
         "app/creadores/page.tsx",
         "app/empezar/page.tsx",
-        "app/estudio/galeria/page.tsx",
-        "app/estudio/mundo/[id]/page.tsx"
+        "app/estudio/galeria/page.tsx"
       ]
     },
     {
@@ -2959,9 +2981,10 @@
     {
       "ruta": "/medida",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 2,
       "desde": [
-        "app/empezar/empezar-cliente.tsx"
+        "app/empezar/empezar-cliente.tsx",
+        "app/transparencia/page.tsx"
       ]
     },
     {
@@ -3093,12 +3116,12 @@
     {
       "ruta": "/modo",
       "tipo": "pagina",
-      "referencias": 17,
+      "referencias": 18,
       "desde": [
+        "app/chat/sala.tsx",
         "app/perfil/page.tsx",
         "app/privacidad/page.tsx",
-        "components/portada/modulos.ts",
-        "components/vanguard/modo-activo.tsx"
+        "components/portada/modulos.ts"
       ]
     },
     {
@@ -3726,6 +3749,15 @@
         "components/descubrimiento/descubrimiento.tsx",
         "components/portada/modulos.ts",
         "components/portada/pie.tsx"
+      ]
+    },
+    {
+      "ruta": "/transparencia",
+      "tipo": "pagina",
+      "referencias": 2,
+      "desde": [
+        "app/calidad/page.tsx",
+        "app/medida/page.tsx"
       ]
     },
     {

@@ -20,6 +20,8 @@ import {
   diaClave,
   type TuVotacion,
 } from "@/lib/votacion-dia";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
 
 export default function PageVotacion() {
   const [votacion] = useState(() => votacionDelDia());

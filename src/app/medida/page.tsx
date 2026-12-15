@@ -114,6 +114,13 @@ export default function MedidaPage() {
       </header>
 
       <div className="m3c-envoltorio">
+        <p className="m3c-entradilla">
+          Cómo se mide y qué JAMÁS se mide está publicado en{" "}
+          <Link href="/transparencia" className="m3c-enlace">
+            /transparencia · NADA SE INVENTA
+          </Link>
+          .
+        </p>
         <section className="m3c-panel" aria-labelledby="m3d-casa">
           <h2 id="m3d-casa" className="m3c-titulo">La casa entera</h2>
           {error || (ag && !ag.ok) ? (

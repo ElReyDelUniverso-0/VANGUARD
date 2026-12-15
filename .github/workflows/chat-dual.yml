@@ -31,7 +31,8 @@ jobs:
       - run: rm -f bun.lock bun.lockb
       - run: npm ci --no-audit --no-fund
       - run: node tools/chat/probar-api.cjs
-      - run: npx tsc -p tsconfig.chat.json --noEmit
+      - run: node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-estudio.mjs && node scripts/pruebas-navegacion.mjs && node tools/navegacion/indice.mjs --comprobar
+      - run: npx tsc -p tsconfig.chat.json --noEmit && npx tsc -p tsconfig.studio.json --noEmit
       - run: npx opennextjs-cloudflare build
       - run: |
           npm install --prefix /tmp/chat-qa playwright --no-audit --no-fund

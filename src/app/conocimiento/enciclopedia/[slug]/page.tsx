@@ -149,7 +149,7 @@ export default async function Page({ params }: Props) {
             {a.fuentes.length} fuentes citadas
           </a>
         </span>
-        <span style={{ borderColor: cat.color, color: cat.color }}>{cat.nombre}</span>
+        <Link href={`/conocimiento/enciclopedia/categoria/${a.categoria}`} style={{ borderColor: cat.color, color: cat.color, display: "inline-block", borderWidth: 1, borderStyle: "solid", borderRadius: 6, padding: "2px 10px", textDecoration: "none" }}>{cat.nombre}</Link>
       </div>
 
       <div className="vx-en-cuerpo">

@@ -8,6 +8,10 @@ import { construirPayloadMundos, experienciasPorCategoria } from "@/lib/mundos-v
 import { CATEGORIA_MUNDOS } from "@/lib/mundos-vivos/tipos";
 import { jsonLdSeguro } from "@/lib/jsonld-seguro";
 import type { EnlaceContextual } from "@/lib/nucleo/tipos";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
 
 // ═══════════════════════════════════════════════════════════════════
 // v422.0 · VANGUARD WORLDS — EL MUNDO VIVO

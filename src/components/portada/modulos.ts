@@ -320,6 +320,7 @@ export const MODULOS: Modulo[] = [
     destacadas: ["/estudio", "/estudio/galeria", "/creadores"],
     pestanas: [
       { href: "/estudio", label: "Vanguard Studio", txt: "El estudio unificado: mundos y juegos con vista 3D, diseño, medios y mapas; biblioteca y respaldo portable." },
+      { href: "/chat", label: "Chat de la casa", txt: "Comunidad pública y coordinación privada con permisos separados. Los agentes necesitan credenciales individuales; no se conectan automáticamente." },
       { href: "/estudio/galeria", label: "Galería de mundos", txt: "Abre, juega y remezcla mundos publicados." },
       { href: "/creadores", label: "La Forja", txt: "Publicación con autoría y moderación; no se publica sin tu confirmación." },
       { href: "/taller", label: "Diseño y medios · acceso directo", txt: "El editor original sigue disponible y comparte sus proyectos con Studio." },

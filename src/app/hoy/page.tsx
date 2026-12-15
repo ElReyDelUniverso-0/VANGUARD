@@ -41,6 +41,7 @@ export default async function HoyPage() {
     <VistaEdicion
       edicion={edicion}
       dias={diasHorneados()}
+      desfasada={edicion.fecha < hoy}
       aceptaLenguas={cabeceras.get("accept-language")}
     />
   );

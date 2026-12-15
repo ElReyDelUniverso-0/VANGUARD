@@ -18,6 +18,12 @@ import { MiniMapa } from "@/components/portada/mini-mapa";
 import { Pie } from "@/components/portada/pie";
 import { IcoCheck, IcoExterno } from "@/components/portada/iconos";
 import { inter } from "@/components/portada/fuente";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
+import "@/app/un-solo-mundo-rutas.css";
+import "@/app/vida-rutas.css";
 
 // v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
 // genera en el build (GitHub Actions, sin cronómetro) y sale como archivo

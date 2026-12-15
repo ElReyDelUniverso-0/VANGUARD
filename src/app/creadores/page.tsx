@@ -21,6 +21,12 @@ export default function CreadoresPage() {
         <section className="max-w-4xl mx-auto px-4 sm:px-5 pb-12">
           <EnlacesNucleo enlaces={[
           {
+            etiqueta: "LA COMUNIDAD ▸",
+            ruta: "/comunidad",
+            motivo: "tu sitio en la casa sin dar tus datos: sigue, guarda y galería, con modo seguro para menores",
+            tipoRelacion: "visible_en",
+          },
+          {
             etiqueta: "EL ESTUDIO ▸",
             ruta: "/estudio",
             motivo: "el Creator Studio: tu mundo jugable en tres minutos, publicado con tu nombre",

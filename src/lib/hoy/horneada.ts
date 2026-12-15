@@ -41,7 +41,9 @@ export type CargaHoy = {
   piezas: PiezaCorta[];
   /** ms desde epoch en que se coció esta edición */
   horneada: number;
-  /** true cuando la edición horneada NO es del día de hoy */
+  /** Día de Santo Domingo al calcular este payload estático. */
+  fechaEvaluada: string;
+  /** true cuando la edición no era del día de Santo Domingo al generar el payload. */
   desfasada: boolean;
 };
 
@@ -72,12 +74,13 @@ export function cargaDeHoy(ahora = Date.now()): CargaHoy {
   if (!e) {
     // Ni una edición en el horno: hueco declarado, ni un titular inventado.
     return {
-      fecha: hoy, cables: 0, asuntos: 0, vacia: true, fuenteCaida: true,
+      fecha: hoy, fechaEvaluada: hoy, cables: 0, asuntos: 0, vacia: true, fuenteCaida: true,
       piezas: [], horneada: HORNEADO.generado ?? 0, desfasada: true,
     };
   }
   return {
     fecha: e.fecha,
+    fechaEvaluada: hoy,
     cables: e.cables,
     asuntos: e.piezas.length,
     vacia: e.vacia,

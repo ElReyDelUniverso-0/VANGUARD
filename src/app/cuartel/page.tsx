@@ -103,6 +103,12 @@ const SeoFaq = dynamic(() => import("@/components/vanguard/seo-faq").then((m) =>
 // v26 RADIO VANGUARD: música de conflicto global (widget flotante, solo cliente)
 import { ensurePlayerCounted } from "@/lib/realtime";
 import { startPresenceHeartbeat, LiveTitle } from "@/components/vanguard/presence-ping";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
+import "@/app/animaciones-rutas.css";
+import "@/app/pantallas-rutas.css";
 // v67.0 EL HANGAR — capa global de crisis/PROTOCOLO ROJO + easter eggs + contador de guerra + rival
 const ProtocoloRojo = dynamic(() => import("@/components/vanguard/protocolo-rojo").then((m) => m.ProtocoloRojo), { ssr: false });
 const EasterEggs = dynamic(() => import("@/components/vanguard/easter-eggs").then((m) => m.EasterEggs), { ssr: false });

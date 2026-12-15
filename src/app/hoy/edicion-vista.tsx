@@ -42,6 +42,7 @@ export function VistaEdicion({
   edicion,
   dias,
   noHorneada = false,
+  desfasada = false,
   aceptaLenguas,
 }: {
   edicion: Edicion;
@@ -49,6 +50,8 @@ export function VistaEdicion({
   dias: string[];
   /** ese día no está en el horno: se dice, no se rellena */
   noHorneada?: boolean;
+  /** /hoy sirve una edición anterior si aún no hay una del día. */
+  desfasada?: boolean;
   aceptaLenguas?: string | null;
 }) {
   const clave = claveDe(aceptaLenguas);
@@ -79,9 +82,11 @@ export function VistaEdicion({
         </p>
       </header>
 
+      {desfasada && !noHorneada && <p className="hoy-desfasada">{h.desfasada}</p>}
+
       {noHorneada ? (
         <section className="hoy-vacia" aria-labelledby="hoy-horno-t">
-          <h2 id="hoy-horno-t">{m.vaciaTitulo}</h2>
+          <h2 id="hoy-horno-t">{h.tituloNoHorneada}</h2>
           <p>{h.noHorneada}</p>
           <p>
             <Link className="hoy-volver" href="/hoy">{m.irHoy} →</Link>
@@ -165,6 +170,7 @@ const CSS_HOY = `
 .hoy-cifras{margin:16px 0 0;font:500 12.5px/1.6 ui-monospace,monospace;color:#8b97a8;letter-spacing:.03em}
 .hoy-cifras strong{color:#e8edf5}
 .hoy-tenue{color:#6b7788}
+.hoy-desfasada{margin:0 0 22px;padding:10px 14px;border-left:2px solid #d9b45b;color:#cfd7e3;font-size:14px;line-height:1.55}
 .hoy-lista{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,2.4vw,26px)}
 .hoy-pieza{border:1px solid #1d2633;border-radius:14px;padding:clamp(16px,2.4vw,24px);background:linear-gradient(180deg,rgba(18,24,33,.9),rgba(11,15,21,.9))}
 .hoy-marca{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}

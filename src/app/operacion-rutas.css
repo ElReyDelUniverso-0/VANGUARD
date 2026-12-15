@@ -1,0 +1,930 @@
+/* ══ v476.13 · operacion.css: lo que solo pintan ciertas páginas — viaja con ellas ══ */
+
+
+/* la regla roja del expediente delante de los títulos de sección */
+.vx-sec > h2::before,
+.vx-sec > .vx-titulo::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 10px;
+  vertical-align: 0.28em;
+  background: var(--op-red);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   3 · LA CABECERA — barra de mando
+   ═══════════════════════════════════════════════════════════════════ */
+.vx-cab {
+  background: rgba(5, 6, 7, 0.92) !important;
+  backdrop-filter: blur(10px) saturate(0.6);
+  -webkit-backdrop-filter: blur(10px) saturate(0.6);
+  border-bottom: 1px solid var(--op-hair) !important;
+  border-image: none !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.8), 0 10px 30px -22px #000;
+}
+.vx-nav a {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+/* el subrayado deja de ser arcoíris: es una barra de acero que se enciende */
+.vx-nav a::after {
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--op-steel);
+  animation: none;
+}
+.vx-nav a:hover,
+.vx-nav a[aria-current="page"] {
+  color: #fff;
+  text-shadow: none;
+}
+.vx-nav a:hover::after,
+.vx-nav a[aria-current="page"]::after {
+  background: var(--op-red);
+}
+.vx-tabbar {
+  background: rgba(5, 6, 7, 0.97) !important;
+  border-top: 1px solid var(--op-hair) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.vx-tabbar a[aria-current="page"]::before {
+  background: var(--op-red);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   4 · EL EXPEDIENTE PERSONAL («Para ti»)
+   ═══════════════════════════════════════════════════════════════════ */
+.vida-parati {
+  padding-top: 4px;
+}
+.vida-parati-cab {
+  align-items: flex-start;
+  border-left: 3px solid var(--op-red);
+  padding-left: 14px;
+  margin-left: -17px;
+}
+.vida-avatar {
+  border-radius: 0;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  font-family: var(--op-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #050607;
+  box-shadow: none;
+  filter: grayscale(0.85) contrast(1.1);
+}
+.vida-avatar::before {
+  inset: -1px;
+  border-radius: 0;
+  padding: 0;
+  background: var(--op-hair2);
+  -webkit-mask: none;
+  mask: none;
+  animation: none;
+  opacity: 1;
+  z-index: -1;
+}
+.vida-parati-sello {
+  font-family: var(--op-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.24em;
+  color: var(--op-muted, #8b979c);
+  text-transform: uppercase;
+}
+.vida-punto {
+  animation: none;
+  box-shadow: none;
+  border-radius: 0;
+  width: 6px;
+  height: 6px;
+}
+.vida-parati-titulo {
+  font-family: var(--op-mono);
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--op-steel);
+  animation: none;
+}
+.vida-parati-titulo::after {
+  content: " ▮";
+  color: var(--op-red);
+  animation: op-cursor 1.6s steps(1) infinite;
+}
+.vida-parati-sub {
+  font-family: var(--op-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #8b979c;
+  text-transform: uppercase;
+}
+
+/* el botón de la ruleta: orden de registro, no juguete */
+.vida-ruleta {
+  border-radius: 0;
+  border: 1px solid var(--op-hair2);
+  background: transparent;
+  color: var(--op-steel);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  font-family: var(--op-mono);
+  padding: 10px 14px;
+}
+.vida-ruleta:hover {
+  transform: none;
+  background: var(--op-red);
+  border-color: var(--op-red);
+  color: #fff;
+  box-shadow: none;
+}
+.vida-ruleta:active {
+  transform: none;
+}
+.vida-ruleta-icono {
+  animation: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--op-amber);
+}
+.vida-medidor {
+  border-radius: 0;
+  border: 1px solid var(--op-hair);
+  background: transparent;
+  font-family: var(--op-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b979c;
+}
+.vida-medidor b {
+  color: var(--op-steel);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   5 · LAS TARJETAS — fichas de expediente
+   ═══════════════════════════════════════════════════════════════════ */
+.vida-parati-rejilla {
+  gap: 1px;
+  background: var(--op-hair);
+  border: 1px solid var(--op-hair);
+  perspective: none;
+}
+.vida-carta {
+  border-radius: 0;
+  border: 0;
+  background: #080a0c;
+  transform: none !important;
+  transition: background 0.12s linear, box-shadow 0.12s linear;
+  box-shadow: none;
+  gap: 0;
+}
+.vida-carta::before {
+  background: linear-gradient(180deg, rgba(223, 231, 234, 0.05), transparent 70%);
+  opacity: 0;
+  border-radius: 0;
+  transition: opacity 0.12s linear;
+}
+.vida-carta::after {
+  content: attr(data-num);
+  font-family: var(--op-mono);
+  font-size: 2.6rem;
+  right: 8px;
+  bottom: -2px;
+  color: rgba(150, 168, 176, 0.1);
+  letter-spacing: -0.04em;
+}
+.vida-carta:hover,
+.vida-carta:focus-visible {
+  transform: none !important;
+  background: #101518;
+  box-shadow:
+    inset 3px 0 0 var(--op-red),
+    none;
+  border-color: transparent;
+}
+.vida-carta:hover::before,
+.vida-carta:focus-visible::before {
+  opacity: 1;
+}
+.vida-carta:hover::after {
+  color: rgba(216, 31, 38, 0.22);
+  transform: none;
+}
+.vida-carta-enlace {
+  border-radius: 0;
+  padding: 15px 16px 14px;
+  gap: 2px;
+}
+.vida-carta-num {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: var(--op-red);
+  font-weight: 700;
+}
+.vida-carta-nombre {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--op-steel);
+}
+.vida-carta-grupo {
+  font-family: var(--op-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #6e7a80;
+}
+.vida-carta-hace {
+  color: #6e7a80;
+  letter-spacing: 0.06em;
+}
+.vida-carta-razon {
+  border-radius: 0;
+  border: 0;
+  border-left: 2px solid var(--op-hair2);
+  background: none;
+  padding: 2px 0 2px 8px;
+  color: #97a3a8;
+  font-family: var(--op-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 9px;
+}
+.vida-estrella {
+  border-radius: 0;
+  border: 1px solid var(--op-hair);
+  background: rgba(5, 6, 7, 0.8);
+  color: #6e7a80;
+  backdrop-filter: none;
+}
+.vida-estrella[aria-pressed="true"] {
+  color: var(--op-red);
+  border-color: var(--op-red);
+  background: rgba(216, 31, 38, 0.08);
+  box-shadow: none;
+}
+.vida-estrella:hover {
+  color: #fff;
+  border-color: var(--op-steel);
+  transform: none;
+}
+.vida-sugerencia {
+  border-radius: 0;
+  border: 1px solid var(--op-hair);
+  background: transparent;
+  font-family: var(--op-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.vida-sugerencia:hover {
+  transform: none;
+  border-color: var(--op-red);
+  background: rgba(216, 31, 38, 0.1);
+}
+.vida-sugerencia i {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--op-red);
+}
+.vida-arranque {
+  border-radius: 0;
+  border: 1px dashed var(--op-hair2);
+  background: rgba(223, 231, 234, 0.02);
+}
+.vida-arranque p {
+  font-family: var(--op-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8b979c;
+}
+.vida-parati-pie {
+  font-family: var(--op-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6e7a80;
+}
+.vida-parati-pie a,
+.vida-parati-pie button {
+  color: var(--op-steel);
+  border-bottom-color: var(--op-hair2);
+}
+.vida-parati-pie a:hover,
+.vida-parati-pie button:hover {
+  color: var(--op-red);
+  border-color: var(--op-red);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   11 · EL ÍNDICE ÚNICO (v432.0) — /orden
+   Un documento, no una lista de botones: divisiones numeradas, módulos con
+   código, salas en renglones. Nada compite con nada porque todo está en una
+   sola columna de lectura.
+   ═══════════════════════════════════════════════════════════════════ */
+/* v435.2 · banda que lleva a /descubrir desde el índice */
+.op-banda-guia {
+  max-width: 1180px;
+  margin: 14px auto 0;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  border-left: 3px solid #22d3ee;
+  border-radius: 4px;
+  background: rgba(34, 211, 238, 0.05);
+}
+.op-banda-guia p {
+  margin: 0;
+  flex: 1 1 320px;
+  font: 500 12.5px/1.55 ui-sans-serif, system-ui, sans-serif;
+  color: #c6d4e2;
+}
+.op-banda-guia b { color: #e9eef7; }
+.op-banda-guia a {
+  font: 700 10px/1 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #22d3ee;
+  text-decoration: none;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 3px;
+  padding: 8px 11px;
+}
+.op-banda-guia a:hover { background: #22d3ee; color: #04060c; }
+@media (max-width: 720px) {
+  .op-banda-guia { margin: 10px 10px 0; padding: 9px 11px; }
+}
+
+.op-orden-pag {
+  padding: 40px 0 90px;
+}
+
+.op-orden {
+  max-width: var(--vx-max, 1180px);
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 28px);
+}
+
+.op-orden-cab {
+  border-bottom: 1px solid var(--op-hair2);
+  padding-bottom: 22px;
+  margin-bottom: 8px;
+}
+
+.op-orden-sello {
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--op-red);
+  margin: 0 0 10px;
+}
+
+.op-orden-titulo {
+  font-size: clamp(26px, 4.2vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  color: var(--vx-tx, #e9eef1);
+}
+
+.op-orden-lema {
+  max-width: 70ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vx-tx2, #b6c1c6);
+  margin: 0 0 20px;
+}
+
+/* el buscador: una regla, sin caja redonda */
+.op-orden-buscador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--op-hair2);
+  background: var(--op-panel);
+  padding: 0 12px;
+}
+.op-orden-buscador label {
+  font-family: var(--op-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--op-muted);
+  white-space: nowrap;
+}
+.op-orden-buscador input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--vx-tx, #e9eef1);
+  font-family: var(--op-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  padding: 12px 0;
+}
+.op-orden-buscador input::placeholder {
+  color: #5f6b70;
+}
+.op-orden-buscador:focus-within {
+  border-color: var(--op-red);
+}
+.op-orden-cuenta {
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--op-steel);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* las salas rescatadas del cuartel */
+.op-rescatadas {
+  margin: 26px 0 10px;
+  border-left: 3px solid var(--op-amber);
+  background: rgba(255, 176, 32, 0.04);
+  padding: 16px 18px 18px;
+}
+.op-rescatadas h2 {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+.op-rescatadas p.op-rescatadas-nota {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--vx-tx2, #b6c1c6);
+  margin: 0 0 12px;
+  max-width: 76ch;
+}
+.op-rescatadas ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1px;
+  /* v436.8 · el relleno del grid pintaba una losa gris en las casillas vacías
+     (diez salas en una rejilla de cuatro columnas dejan dos huecos). El pelo va
+     ahora en el borde interior de cada sala: se ve la rejilla y no se ve el
+     hueco. */
+  background: transparent;
+}
+.op-rescatadas li {
+  background: #070a0b;
+  box-shadow: inset 0 0 0 1px var(--op-hair);
+}
+.op-rescatadas a {
+  display: block;
+  padding: 10px 12px;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: border-color 90ms steps(2), background 90ms steps(2);
+}
+.op-rescatadas a:hover,
+.op-rescatadas a:focus-visible {
+  border-left-color: var(--op-red);
+  background: rgba(216, 31, 38, 0.06);
+}
+.op-rescatadas b {
+  display: block;
+  font-family: var(--op-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--op-steel);
+  margin-bottom: 3px;
+}
+.op-rescatadas span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--op-muted);
+}
+
+/* cada división */
+.op-div {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--op-hair2);
+  scroll-margin-top: 84px;
+}
+.op-div-cab {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.op-div-codigo {
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--op-red);
+  border: 1px solid var(--op-red);
+  padding: 3px 6px;
+}
+.op-div-cab h2 {
+  font-size: clamp(17px, 2.4vw, 23px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--vx-tx, #e9eef1);
+}
+.op-div-cuenta {
+  margin-left: auto;
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--op-muted);
+}
+.op-div-lema {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--vx-tx2, #b6c1c6);
+  margin: 8px 0 16px;
+  max-width: 78ch;
+}
+.op-div-cuerpo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px;
+  background: var(--op-hair);
+}
+
+/* cada módulo: una ficha con su código */
+.op-mod {
+  background: #070a0b;
+  padding: 14px 16px 16px;
+  border-left: 2px solid transparent;
+  transition: border-color 90ms steps(2);
+}
+.op-mod:hover {
+  border-left-color: var(--op-red);
+}
+.op-mod-cab {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+.op-mod-codigo {
+  font-family: var(--op-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--op-muted);
+  white-space: nowrap;
+}
+.op-mod-cab h3 {
+  margin: 0;
+  font-size: 14.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.op-mod-cab h3 a {
+  color: var(--op-steel);
+  text-decoration: none;
+}
+.op-mod-cab h3 a:hover,
+.op-mod-cab h3 a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--op-red);
+  text-underline-offset: 4px;
+}
+.op-mod-lema {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--op-muted);
+  margin: 0 0 10px;
+}
+.op-mod-salas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.op-mod-salas li a {
+  display: inline-block;
+  font-family: var(--op-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #98a6ac;
+  border: 1px solid var(--op-hair2);
+  padding: 4px 7px;
+  text-decoration: none;
+  transition: color 90ms steps(2), border-color 90ms steps(2);
+}
+.op-mod-salas li a:hover,
+.op-mod-salas li a:focus-visible {
+  color: #fff;
+  border-color: var(--op-red);
+  background: rgba(216, 31, 38, 0.1);
+}
+
+.op-orden-vacio {
+  margin: 28px 0;
+  font-family: var(--op-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--op-muted);
+}
+.op-orden-vacio button {
+  font: inherit;
+  color: #fff;
+  background: var(--op-red);
+  border: 0;
+  padding: 6px 10px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .op-div-cuenta {
+    margin-left: 0;
+    width: 100%;
+  }
+  .op-orden-pag {
+    padding: 24px 0 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-rescatadas a,
+  .op-mod,
+  .op-mod-salas li a {
+    transition: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   13 · EL BUSCADOR ÚNICO (v433.0) — /buscar
+   ═══════════════════════════════════════════════════════════════════ */
+.op-buscar-pag {
+  padding: 40px 0 90px;
+}
+.op-buscar {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 28px);
+}
+.op-buscar-cab {
+  border-bottom: 1px solid var(--op-hair2);
+  padding-bottom: 20px;
+}
+.op-buscar-sello {
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--op-red);
+  margin: 0 0 10px;
+}
+.op-buscar-titulo {
+  font-size: clamp(24px, 3.6vw, 38px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  color: var(--vx-tx, #e9eef1);
+}
+.op-buscar-lema {
+  max-width: 68ch;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--vx-tx2, #b6c1c6);
+  margin: 0 0 18px;
+}
+.op-buscar-caja {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--op-hair2);
+  background: var(--op-panel);
+  padding: 0 12px;
+}
+.op-buscar-caja:focus-within {
+  border-color: var(--op-red);
+}
+.op-buscar-caja label {
+  font-family: var(--op-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--op-muted);
+}
+.op-buscar-caja input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--vx-tx, #e9eef1);
+  font-family: var(--op-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  padding: 13px 0;
+}
+.op-buscar-cuenta {
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--op-steel);
+  white-space: nowrap;
+}
+.op-buscar-grupo {
+  margin-top: 26px;
+}
+.op-buscar-grupo h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--op-steel);
+  border-bottom: 1px solid var(--op-hair);
+  padding-bottom: 7px;
+  margin: 0 0 2px;
+}
+.op-buscar-grupo h2 span {
+  font-family: var(--op-mono);
+  font-size: 10px;
+  color: var(--op-muted);
+  letter-spacing: 0.1em;
+}
+.op-buscar-grupo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.op-buscar-grupo li a {
+  display: block;
+  padding: 9px 0 9px 1px;
+  border-bottom: 1px solid var(--op-hair);
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+  text-decoration: none;
+  transition: border-color 90ms steps(2), background 90ms steps(2);
+}
+.op-buscar-grupo li a:hover,
+.op-buscar-grupo li a:focus-visible {
+  border-left-color: var(--op-red);
+  background: rgba(216, 31, 38, 0.05);
+}
+.op-buscar-grupo b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--vx-tx, #e9eef1);
+  letter-spacing: 0.01em;
+}
+.op-buscar-grupo span {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--op-muted);
+  margin-top: 2px;
+}
+.op-buscar-vacio {
+  margin: 26px 0;
+  font-family: var(--op-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--op-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   14 · EL CUARTEL, DISUELTO (v433.0) — dentro de /orden
+   ═══════════════════════════════════════════════════════════════════ */
+.op-cuartel {
+  max-width: var(--vx-max, 1180px);
+  margin: 40px auto 0;
+  padding: 0 clamp(14px, 3vw, 28px);
+  border-top: 1px solid var(--op-hair2);
+  padding-top: 22px;
+  scroll-margin-top: 84px;
+}
+.op-cuartel-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--op-hair);
+  margin-top: 14px;
+}
+.op-cuartel-c {
+  background: #070a0b;
+  padding: 14px 16px 16px;
+}
+.op-cuartel-c h3 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--op-steel);
+}
+.op-cuartel-c p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--op-muted);
+  margin: 0 0 10px;
+}
+.op-cuartel-c ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.op-cuartel-c li a {
+  display: inline-block;
+  font-family: var(--op-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #98a6ac;
+  border: 1px solid var(--op-hair2);
+  padding: 4px 7px;
+  text-decoration: none;
+}
+.op-cuartel-c li a:hover,
+.op-cuartel-c li a:focus-visible {
+  color: #fff;
+  border-color: var(--op-red);
+  background: rgba(216, 31, 38, 0.1);
+}
+
+/* la placa: la misma retícula de sector de la casa, con mira al centro */
+[style*="ilustraciones"],
+[style*="assets/tv"],
+[style*="assets/osint"],
+[style*="assets/cctv"],
+[style*="assets/env"],
+.vx-sala-bg,
+.vx-hub-sala .vx-sala-bg {
+  background-image:
+    linear-gradient(to right, rgba(223, 231, 234, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 231, 234, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 50% 46%, rgba(216, 31, 38, 0.16) 0 2px, transparent 2px),
+    radial-gradient(120% 120% at 50% 40%, #0e1417 0%, #080b0d 58%, #050607 100%) !important;
+  background-size: 34px 34px, 34px 34px, 100% 100%, 100% 100% !important;
+  background-position: center center, center center, center center, center !important;
+  background-repeat: repeat, repeat, no-repeat, no-repeat !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* el hero de la entrada: si pedía la imagen generada, se queda con la placa */
+.vxe-ent-tierra {
+  background-image:
+    linear-gradient(to right, rgba(223, 231, 234, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 231, 234, 0.06) 1px, transparent 1px),
+    radial-gradient(120% 120% at 50% 40%, #0d1316 0%, #070a0b 60%, #040506 100%) !important;
+  background-size: 40px 40px, 40px 40px, 100% 100% !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  animation: none !important;
+}
+
+/* donde había una ilustración con su texto encima, el texto manda: más contraste */
+.vx-sala-bg ~ h3,
+.vx-sala-bg ~ p {
+  color: var(--vx-tx, #e9eef1);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}

@@ -18,6 +18,8 @@ import {
 } from "@/lib/espia";
 import { SondeoEspia } from "./sondeo-espia";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
 
 // v215.0 MODO ESPÍA — «un modo de espiar el gobierno».
 // LA HONESTIDAD COMO TÉCNICA: Vanguard espía SOLO lo que los gobiernos

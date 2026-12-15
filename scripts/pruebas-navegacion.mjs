@@ -13,7 +13,7 @@
 //   F · seguridad estática e integración con la casa que ya existía
 // ══════════════════════════════════════════════════════════════════════
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, existsSync, writeFileSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -533,6 +533,17 @@ await verificar("dos medios con el mismo asunto sí son confirmación — y se c
   afirmar(/2 medios distintos/.test(H.porQueImporta(primero)), "la explicación no cuenta los medios");
 });
 
+await verificar("la edición corta el día a medianoche de Santo Domingo, no a medianoche UTC", () => {
+  const antes = "2026-12-15T03:59:59.999Z";
+  const despues = "2026-12-15T04:00:00.000Z";
+  afirmar(H.hoyEnSantoDomingo(Date.parse(antes)) === "2026-12-14", "el día cambió antes de medianoche local");
+  afirmar(H.hoyEnSantoDomingo(Date.parse(despues)) === "2026-12-15", "el día no cambió a medianoche local");
+  const notas = [cable({ id: "antes", fecha: antes }), cable({ id: "despues", fecha: despues })];
+  afirmar(H.edicionDelDia(notas, "2026-12-14").piezas[0]?.id === "antes", "perdió un cable de la noche local");
+  afirmar(H.edicionDelDia(notas, "2026-12-15").piezas[0]?.id === "despues", "la edición nueva absorbió cables de ayer");
+  afirmar(H.fechaDe("2026-12-15T00:00:00-04:00") === "2026-12-15" && H.fechaDe("sin fecha") === "", "fecha con zona o inválida mal resuelta");
+});
+
 await verificar("el artículo original conserva la atribución y sobrevive a la hornada", () => {
   const fecha = "2026-12-11";
   const titular = "El banco central sube los tipos de interés en la reunión de diciembre";
@@ -747,6 +758,96 @@ await verificar("v476.7 · el motor de la edición no explota con un día enorme
   const ms = Date.now() - t0;
   afirmar(e.piezas.length === 8, "no respeta el tope de asuntos");
   afirmar(ms < 2500, `el agrupamiento tardó ${ms} ms con 400 cables`);
+});
+
+
+await verificar("v476.11 · LA LUPA LIGERA: la hoja global no lleva lo que solo existe en el navegador", () => {
+  const raiz = join(RAIZ, "src", "components", "navegador");
+  const globalCss = readFileSync(join(raiz, "navegador.css"), "utf8");
+  // Lo que se queda: lupa, velo, paleta, filtros, lista, arranque, franja, capa.
+  for (const clase of [".nv-lupa", ".nv-velo", ".nv-paleta", ".nv-franja", ".nv-capa-portada"]) {
+    afirmar(globalCss.includes(clase), `la hoja global perdió ${clase} (se pinta en todas las salas)`);
+  }
+  // Lo que NO: solo se pinta dentro de /navegador.
+  for (const prefijo of [".nv-pag-", ".nv-menu-", ".nv-familia", ".nv-tabla"]) {
+    afirmar(!globalCss.includes(prefijo), `la hoja global volvió a llevar ${prefijo}* (peso en cada visita)`);
+  }
+  // Y su tope, medido: 15.013 B el día que se partió. 18 KB deja aire para crecer sin desbordar.
+  const bytes = Buffer.byteLength(globalCss, "utf8");
+  afirmar(bytes <= 18_000, `la hoja global engordó a ${bytes} B (tope 18.000)`);
+
+  const hoja = readFileSync(join(raiz, "navegador-hoja.css"), "utf8");
+  for (const clase of [".nv-pag-titulo", ".nv-menu-puerta", ".nv-familia"]) {
+    afirmar(hoja.includes(clase), `la hoja del navegador no trae ${clase}: algo se perdió en el reparto`);
+  }
+  afirmar(/prefers-reduced-motion/.test(hoja), "la hoja del navegador anima y no respeta a quien pide menos movimiento");
+  // Cargada donde monta, no en la casa.
+  const pag = readFileSync(join(RAIZ, "src", "app", "navegador", "page.tsx"), "utf8");
+  afirmar(/navegador-hoja\.css/.test(pag), "/navegador no carga su propia hoja");
+  const layout = readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8");
+  afirmar(!/navegador-hoja\.css/.test(layout), "la hoja del navegador volvió al layout global");
+});
+
+
+await verificar("v476.12 · EL PESO EN SU SITIO: globals.css no lleva lo que solo pintan unas salas", () => {
+  const globals = readFileSync(join(RAIZ, "src", "app", "globals.css"), "utf8");
+  // Tope medido: 127.427 B el día que se partió. 140.000 deja aire y frena la deriva.
+  const bytes = Buffer.byteLength(globals, "utf8");
+  afirmar(bytes <= 140_000, `globals.css engordó a ${bytes} B (tope 140.000): eso lo baja cada visita`);
+  // Las directivas de Tailwind se quedan donde tienen que estar: al principio.
+  afirmar(/^\/\*[\s\S]*?\*\/\s*@import "tailwindcss"/.test(globals), "globals.css perdió @import \"tailwindcss\" o lo movió de sitio");
+  afirmar(/@theme inline/.test(globals), "globals.css perdió @theme inline");
+  // La piel de las salas vive fuera y conduce con las páginas que la pintan.
+  for (const f of ["piel-salas.css", "sin-dueno.css"]) {
+    afirmar(existsSync(join(RAIZ, "src", "app", f)), `falta ${f}: la casa no borra, muda`);
+  }
+  afirmar(!/piel-salas\.css/.test(readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8")),
+    "la piel de las salas volvió al layout: la bajaría todo el mundo otra vez");
+  afirmar(!/sin-dueno\.css/.test(readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8")),
+    "la hoja sin dueño volvió al layout");
+  for (const pag of ["cuartel/page.tsx", "sala/[clave]/page.tsx", "tierra/page.tsx"]) {
+    const t = readFileSync(join(RAIZ, "src", "app", pag), "utf8");
+    afirmar(/piel-salas\.css/.test(t), `${pag} pinta la piel de las salas y no la carga`);
+  }
+  // Y lo que se sacó sigue existiendo byte a byte: la hoja sin dueño tiene su aviso.
+  const sin = readFileSync(join(RAIZ, "src", "app", "sin-dueno.css"), "utf8");
+  afirmar(/no tiene dueño|sin dueño/i.test(sin), "la hoja sin dueño no explica por qué no se envía");
+  afirmar(/prefers-reduced-motion/.test(sin), "la hoja sin dueño anima y no respeta el movimiento reducido");
+  // vivo.css: solo /orden
+  afirmar(!/import\s+["'][^"']*vivo\.css["']/.test(readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8")), "vivo.css volvió al layout");
+  afirmar(/vivo\.css/.test(readFileSync(join(RAIZ, "src", "app", "orden", "page.tsx"), "utf8")), "/orden perdió su piel viva");
+});
+
+
+await verificar("v476.13 · EL REPARTO DE ARRIBA: el layout no carga lo que solo pinta una página", () => {
+  const layout = readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8");
+  const hojas = [...layout.matchAll(/import "\.\/([^"]+\.css)"/g)].map((m) => m[1]);
+  afirmar(hojas.length >= 10, `el layout solo declara ${hojas.length} hojas: algo se perdió`);
+  let total = 0;
+  for (const h of hojas) {
+    total += statSync(join(RAIZ, "src", "app", h)).size;
+    afirmar(!h.endsWith("-rutas.css"), `la hoja de ruta ${h} volvió al layout: la bajaría todo el mundo`);
+    afirmar(h !== "sin-dueno.css", "la hoja sin dueño volvió al layout");
+  }
+  // Presupuesto medido el día del reparto: 453.319 B. Tope con aire: 490.000 B.
+  afirmar(total <= 490_000, `las hojas del layout suman ${total} B (tope 490.000): cada visita lo paga`);
+  // Cada hoja de ruta la importa al menos una página.
+  const dir = join(RAIZ, "src", "app");
+  for (const f of readdirSync(dir).filter((n) => n.endsWith("-rutas.css"))) {
+    const usada = spawnSync("git", ["grep", "-l", f, "--", "src/app"], { cwd: RAIZ, encoding: "utf8" }).stdout.trim();
+    afirmar(usada.length > 0, `${f} no la importa ninguna página: CSS que no llega a nadie`);
+    afirmar(/prefers-reduced-motion/.test(readFileSync(join(dir, f), "utf8")),
+      `${f} anima y no respeta a quien pide menos movimiento`);
+  }
+});
+
+
+await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una puerta con una caída)", () => {
+  const t = readFileSync(join(RAIZ, "tools", "casa", "barrido.mjs"), "utf8");
+  afirmar(/opt\("paralelo", "1"\)/.test(t), "el barrido mide en paralelo por defecto: con el plan Free eso da 1102 falsos");
+  afirmar(/PIDEN_ENTRADA/.test(t) && /"405"/.test(t) && /"400"/.test(t), "el barrido cuenta un 400/405 como caída");
+  afirmar(/censo\.json/.test(t), "el barrido no lee el censo real: probaría rutas inventadas");
+  afirmar(/process\.exit\(cuenta_por_estado\["caída"\]/.test(t), "el barrido no distingue caída de inestabilidad al salir");
 });
 
 console.log("\n════════════════════════════════════════");

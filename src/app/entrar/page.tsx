@@ -12,6 +12,8 @@ import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { obtenerNotas } from "@/lib/portada/notas";
 import { conflictoPorKey } from "@/lib/portada/clasificar";
 import { Travesia, type CableTravesia } from "@/components/travesia/travesia";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/animaciones-generadas-rutas.css";
 
 // v447.0 LA CASA SE CONSTRUYE UNA VEZ — revalidate = false: la página se
 // genera en el build (GitHub Actions, sin cronómetro) y sale como archivo

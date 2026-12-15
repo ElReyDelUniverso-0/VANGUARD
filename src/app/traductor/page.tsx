@@ -9,6 +9,8 @@ import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import type { EnlaceContextual } from "@/lib/nucleo/tipos";
 import { TraductorEstudio } from "./traductor-estudio";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
 
 // v215.0 MODO TRADUCTOR — «un modo traductor en los idiomas de Vanguard».
 // La puerta de los 8 idiomas de la casa: traduce cualquier texto con el

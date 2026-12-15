@@ -6703,8 +6703,13 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (versión anterior) export const APP_VERSION = "v416.0";
-// (codename anterior) export const APP_CODENAME = "EL MUNDO EN CIFRAS";
+// (codename anterior) export const APP_CODENAME = "EL BARRIDO";
+// (versión anterior) export const APP_VERSION = "v476.15";
+// (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
+
+// (versión anterior) export const APP_VERSION = "v476.16";
+// (codename anterior) export const APP_CODENAME = "LA FUENTE VERDADERA";
+// (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
 // «aproximadamente 10 FPS» en una animación que giraba.
@@ -7947,7 +7952,7 @@
 // ═══════════════════════════════════════════════════════════════════
 // (anterior) export const APP_VERSION = "v476.2";
 // (anterior) export const APP_CODENAME = "EL TABLÓN";
-// (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.11"; // relevo de la casa
 // (anterior) export const APP_VERSION = "v476.4";
 // (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
@@ -7964,9 +7969,50 @@
 // ocho idiomas. Cero rutas nuevas, cero rutas borradas, cero tablas, cero
 // secretos, cero assets externos. La memoria corta de v476.7 se conserva
 // declarada para el día que el plan suba de CPU.
-export const APP_VERSION = "v476.9";
-export const APP_CODENAME = "LA EDICIÓN HORNEADA";
-export const APP_VERSION_ANTERIOR = "v476.8"; // LA MEDICIÓN HONESTA
+// (anterior) export const APP_VERSION = "v476.9";
+// ── v476.11 LA LUPA LIGERA — la hoja de la navegación, partida por donde se
+// pinta. `navegador.css` se carga en `layout.tsx`, así que TODO lo que llevaba
+// lo bajaba cada visita a cualquier sala (26.979 B · 5.131 B gz). Medido, 57 de
+// sus clases no aparecen en ningún `.tsx` fuera de `src/components/navegador/`:
+// el menú universal, las familias del Núcleo y la página /navegador entera. Esas
+// se van a `navegador-hoja.css`, que se carga con la página del navegador.
+// Resultado medido: la hoja global baja a 15.013 B (gz 3.622) y las salas dejan
+// de bajar 11.966 B (1.509 B gz) que no usan. Nada se borró: la otra mitad está
+// en su hoja, con su propio guardián de movimiento reducido. El menú universal
+// sigue declarado y sigue sin montarse (reversión del Dueño en v476.0).
+// (anterior) export const APP_VERSION = "v476.11";
+// (anterior) export const APP_CODENAME = "LA LUPA LIGERA";
+// ── v476.12 EL PESO EN SU SITIO — la hoja de todos, adelgazada a lo suyo.
+// `globals.css` se carga en `layout.tsx`: cada visita a cada página la baja
+// entera. Medido con el grafo de imports real de la casa (dinámicos incluidos),
+// de sus 283.113 B solo 127.427 B los usa un módulo que envuelve el layout:
+//   · 94.670 B los pinta el puñado de salas inmersivas (cuartel, sala, tierra,
+//     misión, universo, perfil, mundo, espía, worlds, mapas/taller, traductor)
+//     → `piel-salas.css`, importada por esas once páginas;
+//   · 61.324 B no los usa HOY ningún módulo alcanzable (restos de series v90,
+//     v135, v170…) → `sin-dueno.css`, conservada entera y declarada, ya no se
+//     envía;
+//   · `vivo.css` (12.822 B) solo lo pinta /orden → se carga ahí.
+// Resultado: cada visita baja 155.000 B menos (−23,4 KB gz). Nada se borró.
+// ── v476.13 EL REPARTO DE ARRIBA — el mismo criterio, en las demás hojas.
+// Aplicado a animaciones-generadas, operación, vida, pantallas, un-solo-mundo y
+// animaciones: lo que solo pintan ciertas páginas se va a `<hoja>-rutas.css`
+// (importada por esas páginas) y lo que hoy no usa nadie, a sin-dueno.css. Las
+// 14 hojas del layout bajan de 657.923 B a 453.319 B (gz 108.254), y lo que
+// deja de viajar en una visita normal son otros ~85.000 B. Se comprobó regla a
+// regla que ninguna se perdió (todas están en el resto, en su hoja de ruta o en
+// sin-dueno.css). Nada se borró.
+// ── v476.14 EL BARRIDO — la casa, medida de una en una.
+// Probando la casa a mano salió lo que ninguna prueba veía: la MISMA ruta
+// devolvía 200 en una pasada y 503 · error 1102 en la siguiente. La causa
+// medida: con el plan Free, varias peticiones simultáneas comparten los 10 ms
+// de CPU del isolate — con 12 en paralelo hasta /api/health devuelve 1102.
+// `tools/casa/barrido.mjs` recorre el censo real de rutas, de una en una, N
+// vueltas, y clasifica: estable · pide-entrada (400/401/403/405/422, que no es
+// fallo) · inestable · caída. Solo las caídas hacen fallar. Primer barrido
+// completo (317 rutas, 2 vueltas): 272 estables · 27 piden entrada · 18
+// inestables · 0 caídas. Se publica con el número, no con la impresión.
+// Y el despliegue deja su propio barrido en el log, como aviso declarado.
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
@@ -8269,6 +8315,9 @@ export const APP_VERSION_ANTERIOR = "v476.8"; // LA MEDICIÓN HONESTA
 // smoke producción: /escudo/detector 200 con catálogo horneado ·
 // /.well-known/security.txt 200 · /estado 200 · /api/health ok:true ·
 // sitemap con el bolsillo · cero librería nueva.
+export const APP_VERSION = "v476.16";
+export const APP_CODENAME = "LA FUENTE VERDADERA";
+export const APP_VERSION_ANTERIOR = "v476.13";
 export const APP_VERSION_LABEL = `${APP_VERSION} · ${APP_CODENAME}`;
 // v361.0 EL MAPA QUE EXPLICA — cuadragesima-cuarta ronda del autociclo, FASE 2
 // del mandato del Dueño: «también haz mapas como animados explicando conflictos

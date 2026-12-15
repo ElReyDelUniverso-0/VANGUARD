@@ -8,6 +8,9 @@
 import type { Metadata } from "next";
 import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import { PaginaAjustes } from "@/components/config/pagina-ajustes";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
+import "@/app/pantallas-rutas.css";
 
 export const metadata: Metadata = {
   title: "Ajustes de la casa · pantalla, rendimiento, letra y fondo",

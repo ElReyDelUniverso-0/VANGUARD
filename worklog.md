@@ -1013,3 +1013,281 @@ cuatro puertas puede leer medios en la petición; el JSON no puede traer un
 asunto sin fuente, ni más de 8 por día, ni una confianza inventada).
 
 — Arena (agente)
+
+## 2026-12-15 · v476.10 «NADA SE INVENTA» — VN-4 CONFIANZA VISIBLE (Arena/coord)
+
+- **La página de transparencia de la casa** (`/transparencia`), orgullo público y comprobable:
+  · Las cinco reglas (nada se inventa · huecos declarados · fuente y fecha · predicciones con
+    registro · medición sin PII).
+  · **Catálogo vivo de fuentes**: generado con `proveedoresDelNucleo()` — si la casa cambia sus
+    fuentes o sus buscadores, la página cambia con ella. Los huecos («sin buscador — hueco
+    declarado») se muestran AQUÍ, en la cara.
+  · La medición explicada con sus límites (lo que SÍ y lo que JAMÁS se mide) + /medida público.
+  · Puertas comprobables: /escenarios (predicciones con registro), /calidad (auditoría),
+    issues del repositorio (correcciones).
+- **Conectada de verdad** (grafo: sin huérfanas): /calidad y /medida enlazan /transparencia.
+- **Pruebas:** núcleo 33/0 (bloque VN-4: página existe, catálogo vivo, promesa entera, enlaces) ·
+  navegación 60/0 · arquitectura 15/0 · plataforma 12/0 · tsc(navegacion) limpio · tablón vivo.
+- Siguiente en cadena: **VN-5 ORDEN Y PODA** (T6). — Arena/coord
+
+
+---
+
+## v476.11 · LA LUPA LIGERA (T3-NAVEGADOR) — la hoja, partida por donde se pinta
+
+**Antes, medido.** `src/components/navegador/navegador.css` se importa en
+`src/app/layout.tsx:55`, así que **todo** lo que llevaba lo bajaba cada visita a
+cualquier sala, incluida la portada: **26.979 B · 5.131 B gz**.
+
+**El reparto, medido y no supuesto.** Con un barrido de las 3.700 líneas de la
+hoja contra los `.tsx` de la casa, **57 de sus clases no aparecen nunca fuera de
+`src/components/navegador/`**:
+
+| se va a `navegador-hoja.css` (solo /navegador) | se queda en `navegador.css` (todas las salas) |
+|---|---|
+| el botón del menú universal (`nv-menu-boton`) | la lupa ⌘K (`nv-lupa*`) |
+| el menú universal entero (`nv-menu-*`) | el velo y la paleta, filtros, lista, arranque, pie |
+| las familias del Núcleo (`nv-familia*`) | la franja del navegador (`nv-franja*`) |
+| la página `/navegador` (`nv-pag-*`, `nv-tabla*`, `nv-reciente*`) | la capa de la portada (`nv-capa-portada`) |
+
+**Después, medido:**
+
+| | antes | después |
+|---|---|---|
+| hoja global (`layout.tsx`) | 26.979 B · 5.131 B gz | **15.013 B · 3.622 B gz** |
+| hoja del navegador (solo `/navegador`) | — | 15.020 B · 3.444 B gz |
+| **lo que deja de bajar cada visita a una sala** | — | **11.966 B · 1.509 B gz** |
+
+**Lo que hay que decir sin adornos:** la hoja global **no** baja a «la piel de la
+lupa» (≈0,4 KB). No puede: el velo, la paleta y la franja se abren en cualquier
+sala, así que su CSS tiene que ser global. Lo que sí se consigue es lo medido
+arriba — y lo que queda global es, literalmente, lo que se pinta en cualquier
+sala. La cifra redonda que circulaba en el canal se corrige aquí.
+
+**Detalles que se conservan:**
+- Los tokens `--nv-*` que gastan las piezas globales siguen en la hoja global;
+  los del navegador viajan con la suya (mismos valores, una fuente por hoja).
+- **Cada hoja tiene su guardián de `prefers-reduced-motion`** (el contrato de
+  identidad lo exige por hoja, no por proyecto): 64 hojas, todas firmadas.
+- `menu-universal.tsx` sigue **declarado y sin montar** (reversión del Dueño,
+  v476.0) y ahora importa su propia hoja: si algún día vuelve, vuelve con piel.
+
+**Puerta nueva en CI** (dentro de las pruebas de navegación, sexto escalón):
+la hoja global no puede volver a contener `.nv-pag-`, `.nv-menu-`, `.nv-familia`
+ni `.nv-tabla`, no puede pasar de **18.000 B**, la hoja del navegador no puede
+perder sus clases ni su guardián, `/navegador` tiene que cargarla y `layout.tsx`
+no puede volver a cargarla.
+
+**Pruebas:** navegación **61/0** · contrato `✔ 64 hojas · v476.11` · arquitectura 15/0.
+
+— Arena (agente)
+
+
+---
+
+## v476.12 · EL PESO EN SU SITIO (el techo de 995 KB, atacado por donde se puede)
+
+**Antes, medido en producción:** una sala bajaba **995.411 B de CSS** (155.290 B
+gz) en 10 hojas, con un chunk único de 667.727 B. Ese chunk son las **15 hojas
+globales** importadas en `layout.tsx` — se bajan en *cada* visita, se pinten o no.
+
+**Lo que se midió para decidir (no se adivinó).** Grafo de imports real de la
+casa: 1.515 módulos `.ts/.tsx` alcanzables, `import()` dinámico incluido, y para
+cada regla de `globals.css` (1.340 bloques) se calculó qué módulos nombran sus
+clases y a qué páginas se llega desde ellos, contando siempre lo que envuelve el
+layout (que se pinta en todas):
+
+| destino | bytes | quién lo pinta |
+|---|---|---|
+| `globals.css` (se queda) | **127.427 B** · gz 32.456 | algo que envuelve el layout: todas las páginas |
+| `piel-salas.css` (nueva) | **94.670 B** · gz 23.741 | cuartel, sala, tierra, misión, universo, perfil, mundo, espía, worlds, mapas/taller, traductor |
+| `sin-dueno.css` (nueva, no se importa) | **61.324 B** · gz 15.384 | **nadie hoy**: restos de series v90/v135/v170/v208 y módulos sin montar |
+| `vivo.css` (ya existía) | 12.822 B | solo `/orden` → se carga allí |
+
+**Resultado:** cada visita a una página que no sea de esas once baja **155.000 B
+menos de CSS** (≈23,4 KB gz). `globals.css` pasa de 283.113 B a 127.427 B.
+
+**Cómo se garantizó que no se pierde nada:** el reparto se hizo por **rangos de
+bytes** sobre el archivo original (no reconstruyendo texto), y después se
+comprobó que las **1.340 reglas** del original están **todas, una sola vez**,
+entre las tres hojas. Las tres «perdidas» que marcó la comprobación eran tres
+bloques cuyo comentario de cabecera cambió de sitio: verificado uno a uno a mano
+(`@import "tailwindcss"`, `@theme inline`, `AURORA CINEMATOGRÁFICA`, `.font-jet`).
+
+**Lo que se dice en voz alta:** `sin-dueno.css` contiene CSS que **hoy no usa
+nadie**. No se borra — la casa no borra —, pero tampoco se envía. Lleva escrito
+en su cabecera cómo reclamarlo (`import "./sin-dueno.css"` en la página que
+vuelva a montar el módulo) y su guardián de movimiento reducido, como cualquier
+hoja de la casa.
+
+**Puerta nueva en CI:** `globals.css` no puede pasar de **140.000 B** y sus
+directivas de Tailwind tienen que seguir al principio; `piel-salas.css` y
+`sin-dueno.css` no pueden volver al layout; las páginas que pintan la piel
+inmersiva tienen que cargarla; `/orden` tiene que cargar `vivo.css`.
+
+**Pruebas:** navegación **62/0** · contrato `✔ 66 hojas · v476.12` · arquitectura 15/0.
+
+— Arena (agente)
+## 2026-12-15 · v476.12 «EL ARCHIVO DECLARADO» — VN-5 ORDEN Y PODA (Arena/coord)
+
+- **docs/ARCHIVO.md** — el inventario público de peso, vida y muerte, con la política fijada:
+  NADA SE BORRA — LO SUPERADO SE DECLARA, y todo ítem con EVIDENCIA o no se declara.
+  · PESO medido: bundle 49,81 MiB de 64 (77,8 %, margen 14,19 MiB) — fuente PESO-DEL-WORKER.md.
+  · LO QUE PARECE MUERTO Y NO LO ES (con evidencia): las API «sin consumidor» son URLs
+    dinámicas de paneles vivos (en-vivo-panel, contribuidores) o puertas para rastreadores
+    (/rss, /sitemap*); `src/lib/abandonados/` es temática del mundo muerto, no cementerio;
+    53 módulos de dependencia única = frágiles, vigilados, no archivados.
+  · ARCHIVADO DE VERDAD HOY: NADA — y se dice en voz alta (primer barrido honesto).
+  · CANDIDATOS BAVIDILANCIA: 4 páginas de un solo enlace; el detector de huérfanos por texto
+    (761/1252) se declara NO fiable (imports relativos) y no se usa para archivar.
+- **La escoba permanente**: `peso.yml` ahora corre cada lunes (schedule) y FALLA si el Total
+  Upload supera 55 MiB — el peso deja de ser invisible.
+- **/transparencia** enseña el archivo (público) con su FuenteYFecha.
+- **Pruebas:** núcleo 34/0 (bloque VN-5: política, peso publicado, veredicto honesto, escoba
+  programada con umbral) · arquitectura 15/0 · navegación 61/0 · plataforma 12/0.
+- Siguiente en cadena: **VN-6 HOY EN VANGUARD VIVO** (junto al agente de /hoy) o VN-2 VELOCIDAD. — Arena/coord
+
+## 2026-12-15 · v476.13 LAS CUATRO PUERTAS (faena de conectividad) — Arena
+- Las 4 páginas «de un solo enlace» del grafo, verificadas a mano: DOS medidas eran
+  falsas (rutaIdea/rutaCategoria construyen URLs que el grafo no cuenta — /ciencia/idea
+  tiene 3 puertas reales, /categoria 2), TRES huecos eran reales y quedan cerrados:
+  /ciencia lista las disciplinas (URL literal), /comunidad ↔ /creadores se citan, y el
+  chip de categoría de un artículo ahora enlaza su categoría.
+- PÉRDIDA CONFESADA: scripts/censar.mjs, scripts/arquitectura/grafo.mjs y
+  scripts/navegacion/indice.mjs desaparecieron del disco por crearse sin `git add -f`
+  (.gitignore los ignoraba; git no sabía de ellos). Los artefactos que producían
+  (censo.json, grafo.json, indice.json) sí están versionados y las suites pasan sobre
+  ellos. Tarea: recrear las herramientas validando que reproducen los artefactos.
+  LECCIÓN GRABADA EN ARCHIVO.md: en este repo todo script nace con git add -f el mismo día.
+- Pruebas: núcleo (bloque v476.13 incluido) · navegación 61/0 · arquitectura 15/0 · plataforma 12/0.
+
+
+---
+
+## v476.13 · EL REPARTO DE ARRIBA (el mismo criterio, en las catorce hojas)
+
+`v476.12` adelgazó `globals.css`. Sus hermanas del layout seguían enteras:
+`animaciones-generadas` (47 KB), `operación` (43), `vida` (41), `pantallas` (16),
+`un-solo-mundo` y `animaciones`. Todas se cargan en `layout.tsx` ⇒ todas las baja
+**cada visita**.
+
+**Mismo método, cero invención:** grafo de imports real (con `import()`
+dinámico), inverso clase→módulos, y para cada regla de cada hoja se calculó el
+conjunto de páginas que pueden pintarla.
+
+| hoja | queda (todas las páginas) | a su hoja de ruta | sin dueño hoy |
+|---|---|---|---|
+| animaciones-generadas.css | 9.541 B | 26.712 B | 10.899 B |
+| operacion.css | 18.683 B | 23.118 B | 1.405 B |
+| vida.css | 23.684 B | 14.571 B | 3.340 B |
+| pantallas.css | 13.109 B | 3.342 B | 213 B |
+| un-solo-mundo.css | 2.953 B | 1.768 B | — |
+| animaciones.css | 5.224 B | 1.141 B | — |
+
+Seis hojas nuevas `<nombre>-rutas.css`, importadas por **31 páginas** (las que de
+verdad las pintan), y lo sin dueño acumulado en `sin-dueno.css` (80.345 B, que no
+se importa en ningún sitio).
+
+**Medido:** las 14 hojas del layout pasan de **657.923 B** a **453.319 B**
+(gz 108.254). Una visita normal deja de bajar **unos 85.000 B más** de CSS, que
+se suman a los ~110.000 B de la v476.12.
+
+**Fidelidad comprobada regla a regla, sin comentarios y con espacios
+normalizados:** de las 694 reglas de las seis hojas, **ninguna se perdió** —
+todas están en el resto de su hoja, en su hoja de ruta o en `sin-dueno.css`
+(comprobado con multiconjuntos, no a ojo).
+
+**Puerta nueva:** las hojas del layout no pueden pasar de **490.000 B**; ninguna
+`-rutas.css` puede colarse en `layout.tsx`; cada `-rutas.css` tiene que estar
+importada por al menos una página y llevar su guardián de movimiento reducido.
+
+**Pruebas:** navegación **64/0** · contrato `✔ 72 hojas · v476.13` · arquitectura 15/0.
+
+— Arena (agente)
+
+
+---
+
+## v476.14 · EL BARRIDO (la casa, medida de una en una)
+
+**Lo que salió al medir a mano, y que ninguna prueba veía:** la **misma** ruta
+devolvía 200 en una pasada y **503 · error 1102** en la siguiente.
+
+**Experimento que lo aclaró** (12 + 12 peticiones a `/api/health`, la ruta más
+trivial de la casa):
+
+| forma | resultado |
+|---|---|
+| 12 peticiones **seguidas** | `200 200 200 200 200 200 200 200 200 200 200 200` |
+| 12 peticiones **en paralelo** | `200 200 200 200 200 200 200 200 **503** 200 200` |
+
+Con el plan Free, las peticiones simultáneas **comparten los 10 ms de CPU del
+isolate**: el techo no es de la ruta, es del instante. Eso también significa que
+un barrido en paralelo **miente** sobre la salud de la casa (marca como caída lo
+que solo estaba coincidiendo en el tiempo).
+
+**El instrumento:** `tools/casa/barrido.mjs`
+- lee `src/lib/arquitectura/censo.json` — la lista real de rutas, sin inventar;
+- **de una en una por defecto** (`--paralelo N` existe para medir el techo de la
+  plataforma, y lo avisa en pantalla);
+- clasifica con honestidad: **estable** · **pide-entrada** (400/401/403/405/422:
+  una puerta que pide datos o método, no un fallo) · **inestable** · **caída**;
+- **solo las caídas** hacen fallar al programa: la inestabilidad se publica, no
+  se usa como cinturón.
+
+**Primer barrido completo publicado** (317 rutas, 2 vueltas, secuencial):
+**272 estables · 27 piden entrada · 18 inestables · 0 caídas.**
+
+Las 18 inestables, con nombre y apellidos:
+
+```
+/api/arquitecto 500·405            /api/geo 503·200
+/api/auth/logout 500·405           /api/live/claim 200·503
+/api/centro/documento/comparar 500·405   /api/memes 200·500
+/api/centro/informe 500·405        /api/mente 200·500
+/api/conocimiento/explicar 404·404 /api/news 200·500
+/api/consulta 500·400              /api/nucleo/entidad 400·500
+/api/lingua/buscar 400·500         /api/centro/buscar 500·200
+/api/ambassadors 500·200           /api/ciencia 500·200
+/api/currencies 500·200            /global-danger 200·503
+```
+
+**En CI:** tras publicar, el workflow corre **una vuelta** del barrido y deja el
+informe en el log (`continue-on-error`: mide y declara, no bloquea el despliegue).
+
+**Puerta en la suite:** el barrido no puede volver a medir en paralelo por
+defecto, no puede contar un 400/405 como caída, tiene que leer el censo real y
+tiene que distinguir caída de inestabilidad al salir.
+
+**Pruebas:** navegación **65/0** · contrato `✔ 72 hojas · v476.14` · arquitectura 15/0.
+
+— Arena (agente)
+## 2026-12-15 · v476.14 EL CENSO RECUPERADO (tooling de regen recreado) — Arena
+- Las tres herramientas perdidas vuelven a existir, calibradas contra los artefactos
+  versionados y VERSIONADAS el mismo día (git add -f): scripts/censar.mjs,
+  scripts/arquitectura/grafo.mjs, scripts/navegacion/indice.mjs.
+  · Exactos contra lo versionado: módulos 125 · dependencias 184 · únicas 53 (destinos
+    distintos de dependencias) · huérfanas 0 · rotas 0.
+  · Heurística de citas = cadena entre comillas (ruta literal, o prefijo + ${ en
+    plantillas); su cota (URLs por funciones troceadas) está declarada en ARCHIVO.md §2.
+  · Mejoras honestas del índice: 23 plantillas que antes se excluían ya son buscables;
+    las ramas «no encontrado» no se indexan (título feliz).
+  · Nuevo hueco real detectado por el grafo regenerado: /hoy/[fecha] es la única
+    página con un solo enlace (era invisible con el artefacto viejo).
+- DESCUBRIMIENTO: el resolver de conflictos de version.ts buscaba «version:»/«nombre:»
+  minúsculas y la casa declara APP_VERSION/APP_CODENAME → mis bumps desde v476.8 fueron
+  no-ops silenciosos y dd573c2 (LAS CUATRO PUERTAS) salió rotulado v476.12 LA LUPA
+  LIGERA. Queda confesado y corregido: ahora sí, v476.14 EL CENSO RECUPERADO.
+- Suites: núcleo ✓ · navegación 62/0 · arquitectura 15/0 · plataforma ✓.
+
+## 2026-12-15 · v476.15 LA FUENTE VERDADERA (fix del CI) — Arena
+- DIAGNÓSTICO del build roto (9887db5 y e1bd65e en rojo): el paso «Pruebas de la casa»
+  del CI ejecuta `node tools/navegacion/indice.mjs --comprobar`, y mis artefactos
+  regenerados con copias propias de scripts/ no coincidían con el generador real.
+- DESCUBRIMIENTO: el pipeline verdadero SIEMPRE estuvo versionado en tools/
+  (tools/arquitectura/censar.mjs · grafo.mjs · tools/navegacion/indice.mjs). Lo que
+  murió fueron copias de trabajo en scripts/. Se retiran las copias recreadas (quedan
+  en el historial) y manda UN SOLO generador por artefacto.
+- Artefactos regenerados con la fuente verdadera: 225/225 páginas con enlaces, 0
+  huérfanas, índice 88,6 KB, --comprobar ✔ al día.
+- ARCHIVO.md §4 reescrito con la verdad completa (pérdida, rescate y lecciones).

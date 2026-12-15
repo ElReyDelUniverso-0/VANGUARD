@@ -140,6 +140,62 @@ async function parteA() {
     }
   });
 
+  await verificar("v476.10 VN-4 · la confianza visible: /transparencia existe, se enlaza y el catálogo es vivo", () => {
+    const pagina = readFileSync(join(RAIZ, "src/app/transparencia/page.tsx"), "utf8");
+    const calidad = readFileSync(join(RAIZ, "src/app/calidad/page.tsx"), "utf8");
+    const medida = readFileSync(join(RAIZ, "src/app/medida/page.tsx"), "utf8");
+    afirmar(pagina.includes("NADA SE INVENTA"), "falta el grito de la casa en /transparencia");
+    // el catálogo de fuentes NO está escrito a mano: sale del código vivo
+    afirmar(pagina.includes("proveedoresDelNucleo"), "/transparencia no genera el catálogo del código (mentiría a mano)");
+    // la medición se explica con sus límites (sin PII) y se enlaza el panel
+    afirmar(pagina.includes("/medida") && pagina.includes("JAMÁS"), "la promesa de medición no se publica entera");
+    // la página está CONECTADA (el grafo la exige: sin huérfanas)
+    afirmar(calidad.includes('href="/transparencia"'), "/calidad no enlaza /transparencia");
+    afirmar(medida.includes('href="/transparencia"'), "/medida no enlaza /transparencia");
+  });
+
+  await verificar("transparencia distingue entregar una consulta de contar una búsqueda", () => {
+    const pagina = readFileSync(join(RAIZ, "src/app/transparencia/page.tsx"), "utf8").replace(/\s+/g, " ");
+    afirmar(pagina.includes("envía tu consulta al servidor de Vanguard"), "no explica quién procesa la consulta del Núcleo");
+    afirmar(pagina.includes("no se envía al sistema de medición"), "la consulta parece formar parte de los recuentos");
+    afirmar(!/jamás sale del aparato/i.test(pagina), "la página promete una búsqueda local que no existe");
+  });
+
+  await verificar("v476.12 VN-5 · el archivo declarado: inventario público y escoba permanente del peso", () => {
+    const archivo = readFileSync(join(RAIZ, "docs/ARCHIVO.md"), "utf8");
+    const pagina = readFileSync(join(RAIZ, "src/app/transparencia/page.tsx"), "utf8");
+    const peso = readFileSync(join(RAIZ, ".github/workflows/peso.yml"), "utf8");
+    // nada se borra: lo superado se declara, con evidencia
+    afirmar(archivo.includes("NADA SE BORRA"), "docs/ARCHIVO.md no fija la política del archivo");
+    afirmar(archivo.includes("49,81"), "el inventario no publica el peso medido de la casa");
+    afirmar(archivo.includes("Nada."), "el inventario no declara en voz alta qué está archivado hoy");
+    // lo que parece muerto y no lo es, con evidencia (nada de falsos positivos)
+    afirmar(archivo.includes("PARECE MUERTO Y NO LO ES"), "falta el veredicto honesto de lo que solo parece muerto");
+    // la escoba es permanente: programada y con umbral que falla
+    afirmar(peso.includes("schedule:"), "la escoba del peso no está programada (sigue siendo manual)");
+    afirmar(peso.includes("56320"), "la escoba del peso no tiene umbral de fallo");
+    // el listado es PÚBLICO: la transparencia lo enseña
+    afirmar(pagina.includes("ARCHIVO.md"), "/transparencia no publica el archivo declarado");
+  });
+
+  await verificar("v476.13 · las cuatro puertas: las páginas de un solo enlace ya no lo son", () => {
+    const ciencia = readFileSync(join(RAIZ, "src/app/ciencia/page.tsx"), "utf8");
+    const comunidad = readFileSync(join(RAIZ, "src/app/comunidad/page.tsx"), "utf8");
+    const creadores = readFileSync(join(RAIZ, "src/app/creadores/page.tsx"), "utf8");
+    const entrada = readFileSync(join(RAIZ, "src/app/conocimiento/enciclopedia/[slug]/page.tsx"), "utf8");
+    const archivo = readFileSync(join(RAIZ, "docs/ARCHIVO.md"), "utf8");
+    // /ciencia ahora enlaza cada disciplina con URL literal
+    afirmar(ciencia.includes("/ciencia/disciplina/${d.id}"), "/ciencia no lista las disciplinas");
+    // comunidad y creadores se citan en las dos direcciones
+    afirmar(comunidad.includes("/creadores") && creadores.includes("/comunidad"), "comunidad y creadores no se citan");
+    // el chip de categoría de un artículo es clicable
+    afirmar(entrada.includes("/conocimiento/enciclopedia/categoria/${a.categoria}"), "el chip de categoría no enlaza su categoría");
+    // la cota del grafo (rutaIdea, rutaCategoria) está DECLARADA, no escondida
+    afirmar(archivo.includes("rutaIdea()"), "ARCHIVO.md no declara la cota del grafo");
+    // y la pérdida de tooling está confesada con su lección
+    afirmar(archivo.includes("git add -f"), "ARCHIVO.md no confiesa la pérdida del tooling de regen");
+  });
+
   await verificar("cada ruta del censo existe de verdad en src/app/", () => {
     for (const r of rutas) {
       const rel = r === "/" ? "src/app/page.tsx" : `src/app${r}/page.tsx`;
@@ -316,6 +372,23 @@ async function parteA() {
     afirmar(!/lat:\s*-?\d/.test(pag) && !/lng:\s*-?\d/.test(pag), "¡la página del teatro declara coordenadas literales!");
     // el teatro sin sala declara la ausencia, no la finge
     afirmar(pag.includes("no inventa puntos"), "la ausencia de frentes no se declara honesta");
+  });
+
+  await verificar("Atlas filtra países reales por acentos, capital y código sin tocar el catálogo", async () => {
+    const { build } = await import("esbuild");
+    const { outputFiles } = await build({
+      stdin: { contents: `export {filtrarAtlas,textoAtlas} from './src/lib/atlas-filtro';
+        export {PAISES_ATLAS} from './src/lib/atlas-data'; export {POR_ISO2} from './src/lib/geo-paises';`, resolveDir: RAIZ },
+      bundle: true, write: false, platform: "node", format: "esm",
+    });
+    const { filtrarAtlas, textoAtlas, PAISES_ATLAS, POR_ISO2 } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`);
+    const fichas = PAISES_ATLAS.map((p) => ({ id: p.id, texto: textoAtlas(`${p.nombre} ${p.capital}`),
+      siglas: [p.id, POR_ISO2.get(p.id)?.iso3.toLowerCase()].filter(Boolean) }));
+    for (const q of ["repUblica dominicana", "  Santo   Domingo ", "DO", "dom"]) {
+      afirmar(filtrarAtlas(fichas, q).map((p) => p.id).join() === "do", `no encontró la ficha correcta para ${q}`);
+    }
+    afirmar(filtrarAtlas(fichas, "__sin_coincidencias__").length === 0, "inventó una coincidencia");
+    afirmar(filtrarAtlas(fichas, " ") === fichas && fichas.length === PAISES_ATLAS.length, "el filtro alteró el listado original");
   });
 
   await verificar("EL ATLAS: la ficha vg:pais proyecta el atlas + los frentes sin inventar nada (v228)", () => {

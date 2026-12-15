@@ -14,6 +14,8 @@ import { SITE_URL } from "@/lib/site";
 import { ARTICULOS, articulosDeArea, articulosDeTipo, FECHA_ES } from "@/lib/editorial";
 import { AREAS_EDITORIALES, puertasClasicas } from "@/lib/editorial/areas";
 import { cola, VENTANA } from "@/lib/editorial/calendario";
+// v476.13 · hojas de ruta: solo lo que esta página pinta.
+import "@/app/operacion-rutas.css";
 
 export const metadata: Metadata = {
   title: "La redacción de Vanguard — biblioteca de geopolítica, historia, economía y conflictos",
