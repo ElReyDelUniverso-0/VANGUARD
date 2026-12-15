@@ -6707,6 +6707,8 @@
 // (versión anterior) export const APP_VERSION = "v476.15";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 
+// (versión anterior) export const APP_VERSION = "v476.16";
+// (codename anterior) export const APP_CODENAME = "LA FUENTE VERDADERA";
 // (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
@@ -8014,6 +8016,9 @@
 export const APP_VERSION = "v476.14";
 export const APP_CODENAME = "EL BARRIDO";
 export const APP_VERSION_ANTERIOR = "v476.13"; // EL REPARTO DE ARRIBA
+export const APP_VERSION = "v476.16";
+export const APP_CODENAME = "LA FUENTE VERDADERA";
+export const APP_VERSION_ANTERIOR = "v476.13"; // EL REPARTO DE ARRIBA (la casa) — y con él, sin rótulo propio, LAS CUATRO PUERTAS y EL CENSO RECUPERADO
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

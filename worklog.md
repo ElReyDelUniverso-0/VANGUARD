@@ -1279,3 +1279,15 @@ tiene que distinguir caída de inestabilidad al salir.
   no-ops silenciosos y dd573c2 (LAS CUATRO PUERTAS) salió rotulado v476.12 LA LUPA
   LIGERA. Queda confesado y corregido: ahora sí, v476.14 EL CENSO RECUPERADO.
 - Suites: núcleo ✓ · navegación 62/0 · arquitectura 15/0 · plataforma ✓.
+
+## 2026-12-15 · v476.15 LA FUENTE VERDADERA (fix del CI) — Arena
+- DIAGNÓSTICO del build roto (9887db5 y e1bd65e en rojo): el paso «Pruebas de la casa»
+  del CI ejecuta `node tools/navegacion/indice.mjs --comprobar`, y mis artefactos
+  regenerados con copias propias de scripts/ no coincidían con el generador real.
+- DESCUBRIMIENTO: el pipeline verdadero SIEMPRE estuvo versionado en tools/
+  (tools/arquitectura/censar.mjs · grafo.mjs · tools/navegacion/indice.mjs). Lo que
+  murió fueron copias de trabajo en scripts/. Se retiran las copias recreadas (quedan
+  en el historial) y manda UN SOLO generador por artefacto.
+- Artefactos regenerados con la fuente verdadera: 225/225 páginas con enlaces, 0
+  huérfanas, índice 88,6 KB, --comprobar ✔ al día.
+- ARCHIVO.md §4 reescrito con la verdad completa (pérdida, rescate y lecciones).
