@@ -6703,8 +6703,8 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (codename anterior) export const APP_CODENAME = "EL BARRIDO";
-// (versión anterior) export const APP_VERSION = "v476.15";
+// (codename anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
+// (versión anterior) export const APP_VERSION = "v476.17";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 
 // (versión anterior) export const APP_VERSION = "v476.16";
@@ -8013,6 +8013,19 @@
 // completo (317 rutas, 2 vueltas): 272 estables · 27 piden entrada · 18
 // inestables · 0 caídas. Se publica con el número, no con la impresión.
 // Y el despliegue deja su propio barrido en el log, como aviso declarado.
+// ── v476.17 LA SALA QUE RESPIRA — /espia deja de caerse (renumerada: otro
+// agente publicó v476.16 «LA FUENTE VERDADERA» mientras yo cerraba esta).
+// Medido: GET /espia → 503 · error 1102 ESTABLE (no intermitente). La sala hacía
+// en cada petición 3 lecturas RSS (ONU, OCHA, OMS, OPCW) + 3 consultas Prisma
+// sobre 2.012 cables. Con el plan Free (10 ms de CPU) eso no cabe, y
+// `revalidate = false` no la salva porque el motor la renderiza al vuelo.
+// `tools/espia/hornear.mjs` la cocina en CI con LAS MISMAS funciones de
+// src/lib/espia.ts y escribe src/lib/espia/horneada.json; la sala solo LEE.
+// Cero red, cero BD, cero 1102. La frescura se dice: `generado` viaja en el
+// dato. Y lo que no llegó se declara: fuente en «SIN SEÑAL», no relleno.
+export const APP_VERSION = "v476.18";
+export const APP_CODENAME = "CONVERSACIONES REALES";
+export const APP_VERSION_ANTERIOR = "v476.17";
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
@@ -8315,9 +8328,9 @@
 // smoke producción: /escudo/detector 200 con catálogo horneado ·
 // /.well-known/security.txt 200 · /estado 200 · /api/health ok:true ·
 // sitemap con el bolsillo · cero librería nueva.
-export const APP_VERSION = "v476.16";
-export const APP_CODENAME = "LA FUENTE VERDADERA";
-export const APP_VERSION_ANTERIOR = "v476.13";
+// (anterior) export const APP_VERSION = "v476.16";
+// (anterior) export const APP_CODENAME = "LA FUENTE VERDADERA";
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.13";
 export const APP_VERSION_LABEL = `${APP_VERSION} · ${APP_CODENAME}`;
 // v361.0 EL MAPA QUE EXPLICA — cuadragesima-cuarta ronda del autociclo, FASE 2
 // del mandato del Dueño: «también haz mapas como animados explicando conflictos

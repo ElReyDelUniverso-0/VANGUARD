@@ -36,6 +36,8 @@ export type Pieza = {
   fuente: string;
   /** Artículo del cable principal; puede faltar en hornadas anteriores. */
   urlOriginal?: string;
+  /** Solo del cable principal; no atribuir a un medio el resumen de otro. */
+  resumenOriginal?: string;
   /** cuántos cables distintos cubren el mismo asunto */
   cobertura: number;
   /** medios distintos que lo publican */
@@ -173,6 +175,7 @@ export function agruparAsuntos(notas: NotaHoy[], fecha: string, tope = 8): Pieza
       resumen: (conResumen.resumen || "").trim(),
       fuente: principal.fuente,
       urlOriginal: enlaceOriginal(principal.url),
+      resumenOriginal: (principal.resumen || "").trim() || undefined,
       cobertura: grupo.length,
       fuentes,
       fecha: principal.fecha,

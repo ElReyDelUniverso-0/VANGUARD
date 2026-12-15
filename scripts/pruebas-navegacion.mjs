@@ -850,6 +850,29 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
   afirmar(/process\.exit\(cuenta_por_estado\["caída"\]/.test(t), "el barrido no distingue caída de inestabilidad al salir");
 });
 
+
+await verificar("v476.15 · la sala de espía ya no cocina en la petición (el 1102 estable, cerrado)", () => {
+  const pag = readFileSync(join(RAIZ, "src", "app", "espia", "page.tsx"), "utf8");
+  afirmar(/HORNEADA_ESPIA/.test(pag), "la sala no lee su hornada");
+  for (const viva of ["leerEscuchas", "movimientosDeGobierno", "indiceTension", "formaDeLaSemana"]) {
+    afirmar(!new RegExp(`\\b${viva}\\(`).test(pag), `la sala sigue llamando a ${viva}() dentro de la petición (1102)`);
+  }
+  const json = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "espia", "horneada.json"), "utf8"));
+  afirmar(typeof json.generado === "number" && json.generado > 0, "la hornada no dice cuándo se coció");
+  for (const clave of ["escuchas", "movimientos", "tension", "forma"]) {
+    afirmar(clave in json, `la hornada no trae «${clave}»: la sala se quedaría muda`);
+  }
+  afirmar(Array.isArray(json.escuchas) && json.escuchas.length > 0, "la hornada no trae ni una fuente");
+  for (const f of json.escuchas) {
+    afirmar(typeof f.nombre === "string" && (f.estado === "VIVA" || f.estado === "SIN SEÑAL"),
+      `${f.nombre}: estado inventado (solo VIVA o SIN SEÑAL, y se dice)`);
+  }
+  const horno = readFileSync(join(RAIZ, "tools", "espia", "hornear.ts"), "utf8");
+  afirmar(/leerEscuchas/.test(horno) && /indiceTension/.test(horno), "el horno no usa las funciones reales de la casa");
+  const ci = readFileSync(join(RAIZ, ".github", "workflows", "cloudflare.yml"), "utf8");
+  afirmar(/tools\/espia\/hornear\.mjs/.test(ci), "el CI no cocina la sala de espía: se publicaría una hornada vieja");
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

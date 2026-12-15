@@ -1,0 +1,367 @@
+{
+ "generado": 1797350179535,
+ "escuchas": [
+  {
+   "id": "onu",
+   "nombre": "ONU Noticias",
+   "etiqueta": "ORGANIZACIÓN MUNDIAL",
+   "estado": "VIVA",
+   "items": [
+    {
+     "titulo": "\"Imperfecta, sí. Pero imprescindible\": Guterres hace balance de una década al frente de la ONU",
+     "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542297",
+     "fecha": "2026-12-14T12:00:00.000Z"
+    },
+    {
+     "titulo": "Ucrania, agricultores, colonialismo… Las noticias del lunes",
+     "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542295",
+     "fecha": "2026-12-14T12:00:00.000Z"
+    },
+    {
+     "titulo": "El Niño amenaza a más de dos millones de niños en Burundi",
+     "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542294",
+     "fecha": "2026-12-14T12:00:00.000Z"
+    },
+    {
+     "titulo": "La violencia creciente en el Nilo Azul de Sudán desplaza a miles de personas",
+     "enlace": "https://news.un.org/feed/view/es/story/2026/12/1542293",
+     "fecha": "2026-12-14T12:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "onu-prensa",
+   "nombre": "Sala de Prensa de la ONU",
+   "etiqueta": "ORGANIZACIÓN MUNDIAL · PRENSA",
+   "estado": "VIVA",
+   "items": [
+    {
+     "titulo": "Security Council, 10298th Meeting (AM) Libya",
+     "enlace": "https://press.un.org/en/blog/sc16542",
+     "fecha": "2026-12-15T03:58:43.000Z"
+    },
+    {
+     "titulo": "Security Council, 10297th Meeting (AM) Haiti",
+     "enlace": "https://press.un.org/en/blog/sc16541",
+     "fecha": "2026-12-15T03:54:33.000Z"
+    },
+    {
+     "titulo": "Peace Must Be Sustained and Renewed through United Nations, Secretary-General Tells General Assembly",
+     "enlace": "https://press.un.org/en/2026/sgsm23413.doc.htm",
+     "fecha": "2026-12-15T00:46:19.000Z"
+    },
+    {
+     "titulo": "As UN Secretary-General Reaches Term End, General Assembly Lauds Him for Efforts to Tackle COVID-19, Bolster Multilateralism, Mitigate Climate Change",
+     "enlace": "https://press.un.org/en/2026/ga12817.doc.htm",
+     "fecha": "2026-12-14T23:47:26.000Z"
+    }
+   ]
+  },
+  {
+   "id": "ocha",
+   "nombre": "ReliefWeb — OCHA",
+   "etiqueta": "HUMANITARIO · NACIONES UNIDAS",
+   "estado": "SIN SEÑAL",
+   "items": []
+  },
+  {
+   "id": "oms",
+   "nombre": "OMS",
+   "etiqueta": "ORGANIZACIÓN MUNDIAL · SALUD",
+   "estado": "VIVA",
+   "items": [
+    {
+     "titulo": "New WHO technical package to help countries improve health data for COVID-19 response and beyond",
+     "enlace": "https://www.who.int/news/item/27-08-2020-new-who-technical-package-health-data-for-covid-19-response",
+     "fecha": "2026-10-10T07:49:45.000Z"
+    },
+    {
+     "titulo": "COVID-19 disrupting mental health services in most countries, WHO survey",
+     "enlace": "https://www.who.int/news/item/05-10-2020-covid-19-disrupting-mental-health-services-in-most-countries-who-survey",
+     "fecha": "2020-10-06T16:42:38.000Z"
+    },
+    {
+     "titulo": "Global partnership to make available 120 million affordable, quality COVID-19 rapid tests for low- and middle-income countries",
+     "enlace": "https://www.who.int/news/item/28-09-2020-global-partnership-to-make-available-120-million-affordable-quality-covid-19-rapid-tests-for-low--and-middle-income-countries",
+     "fecha": "2020-09-28T18:37:30.000Z"
+    },
+    {
+     "titulo": "Managing the COVID-19 infodemic: Promoting healthy behaviours and mitigating the harm from misinformation and disinformation",
+     "enlace": "https://www.who.int/news/item/23-09-2020-managing-the-covid-19-infodemic-promoting-healthy-behaviours-and-mitigating-the-harm-from-misinformation-and-disinformation",
+     "fecha": "2020-09-23T13:51:01.000Z"
+    }
+   ]
+  },
+  {
+   "id": "opcw",
+   "nombre": "OPCW",
+   "etiqueta": "DESARME · ARMAS QUÍMICAS",
+   "estado": "VIVA",
+   "items": [
+    {
+     "titulo": "Statement by the Director-General of the OPCW, Sabrina Dallafior, to the United Nations Security Council",
+     "enlace": "https://www.opcw.org/media-centre/speeches-statements/2026/12/statement-director-general-opcw-sabrina-dallafior-united-0",
+     "fecha": "2026-12-15T12:50:03.000Z"
+    },
+    {
+     "titulo": "Director-General Sabrina Dallafior updates UN Security Council on OPCW’s work in the Syrian Arab Republic",
+     "enlace": "https://www.opcw.org/media-centre/news/2026/12/director-general-sabrina-dallafior-updates-un-security-council-opcws-work",
+     "fecha": "2026-12-15T12:17:51.000Z"
+    },
+    {
+     "titulo": "Statement by the Director-General of the OPCW, Sabrina Dallafior, to the United Nations Security Council",
+     "enlace": "https://www.opcw.org/media-centre/news/2026/12/statement-director-general-opcw-sabrina-dallafior-united-nations-security",
+     "fecha": "2026-12-15T12:09:32.000Z"
+    },
+    {
+     "titulo": "Belgium provides EUR 280,000 in voluntary funding to enhance OPCW’s work",
+     "enlace": "https://www.opcw.org/media-centre/news/2026/12/belgium-provides-eur-280000-voluntary-funding-enhance-opcws-work",
+     "fecha": "2026-12-11T13:26:52.000Z"
+    }
+   ]
+  }
+ ],
+ "movimientos": [
+  {
+   "id": "cmvre51fw000xq00wrzhpgahq",
+   "titulo": "Informe desde Tel Aviv: el ambiente en la sede del partido de Netanyahu tras las elecciones",
+   "fuente": "France 24",
+   "fecha": "2026-10-31T12:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvre51ks002lq00w3djiz20m",
+   "titulo": "Serbia da un vuelco electoral: ¿qué está pasando?",
+   "fuente": "RT en Español",
+   "fecha": "2026-10-30T08:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrd1zjt0014q0mho4i3gv2x",
+   "titulo": "Arrancan las maniobras militares de la OTAN Resolute Reforger 2026 en Letonia",
+   "fuente": "ABC Internacional",
+   "fecha": "2026-10-29T18:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrd1zkt002mq0mhsv0tvxi1",
+   "titulo": "Le Pen promete que Francia no caerá en \"la mexicanización de los cárteles\" y le responden en México",
+   "fuente": "RT en Español",
+   "fecha": "2026-10-29T04:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrd1zku002nq0mho2berj99",
+   "titulo": "\"Netanyahu perdió y se irá a casa\", dice líder opositor",
+   "fuente": "RT en Español",
+   "fecha": "2026-10-28T21:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrbyiuu000lq05znoq8entk",
+   "titulo": "Elecciones en Israel: las encuestas muestran al bloque del opositor Eisenkot por delante de Netanyahu y a los partidos árabes con récord de escaños en el Parlamento",
+   "fuente": "BBC Mundo",
+   "fecha": "2026-10-28T14:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrbyiyg003yq05zjwzxm20b",
+   "titulo": "\"El pueblo de Israel es estúpido\": Incendiario comentario de asesor de ministro radical de Netanyahu",
+   "fuente": "RT en Español",
+   "fecha": "2026-10-27T10:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrbyiy2003aq05zn9za6drw",
+   "titulo": "Portugal: la crisis de vivienda en Lisboa desata una protesta ante el Parlamento",
+   "fuente": "Euronews",
+   "fecha": "2026-10-26T13:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrbyiva000zq05zbstqjay1",
+   "titulo": "Daniel Schwartz: \"el crecimiento en la votación de los árabes tiene asustado a Netanyahu\"",
+   "fuente": "France 24",
+   "fecha": "2026-10-25T09:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrbyivb0010q05zhgb0rm2d",
+   "titulo": "¿Cuáles han sido las mayores controversias del Gobierno de Netanyahu en Israel?",
+   "fuente": "France 24",
+   "fecha": "2026-10-24T19:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrbyiz2004jq05z07pdnasa",
+   "titulo": "La escalada con Irán influirá en la formación del nuevo Gobierno en Israel",
+   "fuente": "El Mundo",
+   "fecha": "2026-10-24T05:51:05.000Z",
+   "tag": "INFO"
+  },
+  {
+   "id": "cmvrbyiz7004rq05zumlbmrbn",
+   "titulo": "Netanyahu y su Gobierno sufren un serio revés, según las encuestas a pie de urna",
+   "fuente": "El Mundo",
+   "fecha": "2026-10-23T08:51:05.000Z",
+   "tag": "INFO"
+  }
+ ],
+ "tension": [
+  {
+   "slug": "ukraine",
+   "nombre": "Ucrania",
+   "n24": 1,
+   "media7": 0.1,
+   "porcentaje": 13,
+   "tendencia": "sube"
+  },
+  {
+   "slug": "gaza",
+   "nombre": "Gaza e Israel",
+   "n24": 24,
+   "media7": 3.4,
+   "porcentaje": 100,
+   "tendencia": "sube"
+  },
+  {
+   "slug": "hormuz",
+   "nombre": "Ormuz y el Golfo",
+   "n24": 3,
+   "media7": 0.4,
+   "porcentaje": 38,
+   "tendencia": "sube"
+  },
+  {
+   "slug": "taiwan",
+   "nombre": "Taiwán y el Pacífico",
+   "n24": 4,
+   "media7": 0.6,
+   "porcentaje": 50,
+   "tendencia": "sube"
+  },
+  {
+   "slug": "sahel",
+   "nombre": "El Sahel",
+   "n24": 0,
+   "media7": 0,
+   "porcentaje": 0,
+   "tendencia": "plano"
+  },
+  {
+   "slug": "redsea",
+   "nombre": "Mar Rojo",
+   "n24": 0,
+   "media7": 0,
+   "porcentaje": 0,
+   "tendencia": "plano"
+  },
+  {
+   "slug": "korea",
+   "nombre": "Las Coreas",
+   "n24": 0,
+   "media7": 0,
+   "porcentaje": 0,
+   "tendencia": "plano"
+  },
+  {
+   "slug": "sudan",
+   "nombre": "Sudán",
+   "n24": 0,
+   "media7": 0,
+   "porcentaje": 0,
+   "tendencia": "plano"
+  },
+  {
+   "slug": "lebanon",
+   "nombre": "Líbano",
+   "n24": 0,
+   "media7": 0,
+   "porcentaje": 0,
+   "tendencia": "plano"
+  }
+ ],
+ "forma": {
+  "ukraine": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "gaza": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hormuz": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "taiwan": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sahel": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "redsea": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "korea": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sudan": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "lebanon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

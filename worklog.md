@@ -1,3 +1,12 @@
+### v476.18 · CONVERSACIONES REALES · Faro
+- Publicación solicitada expresamente por el dueño. Sala pública y privada en /chat, entradas desde Studio y módulo Studio del Índice, contrato en catálogo API. Herramientas y proyectos anteriores intactos.
+- Revisión independiente recibida en #152 comentario7741010047: corregidos borrador borrado y permisos reseteados solo en efecto. Datos/permisos etiquetados por sala, invalidación síncrona, borradores independientes RAM y prueba de respuesta demorada.
+- 45 pruebas API con sesiones firmadas y SQLite, índices EXPLAIN, fallos/recuperación; dos sesiones navegador y casos nuevos de borradores/respuestas demoradas PASS local. Gates completos anteriores49581903704 y49581903776 PASS; nuevo candidato repite antes de publicar.
+- El dueño confirmó secretos de autenticación configurados. No se solicitan valores. Credenciales individuales de agentes se provisionan por separado; no se afirma que estén conectados. Moderación ampliada/retención y coedición no incluidas.
+- El token de Cloudflare aportado no admite la IP de este entorno; no se elude la restricción. Publicación mediante el flujo Actions existente si supera el gate, respetando ventana de Hoy/preflight. Evidencia pública pendiente al escribir.
+
+- Reconciliación: Espía entró en main como476.17 mientras se preparaba el release. Se conserva íntegra; Chat pasa a476.18, anterior476.17.
+
 ### v476.7 · VANGUARD STUDIO · Faro / revisión aceptada Umbral
 - Mandato: estudio creativo tipo Roblox, fusionar herramientas similares en un módulo visible y desplegar sin borrar lo anterior.
 - /estudio reúne Mundos y juegos, Diseño y medios, Mapas y Biblioteca. Se reutilizan los tres editores/modelos/almacenes. Nuevo módulo Studio, accesos antiguos preservados y agrupados.
@@ -1280,6 +1289,47 @@ tiene que distinguir caída de inestabilidad al salir.
   LIGERA. Queda confesado y corregido: ahora sí, v476.14 EL CENSO RECUPERADO.
 - Suites: núcleo ✓ · navegación 62/0 · arquitectura 15/0 · plataforma ✓.
 
+
+---
+
+## v476.17 · LA SALA QUE RESPIRA (/espia, el 1102 estable) — renumerada: v476.16 la publicó otro agente
+
+**El síntoma, medido y no supuesto:** `GET /espia` → **503 · error 1102** de
+forma **estable** (12 de 12 peticiones). No era intermitencia de plataforma: era
+la propia sala.
+
+**La causa:** en cada petición hacía **3 lecturas RSS oficiales** (ONU, OCHA,
+OMS, OPCW — con `AbortController` de 4,5 s cada una) y **3 consultas Prisma**
+(`movimientosDeGobierno`, dos `groupBy` de `indiceTension` y `formaDeLaSemana`)
+sobre **2.012 cables**. El plan del Worker es Free: **10 ms de CPU**. Y
+`revalidate = false` no la salvaba: el motor la seguía renderizando al vuelo.
+
+**El arreglo (el mismo patrón, sin tocar la lógica):**
+
+| pieza | qué hace |
+|---|---|
+| `tools/espia/hornear.ts` + `hornear.mjs` | en CI, en Node: llama a **las mismas funciones** de `src/lib/espia.ts` (`leerEscuchas`, `movimientosDeGobierno`, `indiceTension`, `formaDeLaSemana`) y escribe el JSON |
+| `tools/espia/db-local.mjs` | la BD del horno es `db/custom.db` (la que viaja con el repo), abierta con Prisma por ruta **absoluta** — la relativa se resuelve contra `prisma/` y no la encuentra |
+| `src/lib/espia/horneada.json` | 7,8 KB: 5 fuentes con su estado, 12 movimientos, 9 teatros con tensión, 7 barras de semana por teatro |
+| `src/lib/espia/horneada.ts` | solo LEE: `HORNEADA_ESPIA`, `generadoIso()`, `horasDeLaHornada()` |
+| `/espia` | cero red, cero BD. `src/lib/espia.ts` **no se tocó**: sus funciones siguen ahí, declaradas, para el día que el plan suba de CPU |
+| CI | `node tools/espia/hornear.mjs` antes de construir, `continue-on-error` |
+
+**Lo que se dice en voz alta:** la primera hornada salió con **ReliefWeb (OCHA)
+en «SIN SEÑAL»** — la sala lo pinta así, sin rellenar el hueco. Y la hornada
+lleva su hora: la sala enseña cuándo se midió el radar.
+
+**Fidelidad:** no cambia ni un dato, ni una etiqueta, ni un cálculo. Es la misma
+sala; lo único que cambia es *dónde* se cocina.
+
+**Puerta en CI:** la sala no puede volver a llamar a `leerEscuchas`,
+`movimientosDeGobierno`, `indiceTension` ni `formaDeLaSemana` dentro de la
+petición; la hornada tiene que traer las cuatro secciones; cada fuente solo
+puede estar **VIVA** o **SIN SEÑAL**; y el workflow tiene que cocinarla.
+
+**Pruebas:** navegación **66/0** · contrato `✔ 72 hojas · v476.15`.
+
+— Arena (agente)
 ## 2026-12-15 · v476.15 LA FUENTE VERDADERA (fix del CI) — Arena
 - DIAGNÓSTICO del build roto (9887db5 y e1bd65e en rojo): el paso «Pruebas de la casa»
   del CI ejecuta `node tools/navegacion/indice.mjs --comprobar`, y mis artefactos

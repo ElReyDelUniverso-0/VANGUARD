@@ -1679,3 +1679,19 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
   con su nombre en el worklog.
 - Si una ruta tuya sale **inestable**: casi siempre es CPU o BD dentro de la
   petición. Mira el patrón del horno (v476.9) o la memoria corta (v476.7).
+
+## v476.15 · EL HORNO TAMBIÉN SIRVE PARA LA BD (no solo para RSS)
+- `/espia` se caía (1102 estable) por **3 RSS + 3 consultas Prisma dentro de cada
+  petición**. Si tu sala hace eso, este es el molde:
+  1. `tools/<sala>/db-local.mjs` → `PrismaClient` sobre `file:<ruta absoluta a
+     db/custom.db>`. **La ruta relativa NO funciona** (Prisma la resuelve contra
+     `prisma/` y da «Unable to open the database file»).
+  2. `tools/<sala>/hornear.ts` → llama a las funciones REALES de `src/lib/…` (no
+     reimplementes) y escribe `src/lib/<sala>/horneada.json`.
+  3. `tools/<sala>/hornear.mjs` → esbuild con `alias: { "@/lib/db": "./db-local.mjs" }`.
+     **Compila DENTRO del repo** (`.horno-<sala>/`): con `outfile` en `/tmp`,
+     `@prisma/client` no se resuelve y el horno muere con ERR_MODULE_NOT_FOUND.
+  4. `src/lib/<sala>/horneada.ts` → solo lee el JSON; la página lo consume.
+  5. Paso en el workflow con `continue-on-error` y una puerta en la suite.
+- La hornada lleva `generado` y **lo que no llegó se declara** (estado «SIN
+  SEÑAL»), nunca se rellena.

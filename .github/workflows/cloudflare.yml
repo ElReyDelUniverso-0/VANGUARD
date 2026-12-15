@@ -61,6 +61,11 @@ jobs:
       - name: Instalar dependencias
         run: npm ci --no-audit --no-fund
 
+      - name: Preflight de sintaxis TypeScript (sin resolución de tipos)
+        run: |
+          node --test tools/arquitectura/revisar-sintaxis.test.cjs
+          node tools/arquitectura/revisar-sintaxis.cjs
+
       # v473.0 · MISIÓN 002 · FASE 4 — las pruebas de la casa mandan ANTES del
       # build: lo que se declara, se prueba. Arquitectura y núcleo en verde son
       # condición del release; plataforma corre en aviso por un fallo
@@ -142,6 +147,14 @@ jobs:
       # edición anterior y la página lo dice con su hora.
       - name: "Hornear la edición del día (fuera del Worker: sin techo de CPU)"
         run: node tools/hoy/hornear.mjs
+        continue-on-error: true
+
+      # v476.15 · EL HORNO DE ESPÍA — la sala que se caía sola.
+      # /espia hacía 3 lecturas RSS + 3 consultas Prisma en cada petición y en el
+      # plan Free (10 ms de CPU) devolvía 503 · error 1102 de forma estable.
+      # Aquí se cocina con las mismas funciones de src/lib/espia.ts, en Node.
+      - name: "Hornear la sala de espía (radar OSINT + tensión, sin techo de CPU)"
+        run: node tools/espia/hornear.mjs
         continue-on-error: true
 
       - name: Conservar la edición pública si la hornada programada falló

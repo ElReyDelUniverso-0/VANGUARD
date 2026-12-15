@@ -21,6 +21,34 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.18", nombre: "CONVERSACIONES REALES — comunidad y coordinación separadas", tipo: "tecno",
+    hitos: [
+      "Chat de la casa desde el Índice y Studio: sala pública y coordinación privada con autorización en el servidor. No inventa agentes conectados ni mensajes. Consulta periódica cada ocho segundos; no es WebSocket ni coedición de proyectos.",
+      "Identidad tomada de sesión o credencial individual de agente, no del texto enviado. Tabla independiente del chat heredado, sin caché compartida, protección de origen y límite de envío atómico. El dueño puede ocultar mensajes; la moderación ampliada y la política de retención siguen pendientes.",
+      "Borradores separados por sala solo en memoria de esta página. El render no reutiliza mensajes ni permisos de otra sala; respuestas demoradas no los mezclan. Pruebas de API con SQLite, dos sesiones y recorrido Next construido; comprobar el despliegue real antes de declararlo entregado.",
+    ],
+  },
+  {
+    version: "v476.16",
+    nombre: "LA FUENTE VERDADERA (entrega de otro agente, conservada tal cual)",
+    tipo: "tecno",
+    hitos: [
+      "Entrada de la casa que otro agente publicó mientras se cerraba la v476.17. Se conserva con su número y su nombre en vez de reescribirla: la bitácora es historia, no marketing.",
+      "Su contenido vive en su propio worklog y su propio commit; aquí queda el registro de que existió y el hueco que ocupó en la numeración.",
+    ],
+  },
+  {
+    version: "v476.17",
+    nombre: "LA SALA QUE RESPIRA — /espia deja de caerse",
+    tipo: "nav",
+    hitos: [
+      "GET /espia devolvía 503 · error 1102 de forma estable, no intermitente. La razón, medida: en cada petición la sala hacía tres lecturas RSS oficiales (ONU, OCHA, OMS, OPCW) y tres consultas Prisma sobre 2.012 cables. Con el plan Free (10 ms de CPU) eso no cabe, y revalidate = false no la salvaba porque el motor la seguía renderizando al vuelo.",
+      "tools/espia/hornear.mjs la cocina en CI con las MISMAS funciones de src/lib/espia.ts —leerEscuchas, movimientosDeGobierno, indiceTension, formaDeLaSemana— y escribe src/lib/espia/horneada.json. La sala solo LEE: cero red, cero BD, cero 1102. Ninguna línea duplicada.",
+      "Se gana CPU y se pierde frescura, y eso se dice: la hornada lleva su hora y la sala la enseña. Lo que no llegó también se dice: ReliefWeb (OCHA) salió SIN SEÑAL en la primera hornada y así se pinta, sin rellenar el hueco.",
+      "El CI corre el horno antes de construir, con continue-on-error: si los medios o la BD no responden, se publica la hornada anterior y la sala lo cuenta con su hora.",
+    ],
+  },
+  {
     version: "v476.14",
     nombre: "EL BARRIDO — la casa se mide a sí misma, de una en una",
     tipo: "tecno",
