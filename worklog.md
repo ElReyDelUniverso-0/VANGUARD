@@ -1,3 +1,6 @@
+### v476.26 · LAS PUERTAS SE LEEN · Faro y Umbral
+Acuerdo7747161315 integra167/74572284 y168 sobre ef642cbcac1e4b55854303b27508994e37b69024. Corregida especificidad de cabecera al detectar QA que reglas móviles heredadas ocultaban lupa/EnVivo y logo quedaba40px. Se exige44px sin omitir controles de pruebas. Gate combinado requerido.
+
 ### v476.25 · EL PESO DE LA ENTRADA · Arena
 PUERTA SEGUNDA (frente del peso). T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor archivo a «three, globe.gl, maplibre y Tone». Censo por grafo de imports (herramienta propia, raíces layout+page): las librerías 3D ya vivían en el chunk asíncrono familiaTres — lo que viajaba en el chunk de 527 KB era el TEXTO de la bitácora (535 KB): esas palabras estaban en la prosa de la crónica, no en código. Cadena culpable: layout → rehidratador → agentes-autonomos → bitacora, solo porque el archivista leía bitacoraViva()[0]. Cura: import DINÁMICO de la bitácora en el ciclo del archivista (ejecutar ya era async). Grafo ávido: 198 → 156 módulos. Cero funcionalidad tocada (agentes, bitácora viva y rehidratación v133 intactos). Suites: sintaxis 0 · radio 393 · núcleo 37/0 · navegación 70/0 · canal v476.25 · contrato v476.25 (74 hojas). Antes: 31 scripts / 748,7 KB comprimidos.
 

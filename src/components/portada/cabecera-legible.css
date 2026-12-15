@@ -1,0 +1,37 @@
+/* Controles existentes, sin menú duplicado. El ID acota estas correcciones a la carcasa. */
+#vanguard-cabecera.vx-cab{background:#06080c;border-bottom:1px solid #ffffff24;box-shadow:none;backdrop-filter:none}
+#vanguard-cabecera.vx-cab .vx-cab-der>button,#vanguard-cabecera.vx-cab .vx-cab-der>a{min-width:44px!important;min-height:44px!important;border-radius:10px}
+#vanguard-cabecera.vx-cab a:focus-visible,#vanguard-cabecera.vx-cab button:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+#vanguard-cabecera.vx-cab .vx-cab-in>a:first-child{min-height:44px!important;display:flex;align-items:center}
+@media(max-width:979px){
+ #vanguard-cabecera.vx-cab{height:auto;position:sticky;top:0}
+ #vanguard-cabecera.vx-cab .vx-cab-in{height:auto;min-height:104px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 0;padding-top:5px;padding-bottom:7px}
+ #vanguard-cabecera.vx-cab .vx-cab-in>a:first-child{grid-column:span 3;min-width:0;min-height:44px!important}
+ #vanguard-cabecera.vx-cab .vx-cab-der{display:contents}
+ #vanguard-cabecera.vx-cab .vx-cab-der>button,#vanguard-cabecera.vx-cab .vx-cab-der>a{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:44px!important;min-height:48px!important;padding:3px 0;font-size:0;line-height:1;overflow:visible;border-color:transparent;background:transparent}
+ #vanguard-cabecera.vx-cab .vx-cab-der>button::after,#vanguard-cabecera.vx-cab .vx-cab-der>a::after{font:10px/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#c4cbd5;position:static;display:block;height:auto;width:auto;background:none;transform:none}
+ #vanguard-cabecera.vx-cab [aria-label="Ajustes de Vanguard"]::after{content:"Ajustes"}
+ #vanguard-cabecera.vx-cab [aria-label="Abrir Guía Visual de Vanguard"]::after{content:"Guía"}
+ #vanguard-cabecera.vx-cab [aria-label="Índice"]::after{content:"Índice"}
+ #vanguard-cabecera.vx-cab [aria-label="Abrir Cyber Radio & Música Táctica"]::after{content:"Radio"}
+ #vanguard-cabecera.vx-cab .nv-lupa-compacta::after{content:"Buscar"}
+ #vanguard-cabecera.vx-cab .vx-zc-ojo::after{content:"El ojo"}
+ #vanguard-cabecera.vx-cab .vx-vivo::after{content:"En vivo"}
+ #vanguard-cabecera.vx-cab .vx-cab-der .vx-reloj,#vanguard-cabecera.vx-cab .nv-lupa-tecla,#vanguard-cabecera.vx-cab .vx-cab-der .vx-vivo-t{display:none}
+ #vanguard-cabecera.vx-cab .vx-cab-der .vx-zc-ojo{display:flex!important}
+ #vanguard-cabecera.vx-cab .vx-cab-der>button svg,#vanguard-cabecera.vx-cab .vx-cab-der>a svg{width:18px;height:18px;flex:none}
+ #vanguard-cabecera.vx-cab .vx-cab-der>button>span:not(:first-child){display:none}
+}
+/* El aviso del teletipo deja de simular una conexión perpetua. */
+.vx-tele[data-estado="error"] .vx-tele-pista,.vx-tele[data-estado="vacio"] .vx-tele-pista{animation:none;overflow:visible;min-width:0}
+.vx-tele[data-estado="error"],.vx-tele[data-estado="vacio"]{height:auto;min-height:40px}
+.vx-tele[data-estado="error"] .vx-tele-espera,.vx-tele[data-estado="vacio"] .vx-tele-espera{white-space:normal;font:12px/1.6 system-ui,sans-serif;color:#bac4d2;padding:6px 12px}
+.vx-tele .vx-tele-espera a{display:inline-flex;align-items:center;min-height:44px;color:#dfc18c;text-decoration:underline}
+
+/* El menú no puede encogerse por debajo del ancho de sus enlaces y pintar sobre la marca. */
+@media(min-width:980px){
+ #vanguard-cabecera.vx-cab{height:auto}
+ #vanguard-cabecera.vx-cab .vx-cab-in{display:grid;grid-template-columns:auto minmax(0,1fr);height:auto;gap:4px 18px;padding-top:4px;padding-bottom:8px}
+ #vanguard-cabecera.vx-cab .vx-nav{display:flex!important;min-width:0;justify-content:flex-end;flex:none}
+ #vanguard-cabecera.vx-cab .vx-cab-der{grid-column:1/-1;justify-content:flex-end;margin:0;gap:10px}
+}

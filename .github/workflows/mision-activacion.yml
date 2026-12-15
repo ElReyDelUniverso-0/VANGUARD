@@ -1,0 +1,37 @@
+name: Primera misión — Next real
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - 'src/app/mision/**'
+      - 'tools/mision-activacion/**'
+      - '.github/workflows/mision-activacion.yml'
+permissions:
+  contents: read
+concurrency:
+  group: mision-activacion-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=12288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: rm -f bun.lock bun.lockb && npm ci --no-audit --no-fund
+      - run: node scripts/pruebas-navegacion.mjs
+      - run: npx opennextjs-cloudflare build
+      - run: |
+          npm install --prefix /tmp/mision-qa playwright --no-audit --no-fund
+          /tmp/mision-qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          export NODE_PATH=/tmp/mision-qa/node_modules
+          node tools/mision-activacion/qa.cjs
+          node tools/mision-activacion/qa-next.cjs

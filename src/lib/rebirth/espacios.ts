@@ -16,3 +16,6 @@ export function espacioDeHref(href: string): EspacioRebirth {
   const matches = ESPACIOS_REBIRTH.flatMap(e => e.rutas.filter(r => path === r || path.startsWith(r + '/')).map(r => ({ id: e.id, length: r.length })));
   return matches.sort((a, b) => b.length - a.length)[0]?.id ?? 'explore';
 }
+
+/** Etiquetas españolas aditivas: los nombres históricos, IDs y rutas no cambian. */
+export const ETIQUETAS_ESPACIOS: Record<EspacioRebirth, string> = {explore:"Explorar",creator:"Crear",studio:"Estudio creativo",maps:"Mapas",community:"Comunidad",intelligence:"Actualidad y análisis",assets:"Biblioteca de recursos",exchange:"Obras y colecciones"};

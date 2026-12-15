@@ -1,4 +1,5 @@
 "use client";
+import "./cabecera-legible.css";
 
 // v400.0 LA CABECERA ÚNICA — de 4 barras + cinta de contadores a UNA barra
 // de 64 px. Se esconde al bajar y vuelve al subir (como BBC / The Verge).
@@ -135,7 +136,7 @@ export function Cabecera({ ruta: rutaFija }: { ruta?: string } = {}) {
   }, []);
 
   return (
-    <header className="vx-cab" data-oculta={oculta ? "1" : "0"}>
+    <header id="vanguard-cabecera" className="vx-cab" data-oculta={oculta ? "1" : "0"}>
       <div className="vx-wrap vx-cab-in">
         <Link href="/" aria-label="VANGUARD — portada">
           <LogoVanguard />

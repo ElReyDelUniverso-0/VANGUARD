@@ -20,6 +20,7 @@ export interface EntradaBitacora {
   tipo: "nav" | "musica" | "mundo" | "ia" | "tecno" | "reten" | "luxe";
 }
 export const BITACORA: EntradaBitacora[] = [
+  {version:"v476.26",nombre:"LAS PUERTAS SE LEEN — marco común y primera misión",tipo:"nav",hitos:["Faro: controles44px y rótulos móviles, búsqueda visible, ochoespacios con selector nativo sinJavaScript y nombres compartidos.","Teletipo con carga, contenido, vacío y fallo; espera limitada8s y enlace a edición del día, sin actividad inventada.","Umbral: primera misión conserva campaña original SSR, QRsemántico y destinos de Atlas; integración autorizada7747161315.","Se preservan todos los ajustes de peso/bitácora25. Gate Next real y QA combinados requeridos antes de publicar."]},
   {
     version: "v476.25",
     nombre: "EL PESO DE LA ENTRADA — la crónica sale de cada página (−194 KB)",

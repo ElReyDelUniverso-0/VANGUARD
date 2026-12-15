@@ -45,30 +45,41 @@ function hora(iso: string) {
 
 function TeletipoVivo() {
   const [cables, setCables] = useState<Cable[]>([]);
+  const [estado, setEstado] = useState<"cargando" | "listo" | "vacio" | "error">("cargando");
   useEffect(() => {
     let vivo = true;
+    const abortar = new AbortController();
+    const limite = window.setTimeout(() => abortar.abort(), 8000);
     const t = window.setTimeout(() => {
-      fetch("/api/portada")
-        .then((r) => (r.ok ? r.json() : null))
+      fetch("/api/portada", { signal: abortar.signal })
+        .then(async (r) => { if (!r.ok) throw new Error("Cables no disponibles"); return r.json(); })
         .then((d) => {
-          if (vivo && d && Array.isArray(d.tele)) setCables(d.tele);
+          if (!vivo) return;
+          if (!d || !Array.isArray(d.tele)) throw new Error("Formato de cables inválido");
+          const validos: Cable[] = d.tele.filter((n: unknown): n is Cable => !!n && typeof n === "object" && typeof (n as Cable).id === "string" && typeof (n as Cable).titulo === "string" && typeof (n as Cable).fecha === "string");
+          if (d.tele.length && !validos.length) throw new Error("Sin cables válidos");
+          setCables(validos);
+          setEstado(validos.length ? "listo" : "vacio");
         })
-        .catch(() => {});
+        .catch(() => { if (vivo) setEstado("error"); })
+        .finally(() => window.clearTimeout(limite));
     }, 400);
     return () => {
       vivo = false;
+      abortar.abort();
       window.clearTimeout(t);
+      window.clearTimeout(limite);
     };
   }, []);
   const pista = cables.length ? [...cables, ...cables] : [];
   return (
-    <div className="vx-tele" aria-label="Teletipo de última hora">
+    <div className="vx-tele" aria-label="Teletipo de última hora" data-estado={estado}>
       <span className="vx-tele-et">
         <span className="vx-punto" /> CABLES
       </span>
       <div className="vx-tele-pista" data-vacia={cables.length ? "0" : "1"}>
         {cables.length === 0 ? (
-          <span className="vx-tele-espera">Conectando con la red de corresponsales…</span>
+          <span className="vx-tele-espera" role="status">{estado === "cargando" ? "Consultando cables…" : estado === "vacio" ? "No hay cables en esta respuesta." : "No se pudieron cargar los cables."}{estado !== "cargando" && <> <Link href="/hoy">Ver la edición del día →</Link></>}</span>
         ) : (
           pista.map((n, i) => (
             <Link

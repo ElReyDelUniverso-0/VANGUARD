@@ -1,8 +1,12 @@
+# Shared build validates Identity, Marco and Mision on the same commit.
 name: Identidad útil — portada y equipo
 on:
   pull_request:
     paths:
       - 'src/components/rebirth/**'
+      - 'src/components/portada/cabecera*'
+      - 'src/components/portada/carcasa.tsx'
+      - 'src/lib/rebirth/espacios.ts'
       - 'src/app/equipo/**'
       - 'tools/rebirth/**'
       - '.github/workflows/identidad-util.yml'
@@ -37,6 +41,14 @@ jobs:
         env:
           PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
           QA_OUT: /tmp/identidad-evidence
+      - run: node tools/rebirth/qa-marco-next.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
+          QA_OUT: /tmp/identidad-evidence/marco
+      - run: node tools/mision-activacion/qa-next.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
+          QA_OUT: /tmp/identidad-evidence/mision
       - uses: actions/upload-artifact@v4
         if: always()
         with:
