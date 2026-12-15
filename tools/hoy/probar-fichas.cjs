@@ -26,7 +26,7 @@ assert.equal(ficha.url, base.url);
 assert.equal(ficha.source, base.fuente);
 assert.equal(ficha.summary, null, 'no atribuir el resumen de otro medio al principal');
 assert.equal(ficha.publishedAt.toISOString(), '2026-12-15T10:32:00.000Z');
-for (const patch of [{ urlOriginal: '#sin-fuente' }, { urlOriginal: 'https://example:secret@example.org' }, { fecha: 'no es una fecha' }, { id: '../otra-ruta' }]) {
+for (const patch of [{ urlOriginal: '#sin-fuente' }, { urlOriginal: 'https://example:secret@example.org' }, { fecha: 'no es una fecha' }, { id: '../otra-ruta' }, { id: 'a'.repeat(241) }]) {
   assert.equal(fichasHorneadas(hornada([{ ...pieza, ...patch }])).size, 0);
 }
 const dias = Array.from({ length: 7 }, (_, d) => ({

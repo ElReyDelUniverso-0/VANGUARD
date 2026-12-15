@@ -50,6 +50,6 @@ jobs:
       - name: Comprobar peso del Worker sin publicar
         run: |
           set -o pipefail
-          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-hoy" | tee "$RUNNER_TEMP/peso-hoy.log"
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-hoy" 2>&1 | tee "$RUNNER_TEMP/peso-hoy.log"
           du -sh .open-next/assets
           awk '/Total Upload:/ { n=$3; print "Worker:", n, "KiB / 59392 KiB"; if (n>0 && n<59392) ok=1 } END {exit !ok}' "$RUNNER_TEMP/peso-hoy.log"

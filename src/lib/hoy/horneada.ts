@@ -77,8 +77,10 @@ export function fichasHorneadas(horneado = HORNEADO) {
     for (const pieza of dia.piezas.slice(0, 8)) {
       const url = enlaceOriginal(pieza.urlOriginal);
       const publicada = Date.parse(pieza.fecha);
+      // Next convierte el ID en un nombre de archivo con sufijos; dejar margen
+      // bajo los 255 bytes por componente. Los IDs largos mantienen su ruta normal.
       if (!url || !Number.isFinite(publicada) || !pieza.titulo.trim() || !pieza.fuente.trim() ||
-          !/^[A-Za-z0-9_-]{16,1024}$/.test(pieza.id) || fichas.has(pieza.id)) continue;
+          !/^[A-Za-z0-9_-]{16,240}$/.test(pieza.id) || fichas.has(pieza.id)) continue;
       fichas.set(pieza.id, {
         id: pieza.id, title: pieza.titulo, source: pieza.fuente, url,
         publishedAt: new Date(publicada), conflictTag: pieza.conflicto,

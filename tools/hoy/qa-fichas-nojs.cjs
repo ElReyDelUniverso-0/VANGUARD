@@ -16,7 +16,7 @@ async function main() {
   const piezas = new Map();
   for (const dia of edicion.dias.slice(0, 4)) {
     for (const pieza of dia.piezas.slice(0, 8)) {
-      if (!piezas.has(pieza.id) && pieza.urlOriginal) piezas.set(pieza.id, pieza);
+      if (/^[A-Za-z0-9_-]{16,240}$/.test(pieza.id) && pieza.urlOriginal && !piezas.has(pieza.id)) piezas.set(pieza.id, pieza);
     }
   }
   const rutas = Object.keys(manifiesto.routes).filter(ruta => ruta.startsWith('/noticia/'));
