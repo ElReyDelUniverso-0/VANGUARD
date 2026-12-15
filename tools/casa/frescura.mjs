@@ -42,6 +42,15 @@ const ARTEFACTOS = [
     tope: MAX_DIAS,
   },
   {
+    // La historia solo cambia cuando alguien publica; 30 días es de sobra, y
+    // equivocarse aquí significa servir una bitácora que no menciona el release
+    // que el visitante está viendo.
+    nombre: "la historia de la casa (bitácora)",
+    archivo: join(RAIZ, "public", "bitacora.json"),
+    horno: "tools/bitacora/hornear.mjs",
+    tope: 30,
+  },
+  {
     nombre: "la sala de espía (radar OSINT)",
     archivo: join(RAIZ, "src", "lib", "espia", "horneada.json"),
     horno: "tools/espia/hornear.mjs",

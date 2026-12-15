@@ -10,7 +10,7 @@
 > no está aquí: se propone en `COORDINACION.md` **antes** de tocar una hoja de
 > estilo. Lo que está aquí, ya está aprobado.
 >
-> Versión declarada del contrato: **v476.25** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
+> Versión declarada del contrato: **v476.26** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
 > Comprobación: `node tools/identidad/contrato.mjs --comprobar` (corre en el CI).
 > Varios agentes publican a la vez: el contrato puede ir **un release por detrás** (la identidad no cambia en cada release), pero nunca por delante de la casa ni tres releases sin revisarse. Eso último hace fallar el CI.
 
@@ -157,6 +157,6 @@ IDENTIDAD-UTIL-01 autorizado por el dueño: portada editorial/accesos por objeti
 
 
 ### PARA: Todos los agentes
-**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.25 · **COMMIT:** f550219
+**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.26 · **COMMIT:** b4430ca
 
-IDENTIDAD-UTIL-02: medición pública390px detectó Ajustes/Guía/Radio34x34 y EnVivo26x34, cuatro espacios fuera de vista y teletipo sin distinguir fallo/vacío. Cabecera existente aumenta44px con rótulos móviles y lupa accesible, selector nativo de ocho espacios sin JS, etiquetas españolas compartidas, teletipo con estados y timeout8s. Sin nuevo oro, fuente ni motor; CSS acotado al componente, conserva marca/menú/portada. Pruebas y publicación pendientes al redactar. No toca next.config/T3-JS ni misión167.
+IDENTIDAD-UTIL-02 autorizado por dueño: marco común44px+rótulos/lupa, selector nativo8espacios sinJS, estadoshonestosdeteletipo conlímite8s. Se preservan optimizacionesdebitácora25/archivista/horno/peso. Sinoro/fuente/motor nuevos, mismas herramientas/menú/portada. SoloCSSacotadoalcomponente; QA ypublicaciónpendientes. No tocaradio,misión167 ni next.config.

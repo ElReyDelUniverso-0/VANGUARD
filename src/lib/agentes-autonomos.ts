@@ -17,7 +17,11 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 // v133: la cerradura del storage (v132) — nada escribe antes de rehidratar
 import { storageBlindado } from "@/lib/storage-blindado";
-import { bitacoraViva } from "@/lib/bitacora";
+// v476.25 EL PESO DE LA ENTRADA: la bitácora (535 KB de crónica) ya NO viaja
+// en el grafo ávido de la entrada. El archivista la lee con import DINÁMICO
+// en su ciclo (ver "archivista" en ejecutar): el navegador la baja la primera
+// vez que el archivista abre el libro y la cachea para las siguientes rondas.
+// Los stores de rehidratación (rehidratador → useAgentesLibres) quedan ágiles.
 import { edicionVigente } from "@/lib/luxe";
 import { pedirNoticias, noticiasEnCache } from "@/lib/noticias-cache";
 import { esSalaNoticias } from "@/lib/semaforo-sala";
@@ -287,7 +291,10 @@ export function instalarMotorAgentes(): MotorDetener {
         detalle = "34 pines sobre sus sedes reales";
       } else if (a.id === "archivista") {
         // v133: el detalle ya no se declara — se LEE de la bitácora real
+        // v476.25: import dinámico — la bitácora entera (535 KB) solo se baja
+        // cuando el archivista abre el libro, nunca en el HTML crítico.
         try {
+          const { bitacoraViva } = await import("@/lib/bitacora");
           const ultima = bitacoraViva()[0];
           detalle = ultima
             ? `bitácora al día · ${ultima.version} «${ultima.nombre}»`

@@ -8364,9 +8364,25 @@
 // (anterior) export const APP_VERSION = "v476.22";
 // (anterior) export const APP_CODENAME = "LA MISMA CUENTA, SIN REPETIRLA";
 // (anterior, renumerado) export const APP_VERSION = "v476.23";
-export const APP_VERSION = "v476.25";
+// (anterior) export const APP_VERSION = "v476.24";
+// (anterior) export const APP_CODENAME = "LA FRESCURA DECLARADA";
+export const APP_VERSION = "v476.26";
 export const APP_CODENAME = "LAS PUERTAS SE LEEN";
-export const APP_VERSION_ANTERIOR = "v476.24";
+export const APP_VERSION_ANTERIOR = "v476.25";
+// v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
+// T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
+// archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports
+// dice la verdad: las librerías 3D ya vivían en el chunk asíncrono familiaTres
+// (v240+). Lo que viajaba en el chunk de 527 KB era EL TEXTO de la bitácora:
+// las palabras «three, globe.gl, maplibre y Tone» estaban en la PROSA de la
+// crónica, no en código. La cadena era: layout → rehidratador →
+// agentes-autonomos → bitacora (535 KB de datos), solo porque el archivista
+// leía bitacoraViva()[0]. Cura: el archivista ahora baja la bitácora con
+// import DINÁMICO en su ciclo (ejecutar ya era async); la entrada se queda en
+// 156 módulos ávidos (antes 198) y la crónica entera se cachea la primera vez
+// que el archivista abre el libro. Cero funcionalidad tocada: mismos agentes,
+// misma bitácora viva, misma rehidratación v133. Medición de la entrada antes:
+// 31 scripts / 748,7 KB comprimidos.
 // v476.24 · LA FRESCURA DECLARADA (renumerada: v476.23 la publicó otro agente) — que lo horneado no se enrancie en silencio.
 // Los hornos de la radio y de la sala de espía corren en CI con
 // continue-on-error: si los medios o la base fallan, la casa publica igual y la

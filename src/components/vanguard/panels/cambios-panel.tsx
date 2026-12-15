@@ -18,7 +18,11 @@ import { TIPO_COLOR } from "@/lib/mente-data";
 import { useT } from "@/lib/i18n";
 import { useSala3DContenido, type FilaContenido3D } from "@/components/vanguard/use-sala3d-contenido";
 // v110.0 MATRIZ 2100 — BITÁCORA: las ACTUALIZACIONES de Vanguard por fin visibles
-import { bitacoraViva, BITACORA_COLOR } from "@/lib/bitacora";
+// v476.25 · LA HISTORIA A PETICIÓN: antes se importaba `bitacoraViva` —535 KB de
+// historia— y viajaba en el paquete del panel en CADA visita. Ahora la historia
+// se pide al abrir el panel (/bitacora.json, archivo estático: cero CPU de
+// Worker) y el texto llega igual de completo.
+import { BITACORA_COLOR, type EntradaBitacora } from "@/lib/bitacora/colores";
 // v133.0 EL ACABADO REAL — la bitácora de la casa luce también los pulidos
 // AUTÓNOMOS del cuerpo (v131): lo que los agentes hacen solo, aquí queda.
 import { useAgentesLibres, AGENTES_LIBRES } from "@/lib/agentes-autonomos";
@@ -42,6 +46,27 @@ export function CambiosPanel() {
   const pulidosCuerpo = useAgentesLibres((s) => s.pulidos);
   const [informe, setInforme] = useState<InformeRegreso | null>(null);
   const [noticias, setNoticias] = useState<NewsItem[] | null>(null);
+  // v476.25 · la historia de la casa: null = cargando, [] = no hay (y se dice)
+  const [bitacora, setBitacora] = useState<EntradaBitacora[] | null>(null);
+  const [bitacoraFallo, setBitacoraFallo] = useState("");
+
+  useEffect(() => {
+    let vivo = true;
+    fetch("/bitacora.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((j: { entradas?: EntradaBitacora[] }) => {
+        if (!vivo) return;
+        setBitacora(Array.isArray(j.entradas) ? j.entradas : []);
+      })
+      .catch((e) => {
+        if (!vivo) return;
+        setBitacora([]);
+        setBitacoraFallo(`la bitácora no se pudo traer (${(e as Error).message})`);
+      });
+    return () => {
+      vivo = false;
+    };
+  }, []);
 
   // informe local (recomputa al montar y cada minuto por si el pulso avanza)
   useEffect(() => {
@@ -296,11 +321,17 @@ export function CambiosPanel() {
       <Seccion
         icono={<History className="h-4 w-4" />}
         titulo="BITÁCORA DE VANGUARD · ACTUALIZACIONES"
-        nota={`${bitacoraViva().length} versiones registradas`}
+        nota={bitacora === null ? "cargando la historia…" : `${bitacora.length} versiones registradas`}
         color="#34C759"
       >
         <div className="grid gap-2">
-          {bitacoraViva().map((b, i) => {
+          {bitacoraFallo && (
+            <p className="text-[11px] leading-snug text-white/55">{bitacoraFallo} — la historia no se inventa.</p>
+          )}
+          {bitacora === null && (
+            <p className="text-[11px] leading-snug text-white/55">Trayendo la historia de la casa…</p>
+          )}
+          {(bitacora ?? []).map((b, i) => {
             const col = BITACORA_COLOR[b.tipo];
             return (
               <motion.details

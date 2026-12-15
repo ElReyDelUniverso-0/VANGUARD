@@ -20,7 +20,17 @@ export interface EntradaBitacora {
   tipo: "nav" | "musica" | "mundo" | "ia" | "tecno" | "reten" | "luxe";
 }
 export const BITACORA: EntradaBitacora[] = [
-  {version:"v476.25",nombre:"LAS PUERTAS SE LEEN — marco común táctil y honesto",tipo:"nav",hitos:["Controles de cabecera de al menos44px con rótulos móviles y búsqueda accesible; sin quitar funciones.","Selector nativo de ocho espacios con nombres españoles e históricos: sin scroll lateral obligatorio ni JavaScript para abrir destinos.","El teletipo distingue consultando, disponible, vacío y fallo; aborta tras8s y ofrece la edición del día sin inventar conexión.","Correcciones acotadas a los componentes existentes; marca, Índice, Studio y Chat conservados."]},
+  {version:"v476.26",nombre:"LAS PUERTAS SE LEEN — marco común táctil y honesto",tipo:"nav",hitos:["Controles de cabecera de al menos44px con rótulos móviles y búsqueda accesible; sin quitar funciones.","Selector nativo de ocho espacios con nombres españoles e históricos: sin scroll lateral obligatorio ni JavaScript para abrir destinos.","El teletipo distingue consultando, disponible, vacío y fallo; aborta tras8s y ofrece la edición del día sin inventar conexión.","Correcciones acotadas a los componentes existentes; marca, Índice, Studio y Chat conservados."]},
+  {
+    version: "v476.25",
+    nombre: "EL PESO DE LA ENTRADA — la crónica sale del HTML crítico",
+    tipo: "tecno",
+    hitos: [
+      "T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports dice la verdad: las librerías 3D ya vivían en el chunk asíncrono familiaTres; lo que viajaba era el TEXTO de esta bitácora (535 KB) — esas palabras estaban en la prosa de la crónica, no en código.",
+      "La cadena que metía la crónica en cada página era layout → rehidratador → agentes-autonomos → bitacora, solo porque el archivista leía bitacoraViva()[0]. Ahora el archivista la baja con import DINÁMICO en su ciclo (ejecutar ya era async): la primera ronda la descarga, las siguientes la cachean. El grafo ávido de la entrada baja de 198 a 156 módulos.",
+      "Cero funcionalidad tocada: mismos agentes, misma bitácora viva, misma rehidratación v133. Suites en verde: radio 393 · núcleo 37/0 · navegación 70/0 · sintaxis 0 diagnósticos.",
+    ],
+  },
   {version:"v476.23",nombre:"IDENTIDAD ÚTIL — reconocer, encontrar y colaborar",tipo:"nav",hitos:["Portada con tipografía legible, tarjetas editoriales, accesos por objetivo y etiquetas españolas de los ocho espacios sin cambiar IDs.","Equipo con alias documentados Faro y Umbral, roles y enlaces de evidencia; no representa presencia ni credenciales.","Se conservan ojo, marca, favoritos y herramientas. Menos movimiento continuo, sin nuevos motores ni fuentes.","Restauradas cabeceras de versión de canal/identidad ausentes en main, sin borrar el historial."]},
   {
     version: "v476.24",
