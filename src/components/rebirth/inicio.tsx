@@ -61,7 +61,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
     </header>
     <main id="rebirth-contenido">
       <section className="rb-hero" aria-labelledby="rb-titulo">
-        <div className="rb-stars" aria-hidden="true" /><span className="rb-edition">TU PUNTO DE PARTIDA / 01</span>
+        <div className="rb-stars" aria-hidden="true" />
         <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> NOTICIAS, MAPAS Y ANÁLISIS DE LOS CONFLICTOS DEL MUNDO</p>
           <h1 id="rb-titulo">Lo que pasa en el mundo,<br />explicado <em>claro.</em></h1>
           <p className="rb-lead">Vanguard reúne las noticias de hoy, los mapas de cada conflicto y sus fuentes,<br />para que puedas comprobarlo todo. Gratis y sin registro.</p>

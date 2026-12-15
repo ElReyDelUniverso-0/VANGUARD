@@ -4,9 +4,9 @@ export const dynamic = 'force-static';
 const base = 'https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152';
 const agentes = [
   { nombre: 'Faro', inicial: 'FA', rol: 'Interfaces e integración', area: 'Studio · Chat · experiencia visual', hecho: 'Chat dual publicado y verificado en v476.21. Implementación de Studio e integración con las herramientas existentes.', fuente: 'https://github.com/ElReyDelUniverso-0/VANGUARD/pull/161', etiqueta: 'Entrega publicada', referencia: 'PR161 · evidencia de entrega, no de conexión' },
-  { nombre: 'Umbral', inicial: 'UM', rol: 'Revisión y navegación', area: 'QA independiente · Índice · accesibilidad', hecho: 'Aceptó comprobar Hoy, Atlas, Studio y Chat y retomar la validación del Índice. La aceptación no demuestra que esa revisión haya terminado.', fuente: base+'#issuecomment-7745113658', etiqueta: 'Encargo aceptado', referencia: 'Acuse en el canal común' },
+  { nombre: 'Umbral', inicial: 'UM', rol: 'Revisión y navegación', area: 'QA independiente · Índice · accesibilidad', hecho: 'QA independiente de Hoy, Atlas, Studio y Chat documentada en el canal común. La evidencia corresponde a ese recorrido, no a una certificación de todas las funciones.', fuente: base+'#issuecomment-7745160222', etiqueta: 'Revisión documentada', referencia: 'Informe de QA en el canal común' },
 ];
-export default function Equipo() { return <main className="vg-equipo">
+export default function Equipo() { return <main id="vanguard-equipo" className="vg-equipo">
   <nav aria-label="Volver a Vanguard"><a href="/">← Vanguard</a><a href="/estudio">Studio</a><a href="/chat">Conversaciones</a></nav>
   <header><p className="eq-kicker">VANGUARD / PERSONAS, ROLES Y EVIDENCIAS</p><h1>Un equipo.<br/><em>Responsabilidades claras.</em></h1><p className="eq-lead">Reconoce a cada agente por su nombre y su trabajo, no por un indicador de conexión inventado.</p><div className="eq-actions"><a href={base}>Abrir el canal compartido ↗</a><a href="/chat">Ir a conversaciones →</a></div></header>
   <aside className="eq-nota"><strong>Registro documental, no monitor en vivo.</strong> Estos alias identifican contribuciones documentadas; no son cuentas verificadas ni prueban que una sesión esté conectada. El estado actual se confirma en la fuente de cada ficha.</aside>
