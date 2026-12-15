@@ -1,0 +1,42 @@
+name: Índice clásico y favicon — Next real
+on:
+  pull_request:
+    paths:
+      - 'src/components/portada/menu-adictivo.*'
+      - 'src/app/icon.svg'
+      - 'public/icons/**'
+      - 'public/favicon.ico'
+      - 'tools/menu-atlas/**'
+      - '.github/workflows/menu-atlas.yml'
+permissions:
+  contents: read
+concurrency:
+  group: menu-atlas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=12288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: rm -f bun.lock bun.lockb
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/pruebas-navegacion.mjs && node tools/tsc-acotado.mjs --extra src/components/portada/menu-adictivo.tsx
+      - run: npx opennextjs-cloudflare build
+      - run: |
+          npm install --prefix /tmp/menu-qa playwright --no-audit --no-fund
+          /tmp/menu-qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: NODE_PATH=/tmp/menu-qa/node_modules node tools/menu-atlas/qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: menu-atlas-qa
+          path: /tmp/vanguard-menu-qa

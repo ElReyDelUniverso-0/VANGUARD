@@ -1,0 +1,78 @@
+// VG_QA_COMPONENTE=1: componente real en aislamiento, con sólo next/link adaptado.
+// Sin esa bandera usa la aplicación Next construida por el workflow.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const base = 'http://127.0.0.1:3134';
+const isolated = process.env.VG_QA_COMPONENTE === '1';
+
+async function fixture(page) {
+  const { build } = require('esbuild');
+  const result = await build({
+    stdin: { contents: `import {createRoot} from 'react-dom/client';import {BotonMenuAdictivo} from './src/components/portada/menu-adictivo';createRoot(document.getElementById('root')).render(<BotonMenuAdictivo/>);`, loader: 'tsx', resolveDir: process.cwd() },
+    plugins: [{ name: 'link-fixture', setup(builder) {
+      builder.onResolve({ filter: /^next\/link$/ }, () => ({ path: 'link', namespace: 'fixture' }));
+      builder.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: 'import React from "react"; export default function Link(p){ return React.createElement("a",p); }', resolveDir: process.cwd() }));
+    } }],
+    bundle: true, jsx: 'automatic', write: false, outfile: '/tmp/vg-atlas.js',
+  });
+  await page.setContent('<!DOCTYPE html><html lang="es"><style>body{background:#0b1118;color:#f8f0df;padding:16px}</style><div id="root"></div></html>');
+  await page.addStyleTag({ content: result.outputFiles.find(f => f.path.endsWith('.css')).text });
+  await page.addScriptTag({ content: result.outputFiles.find(f => f.path.endsWith('.js')).text });
+}
+
+(async () => {
+  let server, browser;
+  try {
+    if (!isolated) {
+      server = spawn(process.execPath, ['.next/standalone/server.js'], { stdio: 'inherit', env: { ...process.env, HOSTNAME: '127.0.0.1', PORT: '3134' } });
+      let ready = false;
+      for (let i = 0; i < 60 && !ready; i++) {
+        if (server.exitCode !== null) throw Error('Next terminó antes de iniciar');
+        try { ready = (await fetch(base + '/icon.svg')).ok; } catch {}
+        if (!ready) await sleep(500);
+      }
+      assert(ready, 'Next listo');
+    }
+    browser = await chromium.launch({ args: ['--no-sandbox'], ...(process.env.VG_CHROMIUM ? { executablePath: process.env.VG_CHROMIUM } : {}) });
+    const p = await browser.newPage({ viewport: { width: 320, height: 820 } });
+    const errors = [];
+    p.on('pageerror', err => errors.push(err.message));
+    if (isolated) await fixture(p);
+    else {
+      const home = await p.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      assert.equal(home.status(), 200);
+      assert.equal(await p.locator('.vg-atlas-trigger').count(), 0, 'No se monta en portada');
+      assert(await p.locator('link[rel="icon"]').count() > 0, 'Portada enlaza el icono');
+      assert(await (await p.request.get(base + '/favicon.ico')).ok(), 'ICO de respaldo');
+      assert(await (await p.request.get(base + '/icon.svg')).ok(), 'Icono SVG');
+      await p.goto(base + '/mapas/taller', { waitUntil: 'domcontentloaded' });
+    }
+    const t = p.getByRole('button', { name: 'Índice', exact: true });
+    const d = p.getByRole('dialog', { name: 'El índice de la casa' });
+    await t.focus(); await p.keyboard.press('Enter'); await d.waitFor();
+    assert.equal(await p.locator(':focus').getAttribute('aria-label'), 'Cerrar índice');
+    const total = await d.locator('article').count();
+    assert(total >= 10, 'No pierde puertas del catálogo actual');
+    for (const width of [320, 390, 760, 1280]) {
+      await p.setViewportSize({ width, height: 850 });
+      assert(await d.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().width <= innerWidth), `Índice sin desborde a ${width}px`);
+    }
+    const out = process.env.VG_QA_OUT || '/tmp/vanguard-menu-qa';
+    fs.mkdirSync(out, { recursive: true });
+    await p.screenshot({ path: path.join(out, 'vanguard-menu-clasico.png'), animations: 'disabled' });
+    await d.getByRole('button', { name: 'Datos y satélites' }).click();
+    assert.equal(await d.locator('article').count(), 3);
+    await d.locator('summary').first().click();
+    assert.equal(await d.locator('details[open]').count(), 1);
+    await p.keyboard.press('Escape'); await d.waitFor({ state: 'hidden' });
+    await p.waitForFunction(() => document.activeElement?.classList.contains('vg-atlas-trigger'));
+    await t.click(); assert.equal(await d.locator('article').count(), total);
+    await p.mouse.click(3, 3); await d.waitFor({ state: 'hidden' });
+    assert.deepEqual(errors, []);
+    console.log(`PASS ${isolated ? 'COMPONENTE AISLADO' : 'NEXT REAL'} · ${total} módulos · 320/390/760/1280 · teclado, foco, filtros, salas, reapertura, fondo`);
+  } finally { await browser?.close(); server?.kill('SIGTERM'); }
+})().catch(err => { console.error(err); process.exitCode = 1; });
