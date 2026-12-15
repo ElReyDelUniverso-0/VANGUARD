@@ -3,9 +3,8 @@
 //
 // POR QUÉ EXISTE: la emisora global vive en el layout y suena en TODA la
 // casa. Si cada pantalla construyera el guion por su cuenta, la portada, el
-// Cuartel y la radio podrían leer días distintos. Aquí se arma UNA vez, en el
-// servidor, con los mismos cables reales (`obtenerNotas`) y el mismo guion
-// (`construirPrograma`), y se sirve con caché de 5 minutos.
+// Cuartel y la radio podrían leer días distintos. Aquí se sirve UNO, el mismo
+// para toda la casa, con los mismos cables reales y el mismo guion.
 //
 // Contrato de la casa: si no hay cables, se dice con `cables: 0` — no se
 // inventa ni se rellena. El audio nunca sale de aquí: esto es texto.
@@ -15,51 +14,71 @@
 // cifras, puentes, cierre). Los cables se leen como se publicaron y la respuesta
 // lo declara en `idiomaDeLosCables: "fuente"`. Un código que la casa no tiene no
 // rompe nada: cae a español y se devuelve `idiomaPedido` para que se vea.
+//
+// ── v476.19 · EL PROGRAMA HORNEADO (aquí se dejó de cocinar) ───────────────
+// Medido en producción el 2026-12-15, de una en una: 200, 503, 503, 200, 503.
+// El 503 traía cuerpo de Cloudflare (`error code: 1102`): CPU agotada con el
+// plan Free (10 ms). Y la ruta la pide la emisora global, que vive en el
+// layout: cada petición fría dejaba la casa muda.
+// En local, con las mismas funciones: 10 RSS = 356 ms de red; `construirPrograma`
+// = ~305 ms de CPU; `estadisticas` = ~165 ms. No cabe, y `s-maxage` no lo salva
+// porque la API se vuelve a cocinar en cada petición.
+//
+// Ahora `tools/radio/hornear.mjs` hornea en CI las 32 combinaciones reales
+// (4 duraciones × 8 idiomas) con LAS MISMAS funciones de `src/lib/radio/*` y
+// esta ruta solo LEE `src/lib/radio/programa-horneado.json`: cero red, cero BD,
+// cero CPU de guion. Lo que no está horneado se sirve con lo horneado y se
+// declara en `servido.horneado = false`; la hornada lleva su hora y se enseña.
 // ═══════════════════════════════════════════════════════════════════
 
 import { NextResponse } from "next/server";
 import { APP_VERSION } from "@/lib/version";
-import { obtenerNotas, type Nota } from "@/lib/portada/notas";
-import { construirPrograma, type EstiloRadio } from "@/lib/radio/guion";
 import { ORDEN_IDIOMAS, esIdiomaVoz, idiomaVoz, type IdiomaVozId } from "@/lib/voz/idiomas";
-import { estadisticas } from "@/lib/radio/agrupar";
+import {
+  PROGRAMA_HORNEADO,
+  generadoIso,
+  horneados,
+  programaHorneado,
+} from "@/lib/radio/horneada";
 
-export const revalidate = 300;
+// La hornada se refresca en CI; aquí no hace falta revalidar nada.
+export const revalidate = false;
 
-const ESTILOS: EstiloRadio[] = ["serena", "cercana", "filosa"];
+const ESTILOS = ["serena", "cercana", "filosa"];
 const MINUTOS = [2, 5, 10, 15];
+/** el que el horno cuece — el mismo por defecto de la casa */
+const ESTILO_HORNEADO = (PROGRAMA_HORNEADO as { estilo?: string }).estilo ?? "cercana";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const minBruto = Number(url.searchParams.get("min"));
   const min = MINUTOS.includes(minBruto) ? minBruto : 5;
-  const estiloBruto = url.searchParams.get("estilo") as EstiloRadio | null;
+  const estiloBruto = url.searchParams.get("estilo");
   const estilo = estiloBruto && ESTILOS.includes(estiloBruto) ? estiloBruto : "cercana";
   const langBruto = (url.searchParams.get("lang") || "es").slice(0, 2).toLowerCase();
   const idioma: IdiomaVozId = esIdiomaVoz(langBruto) ? langBruto : "es";
 
-  let notas: Nota[] = [];
-  try {
-    notas = await obtenerNotas();
-  } catch {
-    notas = [];
-  }
+  // Lo horneado para esa duración e idioma. Si no está, la casa lo dice en vez
+  // de inventarlo: se sirve lo que sí hay y `servido.horneado` queda en false.
+  const programa = programaHorneado(idioma, min);
+  const servido = {
+    horneado: programa !== null && estilo === ESTILO_HORNEADO,
+    generado: generadoIso(),
+    estiloServido: ESTILO_HORNEADO,
+    ...(estilo !== ESTILO_HORNEADO
+      ? { aviso: `el estilo «${estilo}» no se hornea; se sirve «${ESTILO_HORNEADO}» y se declara aquí` }
+      : {}),
+    ...(programa === null
+      ? { aviso: `la duración de ${min} min o el idioma «${idioma}» no se hornearon; se sirve el programa por defecto` }
+      : {}),
+  };
 
-  const ahora = Date.now();
-  const programa = construirPrograma(notas, {
-    estilo,
-    objetivoMs: min * 60_000,
-    conResumen: true,
-    conFuentes: true,
-    ahora,
-    idioma,
-  });
-  const e = estadisticas(notas, ahora);
+  const e = PROGRAMA_HORNEADO.cifras;
 
   return NextResponse.json(
     {
       ok: true,
-      // v437.1 · la versión la dice la casa, no una cadena copiada a mano
+      // la versión la dice la casa, no una cadena copiada a mano
       version: APP_VERSION,
       estilo,
       idioma,
@@ -70,14 +89,16 @@ export async function GET(req: Request) {
       // los cables NO se traducen: viajan en el idioma en que se publicaron
       idiomaDeLosCables: "fuente",
       minutos: min,
-      programa,
+      servido,
+      horneados: horneados(),
+      programa: programa ?? programaHorneado(idioma, 5),
       cifras: {
         cables: e.cables,
         asuntos: e.asuntos,
         medios: e.medios,
         repetidos: e.repetidos,
-        regiones: e.regiones.length,
-        regionTop: e.regiones[0] ?? null,
+        regiones: e.regiones,
+        regionTop: e.regionTop,
       },
     },
     {

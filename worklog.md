@@ -1332,3 +1332,67 @@ puede estar **VIVA** o **SIN SEÑAL**; y el workflow tiene que cocinarla.
 - Artefactos regenerados con la fuente verdadera: 225/225 páginas con enlaces, 0
   huérfanas, índice 88,6 KB, --comprobar ✔ al día.
 - ARCHIVO.md §4 reescrito con la verdad completa (pérdida, rescate y lecciones).
+
+---
+
+## v476.18 · LA MEDIDA HONESTA (el barrido deja de inventar caídas)
+
+**El síntoma:** el barrido publicado con la v476.14 reportó, en CI, **«1 caída:
+/comparador 503»** y **«1 inestable: /api/conocimiento/explicar 404»**. Las dos
+eran mentira, y la mentira costaba trabajo: se iba a ir a curar rutas sanas.
+
+**Medido a mano, de una en una:** `/comparador` → **200 en 6 de 6**.
+`/api/conocimiento/explicar` → **404 estable con cuerpo de la casa**
+(«No existe un expediente revisado para ese identificador. No se genera una
+respuesta alternativa.»). Un 404 así es una **puerta**, como un 405.
+
+**Las dos causas, y las dos eran del instrumento:**
+
+| causa | qué pasaba | arreglo |
+|---|---|---|
+| el barrido corre justo después de publicar | el primer golpe de una ruta paga el isolate frío; se contaba como caída | un fallo se **re-prueba** de a una, con aire; si se repone se declara `se-repuso`. `--calentar` golpea `/api/health` antes, sin contarlo |
+| 404 no estaba en `PIDEN_ENTRADA` | una respuesta estable y honesta caía por descarte en «inestable» | 404 de `/api` = **puerta**; 404 de página = **enlace-roto** |
+| el 503 de Cloudflare y el de la casa comparten código | 1102/1015 de plataforma se leían como fallo de la ruta | se distingue por el cuerpo (`esDeLaPlataforma`) y se cuenta aparte |
+
+Seis estados —estable, pide-entrada, se-repuso, inestable, enlace-roto, caída— y
+solo la caída dura hace fallar. **Cero rutas curadas a ciegas: el instrumento se
+curó primero.**
+
+---
+
+## v476.19 · EL PROGRAMA HORNEADO (/api/radio/programa, el 1102 que quedaba)
+
+**Cómo apareció:** lo encontró el barrido honesto de la v476.18, en su primera
+pasada completa contra producción. `200 503 503 200 503`, y el 503 con cuerpo de
+Cloudflare: `error code: 1102`.
+
+**Lo que costaba, medido en local con las mismas funciones (sin adivinar):**
+
+| pieza | costo |
+|---|---|
+| `obtenerNotas()` — 10 RSS | 356 ms de **red** (no cuenta para el 1102) |
+| `construirPrograma()` | **~305 ms de CPU** |
+| `estadisticas()` | **~165 ms de CPU** |
+
+Con **10 ms** de presupuesto en el plan Free no cabe ni de lejos, y `s-maxage`
+no lo salva: la API se vuelve a cocinar en cada petición. Y pesa más que
+`/espia`, porque esta ruta la pide la **emisora global**, que vive en el layout
+y suena en toda la casa: cada petición fría la dejaba muda.
+
+**El arreglo (el horno, otra vez, y sin duplicar una línea):**
+`tools/radio/hornear.ts` usa **las mismas** `construirPrograma` y
+`estadisticas` de `src/lib/radio/*` y hornea las **32 combinaciones reales**
+(4 duraciones × 8 idiomas, estilo «cercana») → `src/lib/radio/programa-horneado.json`
+(376 KB · **15,9 KB comprimido** · 145 cables · 22 bloques en `es/5`).
+`tools/radio/hornear.mjs` es el envoltorio de esbuild (misma receta que el de
+espía: compila dentro del repo, `@prisma/client` external).
+La ruta **solo lee**: cero red, cero BD, cero CPU de guion. `guion.ts` y
+`agrupar.ts` quedan intactos.
+
+**Lo que no se hornea, se declara:** otro estilo u otra duración se sirven con lo
+horneado y la respuesta lo dice en `servido.horneado = false` +
+`servido.estiloServido`. El cliente no cambia: sigue leyendo `j.programa`.
+
+**Las dos curas salieron en el mismo despliegue.** `version.ts` declara v476.19
+(anterior v476.18) y la bitácora conserva las dos entradas: la historia es
+historia, no marketing.

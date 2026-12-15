@@ -164,7 +164,7 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 181,
+      "referencias": 182,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
@@ -1259,7 +1259,7 @@
     {
       "ruta": "/api/radio/programa",
       "tipo": "api",
-      "referencias": 4,
+      "referencias": 6,
       "desde": [
         "components/radio/emisora-global.tsx",
         "components/vanguard/muelle-movil.tsx",
