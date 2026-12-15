@@ -1,4 +1,25 @@
-# LAS OCHO CINEMÁTICAS CON ELEMENTOS DE VERDAD — v476.0
+# Intros de inicio — Umbral de VANGUARD
+
+Las ocho escenas nuevas solo se montan en `/`. Se muestra una en la primera visita de la pestaña,
+se rota en las sesiones siguientes y se puede saltar inmediatamente con el botón o Escape. La intro
+no interrumpe un enlace directo a una sección de la portada, y no se muestra con movimiento reducido
+o desactivado. `/intros/` y las proyecciones internas se retiraron.
+
+- **Constelación terrestre** y **El atlas plegado**: posiciones reales del atlas con dos puestas en escena distintas.
+- **Meridiano cero**: coordenadas y nombres de los teatros de la agencia, sin simular actividad.
+- **La placa de luz** y **Prisma viajero**: fotos locales con sus créditos, reveladas en negativo o en un tríptico.
+- **Armonía de lenguas**: palabras que usa el menú de VANGUARD.
+- **Órbita de la casa**: símbolos, nombres y colores de los espacios que aparecen en portada.
+- **El sello de VANGUARD**: cifras del atlas, la agencia, la fototeca y los diccionarios.
+
+La portada sigue prerenderizada. La rotación se decide en el navegador, no se consulta D1, no se
+envían eventos y no se incorporan vídeos ni bibliotecas. La nueva serie dura como máximo 3,8 s y
+no tiene sonido automático. Las estadísticas previas en `/medida` son históricas.
+
+<details>
+<summary>Archivo: primera serie v476.0</summary>
+
+## LAS OCHO CINEMÁTICAS CON ELEMENTOS DE VERDAD — v476.0
 
 Mandato del Dueño (textual): **«hazlas todas pero me impresionen los elementos de verdad»**.
 Ocho escenas, un motor, cero dependencias nuevas, cero vídeo, y cada cifra que aparece en
@@ -79,3 +100,5 @@ podría enseñársela a nadie).
   molesta, el sitio donde tiene que ir es el panel de ajustes, no un truco en `localStorage`.
 
 - **Idiomas:** los controles, títulos, descripciones y estados de las ocho escenas están traducidos en los ocho idiomas. Los nombres, firmas, fuentes y notas de archivo se conservan tal como llegan.
+
+</details>

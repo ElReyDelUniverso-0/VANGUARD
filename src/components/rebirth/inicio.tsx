@@ -74,7 +74,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
           <span className="rb-eye-label">EL OJO QUE NUNCA DUERME <b>↗</b></span>
           <span className="rb-coordinate">18.48° N · 69.93° W / ZONA CERO</span>
         </a>
-        <div className="rb-hero-bottom"><span>01 / EL UNIVERSO VANGUARD</span><a href="/entrar?intro">Revivir la entrada cinematográfica ↗</a><a href="#espacios">Desliza para descubrir ↓</a></div>
+        <div className="rb-hero-bottom"><span>01 / EL UNIVERSO VANGUARD</span><a href="#espacios">Desliza para descubrir ↓</a></div>
       </section>
       <section className="rb-search-section" aria-labelledby="rb-busqueda">
         <div><p className="rb-eyebrow">SIGUE TU CURIOSIDAD</p><h2 id="rb-busqueda">Todo empieza con una pregunta.</h2></div>

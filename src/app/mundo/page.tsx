@@ -7,10 +7,6 @@ import { BarraMundo } from "@/components/vanguard/barra-mundo";
 import { VanguardMarkSvg } from "@/components/vanguard/vanguard-mark-svg";
 import { IlustracionCabecera } from "@/components/vanguard/ilustracion-cabecera"; // v360 LA CASA ILUSTRADA
 import { Mundo3DVivo } from "./mundo-3d-vivo";
-// v476.0 LA COSTURA DEL MUNDO — la esfera de 249 países reales se cose y se
-// aplana hasta ser el mapa. Los puntos salen de la tabla del atlas.
-import { CineCostura } from "@/components/experiencia/cine/costura";
-import { mundoParaCostura } from "@/lib/experiencia/cine";
 
 // v215.0 EL MUNDO — «Vanguard debe ser un mundo 3D donde se vea EN VIVO
 // las guerras de todo el mundo, ciudades y lugares importantes en 3D».
@@ -173,11 +169,6 @@ export default async function MundoPage({ searchParams }: Props) {
             Arrastra para rotar, rueda para acercarte, toca cualquier marca.
           </p>
         </header>
-
-        {/* v476.0 LA COSTURA — la cinemática del planeta antes del globo */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-5 pb-6">
-          <CineCostura mundo={mundoParaCostura()} />
-        </section>
 
         {/* el globo + el panel vivo */}
         <section className="max-w-7xl mx-auto px-4 sm:px-5 pb-10">

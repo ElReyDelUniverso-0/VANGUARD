@@ -1,8 +1,8 @@
 {
   "version": "v414.0",
-  "generado": "2026-12-13",
+  "generado": "2026-12-15",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-13 · 222 páginas · 149 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 222 páginas · 149 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [

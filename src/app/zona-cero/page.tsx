@@ -20,10 +20,6 @@ import { PortadaSala } from "@/components/vanguard/portada-sala";
 // v432.0 UN SOLO MUNDO · ZONA CERO — el ojo de Vanguard abre la sala: busca en
 // toda la casa y pega lo que encuentra. El Teatro Global sigue entero debajo.
 import { NucleoZonaCero } from "@/components/zona-cero/nucleo-zona-cero";
-// v476.0 EL SALÓN DE ANTORCHAS — la puerta que se abre a los teatros REALES de la
-// agencia, con dos llamas que nunca parpadean igual.
-import { CineAntorchas } from "@/components/experiencia/cine/antorchas";
-import { teatrosDeLaCasa } from "@/lib/experiencia/cine";
 
 // v230.0 EL ESPEJO — el conteo REAL por teatro (una sola query groupBy).
 // v256.0 LA ÚLTIMA SEÑAL — la MISMA query también trae el momento del último
@@ -265,10 +261,6 @@ export default async function ZonaCeroPage() {
           derriban cazas en llamas. Todo en un navegador, gratis.
         </p>
       </header>
-
-      <section className="max-w-6xl mx-auto px-3 sm:px-5 pt-6" aria-label="El salón de antorchas">
-        <CineAntorchas teatros={teatrosDeLaCasa().map((t) => ({ slug: t.slug, nombre: t.nombre }))} />
-      </section>
 
       <section className="max-w-6xl mx-auto px-3 sm:px-5 pt-6">
         <ZonaCeroTabs />
