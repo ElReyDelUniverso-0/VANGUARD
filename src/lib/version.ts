@@ -8013,12 +8013,6 @@
 // completo (317 rutas, 2 vueltas): 272 estables · 27 piden entrada · 18
 // inestables · 0 caídas. Se publica con el número, no con la impresión.
 // Y el despliegue deja su propio barrido en el log, como aviso declarado.
-export const APP_VERSION = "v476.14";
-export const APP_CODENAME = "EL BARRIDO";
-export const APP_VERSION_ANTERIOR = "v476.13"; // EL REPARTO DE ARRIBA
-export const APP_VERSION = "v476.16";
-export const APP_CODENAME = "LA FUENTE VERDADERA";
-export const APP_VERSION_ANTERIOR = "v476.13"; // EL REPARTO DE ARRIBA (la casa) — y con él, sin rótulo propio, LAS CUATRO PUERTAS y EL CENSO RECUPERADO
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
@@ -8321,6 +8315,9 @@ export const APP_VERSION_ANTERIOR = "v476.13"; // EL REPARTO DE ARRIBA (la casa)
 // smoke producción: /escudo/detector 200 con catálogo horneado ·
 // /.well-known/security.txt 200 · /estado 200 · /api/health ok:true ·
 // sitemap con el bolsillo · cero librería nueva.
+export const APP_VERSION = "v476.16";
+export const APP_CODENAME = "LA FUENTE VERDADERA";
+export const APP_VERSION_ANTERIOR = "v476.13";
 export const APP_VERSION_LABEL = `${APP_VERSION} · ${APP_CODENAME}`;
 // v361.0 EL MAPA QUE EXPLICA — cuadragesima-cuarta ronda del autociclo, FASE 2
 // del mandato del Dueño: «también haz mapas como animados explicando conflictos
