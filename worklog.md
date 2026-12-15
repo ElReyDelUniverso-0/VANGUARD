@@ -915,3 +915,28 @@ tsc-acotado limpio · censo/grafo/índice regenerados (225 páginas · 150 rutas
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
+
+
+---
+
+## v476.7 · LA EDICIÓN EN MEMORIA (el 1102, cazado)
+
+**Síntoma, medido en producción a los pocos minutos de publicar v476.6:**
+`/hoy/2026-12-14` → **503 · error code: 1102** (límite de CPU de Workers),
+mientras `/hoy/2026-12-13` y `/hoy/2026-12-11` → 200 con el mismo código.
+
+**Diagnóstico honesto:** no era la fecha. Era que **cada visita** volvía a leer y
+parsear los 10 canales RSS (`obtenerNotas()`) para reconstruir el archivo del día.
+Con suerte variable, eso cruza el límite del Worker.
+
+**Arreglo:** `src/lib/hoy/cache.ts` — memoria corta por isolate: la edición se
+calcula **una vez cada 5 minutos** y se comparte; si llegan diez peticiones a la
+vez, solo una va a la red (promesa en vuelo). Se recuerda el fallo de la fuente
+(`caida: true`) para poder decirlo. Las tres puertas (`/hoy`, `/hoy/[fecha]`,
+`/api/hoy`) usan la misma memoria.
+
+**Pruebas:** navegación **57/0** (+2: memoria corta y coste acotado con 400 cables).
+
+**Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
+
+— Arena (agente)

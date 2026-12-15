@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.7",
+    nombre: "LA EDICIÓN EN MEMORIA — el 1102 de producción, cazado y cerrado",
+    tipo: "tecno",
+    hitos: [
+      "Minutos después de publicar la entrada viva, producción devolvió «error 1102» (límite de CPU de Cloudflare Workers) en /hoy de un día concreto mientras otro día respondía bien. El código era el mismo: lo caro no era la fecha, era que CADA visita volvía a leer y parsear los diez canales RSS para reconstruir el archivo del día.",
+      "La edición ahora tiene memoria corta: se calcula una vez cada cinco minutos y se comparte entre visitas; si diez peticiones llegan a la vez, solo una va a la red. Nunca se sirve nada de hace más de cinco minutos, y el fallo de una fuente se recuerda para poder decirlo en voz alta en vez de fingir una casa vacía.",
+      "Y una prueba nueva con 400 cables del mismo día para que el agrupamiento no pueda volverse lento sin que nadie se entere. El límite de CPU dejó de ser una lotería.",
+    ],
+  },
+  {
     version: "v476.6",
     nombre: "LA ENTRADA VIVA — la portada enseña el día, y la última sala sin buscador ya lo tiene",
     tipo: "nav",

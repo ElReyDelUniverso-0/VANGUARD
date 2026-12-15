@@ -1596,3 +1596,8 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - `FranjaHoy` no usa clases de otras hojas (`.vh-*` propias): así no depende del orden de carga de CSS de las rutas (el bug móvil de PR151).
 - `/conocimiento` tiene la lupa en la PÁGINA, no en el explorador: si el explorador se reescribe, la lupa sobrevive.
 - `/api/hoy` responde 200 con `fuenteCaida:true` cuando los medios no contestan: es la única excepción declarada a «5xx siempre», porque la portada necesita poder decirlo.
+
+## v476.7 · LA EDICIÓN EN MEMORIA
+- `src/lib/hoy/cache.ts` es OBLIGATORIO para cualquier página que use `obtenerNotas()` en Workers: leer los 10 RSS por visita cruza el límite de CPU y da **503 · error 1102** de forma intermitente (nos pasó en producción). Ventana: 5 minutos, con promesa en vuelo.
+- El patrón sirve para cualquier otro lector de RSS de la casa: memoria corta + un solo vuelo + recordar el fallo.
+- Prueba de coste: 400 cables del mismo día deben resolverse en menos de 2,5 s (hoy: ~decenas de ms).

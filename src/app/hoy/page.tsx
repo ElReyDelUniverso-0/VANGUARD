@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { edicionDelDia, hoyEnSantoDomingo } from "@/lib/hoy/edicion";
-import { obtenerNotas, type Nota } from "@/lib/portada/notas";
+import type { Nota } from "@/lib/portada/notas";
+import { archivoDeLaEdicion } from "@/lib/hoy/cache";
 import { VistaEdicion } from "./edicion-vista";
 
 // v476.3 · HOY EN VANGUARD — la edición del día (T2 del Dueño).
@@ -29,13 +30,9 @@ export const metadata: Metadata = {
 
 export default async function HoyPage() {
   const fecha = hoyEnSantoDomingo();
-  let notas: Nota[] = [];
-  let caida = false;
-  try {
-    notas = await obtenerNotas();
-  } catch {
-    caida = true;
-  }
+  // v476.7: el archivo se calcula una vez cada 5 minutos, no en cada visita
+  // (la lectura de 10 RSS por visita cruzaba el límite de CPU de Workers: 1102).
+  const { notas, caida } = await archivoDeLaEdicion();
   const edicion = edicionDelDia(notas, fecha, Date.now(), 8, caida);
   const cabeceras = await headers();
   return (

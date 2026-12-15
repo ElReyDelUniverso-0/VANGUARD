@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { edicionDelDia, fechaValida, hoyEnSantoDomingo } from "@/lib/hoy/edicion";
-import { obtenerNotas, type Nota } from "@/lib/portada/notas";
+import type { Nota } from "@/lib/portada/notas";
+import { archivoDeLaEdicion } from "@/lib/hoy/cache";
 import { VistaEdicion } from "../edicion-vista";
 
 // v476.3 · La edición de un día concreto — URL estable, para siempre.
@@ -31,13 +32,8 @@ export default async function EdicionDelDia({ params }: Props) {
   // El futuro no tiene edición: no se inventa un hueco con la fecha de mañana.
   if (fecha > hoyEnSantoDomingo()) notFound();
 
-  let notas: Nota[] = [];
-  let caida = false;
-  try {
-    notas = await obtenerNotas();
-  } catch {
-    caida = true;
-  }
+  // v476.7: misma memoria corta que /hoy — la fecha no cambia el coste.
+  const { notas, caida } = await archivoDeLaEdicion();
   const edicion = edicionDelDia(notas, fecha, Date.now(), 8, caida);
   const cabeceras = await headers();
   return (

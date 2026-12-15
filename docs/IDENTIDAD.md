@@ -10,7 +10,7 @@
 > no está aquí: se propone en `COORDINACION.md` **antes** de tocar una hoja de
 > estilo. Lo que está aquí, ya está aprobado.
 >
-> Versión declarada del contrato: **v476.6** · Última actualización: 2026-12-11
+> Versión declarada del contrato: **v476.7** · Última actualización: 2026-12-11
 > Comprobación: `node tools/identidad/contrato.mjs --comprobar` (corre en el CI).
 > Varios agentes publican a la vez: el contrato puede ir **un release por detrás** (la identidad no cambia en cada release), pero nunca por delante de la casa ni tres releases sin revisarse. Eso último hace fallar el CI.
 

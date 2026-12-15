@@ -671,6 +671,32 @@ await verificar("la última sala sin buscador ya lo tiene (y su marco no se toca
   afirmar(!/PaletaUniversal/.test(explorador), "se metió la lupa DENTRO del marco del explorador");
 });
 
+await verificar("v476.7 · la edición se calcula UNA vez cada 5 min (el 1102 de producción no vuelve)", () => {
+  const cache = readFileSync(join(RAIZ, "src", "lib", "hoy", "cache.ts"), "utf8");
+  afirmar(/VIDA_MS = 5 \* 60 \* 1000/.test(cache), "la memoria de la edición no dura 5 minutos");
+  afirmar(/enVuelo/.test(cache), "no hay promesa en vuelo: diez peticiones = diez lecturas de RSS");
+  afirmar(/caida: true/.test(cache), "el fallo de la fuente no se recuerda para poder decirlo");
+  // Las tres puertas usan la memoria; ninguna vuelve a leer los medios por su cuenta.
+  for (const f of [["src","app","hoy","page.tsx"], ["src","app","hoy","[fecha]","page.tsx"], ["src","app","api","hoy","route.ts"]]) {
+    const t = readFileSync(join(RAIZ, ...f), "utf8");
+    afirmar(/archivoDeLaEdicion/.test(t), `${f.join("/")} no usa la memoria corta`);
+    afirmar(!/obtenerNotas\(/.test(t), `${f.join("/")} sigue leyendo los medios en cada visita`);
+  }
+});
+
+await verificar("v476.7 · el motor de la edición no explota con un día enorme (coste acotado)", () => {
+  // 400 cables del mismo día: el agrupamiento no puede volverse cuadrático sin freno.
+  // Titulares con vocabulario distinto: si compartieran palabras se agruparían
+  // (la prueba acabaría midiendo la agrupación, no el coste).
+  const notas = Array.from({ length: 400 }, (_, i) =>
+    cable({ id: `n${i}`, titulo: `Asunto${i} mercado${i} region${i} fiscal${i}`, fuente: `Medio ${i}` }));
+  const t0 = Date.now();
+  const e = H.edicionDelDia(notas, "2026-12-11", 0, 8);
+  const ms = Date.now() - t0;
+  afirmar(e.piezas.length === 8, "no respeta el tope de asuntos");
+  afirmar(ms < 2500, `el agrupamiento tardó ${ms} ms con 400 cables`);
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

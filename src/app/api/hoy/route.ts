@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { edicionDelDia, hoyEnSantoDomingo } from "@/lib/hoy/edicion";
-import { obtenerNotas, type Nota } from "@/lib/portada/notas";
+import type { Nota } from "@/lib/portada/notas";
+import { archivoDeLaEdicion } from "@/lib/hoy/cache";
 
 // ══════════════════════════════════════════════════════════════════════
 // v476.6 · /api/hoy — la edición del día en 3 titulares, para la entrada
@@ -19,13 +20,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const fecha = hoyEnSantoDomingo();
-  let notas: Nota[] = [];
-  let caida = false;
-  try {
-    notas = await obtenerNotas();
-  } catch {
-    caida = true;
-  }
+  // v476.7: la misma memoria corta que la página (una lectura cada 5 minutos).
+  const { notas, caida } = await archivoDeLaEdicion();
   const edicion = edicionDelDia(notas, fecha, Date.now(), 8, caida);
 
   const cuerpo = {
