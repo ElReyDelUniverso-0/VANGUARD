@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"incremental":false,"plugins":[],"types":["node","next"]},"include":["next-env.d.ts","src/components/estudio/**/*.tsx","src/lib/estudio/*.ts","src/components/portada/modulos.ts","src/app/estudio/page.tsx"],"exclude":["node_modules"]}

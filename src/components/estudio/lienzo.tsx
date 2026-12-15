@@ -8,11 +8,17 @@
 // y en el reproductor: lo que el creador ve es exactamente lo que se juega.
 // ============================================================
 
+import dynamic from "next/dynamic";
+import { studioTextos } from "@/lib/estudio/studio-idiomas";
+const Escena3D = dynamic(() => import("./escena-3d"), { ssr: false });
+
 import { LADO, type Mundo, type Objeto, type TipoObjeto } from "@/lib/estudio/modelo";
 import type { Estado } from "@/lib/estudio/motor";
 import { aclarar, cieloPorHora, colorCasilla, luzPorHora, oscurecer } from "@/lib/estudio/terreno";
 
 type Props = {
+  vista3d?: boolean;
+  idioma?: string;
   mundo: Mundo;
   /** estado vivo de la partida; en el editor se pasa null y se usa el mundo */
   estado: Estado | null;
@@ -110,6 +116,8 @@ export function FormaObjeto({ tipo, color, escala = 1 }: { tipo: TipoObjeto; col
 }
 
 export function Tablero({
+  vista3d = false,
+  idioma = "es",
   mundo,
   estado,
   modo,
@@ -139,6 +147,8 @@ export function Tablero({
 
   const jugador = esProbar && estado ? estado.jugador : mundo.personajes[0];
   const personaje = mundo.personajes.find((p) => p.id === jugador?.id) ?? mundo.personajes[0];
+
+  if (vista3d) return <Escena3D mundo={mundo} estado={estado} seleccion={seleccion} onCasilla={onCasilla} onObjeto={onObjeto} onPersonaje={onPersonaje} t={studioTextos(idioma)} />;
 
   return (
     <div className="vg-est-marco">
