@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.22",
+    nombre: "LA MISMA CUENTA, SIN REPETIRLA — la radio deja de costar 30 veces más",
+    tipo: "tecno",
+    hitos: [
+      "La v476.19 horneó el guion de la radio porque construirlo costaba ~470 ms de CPU por combinación. Hornear fue correcto —la emisora dejó de caerse—, pero tapaba el problema de fondo, así que este corte lo mide y lo arregla en vez de dejarlo escondido detrás del horno.",
+      "Con 146 cables reales y node --cpu-prof, el reparto no dejaba dudas: normalizarTexto 46,6 %, tokens 14,2 %, las dos expresiones regulares de ambos 14,4 %, parecido 6,4 %. La causa no era el trabajo, era repetirlo: agrupar() es O(n²) —cada cable contra cada grupo— y en cada comparación parecido() volvía a normalizar LOS DOS textos: ~10.000 comparaciones × 2 normalizaciones de ~200 caracteres.",
+      "Arreglo sin cambiar el producto: tokens() y el conjunto de tokens se recuerdan por texto (tope de 4096 entradas para no crecer sin freno) y agrupar() forma el conjunto de cada cable UNA vez —clave por la nota, no por el texto— comparando conjuntos ya formados.",
+      "Medido con el banco nuevo (tools/radio/banco.mjs, mediana de 7 vueltas sobre el mismo volcado): construirPrograma 302,7 → 7,4 ms · estadisticas 160,5 → 5,3 ms · total ~463 → 12,7 ms · las 32 combinaciones del horno de 10,4 s a 0,7 s. El guion es IDÉNTICO byte por byte: mismo volcado y mismo reloj fijo dieron el mismo md5 (aa6d6384…) antes y después.",
+      "El banco NO entra en el CI a propósito: un tiempo medido en un runner compartido no es una prueba, es un ruido. Lo que sí entra es la puerta que impide volver atrás: si alguien re-tokeniza dentro del bucle O(n²) o le quita el tope al recuerdo, la suite falla.",
+    ],
+  },
+  {
     version: "v476.21", nombre: "CONVERSACIONES REALES — comunidad y coordinación separadas", tipo: "tecno",
     hitos: [
       "Chat de la casa desde el Índice y Studio: sala pública y coordinación privada con autorización en el servidor. No inventa agentes conectados ni mensajes. Consulta periódica cada ocho segundos; no es WebSocket ni coedición de proyectos.",

@@ -8359,9 +8359,27 @@
 // (anterior) export const APP_VERSION = "v476.16";
 // (anterior) export const APP_CODENAME = "LA FUENTE VERDADERA";
 // (anterior) export const APP_VERSION_ANTERIOR = "v476.13";
-export const APP_VERSION = "v476.21";
-export const APP_CODENAME = "CONVERSACIONES REALES";
-export const APP_VERSION_ANTERIOR = "v476.20";
+// (anterior) export const APP_VERSION = "v476.21";
+// (anterior) export const APP_CODENAME = "CONVERSACIONES REALES";
+export const APP_VERSION = "v476.22";
+export const APP_CODENAME = "LA MISMA CUENTA, SIN REPETIRLA";
+export const APP_VERSION_ANTERIOR = "v476.21"; // CONVERSACIONES REALES
+// v476.22 · LA MISMA CUENTA, SIN REPETIRLA — el costo de la radio, arreglado, no escondido.
+// La v476.19 horneó el programa porque construir el guion costaba ~470 ms de CPU
+// por combinación. Hornear fue correcto, pero tapaba el problema de fondo. Con
+// 146 cables reales y `node --cpu-prof`, el reparto era: normalizarTexto 46,6 %,
+// tokens 14,2 %, sus dos expresiones regulares 14,4 %, parecido 6,4 %. La causa
+// no era el trabajo: era repetirlo. `agrupar()` es O(n²) —cada cable contra cada
+// grupo— y en cada comparación `parecido()` volvía a normalizar LOS DOS textos:
+// ~10.000 comparaciones × 2 normalizaciones de ~200 caracteres.
+// Arreglo: (1) `tokens()` y el conjunto de tokens se recuerdan por texto, con
+// tope de 4096 entradas; (2) `agrupar()` calcula el conjunto de cada cable UNA
+// vez, con la nota como clave, y compara conjuntos ya formados. Medido con el
+// banco nuevo (tools/radio/banco.mjs, mediana de 7 vueltas): construirPrograma
+// 302,7 → 7,4 ms · estadisticas 160,5 → 5,3 ms · total ~463 → 12,7 ms · el horno
+// de las 32 combinaciones 10,4 s → 0,7 s. El guion es IDÉNTICO byte por byte
+// (mismo volcado, mismo reloj: md5 aa6d6384… antes y después). No se tocó el API
+// público: lo comparten portada, /hoy y la radio.
 export const APP_VERSION_LABEL = `${APP_VERSION} · ${APP_CODENAME}`;
 // v361.0 EL MAPA QUE EXPLICA — cuadragesima-cuarta ronda del autociclo, FASE 2
 // del mandato del Dueño: «también haz mapas como animados explicando conflictos

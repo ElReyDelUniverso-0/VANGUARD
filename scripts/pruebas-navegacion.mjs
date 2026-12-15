@@ -851,6 +851,23 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
 });
 
 
+await verificar("v476.22 · la radio deja de repetir la cuenta (mismo guion, sin O(n²) de normalización)", () => {
+  const t = readFileSync(join(RAIZ, "src", "lib", "radio", "agrupar.ts"), "utf8");
+  // 1) Los tokens se recuerdan: eran el 60 % del costo (46,6 % normalizar + 14,2 % tokens).
+  afirmar(/recuerdoTokens/.test(t) && /export function tokens\(/.test(t), "tokens() volvió a normalizar el texto en cada llamada");
+  afirmar(/RECUERDO_MAX/.test(t) && /recuerdoTokens\.clear\(\)/.test(t), "el recuerdo de tokens no tiene tope: crecería sin freno en una sesión larga");
+  // 2) El bucle de agrupar no puede volver a formar los conjuntos por comparación.
+  afirmar(/conjuntoDeNota\(/.test(t) && /parecidoDeConjuntos\(/.test(t), "agrupar() volvió a re-tokenizar dentro del bucle O(n²)");
+  afirmar(!/parecido\(`\$\{n\.titulo\}/.test(t), "sigue habiendo una llamada a parecido() con textos concatenados dentro del bucle: eso es la re-tokenización que costaba ~460 ms");
+  // 3) El API público no cambia (lo usan la portada, /hoy y la radio).
+  afirmar(/export function parecido\(/.test(t) && /export function normalizarTexto\(/.test(t) && /export function agrupar\(/.test(t), "cambió el API público de agrupar.ts: lo comparten portada, /hoy y radio");
+  // 4) Banco reproducible, y FUERA del CI a propósito (un tiempo en un runner
+  //    compartido no es una prueba, es un ruido).
+  afirmar(existsSync(join(RAIZ, "tools", "radio", "banco.ts")), "no hay banco de medida reproducible para la radio");
+  const wf = readFileSync(join(RAIZ, ".github", "workflows", "cloudflare.yml"), "utf8");
+  afirmar(!/tools\/radio\/banco\.mjs/.test(wf), "el banco de tiempos está en el camino de compilación: se volvería un fallo intermitente");
+});
+
 await verificar("v476.19 · el programa de la radio se sirve horneado (y lo que no, con memoria corta)", () => {
   const ruta = readFileSync(join(RAIZ, "src", "app", "api", "radio", "programa", "route.ts"), "utf8");
   // La hornada manda: se lee ANTES de cualquier camino que cocine.
