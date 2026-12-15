@@ -1,18 +1,18 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-15",
-  "paginas": 226,
+  "paginas": 227,
   "rutasApi": 151,
-  "total": 377,
-  "bienConectadas": 212,
+  "total": 378,
+  "bienConectadas": 213,
   "huerfanas": [],
-  "paginasConReferencias": 226,
-  "mediaReferencias": 14.04,
+  "paginasConReferencias": 227,
+  "mediaReferencias": 14,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 156,
+      "referencias": 157,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -1577,12 +1577,12 @@
     {
       "ruta": "/arquitectura",
       "tipo": "pagina",
-      "referencias": 10,
+      "referencias": 11,
       "desde": [
+        "app/equipo/page.tsx",
         "app/labs/page.tsx",
         "app/sistema/page.tsx",
-        "components/conocimiento/explorador.tsx",
-        "components/portada/modulos.ts"
+        "components/conocimiento/explorador.tsx"
       ]
     },
     {
@@ -1654,10 +1654,12 @@
     {
       "ruta": "/chat",
       "tipo": "pagina",
-      "referencias": 2,
+      "referencias": 4,
       "desde": [
+        "app/equipo/page.tsx",
         "components/estudio/studio.tsx",
-        "components/portada/modulos.ts"
+        "components/portada/modulos.ts",
+        "components/rebirth/inicio.tsx"
       ]
     },
     {
@@ -2357,6 +2359,14 @@
       ]
     },
     {
+      "ruta": "/equipo",
+      "tipo": "pagina",
+      "referencias": 1,
+      "desde": [
+        "components/rebirth/inicio.tsx"
+      ]
+    },
+    {
       "ruta": "/escenarios",
       "tipo": "pagina",
       "referencias": 33,
@@ -2424,12 +2434,12 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 16,
+      "referencias": 17,
       "desde": [
         "app/chat/sala.tsx",
         "app/creadores/page.tsx",
         "app/empezar/page.tsx",
-        "app/estudio/galeria/page.tsx"
+        "app/equipo/page.tsx"
       ]
     },
     {

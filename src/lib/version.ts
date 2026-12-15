@@ -8361,9 +8361,9 @@
 // (anterior) export const APP_VERSION_ANTERIOR = "v476.13";
 // (anterior) export const APP_VERSION = "v476.21";
 // (anterior) export const APP_CODENAME = "CONVERSACIONES REALES";
-export const APP_VERSION = "v476.22";
-export const APP_CODENAME = "LA MISMA CUENTA, SIN REPETIRLA";
-export const APP_VERSION_ANTERIOR = "v476.21"; // CONVERSACIONES REALES
+export const APP_VERSION = "v476.23";
+export const APP_CODENAME = "IDENTIDAD ÚTIL";
+export const APP_VERSION_ANTERIOR = "v476.22";
 // v476.22 · LA MISMA CUENTA, SIN REPETIRLA — el costo de la radio, arreglado, no escondido.
 // La v476.19 horneó el programa porque construir el guion costaba ~470 ms de CPU
 // por combinación. Hornear fue correcto, pero tapaba el problema de fondo. Con

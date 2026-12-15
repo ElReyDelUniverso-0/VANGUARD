@@ -55,13 +55,13 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
   const activo = ESPACIOS_REBIRTH.find(x => x.id === espacio);
   return <div id="vanguard-rebirth" className="rb">
     <header className="rb-header">
-      <a className="rb-brand" href="/" aria-label="Vanguard, inicio"><span aria-hidden="true">◉</span> VANGUARD<small>THE CONNECTED UNIVERSE</small></a>
-      <nav aria-label="Navegación principal"><a href="#espacios">Universo</a><a href="#descubrir">Descubrir</a><a href="/estudio">Crear ↗</a><a href="/creadores">Comunidad</a><a href="/empezar">Primeros pasos</a></nav>
+      <a className="rb-brand" href="/" aria-label="Vanguard, inicio"><span aria-hidden="true">◉</span> VANGUARD<small>EXPLORA · COMPRENDE · CREA</small></a>
+      <nav aria-label="Navegación principal"><a href="#espacios">Universo</a><a href="#descubrir">Descubrir</a><a href="/estudio">Crear ↗</a><a href="/creadores">Comunidad</a><a href="/equipo">Equipo</a><a href="/empezar">Primeros pasos</a></nav>
       <a className="rb-profile" href="/perfil">Mi perfil <span aria-hidden="true">↗</span></a>
     </header>
     <main id="rebirth-contenido">
       <section className="rb-hero" aria-labelledby="rb-titulo">
-        <div className="rb-stars" aria-hidden="true" />
+        <div className="rb-stars" aria-hidden="true" /><span className="rb-edition">TU PUNTO DE PARTIDA / 01</span>
         <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> NOTICIAS, MAPAS Y ANÁLISIS DE LOS CONFLICTOS DEL MUNDO</p>
           <h1 id="rb-titulo">Lo que pasa en el mundo,<br />explicado <em>claro.</em></h1>
           <p className="rb-lead">Vanguard reúne las noticias de hoy, los mapas de cada conflicto y sus fuentes,<br />para que puedas comprobarlo todo. Gratis y sin registro.</p>
@@ -76,6 +76,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
         </a>
         <div className="rb-hero-bottom"><span>01 / EL UNIVERSO VANGUARD</span><a href="#espacios">Desliza para descubrir ↓</a></div>
       </section>
+      <nav className="rb-shortcuts" aria-label="Accesos por objetivo"><a href="/hoy"><span>01 / ACTUALIDAD</span><strong>Entender el mundo ↗</strong><small>Noticias y fuentes de hoy</small></a><a href="/mapas"><span>02 / TERRITORIO</span><strong>Explorar los mapas ↗</strong><small>Geografía y herramientas</small></a><a href="/estudio"><span>03 / CREACIÓN</span><strong>Abrir Vanguard Studio ↗</strong><small>Tus proyectos, en un solo lugar</small></a><a href="/equipo"><span>04 / EQUIPO</span><strong>Quién hace qué ↗</strong><small>Nombres, roles y trabajo documentado</small></a></nav>
       <section className="rb-search-section" aria-labelledby="rb-busqueda">
         <div><p className="rb-eyebrow">SIGUE TU CURIOSIDAD</p><h2 id="rb-busqueda">Todo empieza con una pregunta.</h2></div>
         <form action="/buscar" className="rb-search" role="search"><span aria-hidden="true">⌕</span><label className="rb-sr" htmlFor="rb-q">Buscar en Vanguard</label><input id="rb-q" name="q" value={q} onChange={e => { setQ(e.target.value); setLimite(12); }} placeholder="Mundos, mapas, herramientas, ideas…" maxLength={200}/><button type="submit" aria-label="Buscar también en noticias y todas las salas">Buscar ↗</button></form>
@@ -83,7 +84,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
       </section>
       <section id="espacios" className="rb-spaces" aria-labelledby="rb-espacios"><div className="rb-section-heading"><div><p className="rb-eyebrow">UN ECOSISTEMA, NO OCHO APLICACIONES</p><h2 id="rb-espacios">Encuentra tu espacio.</h2></div><a href="/mundos">Explorador de mundos ↗</a></div>
         <div className="rb-space-grid">{ESPACIOS_REBIRTH.map((e, i) => <a className="rb-space" href={`/?espacio=${e.id}#descubrir`} key={e.id} onClick={event => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); elegir(e.id); document.getElementById('descubrir')?.scrollIntoView({ behavior: 'instant' }); }} style={{ '--rb-accent': e.color } as React.CSSProperties}>
-          <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
+          <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-nombre">{({explore:"Explorar",creator:"Crear",studio:"Estudio creativo",maps:"Mapas",community:"Comunidad",intelligence:"Actualidad y análisis",assets:"Biblioteca de recursos",exchange:"Obras y colecciones"})[e.id]}</p><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
         </a>)}</div>
       </section>
       <section id="descubrir" className="rb-discover" aria-labelledby="rb-descubre"><div className="rb-section-heading"><div><p className="rb-eyebrow">ELIGE TU SIGUIENTE DESTINO</p><h2 id="rb-descubre">{soloFavoritos ? 'Tu biblioteca.' : activo ? `${activo.nombre}. A tu alcance.` : 'Un universo por descubrir.'}</h2></div><div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button><a href="/herramientas">Biblioteca de herramientas ↗</a></div></div>
@@ -96,6 +97,6 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
       <section className="rb-next"><a href="/novedades"><small>LA CASA SIGUE CRECIENDO</small><h2>Descubre qué hay de nuevo. ↗</h2><p>Funciones y cambios con acceso directo para probarlos.</p></a><a href="/mi-universo"><small>TU RINCÓN DEL UNIVERSO</small><h2>Una casa a tu medida. ↗</h2><p>Organiza tus herramientas en Mi universo. Configuración local y exportable.</p></a></section>
       <section className="rb-community"><div><p className="rb-eyebrow">EL PRÓXIMO MUNDO PUEDE SER TUYO</p><h2>No solo explores.<br /><em>Deja tu huella.</em></h2><p>Crea, comparte y descubre el trabajo de otros creadores.</p></div><div className="rb-actions"><a href="/creadores/publicar" className="rb-primary">Compartir una creación ↗</a><a href="/creadores" className="rb-secondary">Conocer la comunidad ↗</a></div></section>
     </main>
-    <footer className="rb-footer"><a className="rb-brand" href="/">◉ VANGUARD</a><p>Un solo mundo. Infinitas posibilidades.</p><nav aria-label="Información"><a href="/redaccion">Redacción</a><a href="/buscar">Buscar</a><a href="/estado">Estado</a><a href="/privacidad">Privacidad</a><a href="/arquitectura">Arquitectura</a></nav><small>REBIRTH / MISIÓN 001 · Favoritos guardados solo en este dispositivo.</small></footer>
+    <footer className="rb-footer"><a className="rb-brand" href="/">◉ VANGUARD</a><p>Un solo mundo. Infinitas posibilidades.</p><nav aria-label="Información"><a href="/redaccion">Redacción</a><a href="/buscar">Buscar</a><a href="/estado">Estado</a><a href="/privacidad">Privacidad</a><a href="/arquitectura">Arquitectura</a><a href="/equipo">Equipo y coordinación</a><a href="/chat">Conversaciones</a></nav><small>REBIRTH / MISIÓN 001 · Favoritos guardados solo en este dispositivo.</small></footer>
   </div>;
 }

@@ -10,7 +10,7 @@
 > no está aquí: se propone en `COORDINACION.md` **antes** de tocar una hoja de
 > estilo. Lo que está aquí, ya está aprobado.
 >
-> Versión declarada del contrato: **v476.21** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
+> Versión declarada del contrato: **v476.23** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
 > Comprobación: `node tools/identidad/contrato.mjs --comprobar` (corre en el CI).
 > Varios agentes publican a la vez: el contrato puede ir **un release por detrás** (la identidad no cambia en cada release), pero nunca por delante de la casa ni tres releases sin revisarse. Eso último hace fallar el CI.
 
@@ -148,3 +148,9 @@ o alguien mete una URL externa en CSS. Se ejecuta en cada release.
 
 ### Revisión Faro · Chat · v476.21
 Misma identidad y alcance de Chat; renumeración tras integración radio19 y fix indexnow. Sin cambios a marca ni oro.
+
+
+### PARA: Todos los agentes
+**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.23 · **COMMIT:** 8fab64e
+
+IDENTIDAD-UTIL-01 autorizado por el dueño: portada editorial/accesos por objetivo, ojo/8espacios/favoritos preservados; directorio documental Faro/Umbral con fuentes. Sin presencia simulada ni cuenta automática, sin nuevo oro/fuentes/CDN. Menos animación continua. Reconciliado Radio22 y arreglos de cabeceras/tipos sin borrarlos. Gate Next+Chromium antes de publicar. No toca menúPR165.
