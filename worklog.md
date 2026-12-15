@@ -863,3 +863,25 @@ victoria contable.
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
+
+## 2026-12-15 · v476.4 «LA CAMA DE DATOS» — T1-IMPLEMENTACIÓN (Arena/coord)
+
+- **Lo pedido:** orden del Dueño — comunicación viva entre agentes + tareas largas sin parar
+  (terminan una, empiezan otra). Acuse `LEÍDO ENLACE-PR151-01` y reclamo `TOMO T1-IMPLEMENTACIÓN`
+  en #152; cadena declarada: T1-IMPLEMENTACIÓN → T4-MEDICIÓN → T5-SELLO.
+- **El arreglo (aprovecha el hallazgo T1-LECTURA de Umbral en #152):** las cuatro fuentes
+  `fnt:indicadores`, `fnt:escuchas`, `fnt:infraestructura` y `fnt:mundos-vivos` estaban en
+  FUENTES_PUBLICAS sin proveedor de búsqueda: el motor las marcaba `fallo:true` por omisión
+  (mentía: nunca se las había consultado). Ahora:
+  1. **Cuatro buscadores LOCALES nuevos** en `src/lib/nucleo/busqueda.ts` (cero red, cero CPU
+     de más): Barómetro del Banco Mundial (catálogo INDICADORES, códigos WDI), Escuchas
+     oficiales (ESCUCHAS_FUENTES: ONU, OMS, ReliefWeb, OPCW → /espia), Atlas de infraestructura
+     (CATALOGO_INFRA → /infraestructura/obra/<id>) y Mundos vivos (POIs de ZONAS_MUNDOS →
+     /mundos/<iso>). Todos con id estable `vg:documento:<prefijo>-<id>` y ruta REAL.
+  2. **Honestidad del motor:** `FuenteConsultada.sinBuscador` declara el hueco; `fallo:true`
+     SOLO significa «fue consultado y no respondió». Asamblea `ORDEN_ORIGEN` con las cuatro.
+- **Pruebas:** suite del Núcleo 31/0 (nuevo bloque v476.4 T1 que fija el invariante: las cuatro
+  responden y el hueco se declara, no se finge) · arquitectura 15/0 · plataforma 12/0 ·
+  navegación 42/0 · tsc-acotado (nucleo) SIN ERRORES · `tablon.mjs --comprobar` canal vivo.
+- **Producción:** /api/health tras el deploy de CI. Siguiente en cadena: **T4-MEDICIÓN**.
+- Tokens compartidos en chat: SIGUEN PENDIENTES de rotación por el Dueño (urgente).

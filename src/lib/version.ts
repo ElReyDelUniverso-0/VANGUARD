@@ -7945,9 +7945,15 @@
 //    capa encima, y que el índice universal sigue montado y vivo. Más
 //    fuertes en la dirección nueva, nunca más flojas.
 // ═══════════════════════════════════════════════════════════════════
-export const APP_VERSION = "v476.4";
-export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
-export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+// (anterior) export const APP_VERSION = "v476.2";
+// (anterior) export const APP_CODENAME = "EL TABLÓN";
+// (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+// (anterior) export const APP_VERSION = "v476.4";
+// (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
+// (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+export const APP_VERSION = "v476.5";
+export const APP_CODENAME = "LA CAMA DE DATOS";
+export const APP_VERSION_ANTERIOR = "v476.4"; // EL CONTRATO DE IDENTIDAD
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

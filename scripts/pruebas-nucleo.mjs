@@ -101,6 +101,27 @@ async function parteA() {
     afirmar(dup.length === 0, `ids duplicados: ${dup.join(", ")}`);
   });
 
+  await verificar("v476.4 T1 · la cama de datos: las cuatro fuentes ya responden y el hueco se declara, no se finge", () => {
+    const busq = readFileSync(join(RAIZ, "src/lib/nucleo/busqueda.ts"), "utf8");
+    // Las cuatro fuentes que antes caían en «fallo:true» sin ser consultadas
+    // (hallazgo T1-LECTURA de #152): ahora tienen buscador propio y asiento
+    // en la asamblea ORDEN_ORIGEN.
+    for (const fid of ["fnt:indicadores", "fnt:escuchas", "fnt:infraestructura", "fnt:mundos-vivos"]) {
+      afirmar(busq.includes(`fuentePublica("${fid}")`), `${fid} sigue sin proveedor de búsqueda (volvería el falso fallo)`);
+      afirmar(busq.includes(`"${fid}"`), `${fid} falta en la asamblea ORDEN_ORIGEN`);
+    }
+    // El motor distingue FALLO REAL (consultado y no respondió) de
+    // HUECO DECLARADO (sinBuscador): la ley «nada se inventa» no permite
+    // marcar como caído algo a lo que nunca se le preguntó.
+    afirmar(busq.includes("a.fallo = true; // SÍ fue consultado"), "el fallo dejó de exigir haber consultado la fuente");
+    afirmar(busq.includes("a.sinBuscador = true;"), "el hueco sin buscador no se declara (reviviría el falso fallo)");
+    // Cada buscador nuevo responde desde su catálogo LOCAL (cero red):
+    // barómetro, escuchas, infraestructura y mundos vivos.
+    for (const mod of ["./indicadores", "@/lib/espia", "@/lib/infraestructura/catalogo", "@/lib/mundos-vivos/zonas"]) {
+      afirmar(busq.includes(mod), `falta el catálogo local ${mod} en busqueda.ts`);
+    }
+  });
+
   await verificar("cada ruta del censo existe de verdad en src/app/", () => {
     for (const r of rutas) {
       const rel = r === "/" ? "src/app/page.tsx" : `src/app${r}/page.tsx`;

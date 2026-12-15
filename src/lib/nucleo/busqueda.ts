@@ -52,6 +52,12 @@ import {
 } from "./fuentes";
 import { idEntidad, normalizar, type TipoEntidad } from "./tipos";
 import { obtenerNotas, type Nota } from "@/lib/portada/notas";
+// v476.4 T1 LA CAMA DE DATOS — los cuatro catálogos locales que faltaban en
+// la asamblea (antes declaraban fallo:true sin haber sido consultados).
+import { INDICADORES } from "./indicadores";
+import { ESCUCHAS_FUENTES } from "@/lib/espia";
+import { CATALOGO_INFRA } from "@/lib/infraestructura/catalogo";
+import { ZONAS_MUNDOS } from "@/lib/mundos-vivos/zonas";
 
 // v474.0 EL ARCHIVO QUE NUNCA CALLA — respaldo del proveedor de cables: el
 // mismo archivo vivo que /lectura y /cronica (cable de los medios de la casa
@@ -575,6 +581,116 @@ const PROVEEDORES: ProveedorBusqueda[] = [
       });
     },
   },
+
+  // ── v476.4 T1 LA CAMA DE DATOS — los cuatro buscadores que faltaban ──
+  // Estas fuentes vivían en FUENTES_PUBLICAS pero sin PROVEEDOR: el motor
+  // las marcaba «fallo:true» por omisión, mintiendo (nunca se las consultó).
+  // Ahora cada una responde desde su catálogo LOCAL — cero red, cero CPU
+  // de más — y el hueco restante se declara honesto (sinBuscador), no fallo.
+
+  {
+    fuente: fuentePublica("fnt:indicadores"),
+    // El BARÓMETRO DEL BANCO MUNDIAL se busca por su catálogo real: códigos,
+    // nombres y resúmenes PROPIOS de la casa. Los valores por nación siguen
+    // vivos en la ficha vg:pais (v223) — aquí se encuentra el indicador.
+    async buscar(q, limite) {
+      const terminos = terminosDe(q);
+      return mejores(
+        INDICADORES.map((i) => ({
+          cosa: i,
+          puntos: puntua(`${i.nombre} ${i.descripcion} ${i.codigo} barometro banco mundial`, q, terminos),
+        })).filter((c) => c.puntos > 0),
+        limite
+      ).map((i) => ({
+        entidad: {
+          id: idEntidad("documento", `indicador-${slugMedio(i.codigo)}`),
+          tipo: "documento" as const,
+          nombre: i.nombre,
+        },
+        titulo: i.nombre,
+        subtitulo: `BARÓMETRO DEL BANCO MUNDIAL · ${i.codigo} · vive en la ficha de cada país`,
+        ruta: "/nucleo",
+        origen: "fnt:indicadores",
+      }));
+    },
+  },
+  {
+    fuente: fuentePublica("fnt:escuchas"),
+    // LAS ESCUCHAS OFICIALES: las cinco fuentes RSS verificadas (ONU, OMS,
+    // ReliefWeb, OPCW) se encuentran por nombre y abren el MODO ESPÍA.
+    async buscar(q, limite) {
+      const terminos = terminosDe(q);
+      return mejores(
+        ESCUCHAS_FUENTES.map((f) => ({
+          cosa: f,
+          puntos: puntua(`${f.nombre} ${f.etiqueta} ${f.id} escuchas oficiales`, q, terminos),
+        })).filter((c) => c.puntos > 0),
+        limite
+      ).map((f) => ({
+        entidad: {
+          id: idEntidad("documento", `escucha-${f.id}`),
+          tipo: "documento" as const,
+          nombre: f.nombre,
+        },
+        titulo: f.nombre,
+        subtitulo: `ESCUCHAS OFICIALES · ${f.etiqueta} · RSS público verificado`,
+        ruta: "/espia",
+        origen: "fnt:escuchas",
+      }));
+    },
+  },
+  {
+    fuente: fuentePublica("fnt:infraestructura"),
+    // EL ATLAS DE INFRAESTRUCTURA se busca por obra: nombre, categoría,
+    // ciudad y descripción. Cada resultado abre la ficha REAL de la obra
+    // con sus nueve campos, su fuente y su estado de verificación.
+    async buscar(q, limite) {
+      const terminos = terminosDe(q);
+      return mejores(
+        CATALOGO_INFRA.map((o) => ({
+          cosa: o,
+          puntos: puntua(`${o.nombre} ${o.descripcion} ${o.categoria} ${o.ubicacion.ciudad} ${o.pais}`, q, terminos),
+        })).filter((c) => c.puntos > 0),
+        limite
+      ).map((o) => ({
+        entidad: {
+          id: idEntidad("documento", `infra-${o.id}`),
+          tipo: "documento" as const,
+          nombre: o.nombre,
+        },
+        titulo: o.nombre,
+        subtitulo: `INFRAESTRUCTURA · ${o.categoria} · ${o.ubicacion.ciudad} (${o.pais})${o.fecha ? ` · ${o.fecha}` : " · sin fecha documentada"}`,
+        ruta: `/infraestructura/obra/${o.id}`,
+        origen: "fnt:infraestructura",
+      }));
+    },
+  },
+  {
+    fuente: fuentePublica("fnt:mundos-vivos"),
+    // LOS MUNDOS VIVOS se buscan por lugar: cada POI real (coordenadas
+    // documentadas) abre su mundo explorable por el país que lo contiene.
+    async buscar(q, limite) {
+      const terminos = terminosDe(q);
+      const planos = ZONAS_MUNDOS.flatMap((z) => z.lugares.map((p) => ({ zona: z, poi: p })));
+      return mejores(
+        planos.map((x) => ({
+          cosa: x,
+          puntos: puntua(`${x.poi.nombre} ${x.poi.nota} ${x.poi.pais.nombre} ${x.zona.nombre}`, q, terminos),
+        })).filter((c) => c.puntos > 0),
+        limite
+      ).map((x) => ({
+        entidad: {
+          id: idEntidad("documento", `mundo-${x.poi.id}`),
+          tipo: "documento" as const,
+          nombre: x.poi.nombre,
+        },
+        titulo: x.poi.nombre,
+        subtitulo: `MUNDOS VIVOS · ${x.zona.nombre} · ${x.poi.pais.nombre} · ${x.poi.nota}`,
+        ruta: `/mundos/${x.poi.pais.iso2.toLowerCase()}`,
+        origen: "fnt:mundos-vivos",
+      }));
+    },
+  },
 ];
 
 // ── EL MOTOR: pregunta única, respuestas unificadas ─────────
@@ -583,7 +699,11 @@ export interface FuenteConsultada {
   id: string;
   nombre: string;
   n: number;
+  /** Consultado y NO respondió (red/caída). Nunca significa «no existe». */
   fallo?: boolean;
+  /** v476.4 T1 — hueco DECLARADO: fuente pública sin buscador propio.
+   *  Distinto de fallo: aquí no se intentó nada, no se miente. */
+  sinBuscador?: boolean;
 }
 
 export interface RespuestaBusquedaNucleo {
@@ -612,6 +732,12 @@ const ORDEN_ORIGEN = [
   "fnt:verificaciones",
   "fnt:audios",
   "fnt:fuentes",
+  // v476.4 T1 — los cuatro que antes caían en «fallo:true» sin ser
+  // consultados: ahora tienen buscador propio y su lugar en la asamblea.
+  "fnt:indicadores",
+  "fnt:escuchas",
+  "fnt:infraestructura",
+  "fnt:mundos-vivos",
 ];
 
 export async function buscarEnNucleo(
@@ -660,10 +786,14 @@ export async function buscarEnNucleo(
     }
   }
 
+  // v476.4 T1 — qué fuentes tienen buscador de verdad (una por fuente).
+  const conBuscador = new Set(PROVEEDORES.map((p) => p.fuente.id));
+
   for (const a of asientos) {
     const lista = porOrigen.get(a.id);
     if (lista) a.n = lista.length;
-    else a.fallo = true; // no respondió: se declara, jamás se inventa
+    else if (conBuscador.has(a.id)) a.fallo = true; // SÍ fue consultado y no respondió: se declara
+    else a.sinBuscador = true; // v476.4 T1 — hueco declarado, jamás un falso fallo
   }
 
   let resultados: ResultadoNucleo[] = [];
