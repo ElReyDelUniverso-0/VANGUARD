@@ -7,7 +7,7 @@
   "bienConectadas": 213,
   "huerfanas": [],
   "paginasConReferencias": 227,
-  "mediaReferencias": 14.04,
+  "mediaReferencias": 14.05,
   "rutas": [
     {
       "ruta": "/",
@@ -2361,9 +2361,10 @@
     {
       "ruta": "/equipo",
       "tipo": "pagina",
-      "referencias": 1,
+      "referencias": 2,
       "desde": [
-        "components/rebirth/inicio.tsx"
+        "components/rebirth/inicio.tsx",
+        "components/rebirth/navegacion.tsx"
       ]
     },
     {
@@ -2579,7 +2580,7 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 9,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/[fecha]/page.tsx",
@@ -2590,7 +2591,7 @@
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 9,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/edicion-vista.tsx",

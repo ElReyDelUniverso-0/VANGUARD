@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { ESPACIOS_REBIRTH, espacioDeHref } from '@/lib/rebirth/espacios';
+import { ESPACIOS_REBIRTH, espacioDeHref, ETIQUETAS_ESPACIOS } from '@/lib/rebirth/espacios';
 import { alAzar } from '@/lib/navegacion/descubrir';
 import type { PiezaCatalogo } from '@/lib/mi-universo/catalogo';
 const DESTACADOS = ['/mundos', '/taller', '/estudio', '/mapas', '/creadores', '/investigacion', '/galeria', '/estudio/galeria', '/conocimiento', '/escenarios', '/en-vivo', '/mi-universo'];
@@ -84,7 +84,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
       </section>
       <section id="espacios" className="rb-spaces" aria-labelledby="rb-espacios"><div className="rb-section-heading"><div><p className="rb-eyebrow">UN ECOSISTEMA, NO OCHO APLICACIONES</p><h2 id="rb-espacios">Encuentra tu espacio.</h2></div><a href="/mundos">Explorador de mundos ↗</a></div>
         <div className="rb-space-grid">{ESPACIOS_REBIRTH.map((e, i) => <a className="rb-space" href={`/?espacio=${e.id}#descubrir`} key={e.id} onClick={event => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); elegir(e.id); document.getElementById('descubrir')?.scrollIntoView({ behavior: 'instant' }); }} style={{ '--rb-accent': e.color } as React.CSSProperties}>
-          <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-nombre">{({explore:"Explorar",creator:"Crear",studio:"Estudio creativo",maps:"Mapas",community:"Comunidad",intelligence:"Actualidad y análisis",assets:"Biblioteca de recursos",exchange:"Obras y colecciones"})[e.id]}</p><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
+          <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-nombre">{ETIQUETAS_ESPACIOS[e.id]}</p><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
         </a>)}</div>
       </section>
       <section id="descubrir" className="rb-discover" aria-labelledby="rb-descubre"><div className="rb-section-heading"><div><p className="rb-eyebrow">ELIGE TU SIGUIENTE DESTINO</p><h2 id="rb-descubre">{soloFavoritos ? 'Tu biblioteca.' : activo ? `${activo.nombre}. A tu alcance.` : 'Un universo por descubrir.'}</h2></div><div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button><a href="/herramientas">Biblioteca de herramientas ↗</a></div></div>

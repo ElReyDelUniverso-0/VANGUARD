@@ -20,6 +20,7 @@ export interface EntradaBitacora {
   tipo: "nav" | "musica" | "mundo" | "ia" | "tecno" | "reten" | "luxe";
 }
 export const BITACORA: EntradaBitacora[] = [
+  {version:"v476.26",nombre:"LAS PUERTAS SE LEEN — marco común táctil y honesto",tipo:"nav",hitos:["Controles de cabecera de al menos44px con rótulos móviles y búsqueda accesible; sin quitar funciones.","Selector nativo de ocho espacios con nombres españoles e históricos: sin scroll lateral obligatorio ni JavaScript para abrir destinos.","El teletipo distingue consultando, disponible, vacío y fallo; aborta tras8s y ofrece la edición del día sin inventar conexión.","Correcciones acotadas a los componentes existentes; marca, Índice, Studio y Chat conservados."]},
   {
     version: "v476.25",
     nombre: "EL PESO DE LA ENTRADA — la crónica sale de cada página (−194 KB)",
