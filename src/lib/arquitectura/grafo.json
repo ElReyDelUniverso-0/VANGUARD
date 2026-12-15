@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-15",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 222 páginas · 149 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 224 páginas · 149 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -70,21 +70,21 @@
       "api": 0
     },
     {
-      "id": "lib/nucleo",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 45,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
       "id": "app/conocimiento",
       "tipo": "ruta",
       "rutas": 9,
       "enlacesSalientes": 16,
       "enlacesEntrantes": 29,
       "paginas": 9,
+      "api": 0
+    },
+    {
+      "id": "lib/nucleo",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 44,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
       "api": 0
     },
     {
@@ -417,6 +417,15 @@
       "rutas": 2,
       "enlacesSalientes": 4,
       "enlacesEntrantes": 7,
+      "paginas": 2,
+      "api": 0
+    },
+    {
+      "id": "app/hoy",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 6,
       "paginas": 2,
       "api": 0
     },
@@ -1168,6 +1177,15 @@
       "api": 0
     },
     {
+      "id": "components/rebirth",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/mapa",
       "tipo": "ruta",
       "rutas": 1,
@@ -1859,15 +1877,6 @@
       "enlacesEntrantes": 3,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "components/rebirth",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "components/mapas",
@@ -2802,6 +2811,11 @@
       "n": 4
     },
     {
+      "desde": "app/hoy",
+      "hacia": "app/hoy",
+      "n": 4
+    },
+    {
       "desde": "components/mundo-muerto",
       "hacia": "app/mundo-muerto",
       "n": 4
@@ -2839,11 +2853,6 @@
     {
       "desde": "lib/nucleo",
       "hacia": "app/academia",
-      "n": 3
-    },
-    {
-      "desde": "components/vanguard",
-      "hacia": "api/agente",
       "n": 3
     }
   ],

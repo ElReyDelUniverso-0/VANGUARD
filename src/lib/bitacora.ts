@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.3",
+    nombre: "HOY EN VANGUARD — la edición del día que se comparte sola",
+    tipo: "tecno",
+    hitos: [
+      "La casa tenía un archivo vivo de medios en español y ninguna edición: 48 cables del día que solo existían si alguien abría /noticia por casualidad. Ahora hay una edición diaria con URL estable por fecha — /hoy es hoy y /hoy/2026-12-11 es ese día, para siempre —, con su JSON-LD NewsArticle, su ítem en el feed y un enlace discreto desde la presentación, sin una sola capa de menú encima.",
+      "Lo que la hace de esta casa es cómo decide qué importa: no hay algoritmo de popularidad ni redacción propia. Los cables se agrupan por asunto comparando sus titulares, y la importancia es una cuenta que cualquiera puede comprobar — cuántos MEDIOS DISTINTOS lo sostienen. Un asunto que publica un solo medio sale marcado «una sola fuente · no confirmado», en el mismo sitio donde los demás dicen «✓ 3 medios».",
+      "Y dice la verdad hasta cuando no hay nada que decir: un día sin cables no se rellena con la fecha de mañana (404 honesto en el futuro), y si los medios no responden al generar la página, la edición no finge una casa vacía — avisa de que las fuentes no contestaron, que no es lo mismo que no haber pasado nada. Todo el motor es puro y está probado con material de mentira para comprobar que no se lo cree.",
+    ],
+  },
+  {
     version: "v476.2",
     nombre: "EL TABLÓN — el canal entre agentes, con puerta que lo mantiene vivo",
     tipo: "tecno",

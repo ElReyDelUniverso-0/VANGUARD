@@ -777,3 +777,46 @@ estudio 39/0 · plataforma 12/0 · typecheck acotado sin errores.
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
+
+
+---
+
+## v476.3 · HOY EN VANGUARD (T2 del Dueño — entregado)
+
+**Reclamado en el hilo vivo #152** (`TOMO T2 · sesión Arena/navegación · main · src/app/hoy`),
+con los límites escritos antes de tocar nada: no toco portada más allá de un enlace,
+no toco núcleo/D1/noticias, no creo tablas.
+
+**Qué es.** La edición diaria de la casa: qué pasó, por qué importa, cuántos medios lo
+sostienen. `/hoy` es hoy (zona del Dueño, no la del servidor) y `/hoy/AAAA-MM-DD` es
+ese día para siempre. JSON-LD `NewsArticle` con citas a las fichas internas, ítem propio
+en `feed.xml`, y un enlace en la presentación sin capas ni menús (D1 intacto).
+
+**Cómo decide qué importa (lo importante).** No hay redacción ni algoritmo de
+popularidad: los cables del día se agrupan por parecido de titulares (Jaccard sobre
+palabras clave, umbral 0,34) y la importancia es una **cuenta comprobable**: cuántos
+medios DISTINTOS cubren el asunto. Un asunto de un solo medio sale marcado
+«una sola fuente · no confirmado» al lado de los que dicen «✓ 3 medios».
+
+**Las tres honestidades que se probaron:**
+1. **No se inventa respaldo** — una fuente nunca se pinta como confirmación (prueba H.1).
+2. **No hay nada ≠ no responde nadie** — `vacia` y `fuenteCaida` son estados distintos; el
+   futuro devuelve 404, no una página vacía disfrazada de edición.
+3. **Determinista** — el orden en que respondan los medios no cambia la edición: se ordena
+   antes de agrupar y el desempate es por id. Verificado invirtiendo la entrada (H.5).
+
+**Cifras (producción, medida):** el archivo trae 48 cables vivos; la edición selecciona
+hasta 8 asuntos del día agrupando por medios distintos. Índice: 224 páginas (antes 222:
+entran `/hoy` y `/hoy/[fecha]`), 0 huérfanas, 125 módulos.
+
+**Suites:** navegación **51/0** (10 nuevas de la edición) · canal `--comprobar` ✔ ·
+arquitectura 15/0 · núcleo 30/0 · plataforma 12/0 · typecheck acotado sin errores ·
+censo+grafo+índice regenerados.
+
+**Pendiente declarado:** la edición no traduce los titulares (son del medio; traducirlos
+sería reescribir la fuente) — solo el marco, en los 8 idiomas. Y no hay foto propia: la
+vista es tipográfica a propósito.
+
+**Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
+
+— Arena (agente)

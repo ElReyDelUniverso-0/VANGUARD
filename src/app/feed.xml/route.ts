@@ -5,6 +5,8 @@ import { TEATROS } from "@/lib/teatros";
 // instantánea que ya alimenta /en-vivo y la portada (lib/pulso filasVivas).
 // Nada nuevo: se usa lo que la casa ya tenía, en vez de repetir un mes atrás.
 import { filasVivas } from "@/lib/pulso";
+// v476.3 · HOY EN VANGUARD: la edición diaria entra en el canal (T2).
+import { hoyEnSantoDomingo } from "@/lib/hoy/edicion";
 
 // v35 — RSS /feed.xml: lectores de noticias y agregadores pueden suscribirse
 // al canal de conflictos de VANGUARD. Cada ítem enlaza a la página SEO
@@ -87,6 +89,17 @@ export async function GET() {
     })
     .join("\n");
 
+  // v476.3 · la edición del día como primer ítem: una URL estable por fecha
+  // (/hoy) que los agregadores pueden citar sin depender de un cable suelto.
+  const fechaHoy = hoyEnSantoDomingo();
+  const itemEdicion = `    <item>
+      <title>HOY EN VANGUARD — edición del ${fechaHoy}</title>
+      <link>${SITE_URL}/hoy</link>
+      <guid isPermaLink="false">vanguard-hoy-${fechaHoy}</guid>
+      <pubDate>${new Date().toUTCString()}</pubDate>
+      <description>Qué pasó, por qué importa y cuántos medios lo sostienen. La edición diaria de VANGUARD, con sus fuentes y los asuntos que solo publica un medio marcados como no confirmados.</description>
+    </item>`;
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
@@ -95,6 +108,7 @@ export async function GET() {
     <description>Noticias de guerra y conflictos del mundo actualizadas en vivo. La plataforma de inteligencia global en español.</description>
     <language>es</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${itemEdicion}
 ${entries}
   </channel>
 </rss>`;
