@@ -1,0 +1,55 @@
+name: Hoy — fichas visibles sin JavaScript
+
+on:
+  push:
+    branches: [feat/umbral-noticia-horneada]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/hoy-fichas.yml'
+      - 'src/app/noticia/**'
+      - 'src/lib/hoy/**'
+      - 'tools/hoy/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fichas-hoy-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias del build
+        run: |
+          rm -f bun.lock bun.lockb
+          npm ci --no-audit --no-fund
+      - name: Contrato de fichas seleccionadas de Hoy
+        run: node tools/hoy/probar-fichas.cjs
+      # Usa la hornada versionada para repetir la misma prueba sin leer medios.
+      # No hay token ni paso de publicación.
+      - name: Construir sitio y empaquetar con OpenNext
+        run: npx opennextjs-cloudflare build
+      - name: Chromium sin JS lee la ficha horneada y su fuente
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hoy-qa" --no-audit --no-fund playwright
+          node "$RUNNER_TEMP/hoy-qa/node_modules/playwright/cli.js" install --with-deps chromium
+          VG_PLAYWRIGHT="$RUNNER_TEMP/hoy-qa/node_modules/playwright" node tools/hoy/qa-fichas-nojs.cjs
+      - name: Comprobar peso del Worker sin publicar
+        run: |
+          set -o pipefail
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-hoy" | tee "$RUNNER_TEMP/peso-hoy.log"
+          du -sh .open-next/assets
+          awk '/Total Upload:/ { n=$3; print "Worker:", n, "KiB / 59392 KiB"; if (n>0 && n<59392) ok=1 } END {exit !ok}' "$RUNNER_TEMP/peso-hoy.log"
