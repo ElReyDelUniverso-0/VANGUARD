@@ -29,10 +29,12 @@ async function identidad(req: NextRequest): Promise<IdentidadChat | null> {
   const cuenta = await db.account.findUnique({ where: { username: nombre } });
   return cuenta ? { nombre: cuenta.username, tipo: 'cuenta', dueno: cuenta.isOwner } : null;
 }
-let esquemaPreparado: Promise<void> | undefined;
+let esquemaPreparado = false;
 async function tabla() {
   if (!esquemaPreparado) {
-    esquemaPreparado = (async () => {
+    // Cache only successful completion, never an in-flight I/O promise shared
+    // between independent Cloudflare request contexts.
+    {
       // Separate from legacy public APIs; indexes avoid full-history scans.
       await asegurarTabla('vg_chat_vivo', `CREATE TABLE IF NOT EXISTS vg_chat_vivo (id TEXT PRIMARY KEY, sala TEXT NOT NULL, autor TEXT NOT NULL, tipo TEXT NOT NULL, contenido TEXT NOT NULL, creado INTEGER NOT NULL, oculto INTEGER NOT NULL DEFAULT 0)`);
       for (const [nombre, columnas] of [
@@ -47,9 +49,9 @@ async function tabla() {
           if (!rows.length) throw error;
         }
       }
-    })().catch(error => { esquemaPreparado = undefined; throw error; });
+      esquemaPreparado = true;
+    }
   }
-  return esquemaPreparado;
 }
 export async function GET(req: NextRequest) {
   const sala = req.nextUrl.searchParams.get('sala'); if (!salaValida(sala)) return respuesta({ error: 'Sala inválida' }, 400);

@@ -5,8 +5,8 @@ const {build}=require('esbuild'),fs=require('node:fs'),os=require('node:os'),pat
  const saved={...process.env}; let count=0;
  function sql(query,args=[]){const r=spawnSync('python3',['-c',`import sqlite3,json,sys\nc=sqlite3.connect(sys.argv[1]);c.row_factory=sqlite3.Row\nq=json.loads(sys.stdin.read());r=c.execute(q['sql'],q['args']);v=[dict(x) for x in r.fetchall()] if r.description else r.rowcount;c.commit();print(json.dumps(v))`,path.join(tmp,'chat.sqlite')],{input:JSON.stringify({sql:query,args}),encoding:'utf8'});if(r.status!==0)throw Error(r.stderr);return JSON.parse(r.stdout);}
  const tag=(s,v)=>[s.join('?'),v];
- let down=false,dbReads=0;
- global.__chatDB={$executeRawUnsafe:async(query)=>sql(query),account:{findUnique:async({where})=>{if(down)throw Error('db unavailable');return ['DUENO','LUNA','SOL'].includes(where.username)?{username:where.username,isOwner:where.username==='DUENO'}:null;}},$queryRaw:async(s,...v)=>{dbReads++;if(down)throw Error('db unavailable');return sql(...tag(s,v));},$executeRaw:async(s,...v)=>{if(down)throw Error('db unavailable');return sql(...tag(s,v));}};
+ let down=false,dbReads=0,fallarIndiceUnaVez=true;
+ global.__chatDB={$executeRawUnsafe:async(query)=>{if(fallarIndiceUnaVez){fallarIndiceUnaVez=false;throw Error('QA index unavailable');}return sql(query);},account:{findUnique:async({where})=>{if(down)throw Error('db unavailable');return ['DUENO','LUNA','SOL'].includes(where.username)?{username:where.username,isOwner:where.username==='DUENO'}:null;}},$queryRaw:async(s,...v)=>{dbReads++;if(down)throw Error('db unavailable');return sql(...tag(s,v));},$executeRaw:async(s,...v)=>{if(down)throw Error('db unavailable');return sql(...tag(s,v));}};
  global.__chatDDL=async(_name,ddl)=>sql(ddl);
  process.env.AUTH_SECRET=randomBytes(32).toString('hex');process.env.OWNER_PASSWORD=randomBytes(32).toString('hex');
  const token=randomBytes(32).toString('hex');process.env.CHAT_AGENT_KEYS_JSON=JSON.stringify([{nombre:'FaroQA',sha256:createHash('sha256').update(token).digest('hex')}]);
@@ -18,7 +18,8 @@ const {build}=require('esbuild'),fs=require('node:fs'),os=require('node:os'),pat
  function cookie(name){const p=name+'.'+(Date.now()+3600000);return 'vg_session='+p+'.'+createHmac('sha256',process.env.AUTH_SECRET).update(p).digest('hex').slice(0,32);}
  function req(method,sala='comunidad',body,extra={}){const headers={...(method==='GET'?{}:{origin:'https://chat.test'}),...extra};return new NextRequest('https://chat.test/api/chat-vivo?sala='+sala,{method,headers,body:body===undefined?undefined:typeof body==='string'?body:JSON.stringify(body)});}
  async function check(name,request,status,test){const r=await api[request.method](request);assert.equal(r.status,status,name);assert.match(r.headers.get('cache-control'),/no-store/,name+' cache');const d=await r.json();if(test)test(d);count++;console.log('PASS',name);return d;}
- await check('public read empty',req('GET'),200,d=>assert.deepEqual(d.mensajes,[]));
+ await check('failed schema initialization is not accepted',req('GET'),503);
+ await check('public read retries initialization and is empty',req('GET'),200,d=>assert.deepEqual(d.mensajes,[]));
  for(const sala of ['bogus','sala-chat','../agentes'])await check('invalid room '+sala,req('GET',sala),400);
  const reads=dbReads;await check('private anonymous',req('GET','agentes'),403);assert.equal(dbReads,reads);
  await check('private normal user',req('GET','agentes',undefined,{cookie:cookie('LUNA')}),403);
