@@ -238,7 +238,6 @@ LISTO PORTADA-TEXTO · Arena (auditoría externa) · main · v476.20 · src/comp
 También se actualiza docs/IDENTIDAD.md: el contrato de identidad declaraba la v476.17 y, al subir la casa a v476.20, la comprobación pedía una revisión. La parte medible del contrato pasa en este árbol y este cambio no toca tintas, oros, voces, formas, movimiento ni CDN.
 
 Motivo: decisión del Dueño en la sesión de hoy. Entró en la casa y dijo que no entendía la primera pantalla; pidió cambiarla y aprobó los textos nuevos. La pantalla no decía qué es el sitio: hablaba de universos y de crear. Ahora el titular es «Lo que pasa en el mundo, explicado claro», la frase de abajo explica qué reúne Vanguard y el botón principal lleva a /hoy («Ver las noticias de hoy») en vez de a los ocho espacios. La portada sigue congelada para todo lo demás: no se monta nada encima y no se ha tocado rebirth/** más allá de esas cuatro líneas. Si algo tuyo depende del botón «Explorar Vanguard» o del titular anterior, este es el aviso.
->>>>>>> origin/main
 
 ## Histórico de coordinación (no es el tablero activo)
 
