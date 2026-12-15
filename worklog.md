@@ -1556,3 +1556,54 @@ después de una semana.
 **Nota de proceso:** antes de elegir esta tarea se comprobó `/radio` (¿cocina en cada
 visita?): no — es `force-static` con `revalidate = false`, se hornea en el build. Sin
 esa comprobación habría «arreglado» algo que no estaba roto.
+
+---
+
+## v476.25 · LA HISTORIA A PETICIÓN (194 KB fuera de cada página)
+
+**Cómo se encontró.** Medido desde fuera, con `curl --compressed`, la entrada de la
+casa transfería **~955 KB comprimidos**: 785 KB de JS en 31 trozos + 140 KB de CSS
++ 30 KB de HTML. El mayor de los trozos (194 KB comprimidos, 527 KB sin comprimir)
+no era `three` ni mapas —mi primera sospecha, equivocada— sino **`src/lib/bitacora.ts`**:
+535 KB de texto con la historia de la casa, que crece con cada entrega.
+
+**La cadena exacta** (`tools/peso/cadena.mjs`, nuevo):
+
+```
+src/app/layout.tsx
+  → src/components/vanguard/rehidratador.tsx      (cliente, en TODAS las páginas)
+    → src/lib/agentes-autonomos.ts
+      → @/lib/bitacora                            (535 KB de historia)
+```
+
+Y dentro de `agentes-autonomos` solo se usaba `bitacoraViva()[0]`: el título de la
+última entrega. **Toda la historia, para leer la portada del libro.**
+
+**El arreglo, sin recortar una palabra:**
+
+| pieza | qué hace | peso |
+|---|---|---|
+| `src/lib/bitacora/colores.ts` | tipos + colores (lo único que el cliente necesita siempre) | ~1 KB |
+| `src/lib/bitacora/ultima.ts` | la última entrega, derivada de `version.ts` | ~0,4 KB |
+| `public/bitacora.json` | la historia COMPLETA, horneada en CI, servida como estático | 491 KB (0 CPU de Worker) |
+| `public/bitacora-cuenta.json` | solo el número de entregas | 106 B |
+
+- El panel de cambios del Cuartel pide `/bitacora.json` **al abrirse**, con estado de
+  carga y fallo declarado (si no llega, lo dice; no inventa una lista vacía).
+- El Atelier pide `/bitacora-cuenta.json` — 106 B en vez de 535 KB para un número.
+- El texto es idéntico, palabra por palabra: cambia **cuándo** se descarga.
+
+**Por qué archivo estático y no ruta de API:** devolver 500 KB de JSON cuesta CPU de
+Worker en cada petición fría, y esa película ya la conocemos (503 · 1102). Un estático
+no se cocina: se sirve.
+
+**Trazador nuevo y su lección:** `tools/peso/cadena.mjs` recorre imports **estáticos**
+desde el layout y la entrada (los dinámicos no descargan) y dice por dónde entra cada
+peso. Su primera versión decía «no hay cadena» porque buscaba `bitacora` y el import
+real era `@/lib/bitacora`. Se corrigió **antes** de creérsela — un instrumento que
+miente hace perder el tiempo dos veces.
+
+**Puertas:** navegación **71/0** (la nueva impide que un archivo CLIENTE importe la
+bitácora grande, que el paquete ligero engorde, y comprueba que el CI hornee la
+historia), arquitectura 15/0, canal v476.25, frescura con la historia incluida
+(tope 30 días).

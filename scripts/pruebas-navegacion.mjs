@@ -851,6 +851,51 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
 });
 
 
+await verificar("v476.25 · la historia de la casa no viaja en el paquete del cliente", () => {
+  // La cadena que se midió: layout → Rehidratador → agentes-autonomos → bitacora.
+  // La bitácora son 535 KB de texto y crece con cada entrega; cualquier archivo
+  // CLIENTE que la importe arrastra la historia entera.
+  const RADAR = [join(RAIZ, "src", "components"), join(RAIZ, "src", "app"), join(RAIZ, "src", "lib")];
+  const culpables = [];
+  const recorrer = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) {
+        if (!["node_modules", ".next", "generated"].includes(e.name)) recorrer(p);
+        continue;
+      }
+      if (!/\.(tsx?|jsx?)$/.test(e.name)) continue;
+      const t = readFileSync(p, "utf8");
+      if (!/^\s*["']use client["']/.test(t)) continue;
+      // importar la bitácora GRANDE sigue prohibido; el paquete pequeño sí vale
+      if (/from\s+["']@\/lib\/bitacora["']/.test(t) || /import\(\s*["']@\/lib\/bitacora["']\s*\)/.test(t)) {
+        culpables.push(relative(RAIZ, p));
+      }
+    }
+  };
+  for (const d of RADAR) if (existsSync(d)) recorrer(d);
+  afirmar(culpables.length === 0, `estos archivos CLIENTE importan la bitácora completa (535 KB): ${culpables.join(", ")} — pide la historia a /api/bitacora`);
+
+  // El paquete pequeño existe y es pequeño de verdad.
+  afirmar(existsSync(join(RAIZ, "src", "lib", "bitacora", "colores.ts")), "falta el paquete ligero de colores/tipos de la bitácora");
+  afirmar(existsSync(join(RAIZ, "src", "lib", "bitacora", "ultima.ts")), "falta la última entrega sin arrastrar el archivo");
+  // La historia se sirve como ARCHIVO ESTÁTICO (cero CPU de Worker), no por ruta de API.
+  afirmar(existsSync(join(RAIZ, "public", "bitacora.json")), "falta public/bitacora.json: la historia no tiene por dónde llegar a petición");
+  afirmar(existsSync(join(RAIZ, "public", "bitacora-cuenta.json")), "falta public/bitacora-cuenta.json: la cuenta sola (para no bajar 489 KB por un número)");
+  afirmar(existsSync(join(RAIZ, "tools", "bitacora", "hornear.ts")), "falta el horno de la bitácora: los archivos se quedarían congelados");
+  afirmar(/tools\/bitacora\/hornear\.mjs/.test(readFileSync(join(RAIZ, ".github", "workflows", "cloudflare.yml"), "utf8")), "el CI no hornea la historia: el archivo estático se queda viejo en cada release");
+  const panel = readFileSync(join(RAIZ, "src", "components", "vanguard", "panels", "cambios-panel.tsx"), "utf8");
+  afirmar(/bitacora\.json/.test(panel), "el panel de cambios no pide la historia al archivo estático");
+  afirmar(!/src\/app\/api\/bitacora/.test(panel), "el panel vuelve a pedir la historia por una ruta que la cocina en el Worker");
+  const ligero = readFileSync(join(RAIZ, "src", "lib", "bitacora", "colores.ts"), "utf8") + readFileSync(join(RAIZ, "src", "lib", "bitacora", "ultima.ts"), "utf8");
+  afirmar(ligero.length < 6000, `el paquete ligero pesa ${ligero.length} B: dejó de ser ligero`);
+  afirmar(!/from\s+["']@\/lib\/bitacora["']/.test(ligero), "el paquete ligero importa la bitácora grande: no sirve de nada");
+
+  // Y el trazador de cadenas tiene que seguir diciendo que la entrada está limpia.
+  const r = spawnSync(process.execPath, [join(RAIZ, "tools", "peso", "cadena.mjs"), "--lib", "bitacora"], { encoding: "utf8" });
+  afirmar(r.status === 0, `la entrada vuelve a arrastrar la bitácora: ${(r.stdout || "").split("\n").filter((l) => l.includes("→")).join(" / ")}`);
+});
+
 await verificar("v476.24 · LA FRESCURA DECLARADA: una hornada rancia no se publica", () => {
   const t = readFileSync(join(RAIZ, "tools", "casa", "frescura.mjs"), "utf8");
   afirmar(/process\.exit\(fallos \? 1 : 0\)/.test(t), "la puerta de frescura no falla cuando encuentra una hornada rancia");

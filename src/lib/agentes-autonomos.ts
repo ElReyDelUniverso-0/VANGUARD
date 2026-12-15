@@ -17,7 +17,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 // v133: la cerradura del storage (v132) — nada escribe antes de rehidratar
 import { storageBlindado } from "@/lib/storage-blindado";
-import { bitacoraViva } from "@/lib/bitacora";
+import { ULTIMA_ENTREGA } from "@/lib/bitacora/ultima";
 import { edicionVigente } from "@/lib/luxe";
 import { pedirNoticias, noticiasEnCache } from "@/lib/noticias-cache";
 import { esSalaNoticias } from "@/lib/semaforo-sala";
@@ -286,15 +286,14 @@ export function instalarMotorAgentes(): MotorDetener {
       } else if (a.id === "cartografo") {
         detalle = "34 pines sobre sus sedes reales";
       } else if (a.id === "archivista") {
-        // v133: el detalle ya no se declara — se LEE de la bitácora real
-        try {
-          const ultima = bitacoraViva()[0];
-          detalle = ultima
-            ? `bitácora al día · ${ultima.version} «${ultima.nombre}»`
-            : "bitácora en silencio — esperando el primer hito";
-        } catch {
-          detalle = "bitácora al día";
-        }
+        // v133: el detalle ya no se declara — se LEE de la bitácora real.
+        // v476.25: se lee LA ÚLTIMA, no el archivo entero. Este módulo entra en
+        // la cadena de la entrada (layout → Rehidratador → aquí), y antes
+        // importaba los 535 KB de historia para quedarse con dos cadenas.
+        const ultima = ULTIMA_ENTREGA;
+        detalle = ultima
+          ? `bitácora al día · ${ultima.version} «${ultima.nombre}»`
+          : "bitácora en silencio — esperando el primer hito";
       } else if (a.id === "curador") {
         // v133: el detalle sale de la EDICIÓN LIMITADA real del calendario
         try {
