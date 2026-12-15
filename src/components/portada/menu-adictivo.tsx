@@ -94,7 +94,7 @@ export function BotonMenuAdictivo() {
         <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5">
           <path d="M3 5h14M3 10h14M3 15h14" />
         </svg>
-        <span>Menú</span>
+        <span>Índice</span>
       </button>
       <dialog ref={dialogo} id="vg-indice-clasico" className="vg-atlas-menu" aria-label="El índice de la casa"
         onClose={() => { setAbierto(false); boton.current?.focus(); }}
