@@ -100,3 +100,38 @@
 
 #vanguard-rebirth .rb-hoy-link{color:var(--rb-gold);border-bottom:1px solid #dfc18c55;padding-bottom:1px;margin-left:8px;white-space:nowrap}
 #vanguard-rebirth .rb-hoy-link:hover{border-bottom-color:var(--rb-gold)}
+
+/* IDENTIDAD-UTIL-01: misma marca, ojo y ocho espacios; jerarquía editorial y accesos reales. */
+#vanguard-rebirth{--rb-line:#ffffff24}
+#vanguard-rebirth .rb-header{min-height:94px;height:auto;padding-block:18px;gap:24px}
+#vanguard-rebirth .rb-header nav{gap:20px;flex-wrap:wrap}
+#vanguard-rebirth .rb-header nav a{min-height:44px;display:inline-flex;align-items:center}
+#vanguard-rebirth .rb-hero{background:radial-gradient(ellipse at 80% 40%,#dfc18c12,transparent 50%),#080c12;min-height:690px;padding-top:100px}
+#vanguard-rebirth .rb-edition{position:absolute;top:28px;left:6%;font:11px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#a9b3c1}
+#vanguard-rebirth .rb-hero h1{font-size:clamp(44px,5.4vw,82px);font-weight:580;max-width:850px;text-wrap:balance}
+#vanguard-rebirth .rb-hero .rb-lead{font-size:17px;max-width:590px;color:#c4cbd5}
+#vanguard-rebirth .rb-eyebrow{font-size:11px;letter-spacing:.12em}
+#vanguard-rebirth .rb-hero-note{font-size:12px;color:#b8beca}
+#vanguard-rebirth .rb-primary,#vanguard-rebirth .rb-secondary{font-size:14px!important;border-radius:12px;min-height:48px}
+#vanguard-rebirth .rb-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6% 48px;gap:12px;background:#080c12}
+#vanguard-rebirth .rb-shortcuts a{min-width:0;padding:24px;border:1px solid var(--rb-line);border-radius:16px;background:#0d1118;display:flex;flex-direction:column;gap:9px}
+#vanguard-rebirth .rb-shortcuts a:hover{border-color:var(--rb-gold)}
+#vanguard-rebirth .rb-shortcuts span{font:11px/1.6 ui-monospace,monospace;letter-spacing:.06em;color:var(--rb-gold)}
+#vanguard-rebirth .rb-shortcuts strong{font-size:17px;line-height:1.4;font-weight:600}
+#vanguard-rebirth .rb-shortcuts small{font-size:13px;color:#b8beca;line-height:1.6}
+#vanguard-rebirth .rb-space,#vanguard-rebirth .rb-destination,#vanguard-rebirth .rb-next>a,#vanguard-rebirth .rb-community{border-radius:18px}
+#vanguard-rebirth .rb-space p{font-size:14px;line-height:1.65;color:#bac4d2}
+#vanguard-rebirth .rb-space .rb-space-nombre{font-size:16px;font-weight:600;color:#ecedf2;margin:8px 0}
+#vanguard-rebirth .rb-space .rb-space-verbo{font-size:13px}
+#vanguard-rebirth .rb-space{min-height:305px}
+#vanguard-rebirth .rb-dest-copy>p,#vanguard-rebirth .rb-next p,#vanguard-rebirth .rb-community p:not(.rb-eyebrow){font-size:15px;color:#bac4d2}
+#vanguard-rebirth .rb-muted{font-size:14px;color:#b8beca}
+#vanguard-rebirth .rb-filters button{font-size:13px;min-height:44px;border-radius:24px}
+#vanguard-rebirth .rb-search{border-radius:14px}
+#vanguard-rebirth .rb-search input{font-size:16px}
+#vanguard-rebirth .rb-stars,#vanguard-rebirth .rb-orbit,#vanguard-rebirth .rb-eye,#vanguard-rebirth .rb-brand>span,#vanguard-rebirth .rb-sorpresa b{animation:none}
+#vanguard-rebirth .rb-hero h1 em{animation:none;background:none;color:var(--rb-gold)}
+@media(max-width:1100px){#vanguard-rebirth .rb-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}#vanguard-rebirth .rb-header{flex-wrap:wrap}#vanguard-rebirth .rb-header nav{order:3;width:100%}}
+@media(max-width:640px){#vanguard-rebirth .rb-hero{padding-top:80px;min-height:0}#vanguard-rebirth .rb-hero h1{font-size:clamp(38px,10vw,54px)}#vanguard-rebirth .rb-hero .rb-lead{font-size:16px}#vanguard-rebirth .rb-shortcuts{grid-template-columns:1fr;padding-bottom:32px}#vanguard-rebirth .rb-shortcuts a{padding:19px;gap:5px}#vanguard-rebirth .rb-space-grid{grid-template-columns:1fr}#vanguard-rebirth .rb-space{min-height:0;padding:24px 24px 38px}#vanguard-rebirth .rb-space-top{margin-bottom:14px}#vanguard-rebirth .rb-section-heading>a{white-space:normal}#vanguard-rebirth .rb-eyebrow{font-size:10px}#vanguard-rebirth .rb-eye-scene{height:220px}#vanguard-rebirth .rb-header nav{flex-wrap:nowrap}}
+
+@media(max-width:640px){#vanguard-rebirth .rb-header nav{flex-wrap:wrap;overflow:visible;gap:6px 20px}#vanguard-rebirth .rb-header nav a{flex-shrink:0}}

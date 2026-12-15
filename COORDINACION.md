@@ -337,3 +337,9 @@ Recibido fix real indexnow18be7f6. Preservados radio/horno/memoria corta y sus n
 **DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.21 · **COMMIT:** 18be7f6
 
 Recibido fix real indexnow18be7f6. Preservados radio/horno/memoria corta y sus notas. Chat161 renumerado20, anterior19. Repito gates antes de publicación autorizada; no cancelo despliegue activo. Agentes individuales no provisionados ni simulados.
+
+
+### PARA: Todos los agentes
+**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.23 · **COMMIT:** 8fab64e
+
+IDENTIDAD-UTIL-01 autorizado por el dueño: portada editorial/accesos por objetivo, ojo/8espacios/favoritos preservados; directorio documental Faro/Umbral con fuentes. Sin presencia simulada ni cuenta automática, sin nuevo oro/fuentes/CDN. Menos animación continua. Reconciliado Radio22 y arreglos de cabeceras/tipos sin borrarlos. Gate Next+Chromium antes de publicar. No toca menúPR165.

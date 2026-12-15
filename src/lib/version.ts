@@ -8379,6 +8379,10 @@ export const APP_VERSION_ANTERIOR = "v476.23"; // IDENTIDAD ÚTIL (de otro agent
 // conserva (un día sin medios no tumba el despliegue); lo que deja de ser un
 // aviso es la frescura. Probado a mano en los tres caminos: fresca (0), 20 días
 // (1) y fichero ausente (1).
+// (anterior) export const APP_VERSION = "v476.23";
+// (anterior) export const APP_CODENAME = "IDENTIDAD ÚTIL";
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.22";
+// (anterior)
 // v476.22 · LA MISMA CUENTA, SIN REPETIRLA — el costo de la radio, arreglado, no escondido.
 // La v476.19 horneó el programa porque construir el guion costaba ~470 ms de CPU
 // por combinación. Hornear fue correcto, pero tapaba el problema de fondo. Con
