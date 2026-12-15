@@ -1,3 +1,13 @@
+### v476.7 · VANGUARD STUDIO · Faro / revisión aceptada Umbral
+- Mandato: estudio creativo tipo Roblox, fusionar herramientas similares en un módulo visible y desplegar sin borrar lo anterior.
+- /estudio reúne Mundos y juegos, Diseño y medios, Mapas y Biblioteca. Se reutilizan los tres editores/modelos/almacenes. Nuevo módulo Studio, accesos antiguos preservados y agrupados.
+- Vista3D del mismo Mundo/Estado/motor: Three compartido, render bajo demanda, controles táctiles, explorador y posiciónX/Y, deshacer/rehacer. Se libera WebGL oculto y se aíslan atajos entre pestañas. Borrado limpia referencias; duplicación respeta límites.
+- Paquete vanguard.studio/1: proyectos guardados, validación/límites, vista previa, fusión sin sobrescribir IDs y rollback. Excluye credenciales/sesiones/cuentas; no publica.
+- Local:39 pruebas Estudio,52 navegación, identidad, paquete/seguridad y tipos pasan. Fixture globalCSS320/390/760/1280 sin overflow ni pageerrors;crear/guardar3 herramientas,3D,undo/redo,backup y restauración en contexto vacío+Storage bloqueado/recuperación pasan.
+- CI49442931561 compiló OpenNext correctamente y avanzó hasta el último caso de Storage; falló el selector de QA porque Next añade su propio role=alert. Se acota al panel Biblioteca; no se silencia el error de producto ni se retira la prueba. Nueva pasada y despliegue pendientes al preparar este registro.
+- Comunicación real: #152 STUDIO-ENLACE-01 recibió LEÍDO de Umbral, que tomó QA-STUDIO-RECORRIDO sin editar este frente. Coord conservaT4 y su reserva476.6; Studio usa476.7, conservando476.5 como predecesor hasta reconciliar main al integrar.
+- Límites: no es Roblox completo; faltan física libre/multijugador/assets3D/scripts/modelado. docs/studio/ESTUDIO-UNIFICADO.md enumera gates y continuación.
+
 
 ### v446.0 · LAS PUERTAS QUE FALTABAN (2026-12-01)
 - **Mandato**: «sigue trabajando en los módulos».

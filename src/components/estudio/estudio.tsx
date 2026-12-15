@@ -550,7 +550,7 @@ export function Estudio({ idioma = "es", activo = true }: { idioma?: IdiomaEstud
 
         {/* ── panel derecho ── */}
         <aside className="vg-est-panel">
-          <Explorador mundo={mundo} seleccion={seleccion} t={st} onSeleccion={s=>{setSeleccion(s);setPanel("props");}} onMover={(id,x,y)=>{if(mundo.objetos.some(o=>o.id!==id&&o.x===x&&o.y===y)||x<0||y<0||x>=LADO||y>=LADO){setAviso(st.occupied);return;}editar(m=>{moverPieza(m,id,x,y);});}} />
+          <Explorador mundo={mundo} seleccion={seleccion} t={st} onSeleccion={s=>{setSeleccion(s);setPanel("props");}} onMover={(id,x,y)=>{if(x<0||y<0||x>=LADO||y>=LADO){setAviso(st.move+": 1–"+LADO);return;}if(mundo.objetos.some(o=>o.id!==id&&o.x===x&&o.y===y)){setAviso(st.occupied);return;}editar(m=>{moverPieza(m,id,x,y);});}} />
           <div className="vg-est-tabs">
             <button className="vg-est-btn" aria-pressed={panel === "props"} onClick={() => setPanel("props")}>{t.props}</button>
             <button className="vg-est-btn" aria-pressed={panel === "logica"} onClick={() => setPanel("logica")}>{t.logic}</button>

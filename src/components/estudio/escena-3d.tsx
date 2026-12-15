@@ -18,7 +18,7 @@ export default function Escena3D(props:Props){
   const el=host.current;if(!el)return;
   let renderer:THREE.WebGLRenderer|undefined,controls:OrbitControls|undefined,observer:ResizeObserver|undefined,frame=0,vivo=true;
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,.1,160),grupo=new THREE.Group();scene.add(grupo);
-  const disposeGrupo=()=>{grupo.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});grupo.clear();};
+  const disposeGrupo=()=>{grupo.traverse(o=>{if(o instanceof THREE.Mesh){if(o instanceof THREE.InstancedMesh)o.dispose();o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});grupo.clear();};
   const render=()=>{if(!vivo||frame)return;frame=requestAnimationFrame(()=>{frame=0;if(renderer&&el.getBoundingClientRect().width>0)renderer.render(scene,camera);});};
   const reset=()=>{camera.position.set(20,22,24);controls?.target.set(0,0,0);controls?.update();render();};
   const actualizar=(p:Props)=>{
