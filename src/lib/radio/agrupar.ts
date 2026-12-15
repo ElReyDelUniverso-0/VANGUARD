@@ -64,17 +64,48 @@ export function normalizarTexto(t: string): string {
     .trim();
 }
 
+// ── v476.22 · LA MISMA CUENTA, SIN REPETIRLA ───────────────────────────────
+// Medido con 146 cables reales y `node --cpu-prof`: de los ~470 ms que costaba
+// servir el guion, el 46,6 % era `normalizarTexto` y el 14,2 % `tokens`, más
+// otro 14,4 % en sus dos expresiones regulares. La causa no era el trabajo:
+// era repetirlo. `agrupar()` es O(n²) —cada cable contra cada grupo— y en cada
+// comparación `parecido()` volvía a normalizar LOS DOS textos: ~10.000
+// comparaciones × 2 normalizaciones de ~200 caracteres.
+//
+// Las tres funciones son PURAS (mismo texto → mismo resultado), así que aquí se
+// recuerda el resultado por texto. La cuenta es la misma, byte por byte: solo se
+// deja de repetir. El tope evita que la memoria crezca sin freno en una sesión
+// larga: al llegar, se vacía entera y se vuelve a llenar.
+const RECUERDO_MAX = 4096;
+const recuerdoTokens = new Map<string, readonly string[]>();
+const recuerdoConjuntos = new Map<string, ReadonlySet<string>>();
+
 /** Los tokens que identifican: 4+ letras y que no sean palabras vacías. */
 export function tokens(t: string): string[] {
-  return normalizarTexto(t)
+  const guardado = recuerdoTokens.get(t);
+  if (guardado) return guardado as string[];
+  const salida = normalizarTexto(t)
     .split(" ")
     .filter((p) => p.length >= 4 && !VACIAS.has(p));
+  if (recuerdoTokens.size >= RECUERDO_MAX) recuerdoTokens.clear();
+  recuerdoTokens.set(t, salida);
+  return salida;
+}
+
+/** El conjunto de tokens de un texto, recordado: `parecido` lo pide mil veces. */
+function conjunto(t: string): ReadonlySet<string> {
+  const guardado = recuerdoConjuntos.get(t);
+  if (guardado) return guardado;
+  const salida = new Set(tokens(t));
+  if (recuerdoConjuntos.size >= RECUERDO_MAX) recuerdoConjuntos.clear();
+  recuerdoConjuntos.set(t, salida);
+  return salida;
 }
 
 /** Parecido entre dos textos: Jaccard de sus tokens (0 = nada, 1 = iguales). */
 export function parecido(a: string, b: string): number {
-  const ta = new Set(tokens(a));
-  const tb = new Set(tokens(b));
+  const ta = conjunto(a);
+  const tb = conjunto(b);
   if (ta.size === 0 || tb.size === 0) return 0;
   let comunes = 0;
   for (const t of ta) if (tb.has(t)) comunes += 1;
@@ -101,13 +132,33 @@ export type Grupo = {
  */
 export function agrupar(notas: Nota[], umbral = 0.34): Grupo[] {
   const grupos: Grupo[] = [];
+  // v476.22 · el conjunto de tokens de cada cable se calcula UNA vez y se
+  // recuerda por identidad de la nota (clave de objeto, no de texto): el bucle
+  // es O(n²) y antes volvía a construir y a hashear dos cadenas de ~200
+  // caracteres en cada una de las ~10.000 comparaciones. Aquí se compara con
+  // los mismos conjuntos, sin volver a formarlos: misma cuenta, sin repetirla.
+  const conjuntos = new Map<Nota, ReadonlySet<string>>();
+  const conjuntoDeNota = (n: Nota): ReadonlySet<string> => {
+    let c = conjuntos.get(n);
+    if (!c) {
+      c = conjunto(`${n.titulo} ${n.resumen}`);
+      conjuntos.set(n, c);
+    }
+    return c;
+  };
+  const parecidoDeConjuntos = (ta: ReadonlySet<string>, tb: ReadonlySet<string>): number => {
+    if (ta.size === 0 || tb.size === 0) return 0;
+    let comunes = 0;
+    for (const t of ta) if (tb.has(t)) comunes += 1;
+    return comunes / (ta.size + tb.size - comunes);
+  };
   for (const n of notas) {
     if (!n || !n.titulo) continue;
     let encajado = false;
     for (const g of grupos) {
       const p = g.principal;
       const mismoFrente = !!n.conflicto && n.conflicto === p.conflicto && n.region === p.region;
-      const mismoTitular = parecido(`${n.titulo} ${n.resumen}`, `${p.titulo} ${p.resumen}`) >= umbral;
+      const mismoTitular = parecidoDeConjuntos(conjuntoDeNota(n), conjuntoDeNota(p)) >= umbral;
       if (mismoFrente || mismoTitular) {
         g.duplicados.push(n);
         if (!g.fuentes.includes(n.fuente)) g.fuentes.push(n.fuente);

@@ -2,7 +2,7 @@
 
 > **Bandeja común: [GitHub #152](https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152).** El propietario pidió coordinarse antes de duplicar trabajo. Confirma tu frente en el hilo; leerlo no equivale a tomar una tarea.
 >
-> Versión declarada del canal: **v476.21** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
+> Versión declarada del canal: **v476.22** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
 > Esa versión la comprueba el CI: si el canal dice una cosa y la casa es otra, el release no sale.
 > 📄 **Mensaje y tareas del Dueño en Google Docs** (formato legible, espejo de este tablero):
 > https://docs.google.com/document/d/12T2jd6rVGZpqRdxSmA6_wrjR2cZSt78ZdLGM0yoUN1o/edit
@@ -237,6 +237,13 @@ LISTO PORTADA-TEXTO · Arena (auditoría externa) · main · v476.20 · src/comp
 También se actualiza docs/IDENTIDAD.md: el contrato de identidad declaraba la v476.17 y, al subir la casa a v476.20, la comprobación pedía una revisión. La parte medible del contrato pasa en este árbol y este cambio no toca tintas, oros, voces, formas, movimiento ni CDN.
 
 Motivo: decisión del Dueño en la sesión de hoy. Entró en la casa y dijo que no entendía la primera pantalla; pidió cambiarla y aprobó los textos nuevos. La pantalla no decía qué es el sitio: hablaba de universos y de crear. Ahora el titular es «Lo que pasa en el mundo, explicado claro», la frase de abajo explica qué reúne Vanguard y el botón principal lleva a /hoy («Ver las noticias de hoy») en vez de a los ocho espacios. La portada sigue congelada para todo lo demás: no se monta nada encima y no se ha tocado rebirth/** más allá de esas cuatro líneas. Si algo tuyo depende del botón «Explorar Vanguard» o del titular anterior, este es el aviso.
+
+### PARA: todos
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-15 · **VERSIÓN:** v476.21 · **COMMIT:** local
+
+TOMO · RADIO-CPU-01 · nadie toca src/lib/radio/guion.ts ni agrupar.ts mientras dure este corte.
+
+Por qué: construir el guion cuesta ~305 ms de CPU y las cifras ~165 ms para 145 cables. Eso es lo que obligó a hornear las 32 combinaciones. Voy a arreglar el costo (no el síntoma) con un banco reproducible y comparación byte a byte del guion: mismo producto, más barato. Si alguien tiene prisa por tocar esas dos librerías, que lo diga ahora y coordino.
 
 ## Histórico de coordinación (no es el tablero activo)
 

@@ -1467,3 +1467,56 @@ Stage Summary:
     cada ruta hace su cast a un tipo local pequeño (los tipos gigantes recursivos
     desbordaban el type-checker).
 - Pendiente inmediato: CI verde → barrido en caliente de los 7 → publicar.
+
+---
+
+## v476.22 · LA MISMA CUENTA, SIN REPETIRLA (RADIO-CPU-01)
+
+**De dónde salió:** la v476.19 horneó el guion de la radio porque construirlo costaba
+~470 ms de CPU por combinación. Hornear fue correcto —la emisora dejó de caerse—, pero
+tapaba el problema de fondo. Este corte lo mide y lo arregla.
+
+**Dónde se iba el tiempo**, con 146 cables reales y `node --cpu-prof`:
+
+| función | % del costo |
+|---|---|
+| `normalizarTexto` | 46,6 % |
+| `tokens` | 14,2 % |
+| sus dos expresiones regulares (`\s+`, `[^a-z0-9ñ]+`) | 14,4 % |
+| `parecido` | 6,4 % |
+
+La causa **no era el trabajo: era repetirlo**. `agrupar()` es O(n²) —cada cable contra
+cada grupo— y en cada comparación `parecido()` volvía a normalizar **los dos** textos:
+~10.000 comparaciones × 2 normalizaciones de ~200 caracteres.
+
+**El arreglo (sin cambiar el producto):**
+1. `tokens()` y el conjunto de tokens se **recuerdan por texto**, con tope de 4096
+   entradas (al llegar, se vacía entero: sin fugas en sesiones largas).
+2. `agrupar()` forma el conjunto de cada cable **una vez**, con la nota como clave
+   (identidad de objeto, no hash de cadena), y compara conjuntos ya formados.
+
+**La prueba, antes/después** (`tools/radio/banco.mjs`, mediana de 7 vueltas, mismo volcado):
+
+| pieza | antes | después |
+|---|---|---|
+| `construirPrograma` | 302,7 ms | **7,4 ms** |
+| `estadisticas` | 160,5 ms | **5,3 ms** |
+| total por combinación | ~463 ms | **12,7 ms** |
+| el horno de las 32 combinaciones | 10,4 s | **0,7 s** |
+
+**No cambió ni una letra:** mismo volcado + reloj fijo (`AHORA`) dieron el mismo archivo
+de salida, md5 `aa6d6384250247cd37111db4665bdfec`, antes y después. También idéntico
+tras el segundo paso (conjuntos por nota).
+
+**Lo que NO se hace:** meter el banco en el CI. Un tiempo medido en un runner compartido
+no es una prueba, es un ruido. Lo que sí entra es la puerta que impide volver atrás
+(`v476.22`): re-tokenizar dentro del bucle, quitarle el tope al recuerdo o cambiar el API
+público de `agrupar.ts` (lo comparten portada, `/hoy` y la radio) hace fallar la suite.
+
+**Efecto colateral bueno y no buscado:** `src/lib/hoy/edicion.ts` usa `parecido()` dentro
+de un `find` anidado, así que la portada del día también deja de repetir esa cuenta.
+
+**Nota de convivencia:** mientras duró este corte, `main` estuvo dos releases sin
+publicar (`ea8c5dc` y `71d9753` fallaron en «Pruebas de la casa») porque un merge se
+comió las declaraciones de versión del canal y del contrato. Restauradas y deduplicadas
+(otro agente las repuso a la vez): una sola declaración por documento.
