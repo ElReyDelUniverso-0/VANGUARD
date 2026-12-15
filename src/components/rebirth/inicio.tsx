@@ -1,12 +1,14 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { MesaTareas } from './mesa-tareas';
+import { LogoVanguard } from '@/components/portada/logo';
 import { ESPACIOS_REBIRTH, espacioDeHref, ETIQUETAS_ESPACIOS } from '@/lib/rebirth/espacios';
 import { alAzar } from '@/lib/navegacion/descubrir';
 import type { PiezaCatalogo } from '@/lib/mi-universo/catalogo';
 const DESTACADOS = ['/mundos', '/taller', '/estudio', '/mapas', '/creadores', '/investigacion', '/galeria', '/estudio/galeria', '/conocimiento', '/escenarios', '/en-vivo', '/mi-universo'];
 const KEY = 'vanguard.rebirth.favoritos.v1';
 const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
+export function RebirthHome({ catalogo, actualidad }: { catalogo: PiezaCatalogo[]; actualidad?: ReactNode }) {
   const [espacio, setEspacio] = useState('todos');
   const [q, setQ] = useState('');
   const [favoritos, setFavoritos] = useState<string[]>([]);
@@ -52,21 +54,27 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
       const rank = (p: PiezaCatalogo) => { const i = DESTACADOS.indexOf(p.href); return i < 0 ? DESTACADOS.length : i; };
       return rank(a) - rank(b);
     }), [catalogo, espacio, soloFavoritos, favoritos, q]);
+  const coincidenciasCatalogo = useMemo(() => catalogo.filter(p => p.href !== '/' && normalizar(`${p.nombre} ${p.desc} ${p.grupo}`).includes(normalizar(q.trim()))), [catalogo, q]);
   const activo = ESPACIOS_REBIRTH.find(x => x.id === espacio);
   return <div id="vanguard-rebirth" className="rb">
     <header className="rb-header">
-      <a className="rb-brand" href="/" aria-label="Vanguard, inicio"><span aria-hidden="true">◉</span> VANGUARD<small>EXPLORA · COMPRENDE · CREA</small></a>
+      <a className="rb-brand" href="/" aria-label="Vanguard, inicio"><LogoVanguard conTexto={false}/><span className="pc-wordmark">VANGUARD<small>EXPLORA · COMPRENDE · CREA</small></span></a>
       <nav aria-label="Navegación principal"><a href="#espacios">Universo</a><a href="#descubrir">Descubrir</a><a href="/estudio">Crear ↗</a><a href="/creadores">Comunidad</a><a href="/equipo">Equipo</a><a href="/empezar">Primeros pasos</a></nav>
       <a className="rb-profile" href="/perfil">Mi perfil <span aria-hidden="true">↗</span></a>
     </header>
     <main id="rebirth-contenido">
       <section className="rb-hero" aria-labelledby="rb-titulo">
         <div className="rb-stars" aria-hidden="true" />
-        <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> NOTICIAS, MAPAS Y ANÁLISIS DE LOS CONFLICTOS DEL MUNDO</p>
-          <h1 id="rb-titulo">Lo que pasa en el mundo,<br />explicado <em>claro.</em></h1>
-          <p className="rb-lead">Vanguard reúne las noticias de hoy, los mapas de cada conflicto y sus fuentes,<br />para que puedas comprobarlo todo. Gratis y sin registro.</p>
-          <div className="rb-actions"><a className="rb-primary" href="/hoy">Ver las noticias de hoy <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button></div>
-          <p className="rb-hero-note">¿Primera vez? <a className="rb-hoy-link" href="/empezar">Encuentra algo que hacer ↗</a>{" · "}<a className="rb-hoy-link" href="/hoy">La edición de hoy ↗</a></p>
+        <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> TU CENTRO PARA COMPRENDER, EXPLORAR Y CREAR</p>
+          <h1 id="rb-titulo">Entiende el mundo.<br /><em>Haz algo con él.</em></h1>
+          <p className="rb-lead">Noticias con fuentes, países en el mapa y herramientas para tus proyectos. Empieza por una pregunta, no por un menú.</p>
+          <div className="pc-command">
+            <form action="/buscar" className="rb-search" role="search"><label className="rb-sr" htmlFor="rb-q">Buscar en Vanguard</label><span aria-hidden="true">⌕</span><input id="rb-q" name="q" value={q} onChange={e => { setQ(e.target.value); setLimite(12); }} placeholder="Busca mapas, noticias, herramientas…" maxLength={200} aria-describedby="pc-search-help" aria-controls="pc-coincidencias"/><button type="submit">Buscar ↗</button></form>
+            <p id="pc-search-help">Herramientas al escribir. Noticias y todas las salas al pulsar Buscar.</p>
+            {q.trim() && <div id="pc-coincidencias" className="pc-coincidencias"><p role="status">{coincidenciasCatalogo.length ? `${coincidenciasCatalogo.length} destinos del catálogo` : 'Sin coincidencias en el catálogo. Prueba el buscador completo.'}</p><ul>{coincidenciasCatalogo.slice(0,5).map(p=><li key={p.clave}><a href={p.href}><span><strong>{p.nombre}</strong><small>{p.desc}</small></span><span aria-hidden="true">↗</span></a><button type="button" aria-pressed={favoritos.includes(p.href)} aria-label={`${favoritos.includes(p.href) ? 'Quitar de' : 'Guardar en'} favoritos: ${p.nombre}`} onClick={() => guardar(p.href)}>{favoritos.includes(p.href) ? '★' : '☆'}</button></li>)}</ul><a className="pc-ver-resultados" href="#descubrir">Ver catálogo y filtros ↓</a></div>}
+          </div>
+          <div className="rb-actions"><a className="rb-primary" href="#pc-tareas-titulo">Elegir qué hacer <span>↓</span></a><a className="rb-secondary" href="/hoy">Leer la edición <span>↗</span></a></div>
+          <p className="rb-hero-note">Sin recorrido obligatorio. <a href="/estudio">Abrir Studio ↗</a> · <a href="/atlas">Abrir Atlas ↗</a></p>
         </div>
         <a href="/zona-cero" className="rb-eye-scene" aria-label="Entrar en Zona Cero, el ojo de Vanguard">
           <div className="rb-orbit rb-orbit-one" /><div className="rb-orbit rb-orbit-two" />
@@ -76,21 +84,24 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
         </a>
         <div className="rb-hero-bottom"><span>01 / EL UNIVERSO VANGUARD</span><a href="#espacios">Desliza para descubrir ↓</a></div>
       </section>
-      <nav className="rb-shortcuts" aria-label="Accesos por objetivo"><a href="/hoy"><span>01 / ACTUALIDAD</span><strong>Entender el mundo ↗</strong><small>Noticias y fuentes de hoy</small></a><a href="/mapas"><span>02 / TERRITORIO</span><strong>Explorar los mapas ↗</strong><small>Geografía y herramientas</small></a><a href="/estudio"><span>03 / CREACIÓN</span><strong>Abrir Vanguard Studio ↗</strong><small>Tus proyectos, en un solo lugar</small></a><a href="/equipo"><span>04 / EQUIPO</span><strong>Quién hace qué ↗</strong><small>Nombres, roles y trabajo documentado</small></a></nav>
-      <section className="rb-search-section" aria-labelledby="rb-busqueda">
-        <div><p className="rb-eyebrow">SIGUE TU CURIOSIDAD</p><h2 id="rb-busqueda">Todo empieza con una pregunta.</h2></div>
-        <form action="/buscar" className="rb-search" role="search"><span aria-hidden="true">⌕</span><label className="rb-sr" htmlFor="rb-q">Buscar en Vanguard</label><input id="rb-q" name="q" value={q} onChange={e => { setQ(e.target.value); setLimite(12); }} placeholder="Mundos, mapas, herramientas, ideas…" maxLength={200}/><button type="submit" aria-label="Buscar también en noticias y todas las salas">Buscar ↗</button></form>
-        <p className="rb-muted">Filtra las herramientas aquí o pulsa Buscar para consultar el buscador universal y las noticias.</p>
-      </section>
+      <div id="pc-mesa" className="pc-mesa">
+        <div className="pc-main-column"><MesaTareas />
+          <section className="pc-guardados" aria-labelledby="pc-guardados-titulo"><div className="pc-section-head"><h2 id="pc-guardados-titulo">Tu mesa de trabajo</h2><a href="/mi-universo">Mi universo ↗</a></div>
+          <p>Los destinos que guardas con ☆, reunidos aquí. Solo en este dispositivo.</p><p className="pc-feedback" role="status">{aviso}</p>
+          {favoritos.length ? <ul>{favoritos.map(href=>catalogo.find(p=>p.href===href)).filter((p): p is PiezaCatalogo=>!!p).slice(0,6).map(p=><li key={p.clave}><a href={p.href}><strong>{p.nombre}</strong><span>Continuar ↗</span></a></li>)}</ul> : <div className="pc-empty-saved"><span aria-hidden="true">☆</span><p>Tu mesa aún no tiene destinos guardados.<br/>Busca una herramienta y pulsa su estrella en el catálogo.</p><a href="#descubrir">Elegir herramientas ↓</a></div>}
+          </section>
+        </div>
+        <aside className="pc-editorial" aria-label="Edición y accesos de Vanguard">{actualidad}<nav className="rb-shortcuts" aria-label="Accesos por objetivo"><a href="/hoy"><span>ACTUALIDAD</span><strong>Leer la edición ↗</strong><small>Fecha, titulares y fuentes</small></a><a href="/mapas"><span>TERRITORIO</span><strong>Centro de mapas ↗</strong><small>Todas las herramientas geográficas</small></a><a href="/estudio"><span>CREACIÓN</span><strong>Vanguard Studio ↗</strong><small>Proyectos y herramientas conectadas</small></a><a href="/equipo"><span>EQUIPO</span><strong>Quién hace qué ↗</strong><small>Nombres y contribuciones documentadas</small></a></nav></aside>
+      </div>
       <section id="espacios" className="rb-spaces" aria-labelledby="rb-espacios"><div className="rb-section-heading"><div><p className="rb-eyebrow">UN ECOSISTEMA, NO OCHO APLICACIONES</p><h2 id="rb-espacios">Encuentra tu espacio.</h2></div><a href="/mundos">Explorador de mundos ↗</a></div>
         <div className="rb-space-grid">{ESPACIOS_REBIRTH.map((e, i) => <a className="rb-space" href={`/?espacio=${e.id}#descubrir`} key={e.id} onClick={event => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); elegir(e.id); document.getElementById('descubrir')?.scrollIntoView({ behavior: 'instant' }); }} style={{ '--rb-accent': e.color } as React.CSSProperties}>
-          <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{e.nombre}</h3><p className="rb-space-nombre">{ETIQUETAS_ESPACIOS[e.id]}</p><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
+          <div className="rb-space-top"><span>{e.icono}</span><small>0{i + 1} /</small></div><h3>{ETIQUETAS_ESPACIOS[e.id]}</h3><p className="rb-space-nombre">{e.nombre}</p><p className="rb-space-verbo">{e.verbo}</p><p>{e.desc}</p><span className="rb-space-arrow" aria-hidden="true">↗</span>
         </a>)}</div>
       </section>
-      <section id="descubrir" className="rb-discover" aria-labelledby="rb-descubre"><div className="rb-section-heading"><div><p className="rb-eyebrow">ELIGE TU SIGUIENTE DESTINO</p><h2 id="rb-descubre">{soloFavoritos ? 'Tu biblioteca.' : activo ? `${activo.nombre}. A tu alcance.` : 'Un universo por descubrir.'}</h2></div><div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button><a href="/herramientas">Biblioteca de herramientas ↗</a></div></div>
-        <div className="rb-filters" aria-label="Filtrar destinos"><button aria-pressed={espacio === 'todos' && !soloFavoritos} onClick={() => elegir('todos')}>Todo</button>{ESPACIOS_REBIRTH.map(e => <button key={e.id} aria-pressed={espacio === e.id && !soloFavoritos} onClick={() => elegir(e.id)}>{e.nombre}</button>)}<button aria-pressed={soloFavoritos} onClick={() => { setSoloFavoritos(!soloFavoritos); setEspacio('todos'); setLimite(12); }}>☆ Guardados ({favoritos.length})</button></div>
+      <section id="descubrir" className="rb-discover" aria-labelledby="rb-descubre"><div className="rb-section-heading"><div><p className="rb-eyebrow">ELIGE TU SIGUIENTE DESTINO</p><h2 id="rb-descubre">{soloFavoritos ? 'Tu biblioteca.' : activo ? `${ETIQUETAS_ESPACIOS[activo.id]}. A tu alcance.` : 'Un universo por descubrir.'}</h2></div><div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button><a href="/herramientas">Biblioteca de herramientas ↗</a></div></div>
+        <div className="rb-filters" aria-label="Filtrar destinos"><button aria-pressed={espacio === 'todos' && !soloFavoritos} onClick={() => elegir('todos')}>Todo</button>{ESPACIOS_REBIRTH.map(e => <button key={e.id} aria-pressed={espacio === e.id && !soloFavoritos} onClick={() => elegir(e.id)} aria-label={e.nombre}>{ETIQUETAS_ESPACIOS[e.id]}</button>)}<button aria-pressed={soloFavoritos} onClick={() => { setSoloFavoritos(!soloFavoritos); setEspacio('todos'); setLimite(12); }}>☆ Guardados ({favoritos.length})</button></div>
         <p className="rb-muted" role="status">{resultados.length} destinos{soloFavoritos ? ' guardados en este navegador' : ' del catálogo de Vanguard'}{q ? ` para «${q}»` : ''}. {aviso}</p>
-        <div className="rb-destinations">{resultados.slice(0, limite).map(p => { const e = ESPACIOS_REBIRTH.find(x => x.id === espacioDeHref(p.href))!; return <article key={p.clave} className="rb-destination"><a className="rb-dest-visual" href={p.href} style={{ backgroundImage: `linear-gradient(0deg,#0b1019,transparent),url("${e.imagen}")` }}><span>{e.icono} {e.nombre}</span><span aria-hidden="true">↗</span></a><div className="rb-dest-copy"><small>{p.grupo}</small><h3><a href={p.href}>{p.nombre}</a></h3><p>{p.desc}</p><div className="rb-dest-foot"><a href={p.href}>Abrir destino ↗</a><button type="button" aria-pressed={favoritos.includes(p.href)} aria-label={`${favoritos.includes(p.href) ? 'Quitar de' : 'Guardar en'} favoritos: ${p.nombre}`} onClick={() => guardar(p.href)}>{favoritos.includes(p.href) ? '★' : '☆'}</button></div></div></article>; })}</div>
+        <div className="rb-destinations">{resultados.slice(0, limite).map(p => { const e = ESPACIOS_REBIRTH.find(x => x.id === espacioDeHref(p.href))!; return <article key={p.clave} className="rb-destination"><a className="rb-dest-visual" href={p.href} style={{ backgroundImage: `linear-gradient(0deg,#0b1019,transparent),url("${e.imagen}")` }}><span>{e.icono} {ETIQUETAS_ESPACIOS[e.id]}</span><span aria-hidden="true">↗</span></a><div className="rb-dest-copy"><small>{p.grupo}</small><h3><a href={p.href}>{p.nombre}</a></h3><p>{p.desc}</p><div className="rb-dest-foot"><a href={p.href}>Abrir destino ↗</a><button type="button" aria-pressed={favoritos.includes(p.href)} aria-label={`${favoritos.includes(p.href) ? 'Quitar de' : 'Guardar en'} favoritos: ${p.nombre}`} onClick={() => guardar(p.href)}>{favoritos.includes(p.href) ? '★' : '☆'}</button></div></div></article>; })}</div>
         {!resultados.length && <div className="rb-empty"><h3>{soloFavoritos ? 'Tu próximo descubrimiento puede quedarse aquí.' : 'No encontramos ese destino con estos filtros.'}</h3><p>{soloFavoritos ? 'Pulsa la estrella de cualquier tarjeta para guardarla. Los favoritos son locales; no se sincronizan con tu cuenta.' : 'Prueba otra palabra o consulta las noticias y salas desde el buscador universal.'}</p><button className="rb-secondary" onClick={() => { elegir('todos'); setQ(''); }}>Ver todos los destinos</button></div>}
         {resultados.length > limite && <button className="rb-load" onClick={() => setLimite(limite + 12)}>Descubrir más destinos ↓</button>}
       </section>

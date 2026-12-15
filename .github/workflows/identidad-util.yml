@@ -49,6 +49,10 @@ jobs:
         env:
           PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
           QA_OUT: /tmp/identidad-evidence/mision
+      - run: node tools/rebirth/qa-portada-central-next.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
+          QA_OUT: /tmp/identidad-evidence/portada-central
       - uses: actions/upload-artifact@v4
         if: always()
         with:

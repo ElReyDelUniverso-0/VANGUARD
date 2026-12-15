@@ -8366,9 +8366,9 @@
 // (anterior, renumerado) export const APP_VERSION = "v476.23";
 // (anterior) export const APP_VERSION = "v476.24";
 // (anterior) export const APP_CODENAME = "LA FRESCURA DECLARADA";
-export const APP_VERSION = "v476.26";
-export const APP_CODENAME = "LAS PUERTAS SE LEEN";
-export const APP_VERSION_ANTERIOR = "v476.25";
+export const APP_VERSION = "v476.27";
+export const APP_CODENAME = "LA PORTADA SIRVE";
+export const APP_VERSION_ANTERIOR = "v476.26";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports
