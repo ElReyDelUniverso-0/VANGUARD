@@ -1619,3 +1619,17 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - Si el plan sube de CPU, `src/lib/hoy/cache.ts` (memoria corta, 5 min, una
   lectura en vuelo) es el camino barato para volver a lo vivo. Está conservada y
   probada justo para eso.
+
+## v476.11 · HOJAS PARTIDAS (T3-NAVEGADOR)
+- `navegador.css` es la hoja **global** (layout.tsx). Solo puede llevar lo que se
+  pinta en cualquier sala: lupa, velo/paleta, filtros, lista, arranque, franja,
+  capa de portada. **Tope vigilado: 18.000 B.**
+- `navegador-hoja.css` es la hoja **del navegador** y se carga en
+  `src/app/navegador/page.tsx` (y en `menu-universal.tsx`). Menú universal,
+  familias del Núcleo y página `/navegador`.
+- Si añades CSS de algo que solo vive en `/navegador`, va a la hoja del
+  navegador. Si lo llevas a la global, el CI te lo dirá.
+- Cada hoja que anime necesita SU bloque `prefers-reduced-motion`: el contrato de
+  identidad lo cuenta por hoja.
+- Los tokens `--nv-*` están duplicados a propósito en las dos hojas (mismos
+  valores): una hoja no puede depender de la otra para pintarse.

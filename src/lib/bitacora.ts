@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.11",
+    nombre: "LA LUPA LIGERA — la hoja de la navegación, partida por donde se pinta",
+    tipo: "nav",
+    hitos: [
+      "navegador.css se carga en layout.tsx: todo lo que llevaba lo bajaba cada visita a CUALQUIER sala, incluida la portada. 26.979 B (5.131 B gz) para un menú que casi nunca se abre.",
+      "Medido antes de tocar: de sus clases, 57 no aparecen en ningún .tsx fuera de src/components/navegador/ — el botón y el menú universal, las familias del Núcleo y la página /navegador entera. Esas se van a navegador-hoja.css, que viaja con la página del navegador.",
+      "La hoja global baja a 15.013 B (3.622 B gz): cada visita a una sala deja de bajar 11.966 B (1.509 B gz) que no usa. Nada se borró: la otra mitad está entera en su hoja, con su propio guardián de movimiento reducido. El menú universal sigue declarado y sigue sin montarse (reversión del Dueño, v476.0).",
+      "Prueba nueva: la hoja global no puede volver a llevar nv-pag-, nv-menu- ni nv-familia-, y el navegador no puede quedarse sin su hoja.",
+    ],
+  },
+  {
     version: "v476.9",
     nombre: "LA EDICIÓN HORNEADA — el techo de 10 ms, resuelto de raíz",
     tipo: "tecno",

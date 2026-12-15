@@ -6704,7 +6704,7 @@
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
 // (versión anterior) export const APP_VERSION = "v416.0";
-// (codename anterior) export const APP_CODENAME = "NADA SE INVENTA";
+// (codename anterior) export const APP_CODENAME = "LA LUPA LIGERA";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
 // «aproximadamente 10 FPS» en una animación que giraba.
@@ -7965,9 +7965,19 @@
 // secretos, cero assets externos. La memoria corta de v476.7 se conserva
 // declarada para el día que el plan suba de CPU.
 // (anterior) export const APP_VERSION = "v476.9";
-export const APP_VERSION = "v476.10";
-export const APP_CODENAME = "LA EDICIÓN HORNEADA";
-export const APP_VERSION_ANTERIOR = "v476.8"; // LA MEDICIÓN HONESTA
+// ── v476.11 LA LUPA LIGERA — la hoja de la navegación, partida por donde se
+// pinta. `navegador.css` se carga en `layout.tsx`, así que TODO lo que llevaba
+// lo bajaba cada visita a cualquier sala (26.979 B · 5.131 B gz). Medido, 57 de
+// sus clases no aparecen en ningún `.tsx` fuera de `src/components/navegador/`:
+// el menú universal, las familias del Núcleo y la página /navegador entera. Esas
+// se van a `navegador-hoja.css`, que se carga con la página del navegador.
+// Resultado medido: la hoja global baja a 15.013 B (gz 3.622) y las salas dejan
+// de bajar 11.966 B (1.509 B gz) que no usan. Nada se borró: la otra mitad está
+// en su hoja, con su propio guardián de movimiento reducido. El menú universal
+// sigue declarado y sigue sin montarse (reversión del Dueño en v476.0).
+export const APP_VERSION = "v476.11";
+export const APP_CODENAME = "LA LUPA LIGERA";
+export const APP_VERSION_ANTERIOR = "v476.10"; // NADA SE INVENTA
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

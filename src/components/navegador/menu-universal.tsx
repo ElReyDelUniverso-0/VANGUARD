@@ -21,6 +21,9 @@
 // rutas del censo. Nada inventado, nada de imágenes: solo CSS.
 // ══════════════════════════════════════════════════════════════════════
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+// v477.0 · su piel vive en la hoja del navegador, no en la global.
+import "./navegador-hoja.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CATEGORIAS, COLOR_CATEGORIA, NOMBRE_CATEGORIA, type Indice } from "@/lib/navegacion/universal";

@@ -749,6 +749,34 @@ await verificar("v476.7 · el motor de la edición no explota con un día enorme
   afirmar(ms < 2500, `el agrupamiento tardó ${ms} ms con 400 cables`);
 });
 
+
+await verificar("v476.11 · LA LUPA LIGERA: la hoja global no lleva lo que solo existe en el navegador", () => {
+  const raiz = join(RAIZ, "src", "components", "navegador");
+  const globalCss = readFileSync(join(raiz, "navegador.css"), "utf8");
+  // Lo que se queda: lupa, velo, paleta, filtros, lista, arranque, franja, capa.
+  for (const clase of [".nv-lupa", ".nv-velo", ".nv-paleta", ".nv-franja", ".nv-capa-portada"]) {
+    afirmar(globalCss.includes(clase), `la hoja global perdió ${clase} (se pinta en todas las salas)`);
+  }
+  // Lo que NO: solo se pinta dentro de /navegador.
+  for (const prefijo of [".nv-pag-", ".nv-menu-", ".nv-familia", ".nv-tabla"]) {
+    afirmar(!globalCss.includes(prefijo), `la hoja global volvió a llevar ${prefijo}* (peso en cada visita)`);
+  }
+  // Y su tope, medido: 15.013 B el día que se partió. 18 KB deja aire para crecer sin desbordar.
+  const bytes = Buffer.byteLength(globalCss, "utf8");
+  afirmar(bytes <= 18_000, `la hoja global engordó a ${bytes} B (tope 18.000)`);
+
+  const hoja = readFileSync(join(raiz, "navegador-hoja.css"), "utf8");
+  for (const clase of [".nv-pag-titulo", ".nv-menu-puerta", ".nv-familia"]) {
+    afirmar(hoja.includes(clase), `la hoja del navegador no trae ${clase}: algo se perdió en el reparto`);
+  }
+  afirmar(/prefers-reduced-motion/.test(hoja), "la hoja del navegador anima y no respeta a quien pide menos movimiento");
+  // Cargada donde monta, no en la casa.
+  const pag = readFileSync(join(RAIZ, "src", "app", "navegador", "page.tsx"), "utf8");
+  afirmar(/navegador-hoja\.css/.test(pag), "/navegador no carga su propia hoja");
+  const layout = readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8");
+  afirmar(!/navegador-hoja\.css/.test(layout), "la hoja del navegador volvió al layout global");
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

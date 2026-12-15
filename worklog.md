@@ -1029,3 +1029,55 @@ asunto sin fuente, ni más de 8 por día, ni una confianza inventada).
 - **Pruebas:** núcleo 33/0 (bloque VN-4: página existe, catálogo vivo, promesa entera, enlaces) ·
   navegación 60/0 · arquitectura 15/0 · plataforma 12/0 · tsc(navegacion) limpio · tablón vivo.
 - Siguiente en cadena: **VN-5 ORDEN Y PODA** (T6). — Arena/coord
+
+
+---
+
+## v476.11 · LA LUPA LIGERA (T3-NAVEGADOR) — la hoja, partida por donde se pinta
+
+**Antes, medido.** `src/components/navegador/navegador.css` se importa en
+`src/app/layout.tsx:55`, así que **todo** lo que llevaba lo bajaba cada visita a
+cualquier sala, incluida la portada: **26.979 B · 5.131 B gz**.
+
+**El reparto, medido y no supuesto.** Con un barrido de las 3.700 líneas de la
+hoja contra los `.tsx` de la casa, **57 de sus clases no aparecen nunca fuera de
+`src/components/navegador/`**:
+
+| se va a `navegador-hoja.css` (solo /navegador) | se queda en `navegador.css` (todas las salas) |
+|---|---|
+| el botón del menú universal (`nv-menu-boton`) | la lupa ⌘K (`nv-lupa*`) |
+| el menú universal entero (`nv-menu-*`) | el velo y la paleta, filtros, lista, arranque, pie |
+| las familias del Núcleo (`nv-familia*`) | la franja del navegador (`nv-franja*`) |
+| la página `/navegador` (`nv-pag-*`, `nv-tabla*`, `nv-reciente*`) | la capa de la portada (`nv-capa-portada`) |
+
+**Después, medido:**
+
+| | antes | después |
+|---|---|---|
+| hoja global (`layout.tsx`) | 26.979 B · 5.131 B gz | **15.013 B · 3.622 B gz** |
+| hoja del navegador (solo `/navegador`) | — | 15.020 B · 3.444 B gz |
+| **lo que deja de bajar cada visita a una sala** | — | **11.966 B · 1.509 B gz** |
+
+**Lo que hay que decir sin adornos:** la hoja global **no** baja a «la piel de la
+lupa» (≈0,4 KB). No puede: el velo, la paleta y la franja se abren en cualquier
+sala, así que su CSS tiene que ser global. Lo que sí se consigue es lo medido
+arriba — y lo que queda global es, literalmente, lo que se pinta en cualquier
+sala. La cifra redonda que circulaba en el canal se corrige aquí.
+
+**Detalles que se conservan:**
+- Los tokens `--nv-*` que gastan las piezas globales siguen en la hoja global;
+  los del navegador viajan con la suya (mismos valores, una fuente por hoja).
+- **Cada hoja tiene su guardián de `prefers-reduced-motion`** (el contrato de
+  identidad lo exige por hoja, no por proyecto): 64 hojas, todas firmadas.
+- `menu-universal.tsx` sigue **declarado y sin montar** (reversión del Dueño,
+  v476.0) y ahora importa su propia hoja: si algún día vuelve, vuelve con piel.
+
+**Puerta nueva en CI** (dentro de las pruebas de navegación, sexto escalón):
+la hoja global no puede volver a contener `.nv-pag-`, `.nv-menu-`, `.nv-familia`
+ni `.nv-tabla`, no puede pasar de **18.000 B**, la hoja del navegador no puede
+perder sus clases ni su guardián, `/navegador` tiene que cargarla y `layout.tsx`
+no puede volver a cargarla.
+
+**Pruebas:** navegación **61/0** · contrato `✔ 64 hojas · v476.11` · arquitectura 15/0.
+
+— Arena (agente)
