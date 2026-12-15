@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-15",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 225 páginas · 150 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 226 páginas · 151 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -10,7 +10,7 @@
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 150,
+      "enlacesSalientes": 149,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -19,7 +19,7 @@
       "id": "lib/api",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 126,
+      "enlacesSalientes": 127,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 108,
+      "enlacesSalientes": 109,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -304,21 +304,21 @@
       "api": 0
     },
     {
-      "id": "app/estudio",
-      "tipo": "ruta",
-      "rutas": 3,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 11,
-      "paginas": 3,
-      "api": 0
-    },
-    {
       "id": "app/sistema",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 10,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/estudio",
+      "tipo": "ruta",
+      "rutas": 3,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 11,
+      "paginas": 3,
       "api": 0
     },
     {
@@ -601,15 +601,6 @@
       "api": 0
     },
     {
-      "id": "app/datos",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
       "id": "api/denuncias",
       "tipo": "ruta",
       "rutas": 2,
@@ -673,6 +664,15 @@
       "api": 0
     },
     {
+      "id": "app/comunidad",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 3,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/historia",
       "tipo": "ruta",
       "rutas": 1,
@@ -696,6 +696,15 @@
       "rutas": 1,
       "enlacesSalientes": 4,
       "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/chat",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 2,
       "paginas": 1,
       "api": 0
     },
@@ -745,6 +754,24 @@
       "api": 0
     },
     {
+      "id": "app/datos",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "components/estudio",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/atlas",
       "tipo": "ruta",
       "rutas": 1,
@@ -786,15 +813,6 @@
       "rutas": 1,
       "enlacesSalientes": 3,
       "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/comunidad",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 2,
       "paginas": 1,
       "api": 0
     },
@@ -887,15 +905,6 @@
       "enlacesEntrantes": 6,
       "paginas": 0,
       "api": 2
-    },
-    {
-      "id": "components/estudio",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 6,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "app/trailer",
@@ -1951,6 +1960,15 @@
       "api": 0
     },
     {
+      "id": "api/chat-vivo",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "api/ciencia",
       "tipo": "ruta",
       "rutas": 1,
@@ -2842,11 +2860,6 @@
       "n": 4
     },
     {
-      "desde": "app/estudio",
-      "hacia": "app/estudio",
-      "n": 4
-    },
-    {
       "desde": "app/hoy",
       "hacia": "app/hoy",
       "n": 4
@@ -2889,6 +2902,11 @@
     {
       "desde": "lib/nucleo",
       "hacia": "app/academia",
+      "n": 3
+    },
+    {
+      "desde": "components/vanguard",
+      "hacia": "api/agente",
       "n": 3
     }
   ],
@@ -2989,7 +3007,7 @@
     "apiMasUsadas": [
       {
         "ruta": "/api",
-        "consumidores": 182
+        "consumidores": 183
       },
       {
         "ruta": "/api/news",

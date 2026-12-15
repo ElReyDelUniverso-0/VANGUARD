@@ -60,7 +60,11 @@ export async function GET(req: Request) {
     // v476.17 · memoria corta (patrón lib/hoy/cache.ts): si el registro o la
     // base tienen prisa, se sirve lo último y se AVISA; el 503 queda solo
     // para cuando nunca hubo nada que servir.
-    const { valor, caida, haceMs } = await registroEnMemoria();
+    const { valor, caida, haceMs } = (await registroEnMemoria()) as {
+      valor: { hechos: unknown[]; generado: string };
+      caida: boolean;
+      haceMs: number;
+    };
     return NextResponse.json(
       caida
         ? {

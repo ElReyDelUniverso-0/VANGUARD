@@ -51,6 +51,8 @@ export async function GET() {
     const leido = await mapaEnMemoria();
     mapaStale = leido.caida;
     urls = leido.valor.map((u) => u.url).filter((u): u is string => typeof u === "string");
+    const mapa = (await mapaEnMemoria()) as Array<{ url?: string }>;
+    urls = mapa.map((u) => u.url).filter((u): u is string => typeof u === "string");
   } catch {
     // el mapa del sitio es del núcleo y puede caerse con la base: se declara,
     // no se inventa un número

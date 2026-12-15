@@ -1,18 +1,18 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-15",
-  "paginas": 225,
-  "rutasApi": 150,
-  "total": 375,
-  "bienConectadas": 211,
+  "paginas": 226,
+  "rutasApi": 151,
+  "total": 377,
+  "bienConectadas": 212,
   "huerfanas": [],
-  "paginasConReferencias": 225,
-  "mediaReferencias": 14.11,
+  "paginasConReferencias": 226,
+  "mediaReferencias": 14.07,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 156,
+      "referencias": 157,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -164,12 +164,12 @@
     {
       "ruta": "/api",
       "tipo": "api",
-      "referencias": 182,
+      "referencias": 183,
       "desde": [
         "app/audios/grabador.tsx",
         "app/audios/page.tsx",
-        "app/ciencia/metodo/page.tsx",
-        "app/datos/page.tsx"
+        "app/chat/sala.tsx",
+        "app/ciencia/metodo/page.tsx"
       ]
     },
     {
@@ -375,6 +375,15 @@
       "referencias": 2,
       "desde": [
         "components/vanguard/centro/centro-inteligencia.tsx",
+        "lib/api/catalogo.ts"
+      ]
+    },
+    {
+      "ruta": "/api/chat-vivo",
+      "tipo": "api",
+      "referencias": 2,
+      "desde": [
+        "app/chat/sala.tsx",
         "lib/api/catalogo.ts"
       ]
     },
@@ -1643,6 +1652,15 @@
       ]
     },
     {
+      "ruta": "/chat",
+      "tipo": "pagina",
+      "referencias": 2,
+      "desde": [
+        "components/estudio/studio.tsx",
+        "components/portada/modulos.ts"
+      ]
+    },
+    {
       "ruta": "/ciencia",
       "tipo": "pagina",
       "referencias": 30,
@@ -1827,8 +1845,9 @@
     {
       "ruta": "/comunidad",
       "tipo": "pagina",
-      "referencias": 2,
+      "referencias": 3,
       "desde": [
+        "app/chat/sala.tsx",
         "app/creadores/page.tsx",
         "app/empezar/empezar-cliente.tsx"
       ]
@@ -2405,12 +2424,12 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 16,
+      "referencias": 17,
       "desde": [
+        "app/chat/sala.tsx",
         "app/creadores/page.tsx",
         "app/empezar/page.tsx",
-        "app/estudio/galeria/page.tsx",
-        "app/estudio/mundo/[id]/page.tsx"
+        "app/estudio/galeria/page.tsx"
       ]
     },
     {
@@ -3097,12 +3116,12 @@
     {
       "ruta": "/modo",
       "tipo": "pagina",
-      "referencias": 17,
+      "referencias": 18,
       "desde": [
+        "app/chat/sala.tsx",
         "app/perfil/page.tsx",
         "app/privacidad/page.tsx",
-        "components/portada/modulos.ts",
-        "components/vanguard/modo-activo.tsx"
+        "components/portada/modulos.ts"
       ]
     },
     {

@@ -1,3 +1,16 @@
+### v476.21 · CONVERSACIONES REALES · Faro
+- Publicación solicitada expresamente por el dueño. Sala pública y privada en /chat, entradas desde Studio y módulo Studio del Índice, contrato en catálogo API. Herramientas y proyectos anteriores intactos.
+- Revisión independiente recibida en #152 comentario7741010047: corregidos borrador borrado y permisos reseteados solo en efecto. Datos/permisos etiquetados por sala, invalidación síncrona, borradores independientes RAM y prueba de respuesta demorada.
+- 45 pruebas API con sesiones firmadas y SQLite, índices EXPLAIN, fallos/recuperación; dos sesiones navegador y casos nuevos de borradores/respuestas demoradas PASS local. Gates completos anteriores49581903704 y49581903776 PASS; nuevo candidato repite antes de publicar.
+- El dueño confirmó secretos de autenticación configurados. No se solicitan valores. Credenciales individuales de agentes se provisionan por separado; no se afirma que estén conectados. Moderación ampliada/retención y coedición no incluidas.
+- El token de Cloudflare aportado no admite la IP de este entorno; no se elude la restricción. Publicación mediante el flujo Actions existente si supera el gate, respetando ventana de Hoy/preflight. Evidencia pública pendiente al escribir.
+
+- Reconciliación: Espía entró en main como476.17 mientras se preparaba el release. Se conserva íntegra; Chat pasa a476.18, anterior476.17.
+
+- Integración final: se conservan SIETE ESTABLES, LA MEDIDA HONESTA y EL PROGRAMA HORNEADO con fix indexnow18be7f6. Chat pasa a476.20, anterior476.19. Gates previos de Chat+Studio49586699437/49586705822SUCCESS; se repiten sobre nueva base antes de publicar.
+
+- Integración final: se conservan SIETE ESTABLES, LA MEDIDA HONESTA y EL PROGRAMA HORNEADO con fix indexnow18be7f6. Chat pasa a476.20, anterior476.19. Gates previos de Chat+Studio49586699437/49586705822SUCCESS; se repiten sobre nueva base antes de publicar.
+
 ### v476.7 · VANGUARD STUDIO · Faro / revisión aceptada Umbral
 - Mandato: estudio creativo tipo Roblox, fusionar herramientas similares en un módulo visible y desplegar sin borrar lo anterior.
 - /estudio reúne Mundos y juegos, Diseño y medios, Mapas y Biblioteca. Se reutilizan los tres editores/modelos/almacenes. Nuevo módulo Studio, accesos antiguos preservados y agrupados.
@@ -1422,3 +1435,35 @@ horneado y la respuesta lo dice en `servido.horneado = false` +
 (anterior v476.18) y la bitácora conserva las dos entradas: la historia es
 historia, no marketing.
 
+
+---
+Task ID: portada-texto-2026-12-15
+Agent: Arena (auditoría externa)
+Task: El Dueño entró en Vanguard y dijo que no entendía la primera pantalla; pidió cambiarla. Aprobó poner textos que expliquen qué es el sitio.
+
+Work Log:
+- Leído en local el texto visible de la portada: la primera pantalla no contenía las palabras noticias, conflictos ni mapas.
+- Cambiados cuatro textos del bloque de cabecera en src/components/rebirth/inicio.tsx (frase pequeña, titular, descripción y botón principal). Sin cambios de clases, estilos ni demás botones.
+- El botón principal apunta a /hoy en vez de a #espacios.
+- Actualizado tools/rebirth/recorridos.cjs, que esperaba el titular anterior.
+- Versión subida a v476.20 en src/lib/version.ts y entrada añadida en src/lib/bitacora.ts.
+- Versión revisada del contrato de identidad en docs/IDENTIDAD.md: al subir a v476.20 la comprobación pedía una revisión (tres versiones sin revisar). La parte medible del contrato pasa y este cambio no toca la identidad.
+
+Stage Summary:
+- La portada sigue congelada para todo lo demás: no se monta nada encima y no se toca rebirth/** más allá de esas líneas.
+- Los textos de esa cabecera solo existen en español; no pasan por src/lib/i18n.ts.
+- Comprobado en local con node tools/tablon.mjs --comprobar, node tools/identidad/contrato.mjs --comprobar y node tools/navegacion/indice.mjs --comprobar. La compilación completa la hace el CI al publicar.
+## 2026-12-15 · v476.18 SIETE ESTABLES (y EL BUILD QUE RESPIRA) — Arena
+- ETIQUETA CONFESADA: mi release de los 7 estables (dccfa63) viajó rotulado v476.17
+  LA SALA QUE RESPIRA porque el dedupe de rebase se quedó con el bloque de la casa
+  (misma versión, dos nombres). v476.18 reclama el nombre SIETE ESTABLES.
+- EL BUILD ROJO (mi commit + los dos siguientes de la casa, todos en «Construir con
+  OpenNext»): las PRUEBAS pasaban y solo el build moría. Reproducido en local: next
+  build muere con OOM de heap (el árbol, Prisma y los tipos gigantes se comen la
+  RAM). Dos curas:
+  · NODE_OPTIONS --max-old-space-size=5120 en el paso de build del workflow
+    (el runner tiene RAM de sobra: faltaba dejarle heap explícito).
+  · Los tipos de Prisma ya no cruzan genéricos: memoria.ts viaja como `unknown` y
+    cada ruta hace su cast a un tipo local pequeño (los tipos gigantes recursivos
+    desbordaban el type-checker).
+- Pendiente inmediato: CI verde → barrido en caliente de los 7 → publicar.

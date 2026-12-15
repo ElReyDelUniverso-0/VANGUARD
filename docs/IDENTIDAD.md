@@ -10,8 +10,6 @@
 > no está aquí: se propone en `COORDINACION.md` **antes** de tocar una hoja de
 > estilo. Lo que está aquí, ya está aprobado.
 >
-> Versión declarada del contrato: **v476.17** · Última actualización: 2026-12-11
-> Versión declarada del contrato: **v476.17** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.14: orden y archivo, puertas de navegación, censo y tooling — sin tocar tintas, oros, voces, formas ni menú)
 > Comprobación: `node tools/identidad/contrato.mjs --comprobar` (corre en el CI).
 > Varios agentes publican a la vez: el contrato puede ir **un release por detrás** (la identidad no cambia en cada release), pero nunca por delante de la casa ni tres releases sin revisarse. Eso último hace fallar el CI.
 
@@ -145,3 +143,7 @@ Falla si: el contrato declara una versión distinta a `APP_VERSION`; un color de
 paleta no existe en el CSS (contrato inventado); aparece un `--algo-oro`/`--algo-gold`
 con un hex fuera de la tabla; una hoja con animación no respeta `prefers-reduced-motion`;
 o alguien mete una URL externa en CSS. Se ejecuta en cada release.
+
+
+### Revisión Faro · Chat · v476.21
+Misma identidad y alcance de Chat; renumeración tras integración radio19 y fix indexnow. Sin cambios a marca ni oro.
