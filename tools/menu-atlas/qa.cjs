@@ -19,8 +19,11 @@ async function fixture(page) {
     } }],
     bundle: true, jsx: 'automatic', write: false, outfile: '/tmp/vg-atlas.js',
   });
-  await page.setContent('<!DOCTYPE html><html lang="es"><style>body{background:#0b1118;color:#f8f0df;padding:16px}</style><div id="root"></div></html>');
+  await page.setContent('<!DOCTYPE html><html lang="es"><style>body{background:#0b1118;color:#f8f0df;padding:16px}</style><div class="vx-cab"><div class="vx-cab-der" id="root"></div></div></html>');
   await page.addStyleTag({ content: result.outputFiles.find(f => f.path.endsWith('.css')).text });
+  for (const file of ['src/app/movil.css', 'src/app/movil-legible.css']) {
+    await page.addStyleTag({ content: fs.readFileSync(file, 'utf8') });
+  }
   await page.addScriptTag({ content: result.outputFiles.find(f => f.path.endsWith('.js')).text });
 }
 
@@ -57,16 +60,30 @@ async function fixture(page) {
     assert.equal(await p.locator(':focus').getAttribute('aria-label'), 'Cerrar índice');
     const total = await d.locator('article').count();
     assert(total >= 10, 'No pierde puertas del catálogo actual');
+    async function checkTargets(width) {
+      const targets = await d.locator('button, a, summary').evaluateAll(elements => elements
+        .filter(e => e.checkVisibility())
+        .map(e => ({ title: e.getAttribute('aria-label') || e.textContent.trim(), w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height })));
+      assert(targets.length > 10);
+      for (const target of targets) assert(target.w >= 44 && target.h >= 44, JSON.stringify({ width, ...target }));
+      if (width <= 540) {
+        const box = await t.boundingBox();
+        assert(box.width >= 44 && box.height >= 44, `Disparador a ${width}px: ${JSON.stringify(box)}`);
+      }
+    }
     for (const width of [320, 390, 760, 1280]) {
       await p.setViewportSize({ width, height: 850 });
       assert(await d.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().width <= innerWidth), `Índice sin desborde a ${width}px`);
+      if (width <= 760) await checkTargets(width);
     }
     const out = process.env.VG_QA_OUT || '/tmp/vanguard-menu-qa';
     fs.mkdirSync(out, { recursive: true });
     await p.screenshot({ path: path.join(out, 'vanguard-menu-clasico.png'), animations: 'disabled' });
     await d.getByRole('button', { name: 'Datos y satélites' }).click();
     assert.equal(await d.locator('article').count(), 3);
+    await p.setViewportSize({ width: 320, height: 820 });
     await d.locator('summary').first().click();
+    await checkTargets(320);
     assert.equal(await d.locator('details[open]').count(), 1);
     await p.keyboard.press('Escape'); await d.waitFor({ state: 'hidden' });
     await p.waitForFunction(() => document.activeElement?.classList.contains('vg-atlas-trigger'));
