@@ -31,6 +31,11 @@ jobs:
           cache: npm
       - name: Instalar desde lockfile
         run: npm ci --no-audit --no-fund
+
+      - name: Preflight de sintaxis TypeScript (sin resolución de tipos)
+        run: |
+          node --test tools/arquitectura/revisar-sintaxis.test.cjs
+          node tools/arquitectura/revisar-sintaxis.cjs
       - name: Instalar solo la herramienta de pruebas fuera del producto
         run: npm install --prefix "$RUNNER_TEMP/fuentes-qa" --no-audit --no-fund esbuild playwright @axe-core/playwright
       - name: Pruebas de modelo, fuentes, recomendador y catálogo

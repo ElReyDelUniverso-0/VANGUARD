@@ -61,6 +61,11 @@ jobs:
       - name: Instalar dependencias
         run: npm ci --no-audit --no-fund
 
+      - name: Preflight de sintaxis TypeScript (sin resolución de tipos)
+        run: |
+          node --test tools/arquitectura/revisar-sintaxis.test.cjs
+          node tools/arquitectura/revisar-sintaxis.cjs
+
       # v473.0 · MISIÓN 002 · FASE 4 — las pruebas de la casa mandan ANTES del
       # build: lo que se declara, se prueba. Arquitectura y núcleo en verde son
       # condición del release; plataforma corre en aviso por un fallo
