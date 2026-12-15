@@ -133,21 +133,21 @@
       "api": 0
     },
     {
-      "id": "app/mundos",
-      "tipo": "ruta",
-      "rutas": 2,
-      "enlacesSalientes": 21,
-      "enlacesEntrantes": 8,
-      "paginas": 2,
-      "api": 0
-    },
-    {
       "id": "app/creadores",
       "tipo": "ruta",
       "rutas": 6,
       "enlacesSalientes": 6,
       "enlacesEntrantes": 23,
       "paginas": 6,
+      "api": 0
+    },
+    {
+      "id": "app/mundos",
+      "tipo": "ruta",
+      "rutas": 2,
+      "enlacesSalientes": 20,
+      "enlacesEntrantes": 8,
+      "paginas": 2,
       "api": 0
     },
     {
@@ -781,6 +781,15 @@
       "api": 0
     },
     {
+      "id": "app/mision",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "components/descubrimiento",
       "tipo": "soporte",
       "rutas": 0,
@@ -971,15 +980,6 @@
     },
     {
       "id": "app/cruce",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/mision",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 2,
