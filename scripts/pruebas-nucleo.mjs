@@ -122,6 +122,24 @@ async function parteA() {
     }
   });
 
+  await verificar("v476.6 VN-3 · la medición honesta: la búsqueda se cuenta sin PII y el hueco se ve", () => {
+    const busq = readFileSync(join(RAIZ, "src/lib/nucleo/busqueda.ts"), "utf8");
+    const ruta = readFileSync(join(RAIZ, "src/app/api/mision003/medida/route.ts"), "utf8");
+    const panel = readFileSync(join(RAIZ, "src/app/medida/page.tsx"), "utf8");
+    const cliente = readFileSync(join(RAIZ, "src/components/vanguard/nucleo-busqueda.tsx"), "utf8");
+    // el colector declara el vocabulario nuevo (sin tablas nuevas)
+    afirmar(ruta.includes('"busca"') && ruta.includes('"busca-vacia"'), "el colector no declara busca/busca-vacia");
+    // el panel las muestra con su nombre honesto
+    afirmar(panel.includes("Buscaron y hallaron") && panel.includes("Buscaron y NO hallaron"), "el panel /medida no muestra la búsqueda medida");
+    // el cliente manda la señal anónima (sin el texto buscado: sin PII)
+    afirmar(cliente.includes("medirBusqueda"), "la búsqueda no mide en el cliente");
+    afirmar(!cliente.includes("fila: query") && !cliente.includes("fila: q"), "el texto buscado se manda a la medición (PII prohibida)");
+    // el servidor anota en el anillo: búsquedas, vacías y proveedor caído
+    for (const ev of ["busqueda.vacia", "busqueda.proveedor_fallo", "anotar(\"info\", \"busqueda\""]) {
+      afirmar(busq.includes(ev), `falta el evento ${ev} en el anillo del servidor`);
+    }
+  });
+
   await verificar("cada ruta del censo existe de verdad en src/app/", () => {
     for (const r of rutas) {
       const rel = r === "/" ? "src/app/page.tsx" : `src/app${r}/page.tsx`;

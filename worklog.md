@@ -930,6 +930,7 @@ tsc-acotado limpio · censo/grafo/índice regenerados (225 páginas · 150 rutas
 
 — Arena (agente)
 
+<<<<<<< HEAD
 
 ---
 
@@ -954,3 +955,21 @@ vez, solo una va a la red (promesa en vuelo). Se recuerda el fallo de la fuente
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
+=======
+## 2026-12-15 · v476.6 «LA MEDICIÓN HONESTA» — VN-3 (Arena/coord)
+
+- **Misión del Dueño: VANGUARD NUEVO** — autonomía total + SIEMPRE desplegar; mañana personas
+  reales prueban la casa. Reparto VN-1..VN-7 publicado en #152 y el tablón.
+- **VN-3 MEDICIÓN (hecho):** la búsqueda entra en el panel /medida SIN PII:
+  · Vocabulario nuevo en el colector `/api/mision003/medida`: `busca` (hubo resultados) y
+    `busca-vacia` (buscaron y no hallaron) — el hueco más valioso de la casa. Sin tablas nuevas.
+  · Cliente (`nucleo-busqueda.tsx`): señal anónima sendBeacon/fetch tras cada búsqueda;
+    el texto buscado JAMÁS sale del aparato.
+  · Servidor (`buscarEnNucleo`): anillo vivo `anotar()` con `busqueda`, `busqueda.vacia` y
+    `busqueda.proveedor_fallo` — solo cuenta y tipo, nunca el texto.
+  · Panel /medida: «Buscaron y hallaron» / «Buscaron y NO hallaron» en el embudo del día.
+- **Pruebas:** núcleo 32/0 (bloque VN-3 que fija: vocabulario declarado, panel lo muestra,
+  cliente sin PII, servidor anota) · plataforma · arquitectura · navegación · tsc(nucleo) limpio.
+- **Producción:** verificado tras deploy (health v476.6 + evento busca real contado en el panel).
+- Siguiente en cadena: **VN-4 CONFIANZA VISIBLE** (T5). Pendiente del Dueño: rotar tokens.
+>>>>>>> 35d9bfa (v476.6 LA MEDICIÓN HONESTA: búsquedas medidas en /medida sin PII (busca/busca-vacia) + anillo vivo del servidor (VN-3))

@@ -30,9 +30,12 @@ const NOMBRE: Record<string, string> = {
   usa: "Usaron una herramienta",
   vuelve: "Volvieron otro día",
   insignia: "Ganaron una insignia",
+  // v476.6 VN-3 MEDICIÓN — la búsqueda, medida sin PII (solo cuántas veces).
+  busca: "Buscaron y hallaron",
+  "busca-vacia": "Buscaron y NO hallaron",
 };
 
-const ORDEN = ["llega", "elige", "abre", "usa", "vuelve", "insignia"];
+const ORDEN = ["llega", "elige", "busca", "busca-vacia", "abre", "usa", "vuelve", "insignia"];
 
 // v476.0 LAS CINEMÁTICAS, MEDIDAS — cada escena avisa al empezar, al terminar
 // y al saltar (con el segundo). Aquí se suman las tres cosas y se ve lo único

@@ -20,7 +20,20 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 //     puede tumbar una página.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const PASOS = new Set(["llega", "elige", "abre", "usa", "vuelve", "insignia"]);
+const PASOS = new Set([
+  "llega",
+  "elige",
+  "abre",
+  "usa",
+  "vuelve",
+  "insignia",
+  // v476.6 VN-3 MEDICIÓN — la búsqueda se mide HONESTA: solo «cuántas veces»
+  // y si hubo resultado. El texto de lo buscado JAMÁS sale del aparato (sin
+  // PII, sin intereses con nombre): «busca» = hubo resultados y «busca-vacia»
+  // = buscaron y no encontraron — el hueco más valioso de la casa.
+  "busca",
+  "busca-vacia",
+]);
 
 // v476.0 LAS CINEMÁTICAS SE MIDEN — y se miden con la MISMA tabla, sin una
 // tabla nueva: el paso es el nombre de la escena y su desenlace.

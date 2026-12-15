@@ -51,6 +51,8 @@ import {
   type ResultadoNucleo,
 } from "./fuentes";
 import { idEntidad, normalizar, type TipoEntidad } from "./tipos";
+// v476.6 VN-3 MEDICIÓN — el anillo vivo de la casa (sin PII).
+import { anotar } from "@/lib/sistema/actividad";
 import { obtenerNotas, type Nota } from "@/lib/portada/notas";
 // v476.4 T1 LA CAMA DE DATOS — los cuatro catálogos locales que faltaban en
 // la asamblea (antes declaraban fallo:true sin haber sido consultados).
@@ -789,6 +791,13 @@ export async function buscarEnNucleo(
   // v476.4 T1 — qué fuentes tienen buscador de verdad (una por fuente).
   const conBuscador = new Set(PROVEEDORES.map((p) => p.fuente.id));
 
+  // v476.6 VN-3 MEDICIÓN — el anillo vivo de la casa (actividad.ts): cuántas
+  // búsquedas, cuántas sin resultado y qué proveedor falló. SIN el texto
+  // buscado (sin PII): solo cuenta y tipo. anotar() nunca lanza.
+  for (const a of asientos) {
+    if (a.fallo) anotar("error", "busqueda.proveedor_fallo", { fuente: a.id });
+  }
+
   for (const a of asientos) {
     const lista = porOrigen.get(a.id);
     if (lista) a.n = lista.length;
@@ -821,6 +830,11 @@ export async function buscarEnNucleo(
       )
       .slice(0, limite);
   }
+
+  // v476.6 VN-3 MEDICIÓN — búsqueda medida SIN el texto buscado (sin PII):
+  // solo cuenta y tipo. La vacía es el hueco más valioso de la casa.
+  if (resultados.length === 0) anotar("aviso", "busqueda.vacia", { tipo: tipoFiltro ?? "mixto" });
+  else anotar("info", "busqueda", { n: resultados.length, tipo: tipoFiltro ?? "mixto" });
 
   return { ok: true, q, terminos, tipo: tipoFiltro, resultados, fuentes: asientos, generado };
 }

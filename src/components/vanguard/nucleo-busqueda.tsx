@@ -39,6 +39,37 @@ interface Resp {
   error?: string;
 }
 
+/**
+ * v476.6 VN-3 MEDICIÓN — señal anónima de búsqueda al panel del Dueño.
+ * SOLO manda «cuántas veces» y si hubo resultado (busca / busca-vacia):
+ * el texto buscado jamás sale del aparato — sin PII, sin intereses con nombre.
+ * Fail-soft de verdad: si la red falla o no hay sendBeacon, la búsqueda sigue.
+ */
+function medirBusqueda(conResultados: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    const fila = conResultados ? "busca" : "busca-vacia";
+    const cuerpo = JSON.stringify({ eventos: [{ fila, ts: Date.now() }] });
+    if (typeof navigator.sendBeacon === "function") {
+      const ok = navigator.sendBeacon(
+        "/api/mision003/medida",
+        new Blob([cuerpo], { type: "application/json" }),
+      );
+      if (ok) return;
+    }
+    void fetch("/api/mision003/medida", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: cuerpo,
+      keepalive: true,
+    }).catch(() => {
+      /* medir jamás rompe una búsqueda */
+    });
+  } catch {
+    /* medir jamás rompe una búsqueda */
+  }
+}
+
 const COLOR_TIPO: Record<TipoEntidad, string> = {
   pais: "text-emerald-400 border-emerald-500/40",
   region: "text-red-hud border-red-hud/40",
@@ -100,6 +131,10 @@ export function NucleoBusqueda({
           if (!vivo) return;
           setResp(j);
           setEstado("idle");
+          // v476.6 VN-3 MEDICIÓN — señal anónima al panel del Dueño: solo
+          // «cuántas veces» y si hubo resultado. El texto buscado NUNCA sale
+          // del aparato (sin PII). Fail-soft: medir jamás rompe una búsqueda.
+          medirBusqueda((j.resultados ?? []).length > 0);
         })
         .catch(() => {
           if (!vivo) return;

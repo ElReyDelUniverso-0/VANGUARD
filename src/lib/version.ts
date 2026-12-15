@@ -7951,6 +7951,7 @@
 // (anterior) export const APP_VERSION = "v476.4";
 // (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
+<<<<<<< HEAD
 export const APP_VERSION = "v476.7";
 <<<<<<< HEAD
 export const APP_CODENAME = "LA EDICIÓN EN MEMORIA";
@@ -7959,6 +7960,17 @@ export const APP_VERSION_ANTERIOR = "v476.4"; // EL CONTRATO DE IDENTIDAD
 export const APP_CODENAME = "VANGUARD STUDIO";
 export const APP_VERSION_ANTERIOR = "v476.6"; // LA ENTRADA VIVA
 >>>>>>> origin/main
+=======
+// (anterior) export const APP_VERSION = "v476.5";
+// (anterior) export const APP_CODENAME = "LA CAMA DE DATOS";
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.4"; // EL CONTRATO DE IDENTIDAD
+// (anterior) export const APP_VERSION = "v476.7";
+// (anterior) export const APP_CODENAME = "VANGUARD STUDIO";
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.6"; // LA ENTRADA VIVA
+export const APP_VERSION = "v476.8";
+export const APP_CODENAME = "LA MEDICIÓN HONESTA";
+export const APP_VERSION_ANTERIOR = "v476.7"; // VANGUARD STUDIO
+>>>>>>> 35d9bfa (v476.6 LA MEDICIÓN HONESTA: búsquedas medidas en /medida sin PII (busca/busca-vacia) + anillo vivo del servidor (VN-3))
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO
