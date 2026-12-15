@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-// v476.17 · LA MEMORIA CORTA, PARA TODA LA CASA
+// v476.18 · LA MEMORIA CORTA, PARA TODA LA CASA
 //
 // El patrón de src/lib/hoy/cache.ts (v476.7) generalizado: una pieza que se
 // calcula UNA vez cada ventana de vida y se comparte entre peticiones; si
@@ -7,16 +7,17 @@
 // fuente cae, se recuerda lo último y se DECLARA (`caida: true`) — nunca se
 // sirve algo de hace más de la ventana sin decirlo.
 //
-// Lo usa el barrido (tools/casa/barrido.mjs) de forma honesta: los 503
-// intermitentes de las rutas vivas (D1 con prisa, primer golpe frío) se
-// convierten en respuestas estables que avisan en vez de callar.
+// NOTA DE TIPOS (v476.18): los valores viajan como `unknown` a propósito.
+// Los tipos de Prisma son gigantes y recursivos; al pasarlos por un genérico
+// el type-checker de Next se desbordaba la pila (SIGABRT en el build). Cada
+// ruta hace su CAST a un tipo local pequeño al recibir el valor.
 // ═══════════════════════════════════════════════════════════════════
 
 /** Cinco minutos: lo que tarda en cambiar el mundo y lo que aguanta el borde. */
 export const VIDA_MS = 5 * 60 * 1000;
 
-export type Memoria<T> = {
-  valor: T;
+export type Memoria = {
+  valor: unknown;
   caida: boolean;
   haceMs: number;
 };
@@ -27,11 +28,11 @@ export type Memoria<T> = {
  * - Fallo con valor previo: sirve el previo con `caida: true` (para AVISAR).
  * - Fallo sin valor previo: propaga el error (que la ruta lo diga a su manera).
  */
-export function memoriaCorta<T>(calcular: () => Promise<T>, vidaMs: number = VIDA_MS) {
-  let actual: { at: number; valor: T } | null = null;
-  let enVuelo: Promise<T> | null = null;
+export function memoriaCorta(calcular: () => Promise<unknown>, vidaMs: number = VIDA_MS) {
+  let actual: { at: number; valor: unknown } | null = null;
+  let enVuelo: Promise<unknown> | null = null;
 
-  return async function obtener(): Promise<Memoria<T>> {
+  return async function obtener(): Promise<Memoria> {
     const ahora = Date.now();
     if (actual && ahora - actual.at < vidaMs) {
       return { valor: actual.valor, caida: false, haceMs: ahora - actual.at };
@@ -62,25 +63,18 @@ export function memoriaCorta<T>(calcular: () => Promise<T>, vidaMs: number = VID
   };
 }
 
-/** Solo para las pruebas: deja los módulos como recién arrancados. */
-export function olvidarTodo() {
-  // las memorias viven en el cierre de cada memoriaCorta(); esta función
-  // existe como documentación del contrato: cada memoriaCorta devuelve su
-  // propio obtener() y las pruebas pueden crear uno nuevo por caso.
-}
-
 /** Memoria corta con claves: cada combinación (clave) tiene su ventana. */
 export function memoriaCortaConClaves(vidaMs: number = VIDA_MS) {
   const cache = new Map<string, { at: number; valor: unknown; enVuelo: Promise<unknown> | null }>();
-  return async function obtener<T>(clave: string, calcular: () => Promise<T>): Promise<T> {
+  return async function obtener(clave: string, calcular: () => Promise<unknown>): Promise<unknown> {
     let e = cache.get(clave);
     if (!e) {
       e = { at: 0, valor: undefined, enVuelo: null };
       cache.set(clave, e);
     }
     const celda = e;
-    if (celda.enVuelo) return celda.enVuelo as Promise<T>;
-    if (celda.at && Date.now() - celda.at < vidaMs) return celda.valor as T;
+    if (celda.enVuelo) return celda.enVuelo;
+    if (celda.at && Date.now() - celda.at < vidaMs) return celda.valor;
     const vuelo = calcular().then(
       (v) => {
         celda.at = Date.now();

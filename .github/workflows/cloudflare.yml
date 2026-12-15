@@ -179,6 +179,11 @@ jobs:
 
       - name: Construir con OpenNext
         run: npx opennextjs-cloudflare build
+        env:
+          # v476.18 · EL BUILD QUE RESPIRA — el árbol creció hasta que next build
+          # se quedaba sin heap (OOM al compilar: Prisma + tipos gigantes). El
+          # runner da RAM de sobra: hay que dejarle heap explícito.
+          NODE_OPTIONS: --max-old-space-size=5120
 
       - name: Tamaño del Worker
         run: |

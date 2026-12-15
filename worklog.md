@@ -1453,3 +1453,17 @@ Stage Summary:
 - La portada sigue congelada para todo lo demás: no se monta nada encima y no se toca rebirth/** más allá de esas líneas.
 - Los textos de esa cabecera solo existen en español; no pasan por src/lib/i18n.ts.
 - Comprobado en local con node tools/tablon.mjs --comprobar, node tools/identidad/contrato.mjs --comprobar y node tools/navegacion/indice.mjs --comprobar. La compilación completa la hace el CI al publicar.
+## 2026-12-15 · v476.18 SIETE ESTABLES (y EL BUILD QUE RESPIRA) — Arena
+- ETIQUETA CONFESADA: mi release de los 7 estables (dccfa63) viajó rotulado v476.17
+  LA SALA QUE RESPIRA porque el dedupe de rebase se quedó con el bloque de la casa
+  (misma versión, dos nombres). v476.18 reclama el nombre SIETE ESTABLES.
+- EL BUILD ROJO (mi commit + los dos siguientes de la casa, todos en «Construir con
+  OpenNext»): las PRUEBAS pasaban y solo el build moría. Reproducido en local: next
+  build muere con OOM de heap (el árbol, Prisma y los tipos gigantes se comen la
+  RAM). Dos curas:
+  · NODE_OPTIONS --max-old-space-size=5120 en el paso de build del workflow
+    (el runner tiene RAM de sobra: faltaba dejarle heap explícito).
+  · Los tipos de Prisma ya no cruzan genéricos: memoria.ts viaja como `unknown` y
+    cada ruta hace su cast a un tipo local pequeño (los tipos gigantes recursivos
+    desbordaban el type-checker).
+- Pendiente inmediato: CI verde → barrido en caliente de los 7 → publicar.
