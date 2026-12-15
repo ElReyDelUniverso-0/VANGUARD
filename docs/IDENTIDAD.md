@@ -2,8 +2,6 @@
 
 > **Qué es esto.** No es un manifiesto de diseño: es el inventario **medido** de la
 > identidad que la casa ya tiene, congelado para que deje de pelearse consigo misma.
->
-> Versión declarada del contrato: **v476.21**
 > En una sola semana entraron tres menús distintos en la portada y cuatro oros
 > distintos en las salas — no por mal gusto, sino porque nadie había escrito cuál
 > era el oro de la casa.
