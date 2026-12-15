@@ -4,3 +4,8 @@
 @media(max-width:480px){.studio-library{padding:12px}.studio-tabs{gap:8px}.studio-tabs button{flex:1 1 42%}#vg-studio .vg-est-top{gap:6px;padding:10px}#vg-studio .vg-est-top .vg-est-crece{max-width:100%!important;flex-basis:100%}#vg-studio .vg-est-panel{padding:10px}.studio-local{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#vg-studio *,#vg-studio *::before,#vg-studio *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #vg-studio .vg-est-tool{font-size:11px;letter-spacing:0;overflow-wrap:anywhere}#vg-studio .vg-est-tool svg{flex-shrink:0}#vg-studio .studio-explorer h3{font-size:16px;margin:4px 0 10px}
+/* Modo de trabajo SOLO aquí: estos flotantes duplicaban puertas o tapaban herramientas.
+   Cabecera/Índice y emblemas oficiales no se cambian. Salida/Ajustes pasan a enlaces de flujo. */
+body:has(#vg-studio) :is(.vx-muelle-adapt,.vd-burbuja,.vxs-sello,.vxc,.op-sello,.vg-primera-vez,.vida-orbita){display:none!important}
+.studio-home{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.studio-home nav{display:flex;gap:8px}#vg-studio .studio-home a{display:inline-flex;min-height:44px!important;align-items:center;padding:8px 12px;border:1px solid #526075;border-radius:8px;background:#111a26;color:#e9eef5;font:600 14px/1.4 system-ui;text-decoration:none}
+@media(max-width:1080px){.studio-home{align-items:flex-start}}

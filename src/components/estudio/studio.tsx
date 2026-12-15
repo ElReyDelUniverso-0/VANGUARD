@@ -28,7 +28,7 @@ export function Studio() {
  async function preparar(f:File){try{if(f.size>MAX_PAQUETE)throw Error();setPendiente(importarPaquete(await f.text()));setError(false);setMensaje('');}catch{fallo();}}
  function restaurar(){if(!pendiente)return;try{const p=restaurarPaquete(localStorage,pendiente);setBiblioteca(p);setPendiente(null);setImportado(true);setMensaje(t.imported);setError(false);}catch{fallo();}}
  return <div id="vg-studio" className="vg-studio">
-  <header className="studio-head"><div><p>VANGUARD / CREATOR TOOLS</p><h1>Vanguard Studio</h1><p>{t.subtitle}</p></div><span className="studio-local">{t.local}</span></header>
+  <header className="studio-head"><div><p>VANGUARD / CREATOR TOOLS</p><h1>Vanguard Studio</h1><p>{t.subtitle}</p></div><div className="studio-home"><span className="studio-local">{t.local}</span><nav aria-label="Vanguard"><a href="/">← VANGUARD</a><a href="/config">{t.settings}</a></nav></div></header>
   <nav className="studio-tabs" role="tablist" aria-label="Vanguard Studio" onKeyDown={e=>{const i=TABS.indexOf(tab);let n=i;if(e.key==='ArrowRight')n=(i+1)%TABS.length;else if(e.key==='ArrowLeft')n=(i+TABS.length-1)%TABS.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=TABS.length-1;else return;e.preventDefault();cambiar(TABS[n]);document.getElementById('studio-tab-'+TABS[n])?.focus();}}>
    {TABS.map(k=><button key={k} type="button" role="tab" id={'studio-tab-'+k} aria-controls={'studio-panel-'+k} aria-selected={tab===k} tabIndex={tab===k?0:-1} onClick={()=>cambiar(k)}>{t[k]}</button>)}
   </nav>

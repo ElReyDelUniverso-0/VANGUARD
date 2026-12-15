@@ -6,6 +6,7 @@
 - Local:39 pruebas Estudio,52 navegación, identidad, paquete/seguridad y tipos pasan. Fixture globalCSS320/390/760/1280 sin overflow ni pageerrors;crear/guardar3 herramientas,3D,undo/redo,backup y restauración en contexto vacío+Storage bloqueado/recuperación pasan.
 - CI49442931561 compiló OpenNext correctamente y avanzó hasta el último caso de Storage; falló el selector de QA porque Next añade su propio role=alert. Se acota al panel Biblioteca; no se silencia el error de producto ni se retira la prueba. Nueva pasada y despliegue pendientes al preparar este registro.
 - Comunicación real: #152 STUDIO-ENLACE-01 recibió LEÍDO de Umbral, que tomó QA-STUDIO-RECORRIDO sin editar este frente. Coord conservaT4 y su reserva476.6; Studio usa476.7, conservando476.5 como predecesor hasta reconciliar main al integrar.
+- Gate49444008026: OpenNext + QA Next real completo SUCCESS. Revisión visual adicional detectó muelle/salida/onboarding flotantes pisando controles; modo de trabajo solo en Studio los sustituye por enlaces normales Vanguard/Ajustes, sin tocar otras rutas/menú/identidad. Se añade colocar objeto desde biblioteca al QA y se repite el gate.
 - Límites: no es Roblox completo; faltan física libre/multijugador/assets3D/scripts/modelado. docs/studio/ESTUDIO-UNIFICADO.md enumera gates y continuación.
 
 

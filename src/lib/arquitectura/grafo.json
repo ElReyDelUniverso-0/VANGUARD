@@ -82,7 +82,7 @@
       "id": "lib/nucleo",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 44,
+      "enlacesSalientes": 43,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -745,6 +745,15 @@
       "api": 0
     },
     {
+      "id": "components/estudio",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 7,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/atlas",
       "tipo": "ruta",
       "rutas": 1,
@@ -878,15 +887,6 @@
       "enlacesEntrantes": 6,
       "paginas": 0,
       "api": 2
-    },
-    {
-      "id": "components/estudio",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 6,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "app/trailer",

@@ -11,7 +11,7 @@ Responsable: Faro. QA independiente aceptado por Umbral en #152 (`STUDIO-ENLACE-
 - Studio es módulo propio del catálogo/menú. Las rutas históricas siguen funcionando, agrupadas en este módulo; no se borra trabajo anterior. Galería y Forja mantienen publicación/moderación existentes y requieren confirmación del creador.
 
 ## Accesibilidad y recursos
-Pestañas con teclado/foco/ARIA, controles44px en shell y mundo, texto16px en campos,8 idiomas nuevos. Reduce motion desactiva transiciones. Three comparte `familia-tres` y no se solicita hasta activar3D; render por cambios/órbita/resize, sin bucle infinito, DPR<=1.5, sin sombras. Al ocultar la pestaña o volver2D libera geometrías/materiales/controles/observer/renderer/contexto. Si falla WebGL queda disponible el plano2D. Ninguna métrica se atribuye a GPU físico.
+Modo de trabajo acotado a Studio: el muelle creativo redundante y el cromado flotante que obstruía edición se ocultan; permanecen cabecera/Índice global, marca oficial y enlaces normales a Vanguard/Ajustes. No cambia otras rutas ni el Core. Pestañas con teclado/foco/ARIA, controles44px en shell y mundo, texto16px en campos,8 idiomas nuevos. Reduce motion desactiva transiciones. Three comparte `familia-tres` y no se solicita hasta activar3D; render por cambios/órbita/resize, sin bucle infinito, DPR<=1.5, sin sombras. Al ocultar la pestaña o volver2D libera geometrías/materiales/controles/observer/renderer/contexto. Si falla WebGL queda disponible el plano2D. Ninguna métrica se atribuye a GPU físico.
 
 ## Gates
 - `node tools/rendimiento/probar-studio.mjs`:3 formatos, no sobrescritura, rollback, límites/JSON inválido, referencias y transformaciones,8 idiomas, módulo real.

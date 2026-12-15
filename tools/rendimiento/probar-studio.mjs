@@ -9,7 +9,7 @@ try{
  const antes=JSON.stringify([...db]);let n=0;const falla={...almacen,setItem:(k,v)=>{if(++n===2)throw Error('sin espacio');db.set(k,v)}};assert.throws(()=>m.restaurarPaquete(falla,p),e=>e.codigo==='storage');assert.equal(JSON.stringify([...db]),antes);
  assert.throws(()=>m.importarPaquete('{"formato":"otro"}'));assert.throws(()=>m.importarPaquete('x'.repeat(m.MAX_PAQUETE+1)));assert.throws(()=>m.validarPaquete({...p,mundos:[mundo,mundo]}));assert.throws(()=>m.validarPaquete({...p,mapas:[{...mapa,puntos:[{lat:999,lng:0}]}]}));
  const nuevo=m.clonar(mundo);const id=nuevo.objetos[0].id;assert.equal(m.moverPieza(nuevo,id,-1,0),false);const ocupado=nuevo.objetos[1];assert.equal(m.moverPieza(nuevo,id,ocupado.x,ocupado.y),false);assert.equal(m.duplicarPieza(nuevo,id),true);m.validarMundo(nuevo);m.quitarPieza(nuevo,id);m.validarMundo(nuevo);assert(!nuevo.reglas.some(r=>r.objetoId===id));
- for(const lang of ['es','en','pt','fr','de','it','ru','zh']){const t=m.studioTextos(lang);assert(Object.values(t).every(v=>typeof v==='string'&&v.length>0),lang);assert.equal(Object.keys(t).length,37);}
+ for(const lang of ['es','en','pt','fr','de','it','ru','zh']){const t=m.studioTextos(lang);assert(Object.values(t).every(v=>typeof v==='string'&&v.length>0),lang);assert.equal(Object.keys(t).length,38);}
  const studio=m.MODULOS_PUBLICOS.find(x=>x.id==='studio');assert(studio);assert.equal(m.entradaDe(studio),'/estudio');for(const ruta of ['/estudio','/taller','/creadores','/mapas/taller'])assert.equal(m.moduloDe(ruta).id,'studio');
  console.log('PASS Studio: paquete3 herramientas, validación, no sobrescritura, rollback, límites, referencias, transformaciones,8 idiomas y módulo de menú.');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}

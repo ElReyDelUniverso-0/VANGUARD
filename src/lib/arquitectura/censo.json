@@ -7,12 +7,12 @@
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 14.03,
+  "mediaReferencias": 14.04,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 153,
+      "referencias": 154,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -1824,12 +1824,12 @@
     {
       "ruta": "/config",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
         "app/crecimiento/page.tsx",
         "components/config/panel-ajustes.tsx",
-        "components/portada/modulos.ts",
-        "lib/nucleo/fusiones.ts"
+        "components/estudio/studio.tsx",
+        "components/portada/modulos.ts"
       ]
     },
     {
