@@ -798,9 +798,10 @@
     {
       "ruta": "/api/hoy",
       "tipo": "api",
-      "referencias": 1,
+      "referencias": 2,
       "desde": [
-        "components/hoy/franja-hoy.tsx"
+        "components/hoy/franja-hoy.tsx",
+        "lib/api/catalogo.ts"
       ]
     },
     {

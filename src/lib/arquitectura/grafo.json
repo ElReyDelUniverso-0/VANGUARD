@@ -19,7 +19,7 @@
       "id": "lib/api",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 125,
+      "enlacesSalientes": 126,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -2014,6 +2014,15 @@
       "api": 1
     },
     {
+      "id": "api/hoy",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 2,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "lib/faro.ts",
       "tipo": "soporte",
       "rutas": 0,
@@ -2336,15 +2345,6 @@
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
-    },
-    {
-      "id": "api/hoy",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 1,
-      "paginas": 0,
-      "api": 1
     },
     {
       "id": "lib/mercado-vivo.ts",
