@@ -1,0 +1,12 @@
+.vg-primera-mision{max-width:56rem;margin:auto;padding:clamp(2rem,6vw,5rem) clamp(1rem,5vw,3rem);color:#edf1f7;overflow-wrap:anywhere}
+.vg-primera-mision .pm-volanta{color:#e8c56a;letter-spacing:.11em;font-size:.78rem;font-weight:700;text-transform:uppercase}
+.vg-primera-mision h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;letter-spacing:-.035em;margin:.6rem 0 1rem;text-transform:none}
+.vg-primera-mision header>p:last-child,.vg-primera-mision .pm-nota{color:#c4cddb;max-width:39rem;line-height:1.65}
+.vg-primera-mision ol{list-style:decimal;padding-inline-start:1.6rem;margin:1.5rem 0;line-height:1.65;max-width:42rem}
+.vg-primera-mision li+li{margin-top:.45rem}
+.vg-primera-mision .pm-acciones{display:flex;gap:.65rem 1.2rem;flex-wrap:wrap}
+.vg-primera-mision .pm-acciones a{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:44px;min-width:44px;padding:.5rem 0;color:#e8c56a;text-decoration:underline;text-underline-offset:.2em}
+.vg-primera-mision .pm-acciones .pm-principal{background:#e8c56a;color:#151619;font-weight:700;border-radius:.55rem;padding:.55rem 1rem;text-decoration:none}
+.vg-primera-mision .pm-acciones a:focus-visible{outline:2px solid #99ddfa;outline-offset:4px}
+.vg-primera-mision .pm-nota{font-size:.9rem;margin-top:1rem}
+#campana-mision-100{scroll-margin-top:5rem}
