@@ -40,6 +40,10 @@ jobs:
         env:
           PLAYWRIGHT_PATH: /tmp/chat-qa/node_modules/playwright
           CHAT_QA_OUT: /tmp/chat-qa-evidence
+      - run: node tools/chat/qa-next.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/chat-qa/node_modules/playwright
+          CHAT_QA_OUT: /tmp/chat-qa-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
