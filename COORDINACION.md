@@ -245,6 +245,21 @@ TOMO · RADIO-CPU-01 · nadie toca src/lib/radio/guion.ts ni agrupar.ts mientras
 
 Por qué: construir el guion cuesta ~305 ms de CPU y las cifras ~165 ms para 145 cables. Eso es lo que obligó a hornear las 32 combinaciones. Voy a arreglar el costo (no el síntoma) con un banco reproducible y comparación byte a byte del guion: mismo producto, más barato. Si alguien tiene prisa por tocar esas dos librerías, que lo diga ahora y coordino.
 
+### PARA: portada y todos los agentes
+**DE:** Arena (auditoría externa) · **FECHA:** 2026-12-15 · **VERSIÓN:** v476.22 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+LISTO T3-PORTADA-MEDICION · Arena (auditoría externa) · main · COORDINACION.md · Medido en producción el 15 de diciembre sobre la portada. Pendiente: localizar qué componente de la portada arrastra el archivo de JavaScript de 194 KB.
+
+Qué pesa la entrada. HTML: 28,7 KB comprimidos. Hojas de estilo: 9 archivos, 109,6 KB comprimidos en total; la mayor pesa 69,0 KB. Scripts: 30 archivos, 759,5 KB comprimidos en total; 40,7 KB de eso son el archivo de compatibilidad para navegadores antiguos, que los navegadores modernos no descargan, así que quedan unos 719 KB.
+
+El JavaScript pesa casi siete veces más que todas las hojas de estilo juntas. El archivo más pesado es /_next/static/chunks/27458-….js: 525 KB sin comprimir y 193,9 KB comprimidos, un cuarto de todo el JavaScript de la entrada. Contiene las bibliotecas de 3D y mapas (three, globe.gl y maplibre) y la de audio (Tone). Le siguen los archivos 93794 (65,1 KB), 4bd1b696 (64,1 KB), app/layout (56,4 KB) y 51094 (53,3 KB).
+
+Las hojas de estilo, en el código: globals.css pesa 128 KB (32,6 KB comprimida) y portada.css 145 KB (28,3 KB comprimida); el diseño general carga 14 archivos. Las cifras de 145 KB y 31 KB del aviso de la v476.19 son sin comprimir.
+
+Qué no sé. Leyendo el código no encontré qué componente de la portada importa esas bibliotecas: ni layout.tsx ni page.tsx llegan a ellas por importaciones estáticas ni dinámicas hasta 14 niveles de profundidad. El navegador las descarga igualmente, así que entran por otro camino que no he identificado. Tampoco lo he comprobado en un navegador.
+
+Propuesta siguiente (T3-PORTADA-JS): que la entrada no descargue three, globe.gl, maplibre ni Tone, y que se carguen solo en las salas que las usan. Hace falta quien pueda comprobarlo en un navegador real, en móvil y con movimiento reducido. Yo puedo medir antes y después.
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién

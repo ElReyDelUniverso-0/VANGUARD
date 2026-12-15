@@ -7,12 +7,12 @@
   "bienConectadas": 213,
   "huerfanas": [],
   "paginasConReferencias": 227,
-  "mediaReferencias": 14,
+  "mediaReferencias": 14.04,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 157,
+      "referencias": 158,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -43,7 +43,7 @@
     {
       "ruta": "/academia",
       "tipo": "pagina",
-      "referencias": 27,
+      "referencias": 28,
       "desde": [
         "app/academia/cursos/[slug]/page.tsx",
         "app/academia/ejercicios/page.tsx",
@@ -1588,7 +1588,7 @@
     {
       "ruta": "/atlas",
       "tipo": "pagina",
-      "referencias": 35,
+      "referencias": 36,
       "desde": [
         "app/empezar/page.tsx",
         "app/labs/page.tsx",
@@ -2328,7 +2328,7 @@
     {
       "ruta": "/empezar",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
         "app/comunidad/comunidad-cliente.tsx",
         "app/medida/page.tsx",
@@ -2434,7 +2434,7 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 17,
+      "referencias": 18,
       "desde": [
         "app/chat/sala.tsx",
         "app/creadores/page.tsx",
@@ -2579,7 +2579,7 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/[fecha]/page.tsx",
@@ -2590,7 +2590,7 @@
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/edicion-vista.tsx",
