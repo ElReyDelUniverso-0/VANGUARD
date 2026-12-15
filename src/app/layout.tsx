@@ -211,10 +211,10 @@ export const metadata: Metadata = {
   // (iOS jamás aceptó SVG como apple-touch-icon: mostraba captura, no marca)
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon.svg?marca=brujula-v1", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png?marca=brujula-v1", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png?marca=brujula-v1" }],
   },
   manifest: "/manifest.webmanifest",
   // Tarjeta grande al compartir por WhatsApp/X/Telegram: clave para viralidad

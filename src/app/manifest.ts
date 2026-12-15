@@ -18,7 +18,7 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["news", "games", "education"],
     icons: [
       {
-        src: "/icon.svg",
+        src: "/icon.svg?marca=brujula-v1",
         sizes: "any",
         type: "image/svg+xml",
         purpose: "any",
@@ -27,19 +27,19 @@ export default function manifest(): MetadataRoute.Manifest {
       // check de instalabilidad e iOS NO soporta SVG como apple-touch-icon
       // (mostraba una captura de la página en vez de la marca).
       {
-        src: "/icons/icon-192.png",
+        src: "/icons/icon-192.png?marca=brujula-v1",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-512.png",
+        src: "/icons/icon-512.png?marca=brujula-v1",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-maskable-512.png",
+        src: "/icons/icon-maskable-512.png?marca=brujula-v1",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
@@ -48,10 +48,10 @@ export default function manifest(): MetadataRoute.Manifest {
     // v402.4 ATAJOS — mantener pulsado el icono instalado abre directo las
     // cuatro puertas más usadas (Android/Chrome/Edge; iOS los ignora sin daño).
     shortcuts: [
-      { name: "En vivo — el mundo minuto a minuto", short_name: "En vivo", url: "/en-vivo?origen=atajo", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
-      { name: "Mapa 3D — todas las guerras en un globo", short_name: "Mapa 3D", url: "/mundo?origen=atajo", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
-      { name: "La crónica — las claves del día", short_name: "Crónica", url: "/cronica?origen=atajo", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
-      { name: "Cuartel — juego y misiones", short_name: "Cuartel", url: "/cuartel?origen=atajo", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "En vivo — el mundo minuto a minuto", short_name: "En vivo", url: "/en-vivo?origen=atajo", icons: [{ src: "/icons/icon-192.png?marca=brujula-v1", sizes: "192x192", type: "image/png" }] },
+      { name: "Mapa 3D — todas las guerras en un globo", short_name: "Mapa 3D", url: "/mundo?origen=atajo", icons: [{ src: "/icons/icon-192.png?marca=brujula-v1", sizes: "192x192", type: "image/png" }] },
+      { name: "La crónica — las claves del día", short_name: "Crónica", url: "/cronica?origen=atajo", icons: [{ src: "/icons/icon-192.png?marca=brujula-v1", sizes: "192x192", type: "image/png" }] },
+      { name: "Cuartel — juego y misiones", short_name: "Cuartel", url: "/cuartel?origen=atajo", icons: [{ src: "/icons/icon-192.png?marca=brujula-v1", sizes: "192x192", type: "image/png" }] },
     ],
   };
 }

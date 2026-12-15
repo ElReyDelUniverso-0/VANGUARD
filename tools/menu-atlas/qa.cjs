@@ -46,7 +46,7 @@ async function fixture(page) {
       const home = await p.goto(base + '/', { waitUntil: 'domcontentloaded' });
       assert.equal(home.status(), 200);
       assert.equal(await p.locator('.vg-atlas-trigger').count(), 0, 'No se monta en portada');
-      assert(await p.locator('link[rel="icon"]').count() > 0, 'Portada enlaza el icono');
+      assert(await p.locator('link[rel="icon"][href*="marca=brujula-v1"]').count() > 0, 'Portada enlaza la marca nueva sin reutilizar la caché vieja');
       assert(await (await p.request.get(base + '/favicon.ico')).ok(), 'ICO de respaldo');
       assert(await (await p.request.get(base + '/icon.svg')).ok(), 'Icono SVG');
       await p.goto(base + '/mapas/taller', { waitUntil: 'domcontentloaded' });
