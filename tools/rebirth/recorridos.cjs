@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
  const errors=[]; page.on('pageerror',e=>errors.push(e.message));
  const base=process.env.REBIRTH_URL || 'http://127.0.0.1:3000';
  await page.goto(base,{waitUntil:'domcontentloaded'});
- await page.getByRole('heading',{name:'La curiosidad abre universos.'}).waitFor();
+  await page.getByRole('heading',{name:'Lo que pasa en el mundo, explicado claro.'}).waitFor();
  assert.equal(await page.locator('.rb-space').count(),8);
  assert.equal(await page.locator('.rb-destination').count(),12);
  await page.getByRole('button',{name:'Maps',exact:true}).click();

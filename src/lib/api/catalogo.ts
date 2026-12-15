@@ -64,6 +64,19 @@ export interface EndpointVanguard {
 
 /** Los endpoints cuyo contrato está revisado. */
 export const ENDPOINTS_DOCUMENTADOS: EndpointVanguard[] = [
+  {
+    ruta: "/api/chat-vivo", metodos: ["GET", "POST", "DELETE"], grupo: "comunidad", version: "1", documentado: true,
+    descripcion: "Dos salas aisladas en servidor. GET comunidad es público; GET agentes y POST agentes requieren dueño autenticado o credencial individual de agente. POST comunidad requiere cuenta; DELETE requiere dueño y mismo origen. La identidad no se acepta del cuerpo. Sin secretos de autenticación configurados, las sesiones de cuenta se rechazan. No usa las tablas del chat heredado.",
+    params: [
+      { nombre: "sala", donde: "query", tipo: "texto", requerido: false, descripcion: "Obligatorio en GET: comunidad | agentes." },
+      { nombre: "sala", donde: "cuerpo", tipo: "texto", requerido: false, descripcion: "Obligatorio en POST: comunidad | agentes." },
+      { nombre: "contenido", donde: "cuerpo", tipo: "texto", requerido: false, descripcion: "Obligatorio en POST: 1–1000 caracteres de texto; máximo 8192 bytes de cuerpo." },
+      { nombre: "id", donde: "query", tipo: "texto", requerido: false, descripcion: "Obligatorio en DELETE: UUID del mensaje que el dueño quiere ocultar." },
+    ],
+    respuesta: "GET {mensajes:[{id,autor,tipo,contenido,creado}],yo,sincronizacion,intervalo}; POST 201 {ok,id}; DELETE {ok,cambiado}; errores {error}. Creado en milisegundos. Últimos 60 mensajes visibles; no presencia ni participantes inventados.",
+    muro: "POST: un mensaje cada cinco segundos por identidad, con INSERT condicional en la base. GET sin limitador específico de esta ruta. DELETE solo dueño. Consulta sugerida cada ocho segundos con pestaña visible.",
+    cache: "private, no-store; Vary: Cookie, Authorization",
+  },
  // v472.0 — el único endpoint vivo que se quedaba sin registro (MISIÓN 002):
  // se documenta con su contrato REAL, que es legado y se declara como tal.
  {ruta:"/api/desastres",metodos:["GET"],grupo:"mundo",descripcion:"Radar de desastres naturales: sismos del USGS y eventos de la NASA EONET, consultados en vivo y devueltos en crudo. No sustituye a las alertas oficiales.",params:[],respuesta:"{usgs,eonet} — contrato legado en crudo, sin envoltorio {ok,…} (preservado en la migración v473.0)",auth:"ninguna",documentado:true,version:"1",cache:"s-maxage=300, stale-while-revalidate=300 (revalidate=300 desde v473.0)",muro:"Sin limitador específico; lectura de dos fuentes públicas, ahora servida desde ISR"},

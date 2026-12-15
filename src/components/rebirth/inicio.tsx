@@ -62,10 +62,10 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
     <main id="rebirth-contenido">
       <section className="rb-hero" aria-labelledby="rb-titulo">
         <div className="rb-stars" aria-hidden="true" />
-        <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> UN SOLO MUNDO. TODA LA CASA.</p>
-          <h1 id="rb-titulo">La curiosidad<br />abre <em>universos.</em></h1>
-          <p className="rb-lead">Explora el mundo. Construye lo que imaginas.<br />Encuentra a quienes ven más allá.</p>
-          <div className="rb-actions"><a className="rb-primary" href="#espacios">Explorar Vanguard <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button></div>
+        <div className="rb-hero-copy"><p className="rb-eyebrow"><i /> NOTICIAS, MAPAS Y ANÁLISIS DE LOS CONFLICTOS DEL MUNDO</p>
+          <h1 id="rb-titulo">Lo que pasa en el mundo,<br />explicado <em>claro.</em></h1>
+          <p className="rb-lead">Vanguard reúne las noticias de hoy, los mapas de cada conflicto y sus fuentes,<br />para que puedas comprobarlo todo. Gratis y sin registro.</p>
+          <div className="rb-actions"><a className="rb-primary" href="/hoy">Ver las noticias de hoy <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button></div>
           <p className="rb-hero-note">¿Primera vez? <a className="rb-hoy-link" href="/empezar">Encuentra algo que hacer ↗</a>{" · "}<a className="rb-hoy-link" href="/hoy">La edición de hoy ↗</a></p>
         </div>
         <a href="/zona-cero" className="rb-eye-scene" aria-label="Entrar en Zona Cero, el ojo de Vanguard">

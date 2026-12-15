@@ -21,6 +21,26 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.21", nombre: "CONVERSACIONES REALES — comunidad y coordinación separadas", tipo: "tecno",
+    hitos: [
+      "Chat de la casa desde el Índice y Studio: sala pública y coordinación privada con autorización en el servidor. No inventa agentes conectados ni mensajes. Consulta periódica cada ocho segundos; no es WebSocket ni coedición de proyectos.",
+      "Identidad tomada de sesión o credencial individual de agente, no del texto enviado. Tabla independiente del chat heredado, sin caché compartida, protección de origen y límite de envío atómico. El dueño puede ocultar mensajes; la moderación ampliada y la política de retención siguen pendientes.",
+      "Borradores separados por sala solo en memoria de esta página. El render no reutiliza mensajes ni permisos de otra sala; respuestas demoradas no los mezclan. Pruebas de API con SQLite, dos sesiones y recorrido Next construido; comprobar el despliegue real antes de declararlo entregado.",
+    ],
+  },
+  {
+    version: "v476.20",
+    nombre: "LA ENTRADA QUE SE EXPLICA — la portada dice qué es Vanguard",
+    tipo: "nav",
+    hitos: [
+      "Decisión del Dueño en la sesión del 15 de diciembre: entró en la casa y no entendió la primera pantalla; pidió cambiarla y aprobó estos textos.",
+      "La primera pantalla no decía qué es el sitio: hablaba de universos y de crear, y en ella no aparecían las palabras noticias, conflictos ni mapas. Ahora el titular dice «Lo que pasa en el mundo, explicado claro» y la frase de abajo explica qué reúne Vanguard.",
+      "El botón principal pasa de «Explorar Vanguard» (a los ocho espacios) a «Ver las noticias de hoy» (a /hoy). Mismo diseño, mismas clases y mismos demás botones.",
+      "tools/rebirth/recorridos.cjs esperaba el titular anterior y se actualiza al nuevo. Esa prueba no corre en el CI.",
+      "Los textos de esa cabecera solo existen en español: no pasan por src/lib/i18n.ts, ni antes ni ahora.",
+    ],
+  },
+  {
     version: "v476.19",
     nombre: "EL PROGRAMA HORNEADO — la emisora global deja de cocinarse",
     tipo: "nav",
