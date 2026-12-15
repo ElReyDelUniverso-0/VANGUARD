@@ -81,7 +81,16 @@ export function comprobar() {
   const mVer = doc.match(/Versión declarada del contrato:\s*\*\*(v[\d.]+)\*\*/);
   if (!vCasa) fallos.push("no pude leer APP_VERSION");
   else if (!mVer) fallos.push("el contrato no declara su versión («Versión declarada del contrato: **vX**»)");
-  else if (mVer[1] !== vCasa) fallos.push(`el contrato está en ${mVer[1]} y la casa en ${vCasa}`);
+  else {
+    // Varios agentes publican a la vez: el contrato puede ir un release por
+    // detrás (la identidad no cambia en cada release), pero no puede adelantarse
+    // a la casa ni quedarse viejo. Regla: nunca por delante, nunca 3 o más atrás.
+    const menor = (v) => Number(v.replace(/^v/, "").split(".").pop());
+    const casa = menor(vCasa);
+    const contrato = menor(mVer[1]);
+    if (contrato > casa) fallos.push(`el contrato dice ${mVer[1]} y la casa es ${vCasa}: no puede adelantarse a la casa`);
+    else if (casa - contrato >= 3) fallos.push(`el contrato lleva ${casa - contrato} releases sin revisarse (${mVer[1]} → ${vCasa}): ponlo al día`);
+  }
   for (const sec of ["## 1. LA TINTA", "## 2. LOS TRES OROS", "## 3. LAS VOCES", "## 5. EL MENÚ", "## 6. EL MOVIMIENTO", "## 7. LO PROHIBIDO"]) {
     if (!doc.includes(sec)) fallos.push(`falta la sección «${sec}»`);
   }
