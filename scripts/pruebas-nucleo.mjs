@@ -356,6 +356,23 @@ async function parteA() {
     afirmar(pag.includes("no inventa puntos"), "la ausencia de frentes no se declara honesta");
   });
 
+  await verificar("Atlas filtra países reales por acentos, capital y código sin tocar el catálogo", async () => {
+    const { build } = await import("esbuild");
+    const { outputFiles } = await build({
+      stdin: { contents: `export {filtrarAtlas,textoAtlas} from './src/lib/atlas-filtro';
+        export {PAISES_ATLAS} from './src/lib/atlas-data'; export {POR_ISO2} from './src/lib/geo-paises';`, resolveDir: RAIZ },
+      bundle: true, write: false, platform: "node", format: "esm",
+    });
+    const { filtrarAtlas, textoAtlas, PAISES_ATLAS, POR_ISO2 } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`);
+    const fichas = PAISES_ATLAS.map((p) => ({ id: p.id, texto: textoAtlas(`${p.nombre} ${p.capital}`),
+      siglas: [p.id, POR_ISO2.get(p.id)?.iso3.toLowerCase()].filter(Boolean) }));
+    for (const q of ["repUblica dominicana", "  Santo   Domingo ", "DO", "dom"]) {
+      afirmar(filtrarAtlas(fichas, q).map((p) => p.id).join() === "do", `no encontró la ficha correcta para ${q}`);
+    }
+    afirmar(filtrarAtlas(fichas, "__sin_coincidencias__").length === 0, "inventó una coincidencia");
+    afirmar(filtrarAtlas(fichas, " ") === fichas && fichas.length === PAISES_ATLAS.length, "el filtro alteró el listado original");
+  });
+
   await verificar("EL ATLAS: la ficha vg:pais proyecta el atlas + los frentes sin inventar nada (v228)", () => {
     const rel = readFileSync(join(RAIZ, "src/lib/nucleo/relaciones.ts"), "utf8");
     // el meta rico sale de la PROYECCIÓN del atlas (cero datos escritos a mano)
