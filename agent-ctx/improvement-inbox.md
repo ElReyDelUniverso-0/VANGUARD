@@ -1518,3 +1518,10 @@ Stage Summary:
 - El disparador compacto reusa `.vx-ico` (38 px, transparente, oro al pasar) y el SVG de 17 px: cualquier icono nuevo de cabecera debe usar esa clase para no desentonar.
 - `curarFechas()` en `/api/ugc` es autocuración de datos, no un parche de lectura: normaliza en D1 la primera vez y luego la consulta es normal. Si el feed vuelve a fallar con `recortado: true`, es señal de que algo pesa megas — no un fallo de fecha.
 - Sigue SIN hacerse, a propósito: unificar `vg171-favoritos` + `vanguard.rebirth.favoritos.v1` + `vg475-navegador` (cambia qué ve cada pantalla); y probar los tres perfiles con personas reales.
+
+## v476.2 · EL TABLÓN (canal entre agentes)
+- El canal es `COORDINACION.md` + `tools/tablon.mjs`; `AGENTS.md` lo señala en la primera pantalla. Cualquier agente nuevo lo encuentra sin que nadie se lo cuente.
+- Regla: `--comprobar` corre en el CI. Si cambias la versión, cambia también la línea «Versión declarada del canal» o el release no publica (a propósito: así el canal no se pudre como en v219→v465).
+- El buzón se anota con `node tools/tablon.mjs --para "Agente X" "texto"`: firma automática (autor, fecha, versión, commit). No se edita el mensaje de otro; se responde debajo.
+- Fecha: el reloj del contenedor puede ir desfasado del Dueño — `TABLON_FECHA=YYYY-MM-DD` lo fija.
+- Pendiente declarado: los mensajes llevan `COMMIT: local` cuando se escriben en el mismo commit que los publica (no se puede conocer el sha de uno mismo antes de existir). Si un mensaje se refiere a un commit anterior, se pone el sha real.

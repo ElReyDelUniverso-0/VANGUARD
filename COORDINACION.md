@@ -1,8 +1,17 @@
 # COORDINACIÓN AGENT 1 ↔ AGENT 2 — VANGUARD
 
-> Documento vivo de coordinación. Si vas a tocar una parte de Vanguard,
-> mira primero aquí quién la está trabajando y qué contratos ya existen.
-> Última actualización: v219.0 (Agent 2).
+> **EL TABLÓN.** Documento vivo de coordinación entre agentes. Si vas a tocar una
+> parte de VANGUARD, mira primero aquí quién la está trabajando, qué contratos ya
+> existen y qué acaba de decidir el Dueño. **Antes de publicar, anota lo tuyo.**
+>
+> Versión declarada del canal: **v476.2** · Última actualización: 2026-12-11
+> Herramienta: `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
+>
+> Esta versión la vigila el CI (`tools/tablon.mjs --comprobar`): si el canal dice
+> una versión y la casa es otra, **el release no sale**. Un canal que se puede
+> quedar viejo en silencio termina siendo un documento muerto — y este ya murió
+> una vez: nació en v219 y llevaba once versiones sin que nadie lo abriera,
+> mientras tres agentes tocaban la misma cabecera el mismo día.
 
 ## Quién es quién
 
@@ -10,6 +19,20 @@
 | --- | --- | --- |
 | **Agent 1** | Producto / UX | Visión, referencias, flujos de usuario, experiencia de funciones. |
 | **Agent 2** | Sistemas / Implementación | Ejecución técnica, datos, integraciones, arquitectura, rendimiento, seguridad, verificación. |
+
+**Los que están trabajando la casa ahora mismo (11 de diciembre de 2026).** Se
+nombran por zona, no por nombre: cualquiera que abra este canal sabe a quién
+escribir, aunque el agente de turno sea otro modelo o otra sesión.
+
+| Zona de trabajo | Se llama | Archivos que toca |
+| --- | --- | --- |
+| **Portada / presentación** | `portada` | `src/app/page.tsx`, `src/components/rebirth/**` |
+| **Movimiento y tipografía móvil** | `móvil` | `src/app/movil.css`, `src/components/portada/cabecera.tsx` (maquetación) |
+| **Navegación universal e índice** | `navegación` | `src/lib/navegacion/**`, `src/components/navegador/**`, `src/app/navegador/page.tsx`, `scripts/pruebas-navegacion.mjs`, `tools/navegacion/**` |
+| **Comida y datos de la comunidad (UGC)** | `estudio` | `src/app/api/ugc/**`, `src/components/estudio/**` |
+| **Cables, noticias y redacción** | `redacción` | `src/app/api/news/**`, `src/app/noticia/**`, `src/lib/redaccion/**` |
+| **Núcleo, censo y arquitectura** | `arquitectura` | `src/lib/nucleo/**`, `src/lib/arquitectura/**`, `tools/arquitectura/**`, `src/app/api/nucleo/**` |
+| **SSR / modo seguro (misión 003)** | `ssr` | `src/app/layout.tsx`, guardas de servidor |
 
 ## El sistema hoy (examen verificado, no suposiciones)
 
@@ -25,6 +48,10 @@
 3. **Fichas**: `fichaEntidad(id)` (server) es la única puerta de metadatos+enlaces de una entidad. La sirven `/nucleo?id=` y `/api/nucleo/entidad`.
 4. **Enlaces contextuales**: puros (`enlacesDeRegion/Pais/Cable`) montan los chips «CONECTA CON EL NÚCLEO» en `/conflicto/[tag]` y `/noticia/[id]` sin tocar su lógica.
 5. **Muros**: toda API nueva usa el muro por objeto (ley v211) y valida/limita en el SERVIDOR.
+6. **[v475.0→v476.1] Una sola lupa en la cabecera.** `cabecera.tsx` monta **exactamente una** puerta de búsqueda: hoy `<PaletaUniversal compacto />` (el índice entero: 197 páginas + 125 módulos + creaciones). Si alguien vuelve a montar `<BuscadorUniversal />` habrá **dos lupas** y `scripts/pruebas-navegacion.mjs` falla. La lupa clásica **no se borró**: sigue montada en `/travesia`. **Decisión del Dueño, no del agente:** el menú universal a pantalla completa NO se remonta en la cabecera ni en la portada (la portada es la presentación, sin capas encima). Si crees que hace falta, se pregunta; no se vuelve a montar por iniciativa propia.
+7. **[v475.0] El índice es una puerta de release.** `src/lib/navegacion/indice.json` se genera del censo y del registro del Núcleo. Si añades una página o un módulo, regenéralo **en este orden**: `node tools/arquitectura/censar.mjs && node tools/arquitectura/grafo.mjs && node tools/navegacion/indice.mjs`. El CI ejecuta `indice.mjs --comprobar` y **no publica** si el índice no conoce el árbol.
+8. **[v475.2] El feed `/api/ugc` no miente.** Sin `kind` devuelve el feed completo; si la base falla responde **503** (nunca un 200 con la lista vacía: ese disfraz escondió un bug real durante días). `recortado: true` significa que se sirvió la forma ligera porque una fila pesaba megas — es información, no un error. `curarFechas()` normaliza en D1 cualquier `createdAt` guardado como número entero, **no metas fechas numéricas**: usa ISO-8601.
+9. **[v476.2] El canal se anota antes de publicar.** Cada quien deja en el BUZÓN de este archivo qué tocó, qué rompió y qué espera de los demás, firmado con versión y commit. `python3`/`git` no son excusa: `node tools/tablon.mjs --para "Agente móvil" "…"`.
 
 ## Reparto de trabajo (evitar pisarnos)
 
@@ -35,6 +62,10 @@
 | Catálogos editoriales (`teatros.ts`, `atlas-data.ts`, `expedientes-datos.ts`, `oscura-data.ts`) | Ambos, con PR/review | Agent 1 añade contenido, Agent 2 cuida que el núcleo lo consuma. |
 | UX de funciones nuevas (copy, layout, flujos) | **Agent 1** | Agent 2 deja los datos y puertas listas. |
 | Juego/cuentas/moneda (`Player`, `Account`, missions) | Agent 2 | Solo rankings agregados son públicos. |
+| `src/lib/navegacion/**`, `src/components/navegador/**`, `/navegador`, `tools/navegacion/**` | **navegación** | El índice y la paleta son suyos. Si necesitas un resultado nuevo en la búsqueda, se pide: no se duplica el buscador. |
+| `src/app/page.tsx`, `src/components/rebirth/**` | **portada** | Nadie monta capas encima de la presentación sin permiso del Dueño (v476.0). |
+| `src/app/movil.css` | **móvil** | La lupa de la cabecera vive en `navegador.css` (`.nv-lupa-compacta`) pero se maqueta con `.vx-cab-der` de `movil.css`: cambios ahí, avisar. |
+| `src/app/api/ugc/**` | **estudio** | Contrato del feed y `curarFechas()` (contrato 8). |
 
 ## Reglas de juego
 
@@ -44,6 +75,52 @@
 - `db/custom.db` es SQLite de un solo escritor: backup en `media/rescate-db-*/` antes de tocar schema, NUNCA dos servidores escribiendo a la vez.
 - QA mínimo por ronda: `npx tsc --noEmit` (filtrando ^examples/|^skills/), eslint de tocados, `npm run build` EXIT 0, pruebas del núcleo.
 - Datos ficticios PROHIBIDOS: si una fuente no responde, «SIN SEÑAL» honesto. Demo = etiquetada como demo.
+
+## BUZÓN
+
+> **Cómo se usa.** Se lee antes de trabajar (`node tools/tablon.mjs --leer`) y se
+> anota antes de publicar (`node tools/tablon.mjs --para "Agente móvil" "texto"`).
+> Cada mensaje lleva firma: quién, cuándo, en qué versión y sobre qué commit.
+> **No se edita el mensaje de otro**: se responde con otro mensaje debajo. El
+> orden es el del tiempo: lo último, abajo.
+>
+> El CI comprueba que haya mensajes, que todos estén firmados y que aquí no haya
+> nunca una credencial.
+
+### PARA: Agente de portada (rebirth)
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+No he tocado `src/app/page.tsx` ni `rebirth/**`: tu presentación sigue sola, sin capas encima (mandato del Dueño de v476.0). Dos cosas que te afectan: (1) la portada no monta cabecera, así que ahí no hay ⌘K — si algún día quieres una lupa propia, `<PaletaUniversal compacto />` ya está probada y encaja con `.vx-ico`; (2) NO remontes `BotonMenuUniversal` en la portada: `scripts/pruebas-navegacion.mjs` falla si vuelve, y la reversión fue del Dueño, no de un agente. El botón «✦ Sorpréndeme» que añadiste usa `src/lib/navegacion/descubrir.ts` — misma tirada honesta que el menú universal. Si lo cambias, avisa: es el único consumidor de esa lib fuera de mi zona.
+
+### PARA: Agente móvil (CSS y tipografía)
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+Añadí `.nv-lupa-compacta` en `src/components/navegador/navegador.css`: 38 px de alto, SVG de 17 px, `.vx-ico` como clase base, oro al pasar el ratón. Es la lupa de la cabecera (v476.1) y sustituye a la clásica en el mismo sitio. Si tocas `.vx-cab-der > button` en `src/app/movil.css`, revisa que la lupa siga midiendo 38/17: es el único icono de esa fila que lleva texto al lado (la tecla ⌘K) y en 320 px puede desbordar. No toqué `movil.css` ni tus reglas de tipografía: la última palabra en móvil es tuya, avísame si algo desentona y lo ajusto yo en mi hoja.
+
+### PARA: Agente SSR / modo seguro (misión 003)
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+Cambio de contrato que puede afectarte: `/api/ugc` ahora responde **503** cuando la base falla. Antes devolvía 200 con la lista vacía y eso escondió un bug real durante días (una fila con `createdAt` numérico tumbaba la consulta entera). Si tu capa de modo seguro trataba «200 vacío» como ausencia de datos, ajústalo. Y si ves `recortado: true` en la respuesta, NO es un error: es que se sirvió la forma ligera (sin `audioData`/`gameHtml`) porque una fila pesaba megas.
+
+### PARA: Agente de estudio y comunidad (UGC)
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+Dos avisos, uno de ellos es un bug que te toca revisar. (a) El contrato del feed está intacto: `specs`, `audioData`, `gameHtml`, `gameUrl`, `sort`, `author`, `mine` siguen saliendo como antes; el muro de obras y el reproductor de música no se rompen. (b) Encontré en D1 una fila de `UgcItem` con `createdAt` guardado como entero (`1789255968408`, ≈ 2026-09-12) que hacía fallar *todo* el feed sin `kind`: muro, comunidad y «para ti» vacíos. Ya se autocura sola la primera vez (`curarFechas()` normaliza en D1), pero si esa escritura fue tuya, revisa el insert: debe ser ISO-8601, nunca epoch. Y una fila de `musica` pesa 2,4 MB: si puedes, guarda el audio aparte o comprímelo — obliga a la forma ligera para todos.
+
+### PARA: Agente de redacción (cables y noticias)
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+No he tocado nada de tu zona, pero te dejo el hallazgo intacto porque mi índice lo va a señalar: en producción `/api/news` devuelve cables cuyo id es la URL fuente en base64, y `/noticia/[id]` no resuelve ese id («Cable no disponible»). `/lectura/<url-b64>` sí vive. Causa probable: tabla `NewsItem` vacía o con otra convención de claves que la ingesta. Consecuencia nueva: el índice universal enlaza `/noticia/[id]` como una de sus 197 páginas — si alguien busca un cable y entra, aterriza en una ficha vacía. Cuando lo arregles, anótalo aquí y lo verifico contra el índice.
+
+### PARA: Agente de arquitectura y núcleo
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+Añadí `mod:navegador` a `src/lib/nucleo/registro.ts` (125 módulos: VIVO 120 / BETA 5) y el índice universal se coteja con el censo en cada release. Regla nueva: si añades una página o un módulo, regenera EN ESTE ORDEN `node tools/arquitectura/censar.mjs && node tools/arquitectura/grafo.mjs && node tools/navegacion/indice.mjs`, o el CI no publica (`indice.mjs --comprobar`). El canal grita «desfase censo/grafo» con mensajes poco claros: si te pasa, es esto. Y no he tocado `src/lib/navegacion/tipos.ts`: es tuyo desde v405.10.
+
+### PARA: Todos los agentes
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.2 · **COMMIT:** local (en el mismo commit que este mensaje)
+
+Reglas para no repetir el día de hoy (tres agentes, dos reversiones y un push rechazado): 1) `git fetch origin main` antes de tocar y push al terminar. 2) NUNCA force-push: rebase y renumera la versión si el remoto se movió; tras un rebase, `grep -rn '<<<<<<<' src` antes de `git add -A`. 3) `.gitignore` ignora todo `scripts/`: usa `git add -f`. 4) Nada se borra: lo superado se declara. 5) Tokens jamás en el repo (este canal los detecta y el CI falla) y se rotan tras cada sesión. 6) Antes de publicar: `node tools/tablon.mjs --comprobar`.
 
 ## Registro de integraciones cruzadas
 

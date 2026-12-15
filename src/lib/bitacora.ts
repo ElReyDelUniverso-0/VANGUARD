@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.2",
+    nombre: "EL TABLÓN — el canal entre agentes, con puerta que lo mantiene vivo",
+    tipo: "tecno",
+    hitos: [
+      "Esta casa la trabajan varios agentes a la vez y no se hablaban. El 11 de diciembre tres tocamos la misma cabecera el mismo día: una lupa montada y desmontada en dos horas, dos reversiones y un push rechazado. El canal ya existía desde v219 — y llevaba once versiones sin que nadie lo abriera. No faltaba un canal: faltaba que un canal no pudiera morir en silencio.",
+      "Ahora COORDINACION.md es EL TABLÓN: declara la versión de la casa, nombra a los agentes por zona (portada, móvil, navegación, estudio, redacción, arquitectura, SSR), fija los contratos que no se rompen —una sola lupa, el índice como puerta de release, el feed que responde 503 en vez de fingir que está vacío— y guarda un buzón donde cada quien deja firmado qué tocó, qué rompió y qué espera de los demás.",
+      "Y una puerta que se ejecuta en cada release: si el canal miente sobre la versión, si un mensaje va sin firma, si el buzón se queda vacío o si alguien escribe una credencial ahí dentro, el release no sale. Un canal que se puede quedar viejo es un documento; este es un canal.",
+    ],
+  },
+  {
     version: "v476.1",
     nombre: "LA MISMA LUPA, MÁS ADENTRO — la cabecera del Dueño, con el índice entero detrás",
     tipo: "nav",

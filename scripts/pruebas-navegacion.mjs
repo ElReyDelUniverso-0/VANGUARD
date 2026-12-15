@@ -407,6 +407,21 @@ await verificar("v476.1 · UNA sola lupa en la cabecera, y es la que mira toda l
   afirmar(/NavegadorCliente/.test(nav), "el navegador de pestañas dejó de montarse");
 });
 
+await verificar("v476.2 · el canal entre agentes está vivo (no es otro documento muerto)", () => {
+  // El canal existe, está señalado desde el contrato de trabajo y tiene buzón.
+  const canal = join(RAIZ, "COORDINACION.md");
+  afirmar(existsSync(canal), "no existe el canal de coordinación");
+  const texto = readFileSync(canal, "utf8");
+  afirmar(/Versión declarada del canal:\s*\*\*v[\d.]+\*\*/.test(texto), "el canal no declara su versión");
+  afirmar(/## BUZÓN/.test(texto), "el canal no tiene buzón");
+  afirmar(/### PARA: /.test(texto), "el buzón no tiene mensajes");
+  afirmar(readFileSync(join(RAIZ, "AGENTS.md"), "utf8").includes("COORDINACION.md"), "AGENTS.md no señala el canal");
+  afirmar(existsSync(join(RAIZ, "tools", "tablon.mjs")), "no existe la herramienta del canal");
+  // Y la puerta pasa de verdad: se ejecuta, no se supone.
+  const r = spawnSync(process.execPath, [join(RAIZ, "tools", "tablon.mjs"), "--comprobar"], { encoding: "utf8" });
+  afirmar(r.status === 0, `la puerta del canal falla: ${(r.stderr || r.stdout || "").trim().split("\n").slice(0, 3).join(" / ")}`);
+});
+
 await verificar("v476.1 · la lupa nueva no se nota extraña: usa el icono y la tecla de la casa", () => {
   const paleta = readFileSync(join(COMP, "paleta.tsx"), "utf8");
   afirmar(/nv-lupa-compacta vx-ico/.test(paleta), "el disparador compacto no usa la clase de los iconos de la cabecera");

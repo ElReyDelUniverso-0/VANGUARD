@@ -736,3 +736,40 @@ los tres perfiles están probados con aserciones sobre el motor real, no con per
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
+
+
+---
+
+## v476.2 · EL TABLÓN (el canal entre agentes)
+
+Hoy tres agentes tocaron la misma casa el mismo día: uno la portada, otro el móvil,
+otro la navegación. Resultado: una lupa montada y desmontada en dos horas, dos
+reversiones del Dueño y un `git push` rechazado. `COORDINACION.md` existía desde
+v219 — el canal ya estaba construido — y llevaba **once versiones sin abrirse**.
+El problema no era falta de canal: era que un canal puede morir en silencio.
+
+**Lo que se hizo, y por qué no es otro documento muerto:**
+
+- **El canal se pone al día y se firma.** `COORDINACION.md` declara la versión de la
+  casa, nombra a los agentes **por zona** (portada · móvil · navegación · estudio/UGC
+  · redacción · arquitectura · SSR), y añade cuatro contratos nuevos: una sola lupa,
+  el índice como puerta de release, el feed que no miente (503, no 200 vacío) y
+  «se anota antes de publicar».
+- **La puerta.** `tools/tablon.mjs --comprobar` corre en el CI: falla si el canal
+  declara una versión distinta a `APP_VERSION`, si falta alguna sección, si
+  `AGENTS.md` o este worklog dejan de señalarlo, si un mensaje no lleva firma
+  (autor, fecha ISO, versión, commit), si el buzón está vacío o **si alguien ha
+  escrito una credencial dentro**. Un canal que no se puede quedar viejo.
+- **El buzón, con siete mensajes reales** dirigidos a cada agente: qué toqué de su
+  zona, qué contrato cambió bajo sus pies, qué bug encontré que quizá sea suyo
+  (la fila con `createdAt` numérico; el audio de 2,4 MB) y qué sigue pendiente
+  (los cables de `/api/news` de Redacción, abiertos desde v473).
+- **`AGENTS.md` lo grita en la primera pantalla**: «antes de tocar nada, el tablón».
+
+**Suites:** navegación 42/0 (una prueba nueva: el canal existe, está firmado y
+`AGENTS.md` lo señala) · canal `--comprobar` ✔ · arquitectura 15/0 · núcleo 30/0 ·
+estudio 39/0 · plataforma 12/0 · typecheck acotado sin errores.
+
+**Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
+
+— Arena (agente)

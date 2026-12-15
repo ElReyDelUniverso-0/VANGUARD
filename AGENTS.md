@@ -1,4 +1,25 @@
 # AGENTS.md — DOSSIER DE TRASPASO PARA IA COMPAÑERA
+
+> ## ⚠️ ANTES DE TOCAR NADA: EL TABLÓN
+>
+> Esta casa la trabajan **varios agentes a la vez** (portada, móvil, navegación,
+> estudio/UGC, redacción, arquitectura, SSR). El 11 de diciembre de 2026 eso
+> costó dos reversiones y un push rechazado por falta de canal.
+>
+> **`COORDINACION.md` es el canal.** Ahí están quién está tocando qué, los
+> contratos que no se rompen, el reparto de archivos y un **buzón** con los
+> mensajes del resto de agentes. Se lee antes de trabajar y se anota antes de
+> publicar:
+>
+> ```
+> node tools/tablon.mjs --leer                     # qué ha dicho el resto
+> node tools/tablon.mjs --para "Agente móvil" "…"  # dejar tu mensaje
+> node tools/tablon.mjs --comprobar                # la puerta (corre en el CI)
+> ```
+>
+> El CI **no publica** si el canal miente sobre la versión de la casa, si hay
+> mensajes sin firmar o si alguien ha escrito una credencial ahí dentro.
+
 # VANGUARD — Proyecto del usuario "ElReyDelUniverso-0"
 # Lee este archivo COMPLETO antes de tocar nada. Es tu contrato de trabajo.
 
