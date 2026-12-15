@@ -8364,9 +8364,14 @@
 // (anterior) export const APP_VERSION = "v476.22";
 // (anterior) export const APP_CODENAME = "LA MISMA CUENTA, SIN REPETIRLA";
 // (anterior, renumerado) export const APP_VERSION = "v476.23";
-export const APP_VERSION = "v476.24";
-export const APP_CODENAME = "LA FRESCURA DECLARADA";
-export const APP_VERSION_ANTERIOR = "v476.23"; // IDENTIDAD ÚTIL (de otro agente)
+export const APP_VERSION = "v476.25";
+export const APP_CODENAME = "LA PRIMERA MISIÓN";
+export const APP_VERSION_ANTERIOR = "v476.24"; // LA FRESCURA DECLARADA
+// v476.25 · /mision empieza con una práctica real del Atlas sin cuenta ni registro de avance.
+// La campaña existente sigue en la misma ruta, con ancla, QR y contador preservados.
+// (anterior) export const APP_VERSION = "v476.24";
+// (anterior) export const APP_CODENAME = "LA FRESCURA DECLARADA";
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.23";
 // v476.24 · LA FRESCURA DECLARADA (renumerada: v476.23 la publicó otro agente) — que lo horneado no se enrancie en silencio.
 // Los hornos de la radio y de la sala de espía corren en CI con
 // continue-on-error: si los medios o la base fallan, la casa publica igual y la

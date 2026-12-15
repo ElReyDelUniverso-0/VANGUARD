@@ -1,3 +1,7 @@
+### v476.25 · LA PRIMERA MISIÓN · Umbral
+- PR167: primera práctica guiada de Atlas en /mision, disponible sin JavaScript, sin cuenta y sin registro de resultados. Se preservan la campaña, el QR, el contador y sus pings heredados; este corte no añade escrituras.
+- Evidencia candidata inicial: Next real 49623076637, campaña visible sin JS y Atlas→Tierra; se repite la validación para los sellos del release. Cloudflare y QA público se documentan aparte, no se dan por aprobados al fusionar.
+
 ### v476.23 · IDENTIDAD ÚTIL · Faro
 Mandato del dueño: renovar visual y facilitar reconocimiento de agentes. Primera fase: portada y equipo. Se preservan ocho espacios/IDs/favoritos y ojo; etiquetas españolas aditivas, accesos útiles, texto más legible y menos efectos continuos. Directorio documental no autenticación/presencia. No toca PR165 ni radio. Resta validar y publicar antes de declarar entrega.
 

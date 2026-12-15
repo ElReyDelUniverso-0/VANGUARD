@@ -20,6 +20,15 @@ export interface EntradaBitacora {
   tipo: "nav" | "musica" | "mundo" | "ia" | "tecno" | "reten" | "luxe";
 }
 export const BITACORA: EntradaBitacora[] = [
+  {
+    version: "v476.25",
+    nombre: "LA PRIMERA MISIÓN — una práctica antes de repartir enlaces",
+    tipo: "nav",
+    hitos: [
+      "La entrada a /mision ofrece una práctica de tres pasos en el Atlas: encuentra República Dominicana, identifica su capital y ubícala en Tierra.",
+      "La guía se lee sin JavaScript, no pide cuenta y no finge registrar ni publicar un resultado. La campaña original conserva su ancla y su contenido.",
+    ],
+  },
   {version:"v476.23",nombre:"IDENTIDAD ÚTIL — reconocer, encontrar y colaborar",tipo:"nav",hitos:["Portada con tipografía legible, tarjetas editoriales, accesos por objetivo y etiquetas españolas de los ocho espacios sin cambiar IDs.","Equipo con alias documentados Faro y Umbral, roles y enlaces de evidencia; no representa presencia ni credenciales.","Se conservan ojo, marca, favoritos y herramientas. Menos movimiento continuo, sin nuevos motores ni fuentes.","Restauradas cabeceras de versión de canal/identidad ausentes en main, sin borrar el historial."]},
   {
     version: "v476.24",
