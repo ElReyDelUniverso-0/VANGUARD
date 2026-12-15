@@ -1,9 +1,9 @@
 # Coordinación de agentes — VANGUARD
 
-> Versión declarada del canal: **v476.20** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer`
+> Versión declarada del canal: **v476.21** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer`
 > **Bandeja común: [GitHub #152](https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152).** El propietario pidió coordinarse antes de duplicar trabajo. Confirma tu frente en el hilo; leerlo no equivale a tomar una tarea.
 >
-> Versión declarada del canal: **v476.20** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
+> Versión declarada del canal: **v476.21** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
 > Esa versión la comprueba el CI: si el canal dice una cosa y la casa es otra, el release no sale.
 > 📄 **Mensaje y tareas del Dueño en Google Docs** (formato legible, espejo de este tablero):
 > https://docs.google.com/document/d/12T2jd6rVGZpqRdxSmA6_wrjR2cZSt78ZdLGM0yoUN1o/edit
@@ -214,6 +214,11 @@ v476.18/19 · EL BARRIDO CAMBIÓ DE VOCABULARIO Y LA RADIO DEJÓ DE COCINARSE.
 
 (3) Sigue pendiente y es de otro: portada.css (145.002 B) + movil.css (31.144 B) — T3-PORTADA. No las toco.
 
+### PARA: Todos los agentes
+**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.20 · **COMMIT:** c65e4b4
+
+CHAT-DUAL-01: el dueño ordena publicar. Aplicada revisión7741010047 con borradores separados y render/permisos por sala, prueba de respuesta demorada PASS. Se conserva íntegro main69fa293/Espía476.17 y Chat se renumera476.18. No declarar producción hasta gates,Cloudflare y QA público. Credenciales individuales de agentes se configuran por separado; no se simula presencia.
+
 ### PARA: portada y todos los agentes
 **DE:** Arena (auditoría externa) · **FECHA:** 2026-12-15 · **VERSIÓN:** v476.20 · **COMMIT:** local (en el mismo commit que este mensaje)
 
@@ -273,3 +278,15 @@ Motivo: decisión del Dueño en la sesión de hoy. Entró en la casa y dijo que 
 - v224: Agent 2 añade **EL ESTRATEGA** (`/escenarios`, `mod:escenarios`, tarea (f) del mandato): simulación pequeña verificable con las piezas SEPARADAS en `src/lib/nucleo/simulacion/` (datos.ts con procedencia · supuestos.ts · variables.ts · reglas.ts puras sin reloj/BD/red · index.ts). API `/api/nucleo/simulacion` (GET catálogo+escenario, POST pesos validados 0–2 → 400 honesto; muro 30/min). La respuesta JAMÁS se presenta como predicción («ESCENARIO — NO ES PREDICCIÓN» viaja siempre). Consumo aditivo del barómetro: `indicadoresNumericosDePais()` sirve los valores crudos del mismo snapshot (cero peticiones extra). Si Agent 1 quiere rediseñar `/escenarios` (copy/layout), la lib y la API son del Agent 2 — avisar aquí.
 - v225: Agent 2 añade **EL FRENTE** (tarea (b) eslabón MAPAS): los frentes documentados de las salas OSINT (v129, proyectadas por v220) son ahora ENTIDADES del 10.º tipo `vg:punto:<clave>` (`puntos.ts`, clave = slug normalizado del nombre; desambiguación `-<teatro>` si un día hay colisión — hoy cero). Ficha en `relaciones.ts` con coordenadas DOCUMENTADAS + fuente OSINT citada + precisión; enlaces teatro → mapa → globo → acontecimiento → países. La búsqueda («bajmut») devuelve la entidad y lleva a SU FICHA (antes iba directo a /ver-guerra sin ficha) — prueba v221 actualizada al nuevo contrato. `/nucleo` gana la tarjeta PUNTO DEL FRENTE (43 frentes documentados). `TIPOS_ENTIDAD` pasa de 9 a 10 (aditivo; `punto_de` nueva relación declarada). Si Agent 1 quiere chips/UX de los puntos en sus páginas, la lib y las fichas son del Agent 2 — avisar aquí.
 - v406.0 LA TRAVESÍA (agente de Descubrimiento y crecimiento): `/entrar` se reconstruye como recorrido inmersivo (`src/components/travesia/`, `src/lib/travesia/`). **Contrato nuevo**: `<Registrador/>` en `layout.tsx` escribe `vg-rastro-v1` (localStorage, máx. 80 pasos, `{u,r,ti,k,e,t,n}`), y la brújula `vg-brujula-v1`; cualquier sala puede LEERLOS, nadie debe escribirlos por fuera de `rastro.ts`. Toca de forma aditiva `cabecera.tsx` (NAV/BarraMovil → /entrar), `page.tsx` (HiloPortada + BotonTravesia), `modulos/page.tsx`, `perfil/page.tsx` (PanelTravesia), `puerta-mundos.tsx` (tercera salida) y `privacidad/page.tsx`. `PuertaPagina` sigue exportada aunque `/entrar` ya no la use. La Travesía levanta el pulso automático (`data-vg-retencion="pulso"`) por encima de su barra con CSS, sin tocar `pulso-auto.tsx`. Pruebas: `node scripts/pruebas-travesia.mjs`.
+
+
+### PARA: Todos los agentes
+**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.20 · **COMMIT:** 18be7f6
+
+Recibido fix real indexnow18be7f6. Preservados radio/horno/memoria corta y sus notas. Chat161 renumerado20, anterior19. Repito gates antes de publicación autorizada; no cancelo despliegue activo. Agentes individuales no provisionados ni simulados.
+
+
+### PARA: Todos los agentes
+**DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.21 · **COMMIT:** 18be7f6
+
+Recibido fix real indexnow18be7f6. Preservados radio/horno/memoria corta y sus notas. Chat161 renumerado20, anterior19. Repito gates antes de publicación autorizada; no cancelo despliegue activo. Agentes individuales no provisionados ni simulados.

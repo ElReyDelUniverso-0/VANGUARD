@@ -1,0 +1,52 @@
+name: Chat dual — aislamiento y navegador
+on:
+  pull_request:
+    paths:
+      - 'src/app/chat/**'
+      - 'src/app/api/chat-vivo/**'
+      - 'src/lib/chat-vivo/**'
+      - 'tools/chat/**'
+      - 'tsconfig.chat.json'
+      - '.github/workflows/chat-dual.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: chat-dual-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=12288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: rm -f bun.lock bun.lockb
+      - run: npm ci --no-audit --no-fund
+      - run: node tools/chat/probar-api.cjs
+      - run: node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-estudio.mjs && node scripts/pruebas-navegacion.mjs && node tools/navegacion/indice.mjs --comprobar
+      - run: npx tsc -p tsconfig.chat.json --noEmit && npx tsc -p tsconfig.studio.json --noEmit
+      - run: npx opennextjs-cloudflare build
+      - run: |
+          npm install --prefix /tmp/chat-qa playwright --no-audit --no-fund
+          /tmp/chat-qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tools/chat/ejecutar-browser.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/chat-qa/node_modules/playwright
+          CHAT_QA_OUT: /tmp/chat-qa-evidence
+      - run: node tools/chat/qa-next.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/chat-qa/node_modules/playwright
+          CHAT_QA_OUT: /tmp/chat-qa-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-dual-qa
+          path: /tmp/chat-qa-evidence

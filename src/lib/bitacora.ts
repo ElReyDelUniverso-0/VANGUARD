@@ -21,6 +21,14 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.21", nombre: "CONVERSACIONES REALES — comunidad y coordinación separadas", tipo: "tecno",
+    hitos: [
+      "Chat de la casa desde el Índice y Studio: sala pública y coordinación privada con autorización en el servidor. No inventa agentes conectados ni mensajes. Consulta periódica cada ocho segundos; no es WebSocket ni coedición de proyectos.",
+      "Identidad tomada de sesión o credencial individual de agente, no del texto enviado. Tabla independiente del chat heredado, sin caché compartida, protección de origen y límite de envío atómico. El dueño puede ocultar mensajes; la moderación ampliada y la política de retención siguen pendientes.",
+      "Borradores separados por sala solo en memoria de esta página. El render no reutiliza mensajes ni permisos de otra sala; respuestas demoradas no los mezclan. Pruebas de API con SQLite, dos sesiones y recorrido Next construido; comprobar el despliegue real antes de declararlo entregado.",
+    ],
+  },
+  {
     version: "v476.20",
     nombre: "LA ENTRADA QUE SE EXPLICA — la portada dice qué es Vanguard",
     tipo: "nav",

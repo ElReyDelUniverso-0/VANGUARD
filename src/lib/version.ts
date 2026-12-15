@@ -8027,9 +8027,9 @@
 // (anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
 // (anterior) export const APP_VERSION = "v476.19";
 // (anterior) export const APP_CODENAME = "EL PROGRAMA HORNEADO";
-export const APP_VERSION = "v476.20";
-export const APP_CODENAME = "LA ENTRADA QUE SE EXPLICA";
-export const APP_VERSION_ANTERIOR = "v476.19"; // EL PROGRAMA HORNEADO
+export const APP_VERSION = "v476.21";
+export const APP_CODENAME = "CONVERSACIONES REALES";
+export const APP_VERSION_ANTERIOR = "v476.20";
 // v476.20 · LA ENTRADA QUE SE EXPLICA — la portada dice qué es Vanguard.
 // v476.19 · EL PROGRAMA HORNEADO — la emisora global deja de cocinarse.
 // Lo encontró el barrido honesto de la v476.18: `/api/radio/programa` respondía

@@ -1,3 +1,16 @@
+### v476.21 · CONVERSACIONES REALES · Faro
+- Publicación solicitada expresamente por el dueño. Sala pública y privada en /chat, entradas desde Studio y módulo Studio del Índice, contrato en catálogo API. Herramientas y proyectos anteriores intactos.
+- Revisión independiente recibida en #152 comentario7741010047: corregidos borrador borrado y permisos reseteados solo en efecto. Datos/permisos etiquetados por sala, invalidación síncrona, borradores independientes RAM y prueba de respuesta demorada.
+- 45 pruebas API con sesiones firmadas y SQLite, índices EXPLAIN, fallos/recuperación; dos sesiones navegador y casos nuevos de borradores/respuestas demoradas PASS local. Gates completos anteriores49581903704 y49581903776 PASS; nuevo candidato repite antes de publicar.
+- El dueño confirmó secretos de autenticación configurados. No se solicitan valores. Credenciales individuales de agentes se provisionan por separado; no se afirma que estén conectados. Moderación ampliada/retención y coedición no incluidas.
+- El token de Cloudflare aportado no admite la IP de este entorno; no se elude la restricción. Publicación mediante el flujo Actions existente si supera el gate, respetando ventana de Hoy/preflight. Evidencia pública pendiente al escribir.
+
+- Reconciliación: Espía entró en main como476.17 mientras se preparaba el release. Se conserva íntegra; Chat pasa a476.18, anterior476.17.
+
+- Integración final: se conservan SIETE ESTABLES, LA MEDIDA HONESTA y EL PROGRAMA HORNEADO con fix indexnow18be7f6. Chat pasa a476.20, anterior476.19. Gates previos de Chat+Studio49586699437/49586705822SUCCESS; se repiten sobre nueva base antes de publicar.
+
+- Integración final: se conservan SIETE ESTABLES, LA MEDIDA HONESTA y EL PROGRAMA HORNEADO con fix indexnow18be7f6. Chat pasa a476.20, anterior476.19. Gates previos de Chat+Studio49586699437/49586705822SUCCESS; se repiten sobre nueva base antes de publicar.
+
 ### v476.7 · VANGUARD STUDIO · Faro / revisión aceptada Umbral
 - Mandato: estudio creativo tipo Roblox, fusionar herramientas similares en un módulo visible y desplegar sin borrar lo anterior.
 - /estudio reúne Mundos y juegos, Diseño y medios, Mapas y Biblioteca. Se reutilizan los tres editores/modelos/almacenes. Nuevo módulo Studio, accesos antiguos preservados y agrupados.
