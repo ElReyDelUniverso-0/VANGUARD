@@ -180,41 +180,49 @@ export function marcoDe(aceptaLenguas: string | null | undefined): Marco {
 // hoy todavía no está en el horno. En los ocho idiomas, como todo lo demás.
 export const HORNO = {
   es: {
+    tituloNoHorneada: "Ese día no está horneado",
     horneada: "Edición horneada",
     desfasada: "La edición de hoy aún no está horneada: esto es la última que hay, y se refresca en cada despliegue.",
     noHorneada: "Ese día no está en el horno: se hornean los últimos 72 h. No lo rellenamos — el archivo no se inventa.",
   },
   en: {
+    tituloNoHorneada: "That day is not baked",
     horneada: "Baked edition",
     desfasada: "Today's edition is not baked yet: this is the latest one, and it refreshes on every deploy.",
     noHorneada: "That day is not in the oven: the last 72 h are baked. We do not fill it in — the archive is not invented.",
   },
   pt: {
+    tituloNoHorneada: "Esse dia não está assado",
     horneada: "Edição assada",
     desfasada: "A edição de hoje ainda não está assada: esta é a última que existe e é refrescada em cada implantação.",
     noHorneada: "Esse dia não está no forno: assam-se as últimas 72 h. Não o preenchemos — o arquivo não se inventa.",
   },
   fr: {
+    tituloNoHorneada: "Ce jour n'est pas cuit",
     horneada: "Édition cuite",
     desfasada: "L'édition du jour n'est pas encore cuite : voici la dernière, rafraîchie à chaque déploiement.",
     noHorneada: "Ce jour n'est pas au four : les 72 dernières heures sont cuites. Nous ne le remplissons pas — l'archive ne s'invente pas.",
   },
   de: {
+    tituloNoHorneada: "Dieser Tag ist nicht gebacken",
     horneada: "Gebackene Ausgabe",
     desfasada: "Die heutige Ausgabe ist noch nicht gebacken: das ist die letzte, sie wird bei jedem Deployment erneuert.",
     noHorneada: "Dieser Tag ist nicht im Ofen: gebacken werden die letzten 72 Stunden. Wir füllen ihn nicht auf — das Archiv wird nicht erfunden.",
   },
   it: {
+    tituloNoHorneada: "Quel giorno non è cotto",
     horneada: "Edizione cotta",
     desfasada: "L'edizione di oggi non è ancora cotta: questa è l'ultima e si aggiorna a ogni deploy.",
     noHorneada: "Quel giorno non è nel forno: si cuociono le ultime 72 ore. Non lo riempiamo — l'archivio non si inventa.",
   },
   ru: {
+    tituloNoHorneada: "Этот день не испечён",
     horneada: "Испечённый выпуск",
     desfasada: "Сегодняшний выпуск ещё не испечён: это последний, он обновляется при каждом развёртывании.",
     noHorneada: "Этого дня нет в печи: пекутся последние 72 часа. Мы его не заполняем — архив не выдумывается.",
   },
   zh: {
+    tituloNoHorneada: "该日未烘焙",
     horneada: "已烘焙的版本",
     desfasada: "今天的版本尚未烘焙：这是最新的一期，每次部署都会刷新。",
     noHorneada: "该日不在烤箱中：只烘焙最近 72 小时。我们不填充它——档案不能虚构。",

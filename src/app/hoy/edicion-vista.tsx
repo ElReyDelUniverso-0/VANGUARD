@@ -81,7 +81,7 @@ export function VistaEdicion({
 
       {noHorneada ? (
         <section className="hoy-vacia" aria-labelledby="hoy-horno-t">
-          <h2 id="hoy-horno-t">{m.vaciaTitulo}</h2>
+          <h2 id="hoy-horno-t">{h.tituloNoHorneada}</h2>
           <p>{h.noHorneada}</p>
           <p>
             <Link className="hoy-volver" href="/hoy">{m.irHoy} →</Link>
