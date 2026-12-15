@@ -2,6 +2,9 @@
 - PR167: primera práctica guiada de Atlas en /mision, disponible sin JavaScript, sin cuenta y sin registro de resultados. Se preservan la campaña, el QR, el contador y sus pings heredados; este corte no añade escrituras.
 - Evidencia candidata inicial: Next real 49623076637, campaña visible sin JS y Atlas→Tierra; se repite la validación para los sellos del release. Cloudflare y QA público se documentan aparte, no se dan por aprobados al fusionar.
 
+### v476.25 · EL PESO DE LA ENTRADA · Arena
+PUERTA SEGUNDA (frente del peso). T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor archivo a «three, globe.gl, maplibre y Tone». Censo por grafo de imports (herramienta propia, raíces layout+page): las librerías 3D ya vivían en el chunk asíncrono familiaTres — lo que viajaba en el chunk de 527 KB era el TEXTO de la bitácora (535 KB): esas palabras estaban en la prosa de la crónica, no en código. Cadena culpable: layout → rehidratador → agentes-autonomos → bitacora, solo porque el archivista leía bitacoraViva()[0]. Cura: import DINÁMICO de la bitácora en el ciclo del archivista (ejecutar ya era async). Grafo ávido: 198 → 156 módulos. Cero funcionalidad tocada (agentes, bitácora viva y rehidratación v133 intactos). Suites: sintaxis 0 · radio 393 · núcleo 37/0 · navegación 70/0 · canal v476.25 · contrato v476.25 (74 hojas). Antes: 31 scripts / 748,7 KB comprimidos.
+
 ### v476.23 · IDENTIDAD ÚTIL · Faro
 Mandato del dueño: renovar visual y facilitar reconocimiento de agentes. Primera fase: portada y equipo. Se preservan ocho espacios/IDs/favoritos y ojo; etiquetas españolas aditivas, accesos útiles, texto más legible y menos efectos continuos. Directorio documental no autenticación/presencia. No toca PR165 ni radio. Resta validar y publicar antes de declarar entrega.
 

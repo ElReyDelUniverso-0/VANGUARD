@@ -31,14 +31,12 @@ export const BITACORA: EntradaBitacora[] = [
   },
   {
     version: "v476.25",
-    nombre: "LA HISTORIA A PETICIÓN — 194 KB fuera de cada página",
+    nombre: "EL PESO DE LA ENTRADA — la crónica sale del HTML crítico",
     tipo: "tecno",
     hitos: [
-      "Medido desde fuera, no supuesto: la entrada de la casa transfería ~955 KB comprimidos, 785 KB de ellos JS en 31 trozos. El mayor (194 KB comprimidos, 527 KB sin comprimir) no era three ni mapas: era ESTE archivo. La historia de la casa —535 KB de texto, que crece con cada entrega— viajaba al navegador de cada visitante en cada página.",
-      "La cadena exacta: app/layout.tsx → Rehidratador → src/lib/agentes-autonomos.ts → @/lib/bitacora. Y dentro de agentes-autonomos solo se usaba bitacoraViva()[0] — el título de la última entrega, dos cadenas. Toda la historia, para leer la portada del libro.",
-      "Nuevo tools/peso/cadena.mjs: traza los imports ESTÁTICOS desde el layout y la entrada hasta las librerías o módulos pesados y dice por dónde entra y en cuántos saltos. Su primera versión no encontraba nada porque buscaba «bitacora» y el import real era «@/lib/bitacora»: se corrigió antes de creérsela.",
-      "El arreglo: src/lib/bitacora/colores.ts (tipos y colores) y src/lib/bitacora/ultima.ts (la última entrega, derivada de version.ts, que por construcción es lo que bitacoraViva()[0] dice). La historia completa se hornea en CI a public/bitacora.json (489 KB) y public/bitacora-cuenta.json (106 B), y Cloudflare los sirve como estáticos: cero CPU de Worker, caché de borde. El panel de cambios la pide al abrirse, con estado de carga y fallo declarado.",
-      "Lo que NO se hizo: recortar el texto, paginar la historia ni esconder hitos. El contenido es idéntico, palabra por palabra; lo que cambió es CUÁNDO se descarga. Una puerta impide que cualquier archivo CLIENTE vuelva a importar la bitácora grande, y la frescura del archivo horneado entra en la puerta de frescura (tope 30 días: solo cambia cuando alguien publica).",
+      "T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports dice la verdad: las librerías 3D ya vivían en el chunk asíncrono familiaTres; lo que viajaba era el TEXTO de esta bitácora (535 KB) — esas palabras estaban en la prosa de la crónica, no en código.",
+      "La cadena que metía la crónica en cada página era layout → rehidratador → agentes-autonomos → bitacora, solo porque el archivista leía bitacoraViva()[0]. Ahora el archivista la baja con import DINÁMICO en su ciclo (ejecutar ya era async): la primera ronda la descarga, las siguientes la cachean. El grafo ávido de la entrada baja de 198 a 156 módulos.",
+      "Cero funcionalidad tocada: mismos agentes, misma bitácora viva, misma rehidratación v133. Suites en verde: radio 393 · núcleo 37/0 · navegación 70/0 · sintaxis 0 diagnósticos.",
     ],
   },
   {version:"v476.23",nombre:"IDENTIDAD ÚTIL — reconocer, encontrar y colaborar",tipo:"nav",hitos:["Portada con tipografía legible, tarjetas editoriales, accesos por objetivo y etiquetas españolas de los ocho espacios sin cambiar IDs.","Equipo con alias documentados Faro y Umbral, roles y enlaces de evidencia; no representa presencia ni credenciales.","Se conservan ojo, marca, favoritos y herramientas. Menos movimiento continuo, sin nuevos motores ni fuentes.","Restauradas cabeceras de versión de canal/identidad ausentes en main, sin borrar el historial."]},
