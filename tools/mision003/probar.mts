@@ -12,7 +12,7 @@
 // Si algo falla, sale con código 1 y dice cuál.
 // ═══════════════════════════════════════════════════════════════════════════
 
-import { FICHAS, existePuerta } from "../../src/lib/descubrimiento/fichas";
+import { FICHAS, PUERTAS_DE_ENTRADA, existePuerta } from "../../src/lib/descubrimiento/fichas";
 import { progresoVacio } from "../../src/lib/descubrimiento/progreso";
 import {
   CATEGORIAS,
@@ -67,6 +67,12 @@ for (const i of INTERESES) {
   check(r.length === 3, `${i.titulo}`, `devolvió ${r.length}`);
   check(r.every((f) => existePuerta(f.href)), `  ${i.id}: las tres rutas existen`);
 }
+
+const libre = recomendarPorInteres(null, progresoVacio(1));
+check(libre.length === 3 && new Set(libre.map(f => f.href)).size === 3 && libre.every(f => existePuerta(f.href)), "explorar por libre ofrece tres puertas reales, sin duplicados");
+const habituado = progresoVacio(1);
+for (const href of PUERTAS_DE_ENTRADA) habituado.visitadas[href] = 1;
+check(recomendarPorInteres(null, habituado).length === 3, "retomar rutas conocidas no deja vacía la exploración libre");
 
 console.log("\n④ NO REPITE LO YA PISADO SI HAY ALTERNATIVA");
 const p = progresoVacio(1);

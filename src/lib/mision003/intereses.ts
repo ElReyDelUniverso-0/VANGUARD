@@ -330,7 +330,11 @@ export function recomendarPorInteres(
       salida.push(f);
     }
   }
-  for (const f of candidatas) {
+  const conocidas = [...candidatas, ...PUERTAS_DE_ENTRADA.flatMap(href => {
+    const ficha = fichaDe(href);
+    return ficha ? [ficha] : [];
+  })];
+  for (const f of conocidas) {
     if (salida.length >= cuantas) break;
     if (!ya.has(f.href)) {
       ya.add(f.href);
