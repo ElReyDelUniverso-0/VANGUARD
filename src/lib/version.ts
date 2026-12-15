@@ -8367,24 +8367,22 @@
 // (anterior) export const APP_VERSION = "v476.24";
 // (anterior) export const APP_CODENAME = "LA FRESCURA DECLARADA";
 export const APP_VERSION = "v476.25";
-export const APP_CODENAME = "LA HISTORIA A PETICIÓN";
-export const APP_VERSION_ANTERIOR = "v476.24"; // LA FRESCURA DECLARADA
-// v476.25 · LA HISTORIA A PETICIÓN — la historia de la casa deja de viajar en
-// cada página. Medido desde fuera: la entrada transfería ~955 KB comprimidos
-// (785 KB de JS en 31 trozos), y el mayor —194 KB gz, 527 KB sin comprimir—
-// era `src/lib/bitacora.ts`: 535 KB de texto con la historia de la casa, que
-// crece con cada entrega. Entraba por la cadena
-// `app/layout.tsx → Rehidratador → agentes-autonomos → @/lib/bitacora`, y dentro
-// de agentes-autonomos solo se usaba `bitacoraViva()[0]` — dos cadenas.
-// Ahora: (1) `src/lib/bitacora/{colores,ultima}.ts` tienen lo único que el
-// navegador necesita (tipos, colores y la última entrega, derivada de aquí);
-// (2) la historia completa se HORNEA a `public/bitacora.json` (489 KB) y
-// `public/bitacora-cuenta.json` (106 B) en CI, y Cloudflare la sirve como
-// estático — sin Worker, sin CPU, sin 10 ms; (3) el panel de cambios la pide al
-// abrirse, con su estado de carga y su fallo declarado; (4) `tools/peso/cadena.mjs`
-// traza las cadenas estáticas y una puerta prohíbe que un archivo CLIENTE
-// importe la bitácora grande. El texto es el mismo, ni una palabra recortada:
-// cambia CUÁNDO se descarga.
+export const APP_CODENAME = "EL PESO DE LA ENTRADA";
+export const APP_VERSION_ANTERIOR = "v476.24"; // LA FRESCURA DECLARADA (de la casa)
+// v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
+// T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
+// archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports
+// dice la verdad: las librerías 3D ya vivían en el chunk asíncrono familiaTres
+// (v240+). Lo que viajaba en el chunk de 527 KB era EL TEXTO de la bitácora:
+// las palabras «three, globe.gl, maplibre y Tone» estaban en la PROSA de la
+// crónica, no en código. La cadena era: layout → rehidratador →
+// agentes-autonomos → bitacora (535 KB de datos), solo porque el archivista
+// leía bitacoraViva()[0]. Cura: el archivista ahora baja la bitácora con
+// import DINÁMICO en su ciclo (ejecutar ya era async); la entrada se queda en
+// 156 módulos ávidos (antes 198) y la crónica entera se cachea la primera vez
+// que el archivista abre el libro. Cero funcionalidad tocada: mismos agentes,
+// misma bitácora viva, misma rehidratación v133. Medición de la entrada antes:
+// 31 scripts / 748,7 KB comprimidos.
 // v476.24 · LA FRESCURA DECLARADA (renumerada: v476.23 la publicó otro agente) — que lo horneado no se enrancie en silencio.
 // Los hornos de la radio y de la sala de espía corren en CI con
 // continue-on-error: si los medios o la base fallan, la casa publica igual y la
