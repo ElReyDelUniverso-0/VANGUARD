@@ -6703,7 +6703,7 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (codename anterior) export const APP_CODENAME = "EL BARRIDO";
+// (codename anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
 // (versión anterior) export const APP_VERSION = "v476.15";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 
@@ -8011,9 +8011,18 @@
 // completo (317 rutas, 2 vueltas): 272 estables · 27 piden entrada · 18
 // inestables · 0 caídas. Se publica con el número, no con la impresión.
 // Y el despliegue deja su propio barrido en el log, como aviso declarado.
-export const APP_VERSION = "v476.14";
-export const APP_CODENAME = "EL BARRIDO";
-export const APP_VERSION_ANTERIOR = "v476.13"; // EL REPARTO DE ARRIBA
+// ── v476.15 LA SALA QUE RESPIRA — /espia deja de caerse.
+// Medido: GET /espia → 503 · error 1102 ESTABLE (no intermitente). La sala hacía
+// en cada petición 3 lecturas RSS (ONU, OCHA, OMS, OPCW) + 3 consultas Prisma
+// sobre 2.012 cables. Con el plan Free (10 ms de CPU) eso no cabe, y
+// `revalidate = false` no la salva porque el motor la renderiza al vuelo.
+// `tools/espia/hornear.mjs` la cocina en CI con LAS MISMAS funciones de
+// src/lib/espia.ts y escribe src/lib/espia/horneada.json; la sala solo LEE.
+// Cero red, cero BD, cero 1102. La frescura se dice: `generado` viaja en el
+// dato. Y lo que no llegó se declara: fuente en «SIN SEÑAL», no relleno.
+export const APP_VERSION = "v476.15";
+export const APP_CODENAME = "LA SALA QUE RESPIRA";
+export const APP_VERSION_ANTERIOR = "v476.14"; // EL BARRIDO
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

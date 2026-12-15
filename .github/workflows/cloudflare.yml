@@ -144,6 +144,14 @@ jobs:
         run: node tools/hoy/hornear.mjs
         continue-on-error: true
 
+      # v476.15 · EL HORNO DE ESPÍA — la sala que se caía sola.
+      # /espia hacía 3 lecturas RSS + 3 consultas Prisma en cada petición y en el
+      # plan Free (10 ms de CPU) devolvía 503 · error 1102 de forma estable.
+      # Aquí se cocina con las mismas funciones de src/lib/espia.ts, en Node.
+      - name: "Hornear la sala de espía (radar OSINT + tensión, sin techo de CPU)"
+        run: node tools/espia/hornear.mjs
+        continue-on-error: true
+
       - name: Conservar la edición pública si la hornada programada falló
         if: ${{ github.event_name == 'schedule' }}
         run: |

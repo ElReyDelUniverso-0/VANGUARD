@@ -8,14 +8,11 @@ import { VanguardMarkSvg } from "@/components/vanguard/vanguard-mark-svg";
 import { TEATROS } from "@/lib/teatros";
 import { colorTension, haceDe } from "@/lib/mundo";
 import {
-  formaDeLaSemana,
-  indiceTension,
-  leerEscuchas,
-  movimientosDeGobierno,
   type EscuchaFuente,
   type MovimientoGobierno,
   type TensionTeatro,
 } from "@/lib/espia";
+import { HORNEADA_ESPIA, generadoIso } from "@/lib/espia/horneada";
 import { SondeoEspia } from "./sondeo-espia";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
 // v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
@@ -97,32 +94,12 @@ const TENDENCIA: Record<TensionTeatro["tendencia"], { s: string; c: string }> = 
 };
 
 export default async function EspiaPage() {
-  let escuchas: EscuchaFuente[] = [];
-  let movimientos: MovimientoGobierno[] = [];
-  let tension: TensionTeatro[] = [];
-  let forma: Record<string, number[]> = {};
-  let generado = new Date().toISOString();
-
-  try {
-    escuchas = await leerEscuchas();
-  } catch (e) {
-    console.error("espia escuchas", e);
-  }
-  try {
-    movimientos = await movimientosDeGobierno();
-  } catch (e) {
-    console.error("espia movimientos", e);
-  }
-  try {
-    tension = await indiceTension(Object.keys(TEATROS), Object.fromEntries(Object.entries(TEATROS).map(([k, v]) => [k, v.nombre])));
-  } catch (e) {
-    console.error("espia tension", e);
-  }
-  try {
-    forma = await formaDeLaSemana(Object.keys(TEATROS));
-  } catch (e) {
-    console.error("espia forma", e);
-  }
+  // v476.15 · LA SALA YA NO COCINA EN LA PETICIÓN.
+  // Antes: 3 lecturas RSS + 3 consultas Prisma aquí dentro → 503 · error 1102
+  // (plan Free, 10 ms de CPU). Ahora la sala lee su hornada, hecha en CI con
+  // las mismas funciones de `src/lib/espia.ts`: cero red, cero BD, cero 1102.
+  const { escuchas, movimientos, tension, forma } = HORNEADA_ESPIA;
+  const generado = generadoIso();
 
   const fuentesVivas = escuchas.filter((f) => f.estado === "VIVA").length;
 

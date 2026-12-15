@@ -1279,3 +1279,45 @@ tiene que distinguir caída de inestabilidad al salir.
   no-ops silenciosos y dd573c2 (LAS CUATRO PUERTAS) salió rotulado v476.12 LA LUPA
   LIGERA. Queda confesado y corregido: ahora sí, v476.14 EL CENSO RECUPERADO.
 - Suites: núcleo ✓ · navegación 62/0 · arquitectura 15/0 · plataforma ✓.
+
+
+---
+
+## v476.15 · LA SALA QUE RESPIRA (/espia, el 1102 estable)
+
+**El síntoma, medido y no supuesto:** `GET /espia` → **503 · error 1102** de
+forma **estable** (12 de 12 peticiones). No era intermitencia de plataforma: era
+la propia sala.
+
+**La causa:** en cada petición hacía **3 lecturas RSS oficiales** (ONU, OCHA,
+OMS, OPCW — con `AbortController` de 4,5 s cada una) y **3 consultas Prisma**
+(`movimientosDeGobierno`, dos `groupBy` de `indiceTension` y `formaDeLaSemana`)
+sobre **2.012 cables**. El plan del Worker es Free: **10 ms de CPU**. Y
+`revalidate = false` no la salvaba: el motor la seguía renderizando al vuelo.
+
+**El arreglo (el mismo patrón, sin tocar la lógica):**
+
+| pieza | qué hace |
+|---|---|
+| `tools/espia/hornear.ts` + `hornear.mjs` | en CI, en Node: llama a **las mismas funciones** de `src/lib/espia.ts` (`leerEscuchas`, `movimientosDeGobierno`, `indiceTension`, `formaDeLaSemana`) y escribe el JSON |
+| `tools/espia/db-local.mjs` | la BD del horno es `db/custom.db` (la que viaja con el repo), abierta con Prisma por ruta **absoluta** — la relativa se resuelve contra `prisma/` y no la encuentra |
+| `src/lib/espia/horneada.json` | 7,8 KB: 5 fuentes con su estado, 12 movimientos, 9 teatros con tensión, 7 barras de semana por teatro |
+| `src/lib/espia/horneada.ts` | solo LEE: `HORNEADA_ESPIA`, `generadoIso()`, `horasDeLaHornada()` |
+| `/espia` | cero red, cero BD. `src/lib/espia.ts` **no se tocó**: sus funciones siguen ahí, declaradas, para el día que el plan suba de CPU |
+| CI | `node tools/espia/hornear.mjs` antes de construir, `continue-on-error` |
+
+**Lo que se dice en voz alta:** la primera hornada salió con **ReliefWeb (OCHA)
+en «SIN SEÑAL»** — la sala lo pinta así, sin rellenar el hueco. Y la hornada
+lleva su hora: la sala enseña cuándo se midió el radar.
+
+**Fidelidad:** no cambia ni un dato, ni una etiqueta, ni un cálculo. Es la misma
+sala; lo único que cambia es *dónde* se cocina.
+
+**Puerta en CI:** la sala no puede volver a llamar a `leerEscuchas`,
+`movimientosDeGobierno`, `indiceTension` ni `formaDeLaSemana` dentro de la
+petición; la hornada tiene que traer las cuatro secciones; cada fuente solo
+puede estar **VIVA** o **SIN SEÑAL**; y el workflow tiene que cocinarla.
+
+**Pruebas:** navegación **66/0** · contrato `✔ 72 hojas · v476.15`.
+
+— Arena (agente)
