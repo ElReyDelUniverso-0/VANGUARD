@@ -124,7 +124,7 @@ jobs:
       # `src/lib/hoy/edicion-horneada.json`, que el Worker solo tiene que LEER.
       # Nunca tumba un despliegue: si los medios no responden, se publica la
       # edición anterior y la página lo dice con su hora.
-      - name: Hornear la edición del día (fuera del Worker: sin techo de CPU)
+      - name: "Hornear la edición del día (fuera del Worker: sin techo de CPU)"
         run: node tools/hoy/hornear.mjs
         continue-on-error: true
 
