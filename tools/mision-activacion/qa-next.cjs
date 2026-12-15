@@ -27,7 +27,9 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     await campana.focus(); await p.keyboard.press('Enter');
     a.match(p.url(),/#campana-mision-100$/);
     const contenido=p.locator('#campana-mision-100');
-    for (const texto of ['Aún no repartes ninguno','contador global en vivo','QR de reclutamiento']) a((await contenido.innerText()).includes(texto),texto);
+    const legacy = await contenido.textContent();
+    for (const texto of ['Aún no repartes ninguno','contador global en vivo']) a(legacy.includes(texto),texto);
+    a(await contenido.getByRole('heading',{name:/QR de reclutamiento/i}).isVisible(), 'Se conserva la sección QR sin exigir canvas dibujado cuando JS está desactivado');
     const link=p.getByRole('link',{name:'Empezar en el Atlas'});
     await link.focus();
     await Promise.all([p.waitForURL('**/atlas'),p.keyboard.press('Enter')]);
@@ -36,9 +38,10 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     a.equal((await js.goto(base+'/atlas',{waitUntil:'domcontentloaded'})).status(),200);
     // Hidratar antes de escribir; el buscador solo se muestra con JS listo.
     await js.locator('#atlas-consulta').fill('Republica Dominicana');
-    const ficha=js.locator('[data-atlas-ficha]:visible').filter({hasText:'República Dominicana'}).first();
-    await ficha.waitFor();
-    a.match(await ficha.locator('a[href*="/tierra?"]').first().getAttribute('href'),/pais=214/);
+    const fichas=js.locator('[data-atlas-ficha]:visible');
+    await js.waitForFunction(()=>document.querySelectorAll('[data-atlas-ficha]:not([hidden])').length===1);
+    a.equal(await fichas.count(),1);
+    a(await js.locator('#pais-do a[href*="pais=214"]').isVisible(), 'El filtro ofrece el enlace de República Dominicana a Tierra');
     console.log('PASS Next real · Misión SSR y campaña intacta · Atlas sin JS y filtro con navegación a Tierra · sin escrituras');
   } finally { await b?.close(); server.kill('SIGTERM'); }
 })().catch(e=>{console.error(e);process.exitCode=1});

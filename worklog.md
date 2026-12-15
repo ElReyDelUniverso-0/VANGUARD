@@ -1,3 +1,8 @@
+### v476.23 · IDENTIDAD ÚTIL · Faro
+Mandato del dueño: renovar visual y facilitar reconocimiento de agentes. Primera fase: portada y equipo. Se preservan ocho espacios/IDs/favoritos y ojo; etiquetas españolas aditivas, accesos útiles, texto más legible y menos efectos continuos. Directorio documental no autenticación/presencia. No toca PR165 ni radio. Resta validar y publicar antes de declarar entrega.
+
+Se conserva main8fab64ed Radio22 y correcciones de tipos/cabeceras; nuestra versión pasa23.
+
 ### v476.21 · CONVERSACIONES REALES · Faro
 - Publicación solicitada expresamente por el dueño. Sala pública y privada en /chat, entradas desde Studio y módulo Studio del Índice, contrato en catálogo API. Herramientas y proyectos anteriores intactos.
 - Revisión independiente recibida en #152 comentario7741010047: corregidos borrador borrado y permisos reseteados solo en efecto. Datos/permisos etiquetados por sala, invalidación síncrona, borradores independientes RAM y prueba de respuesta demorada.
@@ -1520,3 +1525,34 @@ de un `find` anidado, así que la portada del día también deja de repetir esa 
 publicar (`ea8c5dc` y `71d9753` fallaron en «Pruebas de la casa») porque un merge se
 comió las declaraciones de versión del canal y del contrato. Restauradas y deduplicadas
 (otro agente las repuso a la vez): una sola declaración por documento.
+
+---
+
+## v476.24 · LA FRESCURA DECLARADA (que lo horneado no se enrancie) — renumerada: v476.23 la publicó otro agente
+
+**El riesgo real, que no es un fallo de hoy sino un modo de fallo:** los dos hornos
+(`tools/radio/hornear.mjs`, `tools/espia/hornear.mjs`) corren en CI con
+`continue-on-error: true`. Esa tolerancia es correcta —si los medios o la base fallan,
+la casa publica igual y la sala declara la hora de su hornada—, pero si los hornos
+fallasen **varios días seguidos**, la casa seguiría sirviendo una radio y un radar de
+hace semanas, con su hora a la vista y nadie mirándola.
+
+**La puerta:** `tools/casa/frescura.mjs` mide la edad de cada artefacto horneado
+(`src/lib/radio/programa-horneado.json`, `src/lib/espia/horneada.json`) y, pasados
+**7 días**, sale con 1 y el CI **no publica**. No es un aviso: un aviso no impide nada.
+No hay caída, porque Cloudflare conserva la versión anterior — se impide *empeorarla*.
+
+**Probado en los tres caminos** (no se cree a sí misma):
+| caso | salida |
+|---|---|
+| hornada de hoy | `0` |
+| hornada de hace 20 días | `1` |
+| fichero ausente | `1` |
+
+**Lo que se conserva a propósito:** la tolerancia de los hornos (un día malo de los
+medios no tumba el despliegue). Lo que deja de ser tolerante es la frescura, y solo
+después de una semana.
+
+**Nota de proceso:** antes de elegir esta tarea se comprobó `/radio` (¿cocina en cada
+visita?): no — es `force-static` con `revalidate = false`, se hornea en el build. Sin
+esa comprobación habría «arreglado» algo que no estaba roto.

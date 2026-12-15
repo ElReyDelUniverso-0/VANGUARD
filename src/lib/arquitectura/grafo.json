@@ -2,7 +2,7 @@
   "version": "v414.0",
   "generado": "2026-12-15",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 226 páginas · 151 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-15 · 227 páginas · 151 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 109,
+      "enlacesSalientes": 108,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -313,21 +313,21 @@
       "api": 0
     },
     {
-      "id": "app/estudio",
-      "tipo": "ruta",
-      "rutas": 3,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 11,
-      "paginas": 3,
-      "api": 0
-    },
-    {
       "id": "app/arquitectura",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 9,
       "enlacesEntrantes": 4,
       "paginas": 1,
+      "api": 0
+    },
+    {
+      "id": "app/estudio",
+      "tipo": "ruta",
+      "rutas": 3,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 11,
+      "paginas": 3,
       "api": 0
     },
     {
@@ -529,6 +529,15 @@
       "api": 0
     },
     {
+      "id": "app/chat",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "api/contrib",
       "tipo": "ruta",
       "rutas": 4,
@@ -696,15 +705,6 @@
       "rutas": 1,
       "enlacesSalientes": 4,
       "enlacesEntrantes": 4,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/chat",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 2,
       "paginas": 1,
       "api": 0
     },
@@ -1114,6 +1114,15 @@
       "api": 0
     },
     {
+      "id": "components/rebirth",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/critica",
       "tipo": "ruta",
       "rutas": 1,
@@ -1454,6 +1463,15 @@
       "enlacesEntrantes": 4,
       "paginas": 0,
       "api": 1
+    },
+    {
+      "id": "app/equipo",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 1,
+      "paginas": 1,
+      "api": 0
     },
     {
       "id": "app/buscar",
@@ -1886,15 +1904,6 @@
       "enlacesEntrantes": 3,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "components/rebirth",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "components/mapas",
@@ -3002,7 +3011,8 @@
       "/sitemaps/[seccion]/sitemap.xml"
     ],
     "paginasDeUnEnlace": [
-      "/ciencia/idea/[id]"
+      "/ciencia/idea/[id]",
+      "/equipo"
     ],
     "apiMasUsadas": [
       {

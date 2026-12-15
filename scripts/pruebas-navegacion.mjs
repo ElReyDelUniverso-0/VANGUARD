@@ -851,6 +851,26 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
 });
 
 
+await verificar("v476.24 · LA FRESCURA DECLARADA: una hornada rancia no se publica", () => {
+  const t = readFileSync(join(RAIZ, "tools", "casa", "frescura.mjs"), "utf8");
+  afirmar(/process\.exit\(fallos \? 1 : 0\)/.test(t), "la puerta de frescura no falla cuando encuentra una hornada rancia");
+  afirmar(/programa-horneado\.json/.test(t) && /espia.*horneada\.json|horneada\.json/.test(t), "la puerta no mide las dos hornadas que la casa sirve");
+  afirmar(/generado/.test(t), "la puerta no lee la hora que la hornada declara");
+  // Los hornos deben seguir siendo tolerantes (no bloquear por un día malo)…
+  const wf = readFileSync(join(RAIZ, ".github", "workflows", "cloudflare.yml"), "utf8");
+  afirmar(/node tools\/radio\/hornear\.mjs\n\s+continue-on-error: true/.test(wf), "el horno de la radio dejó de ser tolerante: un día sin medios tumbaría el despliegue");
+  // …pero la frescura NO puede ser otro aviso: si es un aviso, no sirve de nada.
+  afirmar(/node tools\/casa\/frescura\.mjs --max-dias 7/.test(wf), "la frescura no corre en el CI");
+  afirmar(!/frescura\.mjs --max-dias 7\n\s+continue-on-error/.test(wf), "la frescura es un aviso que no bloquea: volvería a enranciarse en silencio");
+  // Y hoy las dos hornadas están frescas: si esto falla, hay que volver a hornear.
+  const radio = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "radio", "programa-horneado.json"), "utf8"));
+  const espia = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "espia", "horneada.json"), "utf8"));
+  for (const [nombre, h] of [["radio", radio], ["espía", espia]]) {
+    afirmar(Number(h.generado) > 0, `la hornada de ${nombre} no declara su hora`);
+    afirmar(Date.now() - Number(h.generado) < 7 * 24 * 3600 * 1000, `la hornada de ${nombre} tiene más de 7 días: vuelve a hornear`);
+  }
+});
+
 await verificar("v476.22 · la radio deja de repetir la cuenta (mismo guion, sin O(n²) de normalización)", () => {
   const t = readFileSync(join(RAIZ, "src", "lib", "radio", "agrupar.ts"), "utf8");
   // 1) Los tokens se recuerdan: eran el 60 % del costo (46,6 % normalizar + 14,2 % tokens).

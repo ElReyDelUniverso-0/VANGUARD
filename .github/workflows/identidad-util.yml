@@ -1,0 +1,44 @@
+name: Identidad útil — portada y equipo
+on:
+  pull_request:
+    paths:
+      - 'src/components/rebirth/**'
+      - 'src/app/equipo/**'
+      - 'tools/rebirth/**'
+      - '.github/workflows/identidad-util.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: identidad-util-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=12288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: rm -f bun.lock bun.lockb
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-estudio.mjs && node scripts/pruebas-navegacion.mjs
+      - run: node tools/tablon.mjs --comprobar && node tools/identidad/contrato.mjs --comprobar && node tools/navegacion/indice.mjs --comprobar
+      - run: npx opennextjs-cloudflare build
+      - run: npm install --prefix /tmp/identidad-qa playwright --no-audit --no-fund
+      - run: /tmp/identidad-qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tools/rebirth/qa-identidad-next.cjs
+        env:
+          PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
+          QA_OUT: /tmp/identidad-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: identidad-util-qa
+          path: /tmp/identidad-evidence

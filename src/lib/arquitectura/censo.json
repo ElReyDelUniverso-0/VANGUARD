@@ -1,18 +1,18 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-15",
-  "paginas": 226,
+  "paginas": 227,
   "rutasApi": 151,
-  "total": 377,
-  "bienConectadas": 212,
+  "total": 378,
+  "bienConectadas": 213,
   "huerfanas": [],
-  "paginasConReferencias": 226,
+  "paginasConReferencias": 227,
   "mediaReferencias": 14.04,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 156,
+      "referencias": 158,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -43,7 +43,7 @@
     {
       "ruta": "/academia",
       "tipo": "pagina",
-      "referencias": 27,
+      "referencias": 28,
       "desde": [
         "app/academia/cursos/[slug]/page.tsx",
         "app/academia/ejercicios/page.tsx",
@@ -1577,18 +1577,18 @@
     {
       "ruta": "/arquitectura",
       "tipo": "pagina",
-      "referencias": 10,
+      "referencias": 11,
       "desde": [
+        "app/equipo/page.tsx",
         "app/labs/page.tsx",
         "app/sistema/page.tsx",
-        "components/conocimiento/explorador.tsx",
-        "components/portada/modulos.ts"
+        "components/conocimiento/explorador.tsx"
       ]
     },
     {
       "ruta": "/atlas",
       "tipo": "pagina",
-      "referencias": 36,
+      "referencias": 37,
       "desde": [
         "app/empezar/page.tsx",
         "app/labs/page.tsx",
@@ -1654,10 +1654,12 @@
     {
       "ruta": "/chat",
       "tipo": "pagina",
-      "referencias": 2,
+      "referencias": 4,
       "desde": [
+        "app/equipo/page.tsx",
         "components/estudio/studio.tsx",
-        "components/portada/modulos.ts"
+        "components/portada/modulos.ts",
+        "components/rebirth/inicio.tsx"
       ]
     },
     {
@@ -2326,7 +2328,7 @@
     {
       "ruta": "/empezar",
       "tipo": "pagina",
-      "referencias": 5,
+      "referencias": 6,
       "desde": [
         "app/comunidad/comunidad-cliente.tsx",
         "app/medida/page.tsx",
@@ -2354,6 +2356,14 @@
         "components/descubrimiento/descubrimiento.tsx",
         "components/mente/mente-global.tsx",
         "components/mundos/puerta-mundos.tsx"
+      ]
+    },
+    {
+      "ruta": "/equipo",
+      "tipo": "pagina",
+      "referencias": 1,
+      "desde": [
+        "components/rebirth/inicio.tsx"
       ]
     },
     {
@@ -2424,12 +2434,12 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 16,
+      "referencias": 18,
       "desde": [
         "app/chat/sala.tsx",
         "app/creadores/page.tsx",
         "app/empezar/page.tsx",
-        "app/estudio/galeria/page.tsx"
+        "app/equipo/page.tsx"
       ]
     },
     {
@@ -2569,7 +2579,7 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/[fecha]/page.tsx",
@@ -2580,7 +2590,7 @@
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 7,
+      "referencias": 8,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/edicion-vista.tsx",
