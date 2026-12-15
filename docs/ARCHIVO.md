@@ -39,10 +39,12 @@ lo que pesa es lo vivo, y el peso se vigila arriba (§1).
 
 ## 4. CANDIDATOS BAJO VIGILANCIA (no se archivan todavía)
 
-- **Páginas de un solo enlace** (grafo → `huecos.paginasDeUnEnlace`):
-  `/ciencia/disciplina/[id]`, `/ciencia/idea/[id]`, `/comunidad`,
-  `/conocimiento/enciclopedia/categoria/[id]`. Un solo punto de entrada no es
-  muerte: es fragilidad. Tarea: conectarlas mejor, no retirarlas.
+- **Dos medidas eran falsas** (por la cota del §2): `/ciencia/idea/[id]` tiene **tres** puertas reales (el explorador, las tarjetas de cada disciplina y cada publicación de su línea) y `/conocimiento/enciclopedia/categoria/[id]` dos (índice de enciclopedia y migas de cada artículo); sus URLs se construyen con `rutaIdea()` y `rutaCategoria()`, que el grafo no cuenta.
+- **Huecos reales, cerrados hoy (v476.13)**: `/ciencia` no enlazaba ninguna disciplina (ahora la sección «Las disciplinas», con URL literal); `/comunidad` y `/creadores` no se citaban entre sí (ahora ida y vuelta); el chip de categoría de un artículo no era clicable (ahora enlaza su categoría).
+
+Tarea: ninguna pendiente en navegación. El grafo puede seguir marcando `/ciencia/idea/[id]` como «de un enlace» — es su cota (§2), no un hueco.
+
+**Pérdida confesada (2026-12-15, tarde)**: las herramientas de regeneración (`scripts/censar.mjs`, `scripts/arquitectura/grafo.mjs`, `scripts/navegacion/indice.mjs`) se crearon sin `git add -f` y al ser ignoradas por `.gitignore` desaparecieron del disco sin dejar rastro en git. Los ARTEFACTOS que producían (`src/lib/arquitectura/censo.json`, `grafo.json`, `src/lib/navegacion/indice.json`) sí están versionados y las pruebas pasan sobre ellos. Tarea: recrear las tres herramientas (validando que reproducen los mismos artefactos) y versionarlas de inmediato. Lección grabada: **en este repo, TODO script nace con `git add -f` el mismo día**.
 - **El detector de huérfanos**: un barrido por texto sobre `src/` marcó 761
   ficheros «sin import literal obvio» de 1.252 — pero la mayoría son imports
   RELATIVOS que el barrido no resuelve. Ese número NO es evidencia y NO se usa

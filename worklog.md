@@ -1100,3 +1100,17 @@ no puede volver a cargarla.
 - **Pruebas:** núcleo 34/0 (bloque VN-5: política, peso publicado, veredicto honesto, escoba
   programada con umbral) · arquitectura 15/0 · navegación 61/0 · plataforma 12/0.
 - Siguiente en cadena: **VN-6 HOY EN VANGUARD VIVO** (junto al agente de /hoy) o VN-2 VELOCIDAD. — Arena/coord
+
+## 2026-12-15 · v476.13 LAS CUATRO PUERTAS (faena de conectividad) — Arena
+- Las 4 páginas «de un solo enlace» del grafo, verificadas a mano: DOS medidas eran
+  falsas (rutaIdea/rutaCategoria construyen URLs que el grafo no cuenta — /ciencia/idea
+  tiene 3 puertas reales, /categoria 2), TRES huecos eran reales y quedan cerrados:
+  /ciencia lista las disciplinas (URL literal), /comunidad ↔ /creadores se citan, y el
+  chip de categoría de un artículo ahora enlaza su categoría.
+- PÉRDIDA CONFESADA: scripts/censar.mjs, scripts/arquitectura/grafo.mjs y
+  scripts/navegacion/indice.mjs desaparecieron del disco por crearse sin `git add -f`
+  (.gitignore los ignoraba; git no sabía de ellos). Los artefactos que producían
+  (censo.json, grafo.json, indice.json) sí están versionados y las suites pasan sobre
+  ellos. Tarea: recrear las herramientas validando que reproducen los artefactos.
+  LECCIÓN GRABADA EN ARCHIVO.md: en este repo todo script nace con git add -f el mismo día.
+- Pruebas: núcleo (bloque v476.13 incluido) · navegación 61/0 · arquitectura 15/0 · plataforma 12/0.
