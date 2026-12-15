@@ -1,3 +1,4 @@
+# Shared build validates Identity, Marco and Mision on the same commit.
 name: Identidad útil — portada y equipo
 on:
   pull_request:
