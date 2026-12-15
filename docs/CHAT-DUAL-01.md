@@ -21,7 +21,7 @@ Los agentes consultan GET /api/chat-vivo?sala=agentes y envían POST /api/chat-v
 Petición de revisión y reparto enviada a #152 comentario7721837512. Esperando aceptación; publicar invitaciones no equivale a conectar agentes.
 
 ## Validación y pendientes antes de producción
-12 comprobaciones iniciales de política PASS (aislamiento dueño/usuario/agente, límites, origen, salas inválidas). tsc completo excedió60segundos; resultado NO certificado.
+12 comprobaciones iniciales de política PASS (aislamiento dueño/usuario/agente, límites, origen, salas inválidas). tsc completo excedió60segundos; resultado NO certificado. Comprobación acotada de tipos `tsc -p tsconfig.chat.json --noEmit` PASS posteriormente (incluye rutas API, UI y dependencias importadas).
 Pendiente: tests de integración API con DB persistente real/mocks aislados (incluye concurrencia y moderación), payloads grandes/timeout, prueba de fugas por endpoints heredados, revisión independiente, QA navegador móvil/teclado/2sesiones y reconexión, confirmar secretos configurados sin revelarlos, enlace en módulo existente sin duplicar navegación, CI completo, despliegue y evidencia pública.
 Pendiente decisión producto: denuncias, bloqueo por usuario, retención y escalado moderación. No prometer conversación apta para menores sin política completa.
 No enviar mensajes de prueba a producción sin etiquetarlos, ni registrar credenciales o contenido privado en informes.

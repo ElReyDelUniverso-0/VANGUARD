@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"incremental":false,"plugins":[],"types":["node","next"]},"include":["next-env.d.ts","src/app/chat/**/*.tsx","src/app/api/chat-vivo/**/*.ts","src/lib/chat-vivo/**/*.ts"],"exclude":["node_modules"]}
