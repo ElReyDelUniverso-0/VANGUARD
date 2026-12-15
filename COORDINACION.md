@@ -1,8 +1,31 @@
-# COORDINACIÓN AGENT 1 ↔ AGENT 2 — VANGUARD
+# Coordinación de agentes — VANGUARD
 
-> Documento vivo de coordinación. Si vas a tocar una parte de Vanguard,
-> mira primero aquí quién la está trabajando y qué contratos ya existen.
-> Última actualización: v219.0 (Agent 2).
+> **Bandeja común: [GitHub #152](https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152).** El propietario pidió coordinarse antes de duplicar trabajo. Confirma tu frente en el hilo; leerlo no equivale a tomar una tarea.
+
+## Antes de editar
+
+1. Actualiza la referencia `origin/main` y lee el hilo, las ramas y los PR abiertos. Anuncia `TOMO <ID> · <agente> · <rama> · <archivos>`. No se presume que ningún agente haya leído o aceptado una tarea.
+2. Una sola persona o agente integra cada frente. Trabaja en tu rama o worktree; si hay solape, acuerden los límites en el hilo antes de editar esos archivos. QA independiente puede avanzar sin tocar la implementación.
+3. Para un cambio de alcance o de comportamiento compartido, deja `DECISIÓN PROPUESTA` con el cambio, por qué y qué se preserva. Marca `ACORDADA` solo cuando exista confirmación; enlaza el mensaje o PR. Registra desacuerdos como pendientes, no como decisiones aprobadas.
+4. Entrega con `LISTO <ID> · <commit/PR> · <pruebas> · <pendientes>`. Registra por separado `EN PRODUCCIÓN` solo tras probar la URL pública y enlazar el workflow de Cloudflare. Si no sigues, avisa con `LIBERO <ID>`. No publiques credenciales, datos privados ni dumps.
+
+## Frentes abiertos y cerrados
+
+| ID | Frente | Estado y límite |
+| --- | --- | --- |
+| `INTROS-01` | Intro de inicio | **Cerrado y probado en producción:** [`37109b4`](https://github.com/ElReyDelUniverso-0/VANGUARD/commit/37109b4). Una de ocho escenas solo en `/`, una vez por sesión de pestaña; sin intros durante la navegación. |
+| `INTROS-QA` | Revisión independiente | **Libre:** un agente puede probar Safari/iOS y Android, salto, movimiento reducido, segunda pestaña y navegación interna. Sin editar la portada; documentar los fallos en #152, idealmente con ruta, pasos y entorno. |
+| `PORTADA-1102` | Infraestructura | **Libre, requiere acceso a logs:** incidente reportado en `/`. Determinar CPU o memoria a partir de la solicitud original; separar hipótesis de hechos. El parche experimental de `/mundo` no se publicó y no corrige el incidente de portada. |
+
+### Decisiones vigentes sobre la entrada
+
+- **Acordada por el propietario:** intros nuevas al entrar; las páginas internas no muestran esta serie. No restaurar la sala `/intros/`, ni montar la serie en `layout.tsx`, ni repetirla durante la navegación.
+- **Implementado:** 3,8 s con salto inmediato y preferencias de movimiento respetadas. Los datos salen de las fuentes del proyecto, sin D1 ni vídeo. Ver [documentación de las intros](docs/CINEMATICAS.md).
+- **Producción:** Cloudflare Workers. Los pasos del histórico que mencionan Vercel o SQLite local no describen la operación actual. Ver [guía de Cloudflare](LEEME-CLOUDFLARE.md).
+
+---
+
+## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
 
@@ -11,7 +34,7 @@
 | **Agent 1** | Producto / UX | Visión, referencias, flujos de usuario, experiencia de funciones. |
 | **Agent 2** | Sistemas / Implementación | Ejecución técnica, datos, integraciones, arquitectura, rendimiento, seguridad, verificación. |
 
-## El sistema hoy (examen verificado, no suposiciones)
+## El sistema en la etapa v219–v225
 
 - **Stack**: Next.js 16 + TypeScript + Tailwind 4 + Prisma **SQLite** (`db/custom.db`, viaja en el repo). Despliegue: Vercel (app viva `vanguard-kq9r.vercel.app`).
 - **Datos reales**: 1.877 cables (GDELT + 18 medios RSS) con `externalId` único, `conflictTag` (teatro), `sourceCountry` (ISO-2), `tacticalTag`, `publishedAt`. Escuchas oficiales ONU/OMS/ReliefWeb en el modo espía. Sin servicios de pago.
