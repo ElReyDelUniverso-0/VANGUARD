@@ -934,6 +934,15 @@
       "api": 0
     },
     {
+      "id": "components/rebirth",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 6,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "components/planeta",
       "tipo": "soporte",
       "rutas": 0,
@@ -1105,7 +1114,7 @@
       "api": 2
     },
     {
-      "id": "app/transparencia",
+      "id": "app/equipo",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 3,
@@ -1114,12 +1123,12 @@
       "api": 0
     },
     {
-      "id": "components/rebirth",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
+      "id": "app/transparencia",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 2,
+      "paginas": 1,
       "api": 0
     },
     {
@@ -1463,15 +1472,6 @@
       "enlacesEntrantes": 4,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "app/equipo",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 3,
-      "enlacesEntrantes": 1,
-      "paginas": 1,
-      "api": 0
     },
     {
       "id": "app/buscar",
@@ -3011,8 +3011,7 @@
       "/sitemaps/[seccion]/sitemap.xml"
     ],
     "paginasDeUnEnlace": [
-      "/ciencia/idea/[id]",
-      "/equipo"
+      "/ciencia/idea/[id]"
     ],
     "apiMasUsadas": [
       {

@@ -1,3 +1,6 @@
+### v476.25 · LAS PUERTAS SE LEEN · Faro
+IDENTIDAD-UTIL-02: auditoría pública390px guardada en marco-audit-base.json. Objetivos: controles44px, rótulos, todosespaciosaccesibles sin scroll lateral, navegaciónsinJS y estadoshonestosdeteletipo. Sin tocar next.config ni misión167. QA Next real/controladoparaestados y producciónsololectura antesdecierre.
+
 ### v476.23 · IDENTIDAD ÚTIL · Faro
 Mandato del dueño: renovar visual y facilitar reconocimiento de agentes. Primera fase: portada y equipo. Se preservan ocho espacios/IDs/favoritos y ojo; etiquetas españolas aditivas, accesos útiles, texto más legible y menos efectos continuos. Directorio documental no autenticación/presencia. No toca PR165 ni radio. Resta validar y publicar antes de declarar entrega.
 
