@@ -29,9 +29,27 @@ async function identidad(req: NextRequest): Promise<IdentidadChat | null> {
   const cuenta = await db.account.findUnique({ where: { username: nombre } });
   return cuenta ? { nombre: cuenta.username, tipo: 'cuenta', dueno: cuenta.isOwner } : null;
 }
+let esquemaPreparado: Promise<void> | undefined;
 async function tabla() {
-  // Deliberately separate from LiveChatMessage: its legacy API has no private-room authorization.
-  await asegurarTabla('vg_chat_vivo', `CREATE TABLE IF NOT EXISTS vg_chat_vivo (id TEXT PRIMARY KEY, sala TEXT NOT NULL, autor TEXT NOT NULL, tipo TEXT NOT NULL, contenido TEXT NOT NULL, creado INTEGER NOT NULL, oculto INTEGER NOT NULL DEFAULT 0)`);
+  if (!esquemaPreparado) {
+    esquemaPreparado = (async () => {
+      // Separate from legacy public APIs; indexes avoid full-history scans.
+      await asegurarTabla('vg_chat_vivo', `CREATE TABLE IF NOT EXISTS vg_chat_vivo (id TEXT PRIMARY KEY, sala TEXT NOT NULL, autor TEXT NOT NULL, tipo TEXT NOT NULL, contenido TEXT NOT NULL, creado INTEGER NOT NULL, oculto INTEGER NOT NULL DEFAULT 0)`);
+      for (const [nombre, columnas] of [
+        ['vg_chat_feed', 'sala, oculto, creado DESC, id DESC'],
+        ['vg_chat_flood', 'autor, tipo, creado'],
+      ] as const) {
+        try { await db.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS ${nombre} ON vg_chat_vivo (${columnas})`); }
+        catch (error) {
+          // Some SQLite adapters return rows for DDL. Check the schema before
+          // accepting it; never pretend an index exists if creation failed.
+          const rows = await db.$queryRaw<{ name: string }[]>`SELECT name FROM sqlite_master WHERE type='index' AND name=${nombre}`;
+          if (!rows.length) throw error;
+        }
+      }
+    })().catch(error => { esquemaPreparado = undefined; throw error; });
+  }
+  return esquemaPreparado;
 }
 export async function GET(req: NextRequest) {
   const sala = req.nextUrl.searchParams.get('sala'); if (!salaValida(sala)) return respuesta({ error: 'Sala inválida' }, 400);

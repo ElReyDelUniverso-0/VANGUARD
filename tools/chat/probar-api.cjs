@@ -6,7 +6,7 @@ const {build}=require('esbuild'),fs=require('node:fs'),os=require('node:os'),pat
  function sql(query,args=[]){const r=spawnSync('python3',['-c',`import sqlite3,json,sys\nc=sqlite3.connect(sys.argv[1]);c.row_factory=sqlite3.Row\nq=json.loads(sys.stdin.read());r=c.execute(q['sql'],q['args']);v=[dict(x) for x in r.fetchall()] if r.description else r.rowcount;c.commit();print(json.dumps(v))`,path.join(tmp,'chat.sqlite')],{input:JSON.stringify({sql:query,args}),encoding:'utf8'});if(r.status!==0)throw Error(r.stderr);return JSON.parse(r.stdout);}
  const tag=(s,v)=>[s.join('?'),v];
  let down=false,dbReads=0;
- global.__chatDB={account:{findUnique:async({where})=>{if(down)throw Error('db unavailable');return ['DUENO','LUNA','SOL'].includes(where.username)?{username:where.username,isOwner:where.username==='DUENO'}:null;}},$queryRaw:async(s,...v)=>{dbReads++;if(down)throw Error('db unavailable');return sql(...tag(s,v));},$executeRaw:async(s,...v)=>{if(down)throw Error('db unavailable');return sql(...tag(s,v));}};
+ global.__chatDB={$executeRawUnsafe:async(query)=>sql(query),account:{findUnique:async({where})=>{if(down)throw Error('db unavailable');return ['DUENO','LUNA','SOL'].includes(where.username)?{username:where.username,isOwner:where.username==='DUENO'}:null;}},$queryRaw:async(s,...v)=>{dbReads++;if(down)throw Error('db unavailable');return sql(...tag(s,v));},$executeRaw:async(s,...v)=>{if(down)throw Error('db unavailable');return sql(...tag(s,v));}};
  global.__chatDDL=async(_name,ddl)=>sql(ddl);
  process.env.AUTH_SECRET=randomBytes(32).toString('hex');process.env.OWNER_PASSWORD=randomBytes(32).toString('hex');
  const token=randomBytes(32).toString('hex');process.env.CHAT_AGENT_KEYS_JSON=JSON.stringify([{nombre:'FaroQA',sha256:createHash('sha256').update(token).digest('hex')}]);
@@ -54,6 +54,8 @@ const {build}=require('esbuild'),fs=require('node:fs'),os=require('node:os'),pat
  down=true;await check('database down honest',req('GET'),503);down=false;await check('database restored',req('GET'),200);
  sql('UPDATE vg_chat_vivo SET creado=creado-6000');
  const sends=await Promise.all([api.POST(req('POST','comunidad',{sala:'comunidad',contenido:'one'},{cookie:cookie('SOL')})),api.POST(req('POST','comunidad',{sala:'comunidad',contenido:'two'},{cookie:cookie('SOL')}))]);assert.deepEqual(sends.map(r=>r.status).sort(),[201,429]);count++;console.log('PASS concurrent insert SQLite');
+ const feedPlan=sql("EXPLAIN QUERY PLAN SELECT id,autor,tipo,contenido,creado FROM vg_chat_vivo WHERE sala=? AND oculto=0 ORDER BY creado DESC,id DESC LIMIT 60",['comunidad']);assert(feedPlan.some(p=>p.detail.includes('vg_chat_feed')));assert(!feedPlan.some(p=>p.detail.includes('TEMP B-TREE')));count++;console.log('PASS indexed feed query plan');
+ const floodPlan=sql("EXPLAIN QUERY PLAN SELECT 1 FROM vg_chat_vivo WHERE autor=? AND tipo=? AND creado>?",['LUNA','cuenta',0]);assert(floodPlan.some(p=>p.detail.includes('vg_chat_flood')));count++;console.log('PASS indexed rate-limit query plan');
  console.log('PASS CHAT API',count,'checks; signed sessions + SQLite; not production/D1');
  if(process.env.CHAT_QA_SERVER==='1') await require('./servidor-qa.cjs').servir(api,cookie);
  }finally{for(const k of ['AUTH_SECRET','OWNER_PASSWORD','CHAT_AGENT_KEYS_JSON']){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}delete global.__chatDB;delete global.__chatDDL;fs.rmSync(tmp,{recursive:true,force:true});fs.rmSync(bundle,{force:true});}
