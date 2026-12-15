@@ -510,6 +510,14 @@ node scripts/auditoria.mjs --smoke https://vanguard-u6b9.vercel.app --json`}
             nota="Los seis números salen del informe de la última ejecución; nada está escrito a mano."
           />
         </div>
+        <p className="mt-6 text-sm text-zinc-300">
+          La promesa entera de la casa — sus reglas, el catálogo vivo de fuentes y
+          la medición sin PII — está publicada en{" "}
+          <Link href="/transparencia" className="text-cyan-hud underline underline-offset-2">
+            /transparencia · NADA SE INVENTA
+          </Link>
+          .
+        </p>
         <EnlacesNucleo enlaces={PUERTAS} titulo="CONECTA CON EL NÚCLEO" />
       </section>
     </main>

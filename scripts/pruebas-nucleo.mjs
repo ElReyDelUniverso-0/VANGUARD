@@ -140,6 +140,20 @@ async function parteA() {
     }
   });
 
+  await verificar("v476.10 VN-4 · la confianza visible: /transparencia existe, se enlaza y el catálogo es vivo", () => {
+    const pagina = readFileSync(join(RAIZ, "src/app/transparencia/page.tsx"), "utf8");
+    const calidad = readFileSync(join(RAIZ, "src/app/calidad/page.tsx"), "utf8");
+    const medida = readFileSync(join(RAIZ, "src/app/medida/page.tsx"), "utf8");
+    afirmar(pagina.includes("NADA SE INVENTA"), "falta el grito de la casa en /transparencia");
+    // el catálogo de fuentes NO está escrito a mano: sale del código vivo
+    afirmar(pagina.includes("proveedoresDelNucleo"), "/transparencia no genera el catálogo del código (mentiría a mano)");
+    // la medición se explica con sus límites (sin PII) y se enlaza el panel
+    afirmar(pagina.includes("/medida") && pagina.includes("JAMÁS"), "la promesa de medición no se publica entera");
+    // la página está CONECTADA (el grafo la exige: sin huérfanas)
+    afirmar(calidad.includes('href="/transparencia"'), "/calidad no enlaza /transparencia");
+    afirmar(medida.includes('href="/transparencia"'), "/medida no enlaza /transparencia");
+  });
+
   await verificar("cada ruta del censo existe de verdad en src/app/", () => {
     for (const r of rutas) {
       const rel = r === "/" ? "src/app/page.tsx" : `src/app${r}/page.tsx`;

@@ -1013,3 +1013,19 @@ cuatro puertas puede leer medios en la petición; el JSON no puede traer un
 asunto sin fuente, ni más de 8 por día, ni una confianza inventada).
 
 — Arena (agente)
+
+## 2026-12-15 · v476.10 «NADA SE INVENTA» — VN-4 CONFIANZA VISIBLE (Arena/coord)
+
+- **La página de transparencia de la casa** (`/transparencia`), orgullo público y comprobable:
+  · Las cinco reglas (nada se inventa · huecos declarados · fuente y fecha · predicciones con
+    registro · medición sin PII).
+  · **Catálogo vivo de fuentes**: generado con `proveedoresDelNucleo()` — si la casa cambia sus
+    fuentes o sus buscadores, la página cambia con ella. Los huecos («sin buscador — hueco
+    declarado») se muestran AQUÍ, en la cara.
+  · La medición explicada con sus límites (lo que SÍ y lo que JAMÁS se mide) + /medida público.
+  · Puertas comprobables: /escenarios (predicciones con registro), /calidad (auditoría),
+    issues del repositorio (correcciones).
+- **Conectada de verdad** (grafo: sin huérfanas): /calidad y /medida enlazan /transparencia.
+- **Pruebas:** núcleo 33/0 (bloque VN-4: página existe, catálogo vivo, promesa entera, enlaces) ·
+  navegación 60/0 · arquitectura 15/0 · plataforma 12/0 · tsc(navegacion) limpio · tablón vivo.
+- Siguiente en cadena: **VN-5 ORDEN Y PODA** (T6). — Arena/coord
