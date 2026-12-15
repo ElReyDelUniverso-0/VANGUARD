@@ -30,6 +30,11 @@ export default function ComunidadPage() {
         <p className="m3c-entradilla">
           Sigue a quien te interese, guarda lo que te sirva y tenlo todo en una galería. Sin cuenta,
           sin correo y sin nada tuyo en un servidor. Y si eres menor, enciende el modo seguro.
+          {" "}
+          <a href="/creadores" className="m3c-enlace">
+            ¿Publicas mapas, escenarios o investigaciones? La forja de creadores está en /creadores
+          </a>
+          .
         </p>
       </header>
       <ComunidadCliente reto={reto} />

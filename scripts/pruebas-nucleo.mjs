@@ -178,6 +178,24 @@ async function parteA() {
     afirmar(pagina.includes("ARCHIVO.md"), "/transparencia no publica el archivo declarado");
   });
 
+  await verificar("v476.13 · las cuatro puertas: las páginas de un solo enlace ya no lo son", () => {
+    const ciencia = readFileSync(join(RAIZ, "src/app/ciencia/page.tsx"), "utf8");
+    const comunidad = readFileSync(join(RAIZ, "src/app/comunidad/page.tsx"), "utf8");
+    const creadores = readFileSync(join(RAIZ, "src/app/creadores/page.tsx"), "utf8");
+    const entrada = readFileSync(join(RAIZ, "src/app/conocimiento/enciclopedia/[slug]/page.tsx"), "utf8");
+    const archivo = readFileSync(join(RAIZ, "docs/ARCHIVO.md"), "utf8");
+    // /ciencia ahora enlaza cada disciplina con URL literal
+    afirmar(ciencia.includes("/ciencia/disciplina/${d.id}"), "/ciencia no lista las disciplinas");
+    // comunidad y creadores se citan en las dos direcciones
+    afirmar(comunidad.includes("/creadores") && creadores.includes("/comunidad"), "comunidad y creadores no se citan");
+    // el chip de categoría de un artículo es clicable
+    afirmar(entrada.includes("/conocimiento/enciclopedia/categoria/${a.categoria}"), "el chip de categoría no enlaza su categoría");
+    // la cota del grafo (rutaIdea, rutaCategoria) está DECLARADA, no escondida
+    afirmar(archivo.includes("rutaIdea()"), "ARCHIVO.md no declara la cota del grafo");
+    // y la pérdida de tooling está confesada con su lección
+    afirmar(archivo.includes("git add -f"), "ARCHIVO.md no confiesa la pérdida del tooling de regen");
+  });
+
   await verificar("cada ruta del censo existe de verdad en src/app/", () => {
     for (const r of rutas) {
       const rel = r === "/" ? "src/app/page.tsx" : `src/app${r}/page.tsx`;

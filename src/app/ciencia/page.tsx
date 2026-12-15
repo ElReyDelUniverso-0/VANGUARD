@@ -118,6 +118,17 @@ export default function Page() {
         </div>
       </div>
 
+      <Seccion titulo="Las disciplinas" kicker="Cada frontera con su página completa">
+        <div className="vx-sc-lista doble">
+          {DISCIPLINAS.map((d) => (
+            <Link key={d.id} href={`/ciencia/disciplina/${d.id}`} className="vx-sc-panel" style={{ display: "block" }}>
+              <h2 style={{ color: d.color }}>{d.nombre}</h2>
+              <p className="vx-sc-hueco">{d.descripcion}</p>
+            </Link>
+          ))}
+        </div>
+      </Seccion>
+
       <Seccion titulo="Cómo leer esta casa" kicker="La frontera entre tipos y evidencias">
         <div className="vx-sc-lista doble">
           <div className="vx-sc-panel">
