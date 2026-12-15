@@ -841,6 +841,15 @@ await verificar("v476.13 · EL REPARTO DE ARRIBA: el layout no carga lo que solo
   }
 });
 
+
+await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una puerta con una caída)", () => {
+  const t = readFileSync(join(RAIZ, "tools", "casa", "barrido.mjs"), "utf8");
+  afirmar(/opt\("paralelo", "1"\)/.test(t), "el barrido mide en paralelo por defecto: con el plan Free eso da 1102 falsos");
+  afirmar(/PIDEN_ENTRADA/.test(t) && /"405"/.test(t) && /"400"/.test(t), "el barrido cuenta un 400/405 como caída");
+  afirmar(/censo\.json/.test(t), "el barrido no lee el censo real: probaría rutas inventadas");
+  afirmar(/process\.exit\(cuenta_por_estado\["caída"\]/.test(t), "el barrido no distingue caída de inestabilidad al salir");
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

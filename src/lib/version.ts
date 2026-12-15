@@ -6704,7 +6704,7 @@
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
 // (versión anterior) export const APP_VERSION = "v416.0";
-// (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
+// (codename anterior) export const APP_CODENAME = "EL BARRIDO";
 // (codename anterior) export const APP_CODENAME = "EL ARCHIVO DECLARADO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
@@ -7998,9 +7998,20 @@
 // deja de viajar en una visita normal son otros ~85.000 B. Se comprobó regla a
 // regla que ninguna se perdió (todas están en el resto, en su hoja de ruta o en
 // sin-dueno.css). Nada se borró.
-export const APP_VERSION = "v476.13";
-export const APP_CODENAME = "EL REPARTO DE ARRIBA";
-export const APP_VERSION_ANTERIOR = "v476.12"; // EL PESO EN SU SITIO
+// ── v476.14 EL BARRIDO — la casa, medida de una en una.
+// Probando la casa a mano salió lo que ninguna prueba veía: la MISMA ruta
+// devolvía 200 en una pasada y 503 · error 1102 en la siguiente. La causa
+// medida: con el plan Free, varias peticiones simultáneas comparten los 10 ms
+// de CPU del isolate — con 12 en paralelo hasta /api/health devuelve 1102.
+// `tools/casa/barrido.mjs` recorre el censo real de rutas, de una en una, N
+// vueltas, y clasifica: estable · pide-entrada (400/401/403/405/422, que no es
+// fallo) · inestable · caída. Solo las caídas hacen fallar. Primer barrido
+// completo (317 rutas, 2 vueltas): 272 estables · 27 piden entrada · 18
+// inestables · 0 caídas. Se publica con el número, no con la impresión.
+// Y el despliegue deja su propio barrido en el log, como aviso declarado.
+export const APP_VERSION = "v476.14";
+export const APP_CODENAME = "EL BARRIDO";
+export const APP_VERSION_ANTERIOR = "v476.13"; // EL REPARTO DE ARRIBA
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

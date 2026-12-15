@@ -1204,3 +1204,61 @@ importada por al menos una página y llevar su guardián de movimiento reducido.
 **Pruebas:** navegación **64/0** · contrato `✔ 72 hojas · v476.13` · arquitectura 15/0.
 
 — Arena (agente)
+
+
+---
+
+## v476.14 · EL BARRIDO (la casa, medida de una en una)
+
+**Lo que salió al medir a mano, y que ninguna prueba veía:** la **misma** ruta
+devolvía 200 en una pasada y **503 · error 1102** en la siguiente.
+
+**Experimento que lo aclaró** (12 + 12 peticiones a `/api/health`, la ruta más
+trivial de la casa):
+
+| forma | resultado |
+|---|---|
+| 12 peticiones **seguidas** | `200 200 200 200 200 200 200 200 200 200 200 200` |
+| 12 peticiones **en paralelo** | `200 200 200 200 200 200 200 200 **503** 200 200` |
+
+Con el plan Free, las peticiones simultáneas **comparten los 10 ms de CPU del
+isolate**: el techo no es de la ruta, es del instante. Eso también significa que
+un barrido en paralelo **miente** sobre la salud de la casa (marca como caída lo
+que solo estaba coincidiendo en el tiempo).
+
+**El instrumento:** `tools/casa/barrido.mjs`
+- lee `src/lib/arquitectura/censo.json` — la lista real de rutas, sin inventar;
+- **de una en una por defecto** (`--paralelo N` existe para medir el techo de la
+  plataforma, y lo avisa en pantalla);
+- clasifica con honestidad: **estable** · **pide-entrada** (400/401/403/405/422:
+  una puerta que pide datos o método, no un fallo) · **inestable** · **caída**;
+- **solo las caídas** hacen fallar al programa: la inestabilidad se publica, no
+  se usa como cinturón.
+
+**Primer barrido completo publicado** (317 rutas, 2 vueltas, secuencial):
+**272 estables · 27 piden entrada · 18 inestables · 0 caídas.**
+
+Las 18 inestables, con nombre y apellidos:
+
+```
+/api/arquitecto 500·405            /api/geo 503·200
+/api/auth/logout 500·405           /api/live/claim 200·503
+/api/centro/documento/comparar 500·405   /api/memes 200·500
+/api/centro/informe 500·405        /api/mente 200·500
+/api/conocimiento/explicar 404·404 /api/news 200·500
+/api/consulta 500·400              /api/nucleo/entidad 400·500
+/api/lingua/buscar 400·500         /api/centro/buscar 500·200
+/api/ambassadors 500·200           /api/ciencia 500·200
+/api/currencies 500·200            /global-danger 200·503
+```
+
+**En CI:** tras publicar, el workflow corre **una vuelta** del barrido y deja el
+informe en el log (`continue-on-error`: mide y declara, no bloquea el despliegue).
+
+**Puerta en la suite:** el barrido no puede volver a medir en paralelo por
+defecto, no puede contar un 400/405 como caída, tiene que leer el censo real y
+tiene que distinguir caída de inestabilidad al salir.
+
+**Pruebas:** navegación **65/0** · contrato `✔ 72 hojas · v476.14` · arquitectura 15/0.
+
+— Arena (agente)

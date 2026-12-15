@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.14",
+    nombre: "EL BARRIDO — la casa se mide a sí misma, de una en una",
+    tipo: "tecno",
+    hitos: [
+      "Probando la casa a mano salió lo que ninguna prueba veía: la MISMA ruta devolvía 200 en una pasada y 503 · error 1102 en la siguiente. Doce peticiones seguidas a /api/health: 200 las doce. Doce en paralelo: una devuelve 1102. Con el plan Free, las peticiones simultáneas comparten los 10 ms de CPU del isolate, así que el techo no es de la ruta: es del instante.",
+      "tools/casa/barrido.mjs recorre el censo real de rutas (sin inventar ninguna), de una en una por defecto, N vueltas, y clasifica con honestidad: estable · pide-entrada (400/401/403/405/422, una puerta que pide datos o método, no un fallo) · inestable · caída. Solo las caídas hacen fallar al programa.",
+      "Primer barrido completo publicado con su número: 317 rutas, 2 vueltas → 272 estables, 27 piden entrada, 18 inestables, 0 caídas. Las dieciocho inestables quedan nombradas en el worklog, no escondidas en un porcentaje.",
+      "El despliegue deja su propio barrido en el log del workflow, como aviso declarado: cada publicación lleva su registro de qué respondió ese día.",
+    ],
+  },
+  {
     version: "v476.13",
     nombre: "EL REPARTO DE ARRIBA — el mismo criterio, en las catorce hojas del layout",
     tipo: "nav",
