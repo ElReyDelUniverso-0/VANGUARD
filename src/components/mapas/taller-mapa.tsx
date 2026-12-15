@@ -249,8 +249,14 @@ export function TallerMapa() {
   );
 
   const guardar = useCallback(() => {
-    setGuardados(guardarDocumento(doc));
-    decir("Guardado en este aparato. Vanguard no lo tiene: expórtalo si quieres sacarlo de aquí.");
+    let confirmado = false;
+    const lista = guardarDocumento(doc, ok => { confirmado = ok; });
+    if (confirmado) {
+      setGuardados(lista);
+      decir("Guardado en este aparato. Vanguard no lo tiene: expórtalo si quieres sacarlo de aquí.");
+    } else {
+      decir("No se pudo guardar: el almacenamiento está bloqueado o no tiene espacio. El mapa sigue abierto; expórtalo antes de salir.");
+    }
   }, [decir, doc]);
 
   const exportar = useCallback(

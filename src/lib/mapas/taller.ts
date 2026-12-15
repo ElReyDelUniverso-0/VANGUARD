@@ -243,20 +243,23 @@ export function leerLista(): DocumentoMapa[] {
   }
 }
 
-export function escribirLista(lista: DocumentoMapa[]): void {
-  if (typeof window === "undefined") return;
+export function escribirLista(lista: DocumentoMapa[]): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(CLAVE, JSON.stringify(lista.slice(0, MAX_MAPAS)));
+    return true;
   } catch {
     /* sin espacio o sin permiso: el mapa vive en memoria hasta que se exporte */
+    return false;
   }
 }
 
-export function guardarDocumento(doc: DocumentoMapa): DocumentoMapa[] {
+export function guardarDocumento(doc: DocumentoMapa, observado?: (guardado: boolean) => void): DocumentoMapa[] {
   const lista = leerLista().filter((d) => d.id !== doc.id);
   const actualizado: DocumentoMapa = { ...doc, actualizado: new Date().toISOString() };
   const nueva = [actualizado, ...lista].slice(0, MAX_MAPAS);
-  escribirLista(nueva);
+  const guardado = escribirLista(nueva);
+  observado?.(guardado);
   return nueva;
 }
 

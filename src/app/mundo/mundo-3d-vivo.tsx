@@ -121,15 +121,20 @@ export function Mundo3DVivo({ inicial, teatroInicial, guerras, guerraInicialId }
       : null;
     return t ? { lat: t.lat, lng: t.lng, altitude: 1.35, nonce: 1 } : null;
   });
-  // reduced-motion: el planeta no gira si el cuerpo pide calma — se lee UNA
-  // vez en el arranque (SSR seguro: window no existe ahí y devolvemos calma)
-  const [reducido] = useState<boolean>(() => {
-    try {
-      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch {
-      return false;
-    }
-  });
+  // Deterministic SSR: do not import/initialize WebGL until the client has
+  // chosen a budget. Mobile, reduced motion and data-saving require consent.
+  const [globoAbierto, setGloboAbierto] = useState(false);
+  const [reducido, setReducido] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+    const actualizar = () => setReducido(mq.matches);
+    actualizar();
+    const ligero = document.documentElement.getAttribute("data-vx-ligero") === "1";
+    if (!window.matchMedia("(max-width: 760px)").matches && !mq.matches && !nav.connection?.saveData && !ligero && !(nav.deviceMemory && nav.deviceMemory <= 3)) setGloboAbierto(true);
+    mq.addEventListener("change", actualizar);
+    return () => mq.removeEventListener("change", actualizar);
+  }, []);
 
   const sondear = useCallback(async () => {
     if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
@@ -297,12 +302,17 @@ export function Mundo3DVivo({ inicial, teatroInicial, guerras, guerraInicialId }
     <div className="flex flex-col lg:flex-row gap-4">
       {/* EL GLOBO */}
       <div className="flex-1 min-w-0">
-        <div className="relative">
-          <GlobeMap3D
+        <div className="relative" data-mundo-vista={globoAbierto ? "3d" : "ligera"}>
+          {!globoAbierto ? (
+            <section aria-label="Vista ligera del planeta" className="rounded-md border border-zinc-700 bg-zinc-900/40 p-5" style={{fontSize:16,lineHeight:1.6}}>
+              <h2 className="text-xl text-amber-200">El planeta, sin cargar el motor 3D</h2>
+              <p className="my-3 text-zinc-300">Los teatros, lugares y memorias siguen disponibles en las fichas de esta página. Carga el globo si quieres rotarlo y explorar sus marcas; puede exigir más recursos al aparato.</p>
+              <button type="button" onClick={() => setGloboAbierto(true)} className="rounded border border-amber-300 px-4 py-3 text-amber-100" style={{minHeight:48}}>Cargar globo 3D</button>
+            </section>
+          ) : <GlobeMap3D
             markers={markers}
             arcs={arcs}
             territoryColors={territoryColors}
-            territoryNames={{}}
             highlightTerritory={highlightTerritory}
             height="min(72vh, 700px)"
             minHeight={320}
@@ -311,9 +321,10 @@ export function Mundo3DVivo({ inicial, teatroInicial, guerras, guerraInicialId }
             viewMode={modo}
             flyTo={flyTo}
             ariaLabel="El mundo 3D de Vanguard: guerras en vivo, gobiernos y lugares importantes"
-          />
+          />}
+          {globoAbierto && <button type="button" onClick={() => setGloboAbierto(false)} className="my-2 rounded border border-zinc-500 px-4 py-2 text-zinc-200" style={{minHeight:44,fontSize:16}}>Cerrar vista 3D y liberar recursos</button>}
           {/* conmutador de vista del planeta */}
-          <div className="absolute top-2 right-2 flex gap-1 flex-wrap">
+          {globoAbierto && <div className="absolute top-2 right-2 flex gap-1 flex-wrap">
             {(
               [
                 ["oscuridad", "OSCURIDAD"],
@@ -334,9 +345,9 @@ export function Mundo3DVivo({ inicial, teatroInicial, guerras, guerraInicialId }
                 {label}
               </button>
             ))}
-          </div>
+          </div>}
           {/* sello EN VIVO */}
-          <div className="absolute bottom-2 left-2 flex items-center gap-2 pointer-events-none">
+          <div className="mt-2 flex items-center gap-2 pointer-events-none">
             <span className="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.2em] uppercase text-red-300 border border-red-500/50 bg-zinc-950/80 rounded px-2 py-1">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse inline-block" />
               En vivo
