@@ -178,7 +178,8 @@ const CSS_HOY = `
 .hoy-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0;font-size:12.5px;color:#7f8b9c}
 .hoy-fuente strong{color:#cfd7e3}
 .hoy-acciones{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
-.hoy-abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid transparent;border-radius:8px;color:#d9b45b;text-decoration:none;font-weight:600;font-size:12.5px}
+/* El mínimo móvil global pone 24px con !important; estas acciones requieren 44px. */
+.hoy-acciones .hoy-abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px!important;max-width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid transparent;border-radius:8px;color:#d9b45b;text-decoration:none;font-weight:600;font-size:12.5px}
 .hoy-original{border-color:rgba(217,180,91,.35)}
 .hoy-abrir:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .hoy-abrir:hover,.hoy-volver:hover{text-decoration:underline}
