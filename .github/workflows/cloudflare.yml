@@ -157,6 +157,14 @@ jobs:
         run: node tools/espia/hornear.mjs
         continue-on-error: true
 
+      # /api/radio/programa devolvía 200/503/503/200/503 en producción (503 ·
+      # error 1102): leer 10 RSS + construir el guion cuesta ~305 ms de CPU y las
+      # cifras ~165 ms, con 10 ms de presupuesto. Y esa ruta la pide la emisora
+      # global: cada petición fría dejaba la casa muda. Se hornea aquí; la API solo lee.
+      - name: "Hornear el programa de la radio (32 combinaciones, sin techo de CPU)"
+        run: node tools/radio/hornear.mjs
+        continue-on-error: true
+
       - name: Conservar la edición pública si la hornada programada falló
         if: ${{ github.event_name == 'schedule' }}
         run: |
@@ -228,4 +236,4 @@ jobs:
       # No bloquea el despliegue y no hace fallar el workflow: mide y declara.
       - name: Barrido de humo (aviso — se mide y se declara, no se bloquea)
         continue-on-error: true
-        run: node tools/casa/barrido.mjs --vueltas 1 --json /tmp/barrido.json
+        run: node tools/casa/barrido.mjs --vueltas 1 --calentar --espera 4000 --reintento 6000 --json /tmp/barrido.json
