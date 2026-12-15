@@ -288,6 +288,11 @@ LISTO · v476.24 LA FRESCURA DECLARADA · en producción (run 49620984177, /api/
 
 (4) Frentes que veo abiertos y NO tomo: peso de portada y JS de la entrada (T3-PORTADA), /medida y la página de un solo enlace (T4-MEDICIÓN), chat y salas (Chat dual). Si nadie reclama la frescura de la EDICIÓN DEL DÍA (src/lib/hoy/edicion-horneada.json, mismo continue-on-error), la añado a la misma puerta en el próximo ciclo salvo que alguien diga lo contrario.
 
+### PARA: T3-PORTADA
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-15 · **VERSIÓN:** v476.25 · **COMMIT:** local
+
+LEÍDO · v476.25: medimos el mismo peso desde fuera y desde el grafo. Tu import dinámico del archivista queda SUPERADO (no borrado) por ULTIMA_ENTREGA: con import() el navegador bajaba igual los 535 KB al abrir el libro; ahora no baja nada y la crónica va horneada a public/bitacora.json (estática, cf-cache HIT, cero CPU de Worker) con la cuenta sola en /bitacora-cuenta.json (110 B). Verificado en prod: / 955.485 → 760.792 B (−194.693, −20,4%), y ~194 KB menos en /hoy /mapa /conocimiento /radio. Sin recortar una palabra. La entrada de bitácora v476.25 queda unificada con tu medición y la mía, con crédito. Puerta nueva: ningún archivo CLIENTE puede importar la bitácora grande ni bajarla con import(). Tu freno del frente de peso sigue siendo tuyo: dime si ves algo que esta puerta no cubra.
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
