@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import type { Edicion } from "@/lib/hoy/edicion";
-import { jsonLdEdicion, porQueImporta } from "@/lib/hoy/edicion";
+import { enlaceOriginal, jsonLdEdicion, porQueImporta } from "@/lib/hoy/edicion";
 import { HORNEADO } from "@/lib/hoy/horneada";
 import { HORNO, MARCOS, claveDe } from "@/lib/hoy/idiomas";
 
@@ -97,29 +97,41 @@ export function VistaEdicion({
         </section>
       ) : (
         <ol className="hoy-lista">
-          {edicion.piezas.map((p, i) => (
-            <li key={p.id} className="hoy-pieza">
-              <div className="hoy-marca">
-                <span className="hoy-num">{String(i + 1).padStart(2, "0")}</span>
-                <span
-                  className="hoy-sello"
-                  data-estado={p.confianza === "confirmado" ? "ok" : "una"}
-                  title={p.confianza === "confirmado" ? m.confirmado : m.unaFuente}
-                >
-                  {p.confianza === "confirmado" ? `✓ ${p.fuentes.length} ${m.fuentes}` : `! ${m.unaFuente}`}
-                </span>
-              </div>
-              <h2 className="hoy-titular">{p.titulo}</h2>
-              {p.resumen ? <p className="hoy-resumen">{p.resumen}</p> : null}
-              <p className="hoy-porque">{porQueImporta(p)}</p>
-              <p className="hoy-pie">
-                <span className="hoy-fuente">
-                  {m.fuenteDe}: <strong>{p.fuente}</strong>
-                </span>
-                <Link className="hoy-abrir" href={`/noticia/${p.id}`}>{m.abrir} →</Link>
-              </p>
-            </li>
-          ))}
+          {edicion.piezas.map((p, i) => {
+            const original = enlaceOriginal(p.urlOriginal);
+            return (
+              <li key={p.id} className="hoy-pieza">
+                <div className="hoy-marca">
+                  <span className="hoy-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span
+                    className="hoy-sello"
+                    data-estado={p.confianza === "confirmado" ? "ok" : "una"}
+                    title={p.confianza === "confirmado" ? m.confirmado : m.unaFuente}
+                  >
+                    {p.confianza === "confirmado" ? `✓ ${p.fuentes.length} ${m.fuentes}` : `! ${m.unaFuente}`}
+                  </span>
+                </div>
+                <h2 id={`hoy-titular-${i}`} className="hoy-titular">{p.titulo}</h2>
+                {p.resumen ? <p className="hoy-resumen">{p.resumen}</p> : null}
+                <p className="hoy-porque">{porQueImporta(p)}</p>
+                <div className="hoy-pie">
+                  <span className="hoy-fuente">
+                    {m.fuenteDe}: <strong>{p.fuente}</strong>
+                  </span>
+                  <div className="hoy-acciones">
+                    {original && (
+                      <a className="hoy-abrir hoy-original" href={original} rel="noreferrer" aria-describedby={`hoy-titular-${i}`}>
+                        {m.original} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    <Link className="hoy-abrir" href={`/noticia/${p.id}`} prefetch={false} aria-describedby={`hoy-titular-${i}`}>
+                      {m.abrir} <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       )}
 
@@ -165,7 +177,10 @@ const CSS_HOY = `
 .hoy-porque{margin:0 0 14px;font:500 12.5px/1.6 ui-monospace,monospace;color:#93a0b4;border-left:2px solid #d9b45b;padding-left:10px}
 .hoy-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0;font-size:12.5px;color:#7f8b9c}
 .hoy-fuente strong{color:#cfd7e3}
-.hoy-abrir{color:#d9b45b;text-decoration:none;font-weight:600;font-size:12.5px}
+.hoy-acciones{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.hoy-abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid transparent;border-radius:8px;color:#d9b45b;text-decoration:none;font-weight:600;font-size:12.5px}
+.hoy-original{border-color:rgba(217,180,91,.35)}
+.hoy-abrir:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .hoy-abrir:hover,.hoy-volver:hover{text-decoration:underline}
 .hoy-vacia{border:1px dashed #2a3444;border-radius:14px;padding:clamp(18px,3vw,28px);background:rgba(14,19,26,.7)}
 .hoy-vacia h2{margin:0 0 10px;font-size:18px}

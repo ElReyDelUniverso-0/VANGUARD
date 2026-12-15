@@ -1,5 +1,5 @@
 {
- "generado": 1797302117229,
+ "generado": 1797302487643,
  "ventanaHoras": 72,
  "medios": 10,
  "mediosVivos": 10,
@@ -7,13 +7,14 @@
  "dias": [
   {
    "fecha": "2026-12-14",
-   "cables": 113,
+   "cables": 112,
    "piezas": [
     {
      "id": "aHR0cHM6Ly93d3cuYmJjLmNvbS9tdW5kby9hcnRpY2xlcy9jdzV5MW1lZG52NTFv",
      "titulo": "El nuevo gobierno de Israel aprueba investigar posibles fallas de seguridad en el ataque de Hamás del 7 de octubre de 2023",
      "resumen": "Es la primera vez que Israel investigará los errores de las autoridades que no lograron impedir el mortal ataque liderado por Hamás.",
      "fuente": "BBC Mundo",
+     "urlOriginal": "https://www.bbc.com/mundo/articles/cw5y1mednv51o",
      "cobertura": 5,
      "fuentes": [
       "BBC Mundo",
@@ -32,6 +33,7 @@
      "titulo": "Marruecos nombra por primera vez una embajadora ante Israel",
      "resumen": "El rey Mohamed VI, que ya el sábado había saludo a Gadi Eisenkot por haber asumido como primer ministro israelí, designó a Zineb Bentahila para el cargo.",
      "fuente": "DW",
+     "urlOriginal": "https://www.dw.com/es/marruecos-nombra-por-primera-vez-una-embajadora-ante-israel/a-80225052",
      "cobertura": 4,
      "fuentes": [
       "DW",
@@ -49,6 +51,7 @@
      "titulo": "Muere a los 94 años el cacique Raoni Metuktire, el líder indígena que hizo que al mundo le importara la Amazonía",
      "resumen": "Raoni se convirtió en un ícono dentro y fuera de Brasil de la lucha de las comunidades indígenas por su territorio.",
      "fuente": "BBC Mundo",
+     "urlOriginal": "https://www.bbc.com/mundo/articles/ckz74zzxgrpno",
      "cobertura": 3,
      "fuentes": [
       "BBC Mundo",
@@ -65,6 +68,7 @@
      "titulo": "El primer ministro británico responsabiliza a Rusia de un ciberataque al sector energético del Reino Unido",
      "resumen": "El portavoz del Kremlin, Dmitry Peskov, rechazó las acusaciones como \"absolutamente infundadas\" y dijo que Moscú las rechaza \"con firmeza\"",
      "fuente": "El Mundo",
+     "urlOriginal": "https://www.elmundo.es/internacional/2026/12/14/6b204568fdddffb5238b45b2.html",
      "cobertura": 3,
      "fuentes": [
       "El Mundo",
@@ -81,6 +85,7 @@
      "titulo": "Muere Paul Martin, el ex primer ministro de Canadá que impulsó la creación del G20 y saneó las finanzas del país",
      "resumen": "Considerado el artífice de la revolución fiscal canadiense, promovió la transformación del foro de ministros de Finanzas en una cumbre de líderes.",
      "fuente": "20minutos",
+     "urlOriginal": "https://www.20minutos.es/internacional/muere-paul-martin-ex-primer-ministro-canada-que-impulso-creacion-g20-saneo-las-finanzas-pais_7073318_0.html",
      "cobertura": 3,
      "fuentes": [
       "20minutos",
@@ -97,6 +102,7 @@
      "titulo": "Putin asegura que la guerra de Ucrania \"no es una invasión ilegal\" en una desafiante intervención en la cumbre del G-20",
      "resumen": "El presidente Vladimir Putin negó que Rusia hubiera invadido Ucrania, en una desafiante intervención durante la cumbre del G-20, organizada por Trump en su complejo de golf en Florida.",
      "fuente": "BBC Mundo",
+     "urlOriginal": "https://www.bbc.com/mundo/articles/c6z0kzvm27dyo",
      "cobertura": 2,
      "fuentes": [
       "BBC Mundo",
@@ -112,6 +118,7 @@
      "titulo": "Un juez ordena procesar como adulto al adolescente acusado de matar a golpes al cocinero chino en Nueva York",
      "resumen": "El joven de 17 años se ha declarado no culpable de los cargos de asesinato y homicidio, mientras que los otros dos menores implicados serán procesados en un tribunal de familia.",
      "fuente": "20minutos",
+     "urlOriginal": "https://www.20minutos.es/internacional/un-juez-ordena-juzgar-como-adulto-adolescente-acusado-matar-golpes-un-migrante-chino-nueva-york_7073403_0.html",
      "cobertura": 2,
      "fuentes": [
       "20minutos",
@@ -127,6 +134,7 @@
      "titulo": "El Gobierno francés sobrevive a cuatro mociones de censura en un solo día",
      "resumen": "El primer ministro francés, Sébastien Lecornu, superó este lunes, gracias a la ultraderecha, cuatro mociones de censura contra su proyecto de presupuestos para 2027, el último de la presidencia del centroderechista Emmanuel Macron y que incluye un fuerte ajuste fiscal.La segunda economía de la Unión Europea está bajo presión para sanear sus endeudadas arcas públicas. El gobierno planteó un ajuste fiscal de 58.000 mil",
      "fuente": "ABC",
+     "urlOriginal": "https://www.abc.es/internacional/gobierno-frances-sobrevive-cuatro-mociones-censura-solo-20261214193236-nt.html",
      "cobertura": 2,
      "fuentes": [
       "ABC",
@@ -140,7 +148,7 @@
    ],
    "vacia": false,
    "fuenteCaida": false,
-   "generada": 1797302117229
+   "generada": 1797302487643
   },
   {
    "fecha": "2026-12-13",
@@ -151,6 +159,7 @@
      "titulo": "Un G-20 a la medida de Donald Trump",
      "resumen": "La cita se centrará en los intereses nacionales de EEUU y se reunirá con los líderes afines. Además vuelve a calentar el tema de la guerra de Ucrania invitando a Putin por videoconferencia y atancando a Zelenski",
      "fuente": "El Mundo",
+     "urlOriginal": "https://www.elmundo.es/internacional/2026/12/13/6b1e8491e4d4d8a02a8b459b.html",
      "cobertura": 1,
      "fuentes": [
       "El Mundo"
@@ -165,6 +174,7 @@
      "titulo": "El ex príncipe Andrés, investigado por posible abuso de cargo público en sus tratos con la Libia de Gadafi",
      "resumen": "Los hechos se remontan al periodo 2001-2011, cuando el hermano menor del rey Carlos III era representante especial del Reino Unido para Comercio e Inversión",
      "fuente": "El Mundo",
+     "urlOriginal": "https://www.elmundo.es/internacional/2026/12/13/6b1efb37fc6c83921f8b457a.html",
      "cobertura": 1,
      "fuentes": [
       "El Mundo"
@@ -179,6 +189,7 @@
      "titulo": "Alemania: ¿tiene futuro la propuesta de deportar a los sin techo?",
      "resumen": "El número de personas sin hogar sigue aumentando en las ciudades grandes de Alemania. Las autoridades barajan soluciones, y una de ellas podría afectar a ciudadanos comunitarios.",
      "fuente": "DW",
+     "urlOriginal": "https://www.dw.com/es/alemania-%C2%BFtiene-futuro-la-propuesta-de-deportar-a-los-sin-techo/a-80212805",
      "cobertura": 1,
      "fuentes": [
       "DW"
@@ -193,6 +204,7 @@
      "titulo": "El nuevo Gobierno de Israel anuncia que volverá a tener embajador en Madrid",
      "resumen": "El ministro de Exteriores asegura que el Ejecutivo de Sánchez dijo “mentiras” y frases “indignantes”, pero insiste en “enfrentar los conflictos” desde la diplomacia. También reabrirá la legación en Irlanda",
      "fuente": "El País",
+     "urlOriginal": "https://elpais.com/internacional/2026-12-13/israel-anuncia-que-devolvera-a-su-embajador-a-espana.html",
      "cobertura": 1,
      "fuentes": [
       "El País"
@@ -207,6 +219,7 @@
      "titulo": "Serbia blinda su industria militar bajo la sombra del sabotaje ruso tras la tragedia en una fábrica de explosivos",
      "resumen": "La explosión del sábado deja al menos 13 muertos y cerca de 1.800 heridos. En los últimos meses, los organismos de seguridad han alertado sobre las amenazas a las empresas de defensa europeas que suministran armas y municiones a Ucrania",
      "fuente": "El Mundo",
+     "urlOriginal": "https://www.elmundo.es/internacional/2026/12/13/6b1eb8cfe85ece6b6c8b458a.html",
      "cobertura": 1,
      "fuentes": [
       "El Mundo"
@@ -221,6 +234,7 @@
      "titulo": "Díaz-Canel copia a Maduro y asegura estar dispuesto a \"pagar el máximo precio\"",
      "resumen": "\"Ninguna fuerza del mundo podrá ser capaz de vencernos\", afirma el presidente cubano en el pleno del Comité Central del Partido Comunista de Cuba",
      "fuente": "El Mundo",
+     "urlOriginal": "https://www.elmundo.es/internacional/2026/12/13/6b1ed418e85ece2c448b4578.html",
      "cobertura": 1,
      "fuentes": [
       "El Mundo"
@@ -235,6 +249,7 @@
      "titulo": "“Pensé que había empezado la guerra”: el terror de una madrugada de explosiones en Serbia",
      "resumen": "El recuento provisional deja por ahora trece muertos y unos 1800 heridos",
      "fuente": "La Vanguardia",
+     "urlOriginal": "https://www.lavanguardia.com/internacional/20261213/11707424/pense-habia-empezado-guerra-terror-madrugada-explosiones-serbia.html",
      "cobertura": 1,
      "fuentes": [
       "La Vanguardia"
@@ -249,6 +264,7 @@
      "titulo": "Deepfakes: Cuando demostrar la verdad es más difícil que fabricar una mentira",
      "resumen": "Una estudiante en una fotografía sexualmente explícita que nunca se tomó. Unos padres que reciben un video del secuestro de su hija que nunca ocurrió. Un ministro de Relaciones Exteriores que parece pronunciar palabras que jamás dijo. Bienvenidos al mundo de los ultrafalsificados (deepfakes), donde ya no basta con ver algo con nuestros propios ojos o escucharlo con nuestros propios oídos para saber si es real.",
      "fuente": "ONU Noticias",
+     "urlOriginal": "https://news.un.org/feed/view/es/story/2026/12/1542290",
      "cobertura": 1,
      "fuentes": [
       "ONU Noticias"
@@ -261,7 +277,7 @@
    ],
    "vacia": false,
    "fuenteCaida": false,
-   "generada": 1797302117229
+   "generada": 1797302487643
   },
   {
    "fecha": "2026-12-12",
@@ -272,6 +288,7 @@
      "titulo": "Marcela de Jesús Natalia, la valentía de alzar la voz y ser defensora",
      "resumen": "La periodista y defensora indígena ñomndaa lucha con ahínco y empatía para que todas las mujeres puedan ejercer plenamente sus derechos. Una sociedad justa e incluyente es su mayor anhelo.",
      "fuente": "ONU Noticias",
+     "urlOriginal": "https://news.un.org/feed/view/es/story/2026/12/1542284",
      "cobertura": 1,
      "fuentes": [
       "ONU Noticias"
@@ -286,6 +303,7 @@
      "titulo": "Ébola, hantavirus y el \"patógeno X\": quién coordina la respuesta cuando los virus traspasan fronteras",
      "resumen": "Los virus no conocen fronteras, y la respuesta a una amenaza sanitaria tampoco puede detenerse en ellas. En \"Aguas internacionales\", el tercer episodio de Sin la ONU, un pasajero atrapado en cuarentena y una epidemióloga de la OMS cuentan cómo se coordina el mundo cuando un brote no entiende de países.",
      "fuente": "ONU Noticias",
+     "urlOriginal": "https://news.un.org/feed/view/es/story/2026/12/1542286",
      "cobertura": 1,
      "fuentes": [
       "ONU Noticias"
@@ -300,6 +318,7 @@
      "titulo": "Poco pueden esperar de Eisenkot los palestinos",
      "resumen": "El pacto que ha aupado a Eisenkot como nuevo primer ministro augura pocos cambios en los territorios ocupados",
      "fuente": "El País",
+     "urlOriginal": "https://elpais.com/internacional/2026-12-12/que-le-espera-a-palestina-con-el-nuevo-gobierno-israeli.html",
      "cobertura": 1,
      "fuentes": [
       "El País"
@@ -312,7 +331,7 @@
    ],
    "vacia": false,
    "fuenteCaida": false,
-   "generada": 1797302117229
+   "generada": 1797302487643
   }
  ]
 }
