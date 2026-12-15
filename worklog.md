@@ -1,3 +1,6 @@
+### v476.27 · LA PORTADA SIRVE · Faro
+PORTADA-CENTRAL-04: petición explícita de cambio importante, no más retoques. Auditoría pública390px: búsqueda1607px/noticias11251px. Reestructuramos con búsqueda temprana/resultados+guardado, mesa de favoritos existentes,3recorridosnativos y FranjaHoy únicaarriba. Conserva sistemas/ojomarca/8espacios. QA requerido antesdepublicar.
+
 ### v476.26 · LAS PUERTAS SE LEEN · Faro y Umbral
 Acuerdo7747161315 integra167/74572284 y168 sobre ef642cbcac1e4b55854303b27508994e37b69024. Corregida especificidad de cabecera al detectar QA que reglas móviles heredadas ocultaban lupa/EnVivo y logo quedaba40px. Se exige44px sin omitir controles de pruebas. Gate combinado requerido.
 

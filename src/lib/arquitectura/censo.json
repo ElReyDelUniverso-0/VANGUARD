@@ -7,7 +7,7 @@
   "bienConectadas": 213,
   "huerfanas": [],
   "paginasConReferencias": 227,
-  "mediaReferencias": 14.05,
+  "mediaReferencias": 14.1,
   "rutas": [
     {
       "ruta": "/",
@@ -1588,7 +1588,7 @@
     {
       "ruta": "/atlas",
       "tipo": "pagina",
-      "referencias": 37,
+      "referencias": 39,
       "desde": [
         "app/empezar/page.tsx",
         "app/labs/page.tsx",
@@ -2112,7 +2112,7 @@
     {
       "ruta": "/cuaderno",
       "tipo": "pagina",
-      "referencias": 12,
+      "referencias": 13,
       "desde": [
         "app/zona-cero/page.tsx",
         "components/experiencia/entrada.tsx",
@@ -2435,7 +2435,7 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 18,
+      "referencias": 19,
       "desde": [
         "app/chat/sala.tsx",
         "app/creadores/page.tsx",
@@ -2446,7 +2446,7 @@
     {
       "ruta": "/estudio/galeria",
       "tipo": "pagina",
-      "referencias": 12,
+      "referencias": 13,
       "desde": [
         "app/creadores/page.tsx",
         "app/estudio/mundo/[id]/page.tsx",
@@ -2486,12 +2486,12 @@
     {
       "ruta": "/galeria",
       "tipo": "pagina",
-      "referencias": 15,
+      "referencias": 16,
       "desde": [
         "components/portada/areas.ts",
         "components/portada/modulos.ts",
         "components/rebirth/inicio.tsx",
-        "components/vanguard/section-search.tsx"
+        "components/rebirth/mesa-tareas.tsx"
       ]
     },
     {
@@ -2580,7 +2580,7 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 9,
+      "referencias": 10,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/[fecha]/page.tsx",
@@ -2591,7 +2591,7 @@
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 9,
+      "referencias": 10,
       "desde": [
         "app/empezar/page.tsx",
         "app/hoy/edicion-vista.tsx",
@@ -2959,7 +2959,7 @@
     {
       "ruta": "/mapas",
       "tipo": "pagina",
-      "referencias": 57,
+      "referencias": 58,
       "desde": [
         "app/espacio/page.tsx",
         "app/mapas/indice/page.tsx",
@@ -2981,7 +2981,7 @@
     {
       "ruta": "/mapas/taller",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 9,
       "desde": [
         "app/mapas/indice/page.tsx",
         "app/mapas/page.tsx",
@@ -3116,12 +3116,12 @@
     {
       "ruta": "/mision",
       "tipo": "pagina",
-      "referencias": 11,
+      "referencias": 12,
       "desde": [
         "components/portada/modulos.ts",
+        "components/rebirth/mesa-tareas.tsx",
         "components/vanguard/mission-100.tsx",
-        "components/vanguard/section-search.tsx",
-        "lib/catalogo-real.ts"
+        "components/vanguard/section-search.tsx"
       ]
     },
     {

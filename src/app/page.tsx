@@ -9,6 +9,7 @@ import { CATALOGO } from '@/lib/mi-universo/catalogo';
 // índice universal sigue vivo y a un gesto: la lupa clásica (⌘K), /buscar,
 // /directorio y el navegador de pestañas siguen en su sitio.
 import '@/components/rebirth/rebirth.css';
+import '@/components/rebirth/portada-central.css';
 export const dynamic = 'force-static';
 export const revalidate = false;
 export const metadata: Metadata = {
@@ -25,8 +26,7 @@ import { cargaDeHoy } from "@/lib/hoy/horneada";
 export default function Home() {
   return (
     <>
-      <RebirthHome catalogo={CATALOGO} />
-      <FranjaHoy datos={cargaDeHoy()} />
+      <RebirthHome catalogo={CATALOGO} actualidad={<FranjaHoy datos={cargaDeHoy()} />} />
       <IntroUmbral datos={datosDelUmbral()} />
     </>
   );

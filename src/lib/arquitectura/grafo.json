@@ -10,7 +10,7 @@
       "id": "components/vanguard",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 149,
+      "enlacesSalientes": 148,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -106,7 +106,7 @@
       "api": 0
     },
     {
-      "id": "lib/catalogo-real.ts",
+      "id": "lib/lingua",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 35,
@@ -115,10 +115,10 @@
       "api": 0
     },
     {
-      "id": "lib/lingua",
+      "id": "lib/catalogo-real.ts",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 35,
+      "enlacesSalientes": 34,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -673,6 +673,15 @@
       "api": 0
     },
     {
+      "id": "components/rebirth",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 8,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/comunidad",
       "tipo": "ruta",
       "rutas": 1,
@@ -940,15 +949,6 @@
       "enlacesSalientes": 2,
       "enlacesEntrantes": 4,
       "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "components/rebirth",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 6,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
       "api": 0
     },
     {
