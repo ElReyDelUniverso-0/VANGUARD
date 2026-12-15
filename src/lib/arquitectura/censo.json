@@ -7,12 +7,12 @@
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 14.02,
+  "mediaReferencias": 14.04,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 153,
+      "referencias": 154,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -43,12 +43,12 @@
     {
       "ruta": "/academia",
       "tipo": "pagina",
-      "referencias": 26,
+      "referencias": 27,
       "desde": [
         "app/academia/cursos/[slug]/page.tsx",
         "app/academia/ejercicios/page.tsx",
         "app/cuaderno/page.tsx",
-        "components/conocimiento/academia.tsx"
+        "app/empezar/page.tsx"
       ]
     },
     {
@@ -1578,12 +1578,12 @@
     {
       "ruta": "/atlas",
       "tipo": "pagina",
-      "referencias": 34,
+      "referencias": 35,
       "desde": [
+        "app/empezar/page.tsx",
         "app/labs/page.tsx",
         "app/mapas/page.tsx",
-        "app/mundos/[iso]/page.tsx",
-        "app/navegacion/navegacion-sala.tsx"
+        "app/mundos/[iso]/page.tsx"
       ]
     },
     {
@@ -2401,12 +2401,12 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 12,
+      "referencias": 13,
       "desde": [
         "app/creadores/page.tsx",
+        "app/empezar/page.tsx",
         "app/estudio/galeria/page.tsx",
-        "app/estudio/mundo/[id]/page.tsx",
-        "components/estudio/estudio.tsx"
+        "app/estudio/mundo/[id]/page.tsx"
       ]
     },
     {
@@ -2546,23 +2546,23 @@
     {
       "ruta": "/hoy",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
+        "app/empezar/page.tsx",
         "app/hoy/[fecha]/page.tsx",
         "app/hoy/edicion-vista.tsx",
-        "components/hoy/franja-hoy.tsx",
-        "components/rebirth/inicio.tsx"
+        "components/hoy/franja-hoy.tsx"
       ]
     },
     {
       "ruta": "/hoy/[fecha]",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
+        "app/empezar/page.tsx",
         "app/hoy/edicion-vista.tsx",
         "app/hoy/page.tsx",
-        "components/hoy/franja-hoy.tsx",
-        "components/rebirth/inicio.tsx"
+        "components/hoy/franja-hoy.tsx"
       ]
     },
     {
