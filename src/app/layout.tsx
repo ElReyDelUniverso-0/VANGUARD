@@ -84,7 +84,7 @@ import { PuertaMundos } from "@/components/mundos/puerta-mundos";
 
 // v436.2 · LA CASA VIVA — color, movimiento y el despertar del sonido
 import { Vivo } from "@/components/interfaz/vivo";
-import "./vivo.css";
+// v476.12 · `vivo.css` solo lo pinta /orden: se carga allí, no en toda la casa.
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 // v186.0 EL SALVAVIDAS: la versión viaja dentro del script inline (placa de

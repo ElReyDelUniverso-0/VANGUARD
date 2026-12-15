@@ -6704,7 +6704,7 @@
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
 // (versión anterior) export const APP_VERSION = "v416.0";
-// (codename anterior) export const APP_CODENAME = "LA LUPA LIGERA";
+// (codename anterior) export const APP_CODENAME = "EL PESO EN SU SITIO";
 
 // v416.2 LA CASA LIGERA — el informe del visitante con un Galaxy A06 y Brave:
 // «aproximadamente 10 FPS» en una animación que giraba.
@@ -7975,9 +7975,21 @@
 // de bajar 11.966 B (1.509 B gz) que no usan. Nada se borró: la otra mitad está
 // en su hoja, con su propio guardián de movimiento reducido. El menú universal
 // sigue declarado y sigue sin montarse (reversión del Dueño en v476.0).
-export const APP_VERSION = "v476.11";
-export const APP_CODENAME = "LA LUPA LIGERA";
-export const APP_VERSION_ANTERIOR = "v476.10"; // NADA SE INVENTA
+// ── v476.12 EL PESO EN SU SITIO — la hoja de todos, adelgazada a lo suyo.
+// `globals.css` se carga en `layout.tsx`: cada visita a cada página la baja
+// entera. Medido con el grafo de imports real de la casa (dinámicos incluidos),
+// de sus 283.113 B solo 127.427 B los usa un módulo que envuelve el layout:
+//   · 94.670 B los pinta el puñado de salas inmersivas (cuartel, sala, tierra,
+//     misión, universo, perfil, mundo, espía, worlds, mapas/taller, traductor)
+//     → `piel-salas.css`, importada por esas once páginas;
+//   · 61.324 B no los usa HOY ningún módulo alcanzable (restos de series v90,
+//     v135, v170…) → `sin-dueno.css`, conservada entera y declarada, ya no se
+//     envía;
+//   · `vivo.css` (12.822 B) solo lo pinta /orden → se carga ahí.
+// Resultado: cada visita baja 155.000 B menos (−23,4 KB gz). Nada se borró.
+export const APP_VERSION = "v476.12";
+export const APP_CODENAME = "EL PESO EN SU SITIO";
+export const APP_VERSION_ANTERIOR = "v476.11"; // LA LUPA LIGERA
 // (anterior) export const APP_VERSION = "v475.0";
 // (anterior) export const APP_CODENAME = "EL ÍNDICE VIVO";
 // (anterior) export const APP_VERSION_ANTERIOR = "v474.2"; // EL ESTUDIO

@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.12",
+    nombre: "EL PESO EN SU SITIO — globals.css, adelgazada a lo que de verdad se pinta",
+    tipo: "nav",
+    hitos: [
+      "globals.css se carga en layout.tsx: cada visita a cada página la baja entera. 283.113 B (67.428 B gz) para toda la casa, cuando muchas de sus reglas solo las pinta un puñado de salas inmersivas o ya no las pinta nadie.",
+      "Medido con el grafo de imports real (con import() dinámico incluido): de sus 1.340 reglas, 94.670 B solo se pintan en cuartel, sala, tierra, misión, universo, perfil, mundo, espía, worlds, mapas/taller y traductor, y 61.324 B no los usa HOY ningún módulo alcanzable. Las dos cosas salen del camino de la visita: la primera a piel-salas.css, que viaja con esas once páginas; la segunda a sin-dueno.css, conservada entera y declarada en voz alta.",
+      "vivo.css (12.822 B) solo lo pinta /orden: se carga allí y no en todas partes.",
+      "Cada visita baja 155.000 B menos (−23,4 KB gz) y no se borró ni una regla: el reparto se hizo por rangos de bytes y se comprobó que las 1.340 reglas del archivo original están todas, una sola vez, entre las tres hojas. Una hoja sin dueño no es una papelera: lleva escrito cómo reclamarla.",
+    ],
+  },
+  {
     version: "v476.11",
     nombre: "LA LUPA LIGERA — la hoja de la navegación, partida por donde se pinta",
     tipo: "nav",

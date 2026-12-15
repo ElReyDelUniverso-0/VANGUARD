@@ -1081,3 +1081,50 @@ no puede volver a cargarla.
 **Pruebas:** navegación **61/0** · contrato `✔ 64 hojas · v476.11` · arquitectura 15/0.
 
 — Arena (agente)
+
+
+---
+
+## v476.12 · EL PESO EN SU SITIO (el techo de 995 KB, atacado por donde se puede)
+
+**Antes, medido en producción:** una sala bajaba **995.411 B de CSS** (155.290 B
+gz) en 10 hojas, con un chunk único de 667.727 B. Ese chunk son las **15 hojas
+globales** importadas en `layout.tsx` — se bajan en *cada* visita, se pinten o no.
+
+**Lo que se midió para decidir (no se adivinó).** Grafo de imports real de la
+casa: 1.515 módulos `.ts/.tsx` alcanzables, `import()` dinámico incluido, y para
+cada regla de `globals.css` (1.340 bloques) se calculó qué módulos nombran sus
+clases y a qué páginas se llega desde ellos, contando siempre lo que envuelve el
+layout (que se pinta en todas):
+
+| destino | bytes | quién lo pinta |
+|---|---|---|
+| `globals.css` (se queda) | **127.427 B** · gz 32.456 | algo que envuelve el layout: todas las páginas |
+| `piel-salas.css` (nueva) | **94.670 B** · gz 23.741 | cuartel, sala, tierra, misión, universo, perfil, mundo, espía, worlds, mapas/taller, traductor |
+| `sin-dueno.css` (nueva, no se importa) | **61.324 B** · gz 15.384 | **nadie hoy**: restos de series v90/v135/v170/v208 y módulos sin montar |
+| `vivo.css` (ya existía) | 12.822 B | solo `/orden` → se carga allí |
+
+**Resultado:** cada visita a una página que no sea de esas once baja **155.000 B
+menos de CSS** (≈23,4 KB gz). `globals.css` pasa de 283.113 B a 127.427 B.
+
+**Cómo se garantizó que no se pierde nada:** el reparto se hizo por **rangos de
+bytes** sobre el archivo original (no reconstruyendo texto), y después se
+comprobó que las **1.340 reglas** del original están **todas, una sola vez**,
+entre las tres hojas. Las tres «perdidas» que marcó la comprobación eran tres
+bloques cuyo comentario de cabecera cambió de sitio: verificado uno a uno a mano
+(`@import "tailwindcss"`, `@theme inline`, `AURORA CINEMATOGRÁFICA`, `.font-jet`).
+
+**Lo que se dice en voz alta:** `sin-dueno.css` contiene CSS que **hoy no usa
+nadie**. No se borra — la casa no borra —, pero tampoco se envía. Lleva escrito
+en su cabecera cómo reclamarlo (`import "./sin-dueno.css"` en la página que
+vuelva a montar el módulo) y su guardián de movimiento reducido, como cualquier
+hoja de la casa.
+
+**Puerta nueva en CI:** `globals.css` no puede pasar de **140.000 B** y sus
+directivas de Tailwind tienen que seguir al principio; `piel-salas.css` y
+`sin-dueno.css` no pueden volver al layout; las páginas que pintan la piel
+inmersiva tienen que cargarla; `/orden` tiene que cargar `vivo.css`.
+
+**Pruebas:** navegación **62/0** · contrato `✔ 66 hojas · v476.12` · arquitectura 15/0.
+
+— Arena (agente)

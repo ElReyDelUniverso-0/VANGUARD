@@ -777,6 +777,36 @@ await verificar("v476.11 · LA LUPA LIGERA: la hoja global no lleva lo que solo 
   afirmar(!/navegador-hoja\.css/.test(layout), "la hoja del navegador volvió al layout global");
 });
 
+
+await verificar("v476.12 · EL PESO EN SU SITIO: globals.css no lleva lo que solo pintan unas salas", () => {
+  const globals = readFileSync(join(RAIZ, "src", "app", "globals.css"), "utf8");
+  // Tope medido: 127.427 B el día que se partió. 140.000 deja aire y frena la deriva.
+  const bytes = Buffer.byteLength(globals, "utf8");
+  afirmar(bytes <= 140_000, `globals.css engordó a ${bytes} B (tope 140.000): eso lo baja cada visita`);
+  // Las directivas de Tailwind se quedan donde tienen que estar: al principio.
+  afirmar(/^\/\*[\s\S]*?\*\/\s*@import "tailwindcss"/.test(globals), "globals.css perdió @import \"tailwindcss\" o lo movió de sitio");
+  afirmar(/@theme inline/.test(globals), "globals.css perdió @theme inline");
+  // La piel de las salas vive fuera y conduce con las páginas que la pintan.
+  for (const f of ["piel-salas.css", "sin-dueno.css"]) {
+    afirmar(existsSync(join(RAIZ, "src", "app", f)), `falta ${f}: la casa no borra, muda`);
+  }
+  afirmar(!/piel-salas\.css/.test(readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8")),
+    "la piel de las salas volvió al layout: la bajaría todo el mundo otra vez");
+  afirmar(!/sin-dueno\.css/.test(readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8")),
+    "la hoja sin dueño volvió al layout");
+  for (const pag of ["cuartel/page.tsx", "sala/[clave]/page.tsx", "tierra/page.tsx"]) {
+    const t = readFileSync(join(RAIZ, "src", "app", pag), "utf8");
+    afirmar(/piel-salas\.css/.test(t), `${pag} pinta la piel de las salas y no la carga`);
+  }
+  // Y lo que se sacó sigue existiendo byte a byte: la hoja sin dueño tiene su aviso.
+  const sin = readFileSync(join(RAIZ, "src", "app", "sin-dueno.css"), "utf8");
+  afirmar(/no tiene dueño|sin dueño/i.test(sin), "la hoja sin dueño no explica por qué no se envía");
+  afirmar(/prefers-reduced-motion/.test(sin), "la hoja sin dueño anima y no respeta el movimiento reducido");
+  // vivo.css: solo /orden
+  afirmar(!/import\s+["'][^"']*vivo\.css["']/.test(readFileSync(join(RAIZ, "src", "app", "layout.tsx"), "utf8")), "vivo.css volvió al layout");
+  afirmar(/vivo\.css/.test(readFileSync(join(RAIZ, "src", "app", "orden", "page.tsx"), "utf8")), "/orden perdió su piel viva");
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

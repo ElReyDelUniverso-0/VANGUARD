@@ -9,6 +9,8 @@ import { PERSONALIZACION_TOTAL, PIEZAS_CARNET_TOTAL } from "@/lib/perfil-jugador
 import { PerfilJugadorCarga } from "@/components/vanguard/perfil-jugador-carga";
 import type { EnlaceContextual } from "@/lib/nucleo/tipos";
 import { PortadaSala } from "@/components/vanguard/portada-sala";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
 
 // ============================================================
 // v367.6 EL PERFIL DEL JUGADOR — /perfil

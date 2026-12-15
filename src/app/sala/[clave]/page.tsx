@@ -16,6 +16,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Cuartel from "@/app/cuartel/page";
 import { CONSTELACIONES } from "@/lib/vanguard/mapa-salas";
+// v476.12 · su piel inmersiva viaja con esta página, no con toda la casa.
+import "@/app/piel-salas.css";
 
 const POR_CLAVE = new Map(
   CONSTELACIONES.flatMap((c) => c.salas.map((s) => [s.clave, { sala: s, constelacion: c }] as const)),

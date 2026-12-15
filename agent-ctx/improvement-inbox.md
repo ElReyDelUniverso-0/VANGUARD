@@ -1633,3 +1633,22 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
   identidad lo cuenta por hoja.
 - Los tokens `--nv-*` están duplicados a propósito en las dos hojas (mismos
   valores): una hoja no puede depender de la otra para pintarse.
+
+## v476.12 · DÓNDE VA CADA CSS (leer antes de añadir una hoja)
+- `src/app/globals.css` se carga en `layout.tsx` ⇒ **en cada visita a cada
+  página**. Solo va ahí lo que se pinta en todas partes. **Tope vigilado:
+  140.000 B** (hoy 127.427 B).
+- `src/app/piel-salas.css` ⇒ piel de las salas inmersivas. Se importa en las
+  páginas que la pintan (cuartel, sala, tierra, misión, universo, perfil, mundo,
+  espía, worlds, mapas/taller, traductor). Si añades una sala de ese estilo,
+  impórtala allí.
+- `src/app/sin-dueno.css` ⇒ CSS que hoy no usa ningún módulo alcanzable. **No se
+  importa en ningún sitio** y no se borra: si vuelve el módulo, se importa en su
+  página y las pieles vuelven tal cual.
+- `src/app/vivo.css` ⇒ solo `/orden`.
+- Cada hoja que anime necesita SU bloque `prefers-reduced-motion` (el contrato de
+  identidad cuenta por hoja, no por proyecto).
+- Método repetible: grafo de imports real (con `import()` dinámico) → qué
+  módulos nombran cada clase → a qué páginas se llega desde ellos → mover solo lo
+  que no toca el layout. Y comprobar el reparto por rangos de bytes, no
+  reconstruyendo el archivo a mano.
