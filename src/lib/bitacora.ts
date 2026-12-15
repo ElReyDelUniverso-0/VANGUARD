@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.4",
+    nombre: "EL CONTRATO DE IDENTIDAD — las estéticas dejan de pelearse",
+    tipo: "nav",
+    hitos: [
+      "En una semana entraron tres menús distintos en la portada y la casa tenía, de verdad, diecinueve oros heredados y doce hojas de estilo que animaban sin respetar a quien pide menos movimiento. No era falta de gusto: era que nadie había escrito cuál es el oro de la casa. Ahora está escrito, con los hex leídos del propio CSS — tres oros con su dueño (el oro madre de las salas, el del navegador y el champán de la presentación), un teal de dato, un cian de foco y un rojo que solo puede ser de alerta.",
+      "La deuda se declara en vez de borrarse: los diecinueve oros heredados quedan inventariados con su archivo y congelados. Un oro NUEVO hace fallar el CI; la lista solo puede encogerse. Y las doce hojas que animaban a espaldas de la accesibilidad ya tienen su apagador: el movimiento se apaga, el contenido nunca.",
+      "Y una comprobación que corre en cada release: el contrato no puede mentir. Si declara un color que no existe en el CSS, si alguien cuela un cuarto oro, si una hoja anima sin apagador o si la casa pide una tipografía a un CDN, el release no sale.",
+    ],
+  },
+  {
     version: "v476.3",
     nombre: "HOY EN VANGUARD — la edición del día que se comparte sola",
     tipo: "tecno",

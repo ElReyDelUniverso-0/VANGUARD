@@ -623,6 +623,19 @@ await verificar("la edición está en la casa: ruta viva, censo al día, feed y 
   afirmar(!/nv-capa-portada|BotonMenuUniversal/.test(portada), "al enlazar la edición se coló una capa de menú (D1)");
 });
 
+await verificar("v476.4 · el contrato de identidad se cumple de verdad (se ejecuta la puerta)", () => {
+  afirmar(existsSync(join(RAIZ, "docs", "IDENTIDAD.md")), "no existe el contrato de identidad");
+  afirmar(existsSync(join(RAIZ, "tools", "identidad", "contrato.mjs")), "no existe la puerta del contrato");
+  const r = spawnSync(process.execPath, [join(RAIZ, "tools", "identidad", "contrato.mjs"), "--comprobar"], { encoding: "utf8" });
+  afirmar(r.status === 0, `el contrato falla: ${(r.stderr || r.stdout || "").trim().split("\n").slice(0, 3).join(" / ")}`);
+  const doc = readFileSync(join(RAIZ, "docs", "IDENTIDAD.md"), "utf8");
+  afirmar(/## 2b\. LA DEUDA DECLARADA/.test(doc), "la deuda de oros no está declarada");
+  afirmar(/#e8c56a/.test(doc) && /#f6c453/.test(doc) && /#dfc18c/.test(doc), "el contrato no declara los tres oros");
+  afirmar(/COORDINACION\.md/.test(doc), "el contrato no dice dónde se propone un cambio");
+  const tablero = readFileSync(join(RAIZ, "COORDINACION.md"), "utf8");
+  afirmar(/IDENTIDAD\.md/.test(tablero), "el tablero no remite al contrato (aceptación de T7)");
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

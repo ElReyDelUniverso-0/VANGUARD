@@ -159,3 +159,9 @@ a.vx-li-tarjeta:hover { border-color: rgba(94, 234, 212, 0.5); }
 }
 :where(.vx-li-texto, .vx-li-nota, .vx-li-ficha, .vx-li-caja, .vx-li-lista, .vx-li-aviso, .vx-li-fuentes) a:not([class]):hover,
 .vx-pl:has(.vx-li-nav) :where(.vx-pl-sub, .vx-pl-fuente) a:not([class]):hover { text-decoration-color: currentColor; }
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

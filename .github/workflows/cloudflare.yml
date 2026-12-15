@@ -63,6 +63,8 @@ jobs:
           node scripts/pruebas-navegacion.mjs
           # v476.2 · el canal entre agentes no se puede quedar viejo en silencio
           node tools/tablon.mjs --comprobar
+          # v476.4 · la identidad es un contrato, no una costumbre
+          node tools/identidad/contrato.mjs --comprobar
 
       - name: Pruebas de plataforma (aviso — fallo preexistente declarado)
         continue-on-error: true

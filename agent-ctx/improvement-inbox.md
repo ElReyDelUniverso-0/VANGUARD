@@ -1584,3 +1584,9 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - Si alguien cambia `Nota` en `src/lib/portada/notas.ts` (campos `titulo/fecha/fuente/resumen/id`), la edición aguanta: solo usa esos cinco. Si añades campos, la edición los ignora hasta que se usen a propósito.
 - `porQueImporta()` es una CUENTA («lo sostienen N medios distintos»), no una opinión. No convertirla en texto editorial: sería inventar.
 - El enlace de la portada (`rb-hero-note` → `.rb-hoy-link`) es un `<a>` suelto, no una capa: D1 sigue intacto y la prueba lo comprueba (`rebirth/inicio.tsx` sin `BotonMenuUniversal`/`nv-capa-portada`).
+
+## v476.4 · EL CONTRATO DE IDENTIDAD (T7)
+- `docs/IDENTIDAD.md` es la ley visual. Si vas a introducir un color, una tipografía o un movimiento que no esté ahí: se propone en COORDINACION.md primero. Un oro nuevo rompe el CI (`tools/identidad/contrato.mjs --comprobar`).
+- Los 19 oros heredados están DECLARADOS en §2b: si tocas una de esas hojas, cámbialo por uno de los tres firmados y borra su fila. La deuda solo baja.
+- Las 12 hojas que animaban sin `prefers-reduced-motion` ya lo respetan (bloque al final de cada una). Si añades keyframes o transiciones a una hoja nueva, copia ese bloque o el CI falla.
+- Regla de móvil que ya era cierta y ahora está escrita: control táctil mínimo 44 px (PR154/PR155).

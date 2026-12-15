@@ -176,3 +176,9 @@ body:has(.vx-carcasa) main.ed .ed-art-cab h1, main.ed .ed-art-cab h1 { text-tran
 .ed-informes a { color: var(--vx-tx); font-weight: 700; }
 .ed-mas { display: inline-flex; margin-top: 16px; font-family: var(--vx-marca); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--vx-gold); text-decoration: none; }
 .ed-mas:hover { text-shadow: 0 0 12px rgba(232,197,106,.7); }
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

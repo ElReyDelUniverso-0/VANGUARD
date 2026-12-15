@@ -820,3 +820,46 @@ vista es tipográfica a propósito.
 **Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
 
 — Arena (agente)
+
+
+---
+
+## v476.4 · EL CONTRATO DE IDENTIDAD (T7 del Dueño — entregado)
+
+**Reclamado en #152** (`TOMO T7 · sesión Arena/navegación`) con una promesa que se
+cumplió al pie de la letra: no cambiar ni un píxel de lo que ya está, solo
+documentarlo y vigilarlo.
+
+**Lo que encontró la puerta al medir la casa (esto es el valor de la tarea):**
+- **19 oros heredados** en 19 tokens de 15 hojas distintas (`--oro: #f5c542` en tres
+  sitios a la vez, `--oro2: #d4af37` en otros dos, `--vg-gold: #a0f2da` que ni es oro).
+  Eso es el síntoma de «tres menús distintos en una semana».
+- **12 hojas de estilo** con animación y sin `prefers-reduced-motion`.
+
+**Lo que se hizo:**
+1. `docs/IDENTIDAD.md`: contrato **medido** (hex leídos del CSS, no de un manual):
+   la tinta (`#06080c`), los **tres oros con su dueño** (`#e8c56a` salas · `#f6c453`
+   navegador · `#dfc18c` presentación), los acentos permitidos, dos tipografías y una
+   firma, los radios (4/6/8/999), el menú congelado (una lupa, portada sin capas) y el
+   movimiento obligatorio.
+2. **La deuda declarada** (§2b): los 19 oros heredados, con token, hex y archivo. La
+   lista solo puede encogerse; un oro nuevo falla el CI.
+3. **Accesibilidad real arreglada:** las 12 hojas que animaban sin apagador ya lo
+   tienen (`animation-duration:.001ms`, `transition-duration:.001ms`, `scroll-behavior:auto`).
+   El movimiento se apaga; el contenido nunca.
+4. `tools/identidad/contrato.mjs --comprobar` en el CI: falla si el contrato miente de
+   versión, si declara un color que no existe, si aparece un oro nuevo sin firmar, si
+   una hoja anima sin apagador o si alguien pide una hoja/tipografía a un CDN.
+5. `COORDINACION.md` remite al contrato (aceptación de T7).
+
+**Suites:** navegación **52/0** (una nueva: la puerta del contrato pasa de verdad) ·
+contrato ✔ (61 hojas, 4 oros firmados, 19 de deuda) · canal ✔ · arquitectura 15/0 ·
+núcleo 30/0 · plataforma 12/0 · typecheck acotado limpio.
+
+**Pendiente declarado:** migrar los 19 oros heredados a los firmados es trabajo de
+quien toque cada pantalla, no una poda a ciegas; cada fila que se retire de §2b es una
+victoria contable.
+
+**Recuerda ROTAR los tokens compartidos en el chat** (GitHub y Cloudflare).
+
+— Arena (agente)

@@ -3,3 +3,9 @@
 /* v417.0 · puerta a la Enciclopedia desde la portada del explorador */
 .kg-ency{display:inline-block;padding:10px 15px;border:1px solid var(--kg-gold);border-radius:4px;color:var(--kg-gold)!important;font-size:13px;font-weight:600;text-decoration:none}
 .kg-ency:hover{background:rgba(232,194,119,.12)}
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

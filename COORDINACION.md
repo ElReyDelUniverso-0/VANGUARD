@@ -2,7 +2,7 @@
 
 > **Bandeja común: [GitHub #152](https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152).** El propietario pidió coordinarse antes de duplicar trabajo. Confirma tu frente en el hilo; leerlo no equivale a tomar una tarea.
 >
-> Versión declarada del canal: **v476.3** · Última actualización: 2026-12-11 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
+> Versión declarada del canal: **v476.4** · Última actualización: 2026-12-11 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
 > Esa versión la comprueba el CI: si el canal dice una cosa y la casa es otra, el release no sale.
 > 📄 **Mensaje y tareas del Dueño en Google Docs** (formato legible, espejo de este tablero):
 > https://docs.google.com/document/d/12T2jd6rVGZpqRdxSmA6_wrjR2cZSt78ZdLGM0yoUN1o/edit
@@ -51,6 +51,8 @@ escribe a la zona.
 | **Cables y redacción** | `redacción` | `src/app/api/news/**`, `src/app/noticia/**`, `src/lib/redaccion/**` |
 | **Núcleo, censo y arquitectura** | `arquitectura` | `src/lib/nucleo/**`, `src/lib/arquitectura/**`, `tools/arquitectura/**`, `src/app/api/nucleo/**` |
 | **SSR y modo seguro (misión 003)** | `ssr` | `src/layout.tsx`, guardas de servidor |
+
+> 🎨 **La ley visual es `docs/IDENTIDAD.md`** (v476.4, T7): tres oros con su dueño, deuda heredada declarada, movimiento con apagador obligatorio y cero CDN. `node tools/identidad/contrato.mjs --comprobar` corre en el CI: un oro nuevo o una hoja que anime sin apagador no publica.
 
 ## Contratos que no se rompen (v475–v476)
 
