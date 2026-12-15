@@ -1,6 +1,4 @@
-// =====================================================    ],
-  },
-  {
+// ============================================================
 // v110.0 MATRIZ 2100 — BITÁCORA DE VANGUARD
 // "Configura las secciones ACTUALIZACIONES que nunca se pusieron"
 // — RESUELTO: registro oficial y honesto de la evolución del
@@ -10,9 +8,7 @@
 // version.ts es la fuente única; si la versión en marcha no
 // tiene entrada, bitacoraViva() la antepone automáticamente
 // (ningún release volverá a ser invisible en la bitácora).
-// =====================================================    ],
-  },
-  {
+// ============================================================
 
 import { APP_VERSION, APP_CODENAME } from "@/lib/version";
 
@@ -25,20 +21,6 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
-<<<<<<< HEAD
-    version: "v476.9",
-    nombre: "LA EDICIÓN HORNEADA — el techo de 10 ms, resuelto de raíz",
-    tipo: "tecno",
-    hitos: [
-      "Medido en producción: el plan del Worker es Free, 10 ms de CPU por petición. Leer y clasificar los diez canales RSS cuesta mucho más, así que /hoy, /hoy/<fecha> y /api/hoy devolvían 503 · error 1102 (y /api/news, que ya existía, también). No era la fecha: era el techo.",
-      "La casa ya tenía escrita la respuesta en docs/LIMITES-Y-TRAFICO.md: hornear en el build lo que no depende del minuto. Ahora la edición se cocina en CI con Node (sin techo de CPU) en src/lib/hoy/edicion-horneada.json, y el Worker solo LEE ese JSON: cero red, cero parseo, cero 1102. Se hornean los últimos 72 h; más allá no hay archivo, y la página lo dice en vez de inventarlo.",
-      "La frescura se paga y se declara: cada edición lleva su hora de horneado, y si la de hoy aún no está en el horno la casa lo avisa en los ocho idiomas. Antes del horno, la edición tuvo memoria corta por isolate (5 min, una sola lectura en vuelo); el código se conserva declarado para el día que el plan suba de CPU.",
-      "Prueba nueva con 400 cables del mismo día para que el agrupamiento no pueda volverse lento sin que nadie se entere.",
-    ],
-  },
-  {
-    version: "v476.8", nombre: "VANGUARD STUDIO — crear en una sola mesa", tipo: "tecno",
-=======
     version: "v476.7",
     nombre: "LA EDICIÓN EN MEMORIA — el 1102 de producción, cazado y cerrado",
     tipo: "tecno",
@@ -50,7 +32,6 @@ export const BITACORA: EntradaBitacora[] = [
   },
   {
     version: "v476.7", nombre: "VANGUARD STUDIO — crear en una sola mesa", tipo: "tecno",
->>>>>>> origin/main
     hitos: [
       "Studio reúne mundos y juegos, diseño y medios, mapas y biblioteca con los editores reales de Vanguard. Las rutas y los proyectos anteriores se conservan; el índice tiene una entrada propia al estudio unificado.",
       "El mismo mundo y el mismo motor de lógica se ven en plano2D o escena3D bajo demanda. Explorador buscable, posición de piezas, deshacer/rehacer, versiones y controles táctiles de prueba. Las vistas3D se liberan al ocultar su pestaña.",
