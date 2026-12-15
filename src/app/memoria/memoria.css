@@ -552,3 +552,9 @@
   .vx-mem-datos > div { grid-template-columns: 100px minmax(0, 1fr); }
   .vx-mem-visor__lienzo { height: 52vh; }
 }
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

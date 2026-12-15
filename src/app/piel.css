@@ -354,3 +354,9 @@ body:has(.vx-carcasa) [class^="fixed bottom-3 left-3"] { display: none !importan
 /* v402.4 — la crónica viaja por WhatsApp */
 .vx-cron-wa { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 16px; padding: 0 18px; border-radius: 8px; background: #25d366; color: #04140a; font-family: var(--font-orbitron, system-ui); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 6px 20px rgba(37,211,102,.22); }
 .vx-cron-wa:hover { filter: brightness(1.08); }
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

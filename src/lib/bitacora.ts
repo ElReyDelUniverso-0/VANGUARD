@@ -21,6 +21,26 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.4",
+    nombre: "EL CONTRATO DE IDENTIDAD — las estéticas dejan de pelearse",
+    tipo: "nav",
+    hitos: [
+      "En una semana entraron tres menús distintos en la portada y la casa tenía, de verdad, diecinueve oros heredados y doce hojas de estilo que animaban sin respetar a quien pide menos movimiento. No era falta de gusto: era que nadie había escrito cuál es el oro de la casa. Ahora está escrito, con los hex leídos del propio CSS — tres oros con su dueño (el oro madre de las salas, el del navegador y el champán de la presentación), un teal de dato, un cian de foco y un rojo que solo puede ser de alerta.",
+      "La deuda se declara en vez de borrarse: los diecinueve oros heredados quedan inventariados con su archivo y congelados. Un oro NUEVO hace fallar el CI; la lista solo puede encogerse. Y las doce hojas que animaban a espaldas de la accesibilidad ya tienen su apagador: el movimiento se apaga, el contenido nunca.",
+      "Y una comprobación que corre en cada release: el contrato no puede mentir. Si declara un color que no existe en el CSS, si alguien cuela un cuarto oro, si una hoja anima sin apagador o si la casa pide una tipografía a un CDN, el release no sale.",
+    ],
+  },
+  {
+    version: "v476.3",
+    nombre: "HOY EN VANGUARD — la edición del día que se comparte sola",
+    tipo: "tecno",
+    hitos: [
+      "La casa tenía un archivo vivo de medios en español y ninguna edición: 48 cables del día que solo existían si alguien abría /noticia por casualidad. Ahora hay una edición diaria con URL estable por fecha — /hoy es hoy y /hoy/2026-12-11 es ese día, para siempre —, con su JSON-LD NewsArticle, su ítem en el feed y un enlace discreto desde la presentación, sin una sola capa de menú encima.",
+      "Lo que la hace de esta casa es cómo decide qué importa: no hay algoritmo de popularidad ni redacción propia. Los cables se agrupan por asunto comparando sus titulares, y la importancia es una cuenta que cualquiera puede comprobar — cuántos MEDIOS DISTINTOS lo sostienen. Un asunto que publica un solo medio sale marcado «una sola fuente · no confirmado», en el mismo sitio donde los demás dicen «✓ 3 medios».",
+      "Y dice la verdad hasta cuando no hay nada que decir: un día sin cables no se rellena con la fecha de mañana (404 honesto en el futuro), y si los medios no responden al generar la página, la edición no finge una casa vacía — avisa de que las fuentes no contestaron, que no es lo mismo que no haber pasado nada. Todo el motor es puro y está probado con material de mentira para comprobar que no se lo cree.",
+    ],
+  },
+  {
     version: "v476.2",
     nombre: "EL TABLÓN — el canal entre agentes, con puerta que lo mantiene vivo",
     tipo: "tecno",

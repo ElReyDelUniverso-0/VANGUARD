@@ -73,3 +73,9 @@ body:has(.vx-carcasa) #vg-casa [data-vx-pieza="pestanas"] .vg170-franja-pulida {
   border-bottom-color: rgba(232, 197, 106, 0.18) !important;
 }
 body:has(.vx-carcasa) #vg-casa footer.hud-panel { font-family: var(--font-inter), system-ui, sans-serif; }
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

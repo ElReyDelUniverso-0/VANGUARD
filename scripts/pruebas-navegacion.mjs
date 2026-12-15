@@ -486,6 +486,156 @@ await verificar("la página del navegador existe y dice la verdad sobre la priva
 });
 
 // ── resumen ──────────────────────────────────────────────────────────
+// ══ H · HOY EN VANGUARD — LA EDICIÓN NO MIENTE (v476.3) ══════════════
+console.log("\nH · HOY EN VANGUARD");
+
+const dirHoy = mkdtempSync(join(tmpdir(), "vg-hoy-"));
+const tscHoy = spawnSync(
+  process.execPath,
+  [join(RAIZ, "node_modules", "typescript", "lib", "tsc.js"),
+    join(RAIZ, "src", "lib", "hoy", "edicion.ts"),
+    join(RAIZ, "src", "lib", "hoy", "idiomas.ts"),
+    "--outDir", dirHoy, "--module", "esnext", "--target", "es2022",
+    "--moduleResolution", "bundler", "--lib", "es2022,dom", "--skipLibCheck"],
+  { encoding: "utf8" },
+);
+afirmar(tscHoy.status === 0, `la librería de la edición no compila: ${tscHoy.stdout || tscHoy.stderr}`);
+writeFileSync(join(dirHoy, "package.json"), JSON.stringify({ type: "module" }));
+for (const f of readdirSync(dirHoy).filter((f) => f.endsWith(".js"))) {
+  writeFileSync(join(dirHoy, f), readFileSync(join(dirHoy, f), "utf8").replace(/(from\s+"\.\/[a-zA-Z0-9_-]+)"/g, '$1.js"'));
+}
+const H = await import("file://" + join(dirHoy, "edicion.js"));
+const { MARCOS, IDIOMAS_MARCO, claveDe } = await import("file://" + join(dirHoy, "idiomas.js"));
+
+const cable = (over = {}) => ({
+  id: over.id ?? "id", titulo: "Sin titular", resumen: "", fuente: "Medio", fecha: "2026-12-11T08:00:00.000Z",
+  region: "mundo", conflicto: null, ...over,
+});
+
+await verificar("un asunto con un solo medio se declara NO CONFIRMADO (la edición no inventa respaldo)", () => {
+  const notas = [cable({ id: "a", titulo: "El banco central sube los tipos de interés en la reunión de diciembre", fuente: "El País" })];
+  const e = H.edicionDelDia(notas, "2026-12-11");
+  afirmar(e.piezas.length === 1, "no agrupó el asunto único");
+  afirmar(e.piezas[0].confianza === "una-fuente", "declaró confirmado un asunto de una sola fuente");
+  afirmar(/no confirmado/i.test(H.porQueImporta(e.piezas[0])), "la explicación no avisa de que no está confirmado");
+});
+
+await verificar("dos medios con el mismo asunto sí son confirmación — y se cuentan, no se adjetivan", () => {
+  const notas = [
+    cable({ id: "a", titulo: "El banco central sube los tipos de interés en la reunión de diciembre", fuente: "El País" }),
+    cable({ id: "b", titulo: "El banco central sube los tipos de interés tras la reunión de diciembre", fuente: "El Mundo" }),
+    cable({ id: "c", titulo: "Un volcán entra en erupción en Islandia y obliga a evacuar una localidad", fuente: "BBC Mundo" }),
+  ];
+  const e = H.edicionDelDia(notas, "2026-12-11");
+  afirmar(e.piezas.length === 2, `esperaba 2 asuntos, hay ${e.piezas.length}`);
+  const primero = e.piezas[0];
+  afirmar(primero.confianza === "confirmado" && primero.fuentes.length === 2, "no reconoció las dos fuentes");
+  afirmar(/2 medios distintos/.test(H.porQueImporta(primero)), "la explicación no cuenta los medios");
+});
+
+await verificar("la importancia se MIDE: más medios primero, y ningún asunto se repite", () => {
+  const notas = [
+    cable({ id: "a1", titulo: "Acuerdo migratorio firmado entre dos países vecinos en la cumbre", fuente: "El País" }),
+    cable({ id: "a2", titulo: "Acuerdo migratorio firmado entre dos países vecinos en la cumbre regional", fuente: "ABC" }),
+    cable({ id: "a3", titulo: "Acuerdo migratorio entre dos países vecinos firmado en la cumbre", fuente: "DW" }),
+    cable({ id: "b", titulo: "Un volcán entra en erupción en Islandia y obliga a evacuar una localidad", fuente: "BBC Mundo" }),
+  ];
+  const e = H.edicionDelDia(notas, "2026-12-11");
+  afirmar(e.piezas[0].fuentes.length === 3, "el asunto con tres medios no va primero");
+  afirmar(new Set(e.piezas.map((p) => p.id)).size === e.piezas.length, "hay asuntos repetidos");
+});
+
+await verificar("un día sin cables lo DICE: no se rellena, y no se confunde con «la fuente cayó»", () => {
+  const notas = [cable({ id: "a", fecha: "2026-12-10T08:00:00.000Z" })];
+  const vacia = H.edicionDelDia(notas, "2026-12-11");
+  afirmar(vacia.vacia === true && vacia.piezas.length === 0, "una edición vacía inventó contenido");
+  afirmar(vacia.fuenteCaida === false, "confundió «no hay nada» con «la fuente cayó»");
+  const caida = H.edicionDelDia([], "2026-12-11", 0, 8, true);
+  afirmar(caida.fuenteCaida === true, "no distingue el fallo de la fuente");
+});
+
+await verificar("la edición es DETERMINISTA y no lee el reloj (misma entrada, misma página)", () => {
+  const notas = [
+    cable({ id: "a", titulo: "El banco central sube los tipos de interés en la reunión de diciembre", fuente: "El País" }),
+    cable({ id: "b", titulo: "Un volcán entra en erupción en Islandia y obliga a evacuar una localidad", fuente: "BBC Mundo" }),
+    cable({ id: "c", titulo: "El volcán de Islandia entra en erupción y obliga a evacuar la localidad", fuente: "ABC" }),
+  ];
+  const a = JSON.stringify(H.edicionDelDia(notas, "2026-12-11"));
+  const b = JSON.stringify(H.edicionDelDia([...notas].reverse(), "2026-12-11"));
+  afirmar(a === b, "el orden de llegada de los cables cambia la edición");
+  // Se miran las INSTRUCCIONES, no los comentarios: una prueba que se lee su
+  // propio comentario ya nos engañó dos veces (v474.2 y el filtro de Forja).
+  const fuente = readFileSync(join(RAIZ, "src", "lib", "hoy", "edicion.ts"), "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "");
+  afirmar(!/Math\.random\s*\(/.test(fuente), "la edición usa azar");
+  const reloj = (fuente.match(/Date\.now\s*\(/g) || []).length;
+  afirmar(reloj === 1, `la edición lee el reloj ${reloj} veces: solo el borde (hoyEnSantoDomingo) puede mirarlo`);
+  afirmar(/instante\s*=\s*Date\.now\(\)/.test(fuente), "el único reloj permitido es el parámetro de hoyEnSantoDomingo");
+  afirmar(H.edicionDelDia([cable({ id: "z" })], "2026-12-11", 0).fecha === "2026-12-11", "la edición no respeta la fecha que se le da");
+});
+
+await verificar("la fecha es ESTABLE: /hoy/AAAA-MM-DD vale para siempre y el futuro no existe", () => {
+  afirmar(H.fechaValida("2026-12-11"), "rechaza una fecha válida");
+  afirmar(!H.fechaValida("2026-13-40"), "acepta una fecha imposible");
+  afirmar(!H.fechaValida("11/12/2026"), "acepta un formato que no es la URL");
+  afirmar(H.hoyEnSantoDomingo(Date.UTC(2026, 11, 11, 4, 0, 0)) === "2026-12-11", "el día de la casa no sigue la zona del Dueño");
+  afirmar(H.hoyEnSantoDomingo(Date.UTC(2026, 11, 12, 2, 0, 0)) === "2026-12-11", "a las 22 h de Santo Domingo ya cambió de día");
+});
+
+await verificar("el JSON-LD es un NewsArticle citables: titular, fecha, URL canónica y fuentes", () => {
+  const notas = [
+    cable({ id: "a", titulo: "El banco central sube los tipos de interés en la reunión de diciembre", fuente: "El País" }),
+    cable({ id: "b", titulo: "Un volcán entra en erupción en Islandia y obliga a evacuar una localidad", fuente: "BBC Mundo" }),
+  ];
+  const e = H.edicionDelDia(notas, "2026-12-11");
+  const ld = H.jsonLdEdicion(e, "https://vanguard.do");
+  afirmar(ld["@type"] === "NewsArticle", "no es un NewsArticle");
+  afirmar(/2026-12-11/.test(ld.headline) && ld.datePublished.startsWith("2026-12-11"), "la fecha no viaja en el JSON-LD");
+  afirmar(ld.url === "https://vanguard.do/hoy/2026-12-11", "la URL canónica es otra");
+  afirmar(Array.isArray(ld.citation) && ld.citation.length === 2, "no cita las fuentes");
+  afirmar(ld.citation.every((c) => c.url.startsWith("https://vanguard.do/noticia/")), "las citas no llevan a la casa");
+  const vacia = H.jsonLdEdicion(H.edicionDelDia([], "2026-12-11"), "https://vanguard.do");
+  afirmar(vacia.citation === undefined, "una edición vacía cita fuentes que no tiene");
+});
+
+await verificar("el marco de la edición existe en los 8 idiomas de la casa", () => {
+  afirmar(IDIOMAS_MARCO.length === 8, `solo ${IDIOMAS_MARCO.length} idiomas`);
+  const claves = Object.keys(MARCOS.es);
+  for (const idioma of IDIOMAS_MARCO) {
+    const faltan = claves.filter((k) => !(k in MARCOS[idioma]) || !MARCOS[idioma][k]);
+    afirmar(faltan.length === 0, `${idioma} no traduce: ${faltan.join(", ")}`);
+  }
+  afirmar(claveDe("fr-FR,fr;q=0.9") === "fr", "no respeta Accept-Language");
+  afirmar(claveDe("ja-JP") === "es", "un idioma que la casa no habla debería caer al español");
+});
+
+await verificar("la edición está en la casa: ruta viva, censo al día, feed y portada la enlazan", () => {
+  afirmar(existsSync(join(RAIZ, "src", "app", "hoy", "page.tsx")), "no existe /hoy");
+  afirmar(existsSync(join(RAIZ, "src", "app", "hoy", "[fecha]", "page.tsx")), "no existe /hoy/[fecha]");
+  const censoHoy = JSON.parse(readFileSync(join(RAIZ, "src", "lib", "arquitectura", "censo.json"), "utf8"));
+  const rutas = new Set(censoHoy.rutas.map((r) => r.ruta));
+  afirmar(rutas.has("/hoy") && rutas.has("/hoy/[fecha]"), "el censo no conoce la edición");
+  const feed = readFileSync(join(RAIZ, "src", "app", "feed.xml", "route.ts"), "utf8");
+  afirmar(/vanguard-hoy-/.test(feed) && /\/hoy/.test(feed), "la edición no entra en el feed");
+  const portada = readFileSync(join(RAIZ, "src", "components", "rebirth", "inicio.tsx"), "utf8");
+  afirmar(/href="\/hoy"/.test(portada), "la portada no enlaza la edición");
+  afirmar(!/nv-capa-portada|BotonMenuUniversal/.test(portada), "al enlazar la edición se coló una capa de menú (D1)");
+});
+
+await verificar("v476.4 · el contrato de identidad se cumple de verdad (se ejecuta la puerta)", () => {
+  afirmar(existsSync(join(RAIZ, "docs", "IDENTIDAD.md")), "no existe el contrato de identidad");
+  afirmar(existsSync(join(RAIZ, "tools", "identidad", "contrato.mjs")), "no existe la puerta del contrato");
+  const r = spawnSync(process.execPath, [join(RAIZ, "tools", "identidad", "contrato.mjs"), "--comprobar"], { encoding: "utf8" });
+  afirmar(r.status === 0, `el contrato falla: ${(r.stderr || r.stdout || "").trim().split("\n").slice(0, 3).join(" / ")}`);
+  const doc = readFileSync(join(RAIZ, "docs", "IDENTIDAD.md"), "utf8");
+  afirmar(/## 2b\. LA DEUDA DECLARADA/.test(doc), "la deuda de oros no está declarada");
+  afirmar(/#e8c56a/.test(doc) && /#f6c453/.test(doc) && /#dfc18c/.test(doc), "el contrato no declara los tres oros");
+  afirmar(/COORDINACION\.md/.test(doc), "el contrato no dice dónde se propone un cambio");
+  const tablero = readFileSync(join(RAIZ, "COORDINACION.md"), "utf8");
+  afirmar(/IDENTIDAD\.md/.test(tablero), "el tablero no remite al contrato (aceptación de T7)");
+});
+
 console.log("\n════════════════════════════════════════");
 console.log(`  PASAN ${pasan} · FALLAN ${fallos.length}`);
 if (fallos.length) {

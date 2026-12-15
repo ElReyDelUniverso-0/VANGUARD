@@ -165,3 +165,9 @@
 .fj-bitacora div { padding: 6px 0; border-bottom: 1px solid var(--linea); }
 .fj-bitacora b { color: var(--tx); }
 .fj-normas { margin: 0; padding-left: 18px; color: var(--tx2); font-size: 13.5px; line-height: 1.55; display: grid; gap: 4px; }
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

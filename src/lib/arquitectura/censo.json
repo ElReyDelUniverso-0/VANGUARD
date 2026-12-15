@@ -1,13 +1,13 @@
 {
   "version": "v412.0",
   "fecha": "2026-12-15",
-  "paginas": 222,
+  "paginas": 224,
   "rutasApi": 149,
-  "total": 371,
-  "bienConectadas": 209,
+  "total": 373,
+  "bienConectadas": 211,
   "huerfanas": [],
-  "paginasConReferencias": 222,
-  "mediaReferencias": 14.07,
+  "paginasConReferencias": 224,
+  "mediaReferencias": 13.98,
   "rutas": [
     {
       "ruta": "/",
@@ -2535,6 +2535,26 @@
       ]
     },
     {
+      "ruta": "/hoy",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "app/hoy/[fecha]/page.tsx",
+        "app/hoy/edicion-vista.tsx",
+        "components/rebirth/inicio.tsx"
+      ]
+    },
+    {
+      "ruta": "/hoy/[fecha]",
+      "tipo": "pagina",
+      "referencias": 3,
+      "desde": [
+        "app/hoy/edicion-vista.tsx",
+        "app/hoy/page.tsx",
+        "components/rebirth/inicio.tsx"
+      ]
+    },
+    {
       "ruta": "/informacion",
       "tipo": "pagina",
       "referencias": 5,
@@ -3255,18 +3275,18 @@
     {
       "ruta": "/navegador",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
+        "app/hoy/edicion-vista.tsx",
         "components/navegador/franja.tsx",
         "components/navegador/menu-universal.tsx",
-        "components/navegador/navegador-cliente.tsx",
-        "lib/nucleo/registro.ts"
+        "components/navegador/navegador-cliente.tsx"
       ]
     },
     {
       "ruta": "/noticia/[id]",
       "tipo": "pagina",
-      "referencias": 33,
+      "referencias": 34,
       "desde": [
         "app/audios/emisora-cliente.tsx",
         "app/conflicto/[tag]/page.tsx",

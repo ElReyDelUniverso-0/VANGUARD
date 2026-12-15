@@ -66,7 +66,7 @@ export function RebirthHome({ catalogo }: { catalogo: PiezaCatalogo[] }) {
           <h1 id="rb-titulo">La curiosidad<br />abre <em>universos.</em></h1>
           <p className="rb-lead">Explora el mundo. Construye lo que imaginas.<br />Encuentra a quienes ven más allá.</p>
           <div className="rb-actions"><a className="rb-primary" href="#espacios">Explorar Vanguard <span>↗</span></a><a className="rb-secondary" href="/estudio">Empieza a crear <span>＋</span></a><button type="button" className="rb-sorpresa" onClick={sorprender}><b aria-hidden="true">✦</b> Sorpréndeme</button></div>
-          <p className="rb-hero-note">Ocho espacios conectados. Tu siguiente idea empieza aquí.</p>
+          <p className="rb-hero-note">Ocho espacios conectados. Tu siguiente idea empieza aquí. <a className="rb-hoy-link" href="/hoy">La edición de hoy ↗</a></p>
         </div>
         <a href="/zona-cero" className="rb-eye-scene" aria-label="Entrar en Zona Cero, el ojo de Vanguard">
           <div className="rb-orbit rb-orbit-one" /><div className="rb-orbit rb-orbit-two" />

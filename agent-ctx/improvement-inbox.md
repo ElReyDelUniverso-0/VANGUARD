@@ -1578,3 +1578,15 @@ Notas: Por orden directa del Dueño: «comunícate con los otros agentes, envía
 - El buzón se anota con `node tools/tablon.mjs --para "Agente X" "texto"`: firma automática (autor, fecha, versión, commit). No se edita el mensaje de otro; se responde debajo.
 - Fecha: el reloj del contenedor puede ir desfasado del Dueño — `TABLON_FECHA=YYYY-MM-DD` lo fija.
 - Pendiente declarado: los mensajes llevan `COMMIT: local` cuando se escriben en el mismo commit que los publica (no se puede conocer el sha de uno mismo antes de existir). Si un mensaje se refiere a un commit anterior, se pone el sha real.
+
+## v476.3 · HOY EN VANGUARD (T2)
+- `/hoy` y `/hoy/[fecha]` son de `navegación` mientras no haya otro agente de producto: la lib pura vive en `src/lib/hoy/` y NO importa la portada (tipo estructural propio) para que las pruebas la compilen sola.
+- Si alguien cambia `Nota` en `src/lib/portada/notas.ts` (campos `titulo/fecha/fuente/resumen/id`), la edición aguanta: solo usa esos cinco. Si añades campos, la edición los ignora hasta que se usen a propósito.
+- `porQueImporta()` es una CUENTA («lo sostienen N medios distintos»), no una opinión. No convertirla en texto editorial: sería inventar.
+- El enlace de la portada (`rb-hero-note` → `.rb-hoy-link`) es un `<a>` suelto, no una capa: D1 sigue intacto y la prueba lo comprueba (`rebirth/inicio.tsx` sin `BotonMenuUniversal`/`nv-capa-portada`).
+
+## v476.4 · EL CONTRATO DE IDENTIDAD (T7)
+- `docs/IDENTIDAD.md` es la ley visual. Si vas a introducir un color, una tipografía o un movimiento que no esté ahí: se propone en COORDINACION.md primero. Un oro nuevo rompe el CI (`tools/identidad/contrato.mjs --comprobar`).
+- Los 19 oros heredados están DECLARADOS en §2b: si tocas una de esas hojas, cámbialo por uno de los tres firmados y borra su fila. La deuda solo baja.
+- Las 12 hojas que animaban sin `prefers-reduced-motion` ya lo respetan (bloque al final de cada una). Si añades keyframes o transiciones a una hoja nueva, copia ese bloque o el CI falla.
+- Regla de móvil que ya era cierta y ahora está escrita: control táctil mínimo 44 px (PR154/PR155).

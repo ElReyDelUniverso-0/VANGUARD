@@ -295,3 +295,9 @@ a.vx-pl-chip:hover { color: var(--pl-tinta); border-color: rgba(94, 234, 212, 0.
   color: #04211c;
   background: var(--pl-acento);
 }
+
+/* v476.4 · T7 · el apagador de movimiento (contrato de identidad, §6).
+   La casa respeta a quien pide menos movimiento: se apaga la animación, no el contenido. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
