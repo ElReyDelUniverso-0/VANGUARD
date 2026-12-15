@@ -10,6 +10,10 @@ name: Peso — auditoría del bundle (NO publica)
 
 on:
   workflow_dispatch: {}
+  # v476.12 VN-5 · LA ESCOBA PERMANENTE: cada lunes se mide la casa y, si el
+  # margen se estrecha (Total Upload > 55 MiB), el workflow FALLA y se ve.
+  schedule:
+    - cron: "17 6 * * 1"
 
 jobs:
   medir:
@@ -62,3 +66,17 @@ jobs:
           grep -iE "Total Upload" /tmp/peso.log || true
           echo "Techo actual: 65.536 KiB (64 MiB sin comprimir)"
           echo "Margen = 65.536 − Total Upload (en KiB)"
+
+      - name: ESCOBA — fallar si el margen se estrecha (> 55 MiB)
+        run: |
+          LINEA=$(grep -iE "Total Upload" /tmp/peso.log | tail -1)
+          echo "línea medida: $LINEA"
+          NUM=$(echo "$LINEA" | grep -oiE "[0-9]+([.,][0-9]+)?" | head -1 | tr ',' '.')
+          if [ -z "$NUM" ]; then echo "⚠ no se pudo leer el Total Upload — no se falla por ceguera propia"; exit 0; fi
+          if echo "$LINEA" | grep -qi "MiB"; then KIB=$(python3 -c "print(int(float('$NUM')*1024))"); else KIB=$(python3 -c "print(int(float('$NUM')))"); fi
+          echo "Total Upload = ${KIB} KiB · umbral de la escoba: 56320 KiB (55 MiB)"
+          if [ "$KIB" -gt 56320 ]; then
+            echo "✖ LA ESCOBA FALLA: el bundle supera 55 MiB — el margen contra 64 MiB se está comiendo. Ver docs/ARCHIVO.md §1."
+            exit 1
+          fi
+          echo "✓ margen sano"

@@ -206,6 +206,32 @@ export default function TransparenciaPage() {
         </div>
       </section>
 
+      {/* ── El archivo declarado ── */}
+      <section className="mt-12">
+        <h2 className="text-lg tracking-[0.25em] text-cyan-hud uppercase">El archivo declarado</h2>
+        <p className="mt-3 max-w-2xl text-sm text-zinc-400">
+          Nada se borra en esta casa: lo superado se DECLARA. El inventario público
+          de peso, vida y muerte vive en{" "}
+          <a
+            href="https://github.com/ElReyDelUniverso-0/VANGUARD/blob/main/docs/ARCHIVO.md"
+            className="text-cyan-hud underline underline-offset-2"
+          >
+            docs/ARCHIVO.md
+          </a>
+          : qué pesa y cuánto (bundle medido: 49,81 de 64 MiB, 77,8 %), qué PARECE
+          muerto y no lo es (con su evidencia), qué está declarado ARCHIVO (hoy:
+          nada — y se dice) y qué está bajo vigilancia. La escoba es permanente:
+          cada lunes se mide la casa y el workflow falla si el margen se estrecha.
+        </p>
+        <div className="mt-4">
+          <FuenteYFecha
+            fuente="docs/ARCHIVO.md y docs/PESO-DEL-WORKER.md — medidas del workflow «Peso — auditoría del bundle» (.github/workflows/peso.yml)"
+            publicado="2026-12-15"
+            nota="Los números son del build de auditoría reproducible; el grafo y el censo aportan las evidencias de vida y muerte. Nada se declara sin prueba."
+          />
+        </div>
+      </section>
+
       <footer className="mt-12 border-t border-zinc-800 pt-6">
         <p className="text-xs text-zinc-500">
           VANGUARD · {APP_VERSION} · esta página es la promesa {""}

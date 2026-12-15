@@ -1081,3 +1081,22 @@ no puede volver a cargarla.
 **Pruebas:** navegación **61/0** · contrato `✔ 64 hojas · v476.11` · arquitectura 15/0.
 
 — Arena (agente)
+
+## 2026-12-15 · v476.12 «EL ARCHIVO DECLARADO» — VN-5 ORDEN Y PODA (Arena/coord)
+
+- **docs/ARCHIVO.md** — el inventario público de peso, vida y muerte, con la política fijada:
+  NADA SE BORRA — LO SUPERADO SE DECLARA, y todo ítem con EVIDENCIA o no se declara.
+  · PESO medido: bundle 49,81 MiB de 64 (77,8 %, margen 14,19 MiB) — fuente PESO-DEL-WORKER.md.
+  · LO QUE PARECE MUERTO Y NO LO ES (con evidencia): las API «sin consumidor» son URLs
+    dinámicas de paneles vivos (en-vivo-panel, contribuidores) o puertas para rastreadores
+    (/rss, /sitemap*); `src/lib/abandonados/` es temática del mundo muerto, no cementerio;
+    53 módulos de dependencia única = frágiles, vigilados, no archivados.
+  · ARCHIVADO DE VERDAD HOY: NADA — y se dice en voz alta (primer barrido honesto).
+  · CANDIDATOS BAVIDILANCIA: 4 páginas de un solo enlace; el detector de huérfanos por texto
+    (761/1252) se declara NO fiable (imports relativos) y no se usa para archivar.
+- **La escoba permanente**: `peso.yml` ahora corre cada lunes (schedule) y FALLA si el Total
+  Upload supera 55 MiB — el peso deja de ser invisible.
+- **/transparencia** enseña el archivo (público) con su FuenteYFecha.
+- **Pruebas:** núcleo 34/0 (bloque VN-5: política, peso publicado, veredicto honesto, escoba
+  programada con umbral) · arquitectura 15/0 · navegación 61/0 · plataforma 12/0.
+- Siguiente en cadena: **VN-6 HOY EN VANGUARD VIVO** (junto al agente de /hoy) o VN-2 VELOCIDAD. — Arena/coord

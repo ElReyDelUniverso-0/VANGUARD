@@ -161,6 +161,23 @@ async function parteA() {
     afirmar(!/jamás sale del aparato/i.test(pagina), "la página promete una búsqueda local que no existe");
   });
 
+  await verificar("v476.12 VN-5 · el archivo declarado: inventario público y escoba permanente del peso", () => {
+    const archivo = readFileSync(join(RAIZ, "docs/ARCHIVO.md"), "utf8");
+    const pagina = readFileSync(join(RAIZ, "src/app/transparencia/page.tsx"), "utf8");
+    const peso = readFileSync(join(RAIZ, ".github/workflows/peso.yml"), "utf8");
+    // nada se borra: lo superado se declara, con evidencia
+    afirmar(archivo.includes("NADA SE BORRA"), "docs/ARCHIVO.md no fija la política del archivo");
+    afirmar(archivo.includes("49,81"), "el inventario no publica el peso medido de la casa");
+    afirmar(archivo.includes("Nada."), "el inventario no declara en voz alta qué está archivado hoy");
+    // lo que parece muerto y no lo es, con evidencia (nada de falsos positivos)
+    afirmar(archivo.includes("PARECE MUERTO Y NO LO ES"), "falta el veredicto honesto de lo que solo parece muerto");
+    // la escoba es permanente: programada y con umbral que falla
+    afirmar(peso.includes("schedule:"), "la escoba del peso no está programada (sigue siendo manual)");
+    afirmar(peso.includes("56320"), "la escoba del peso no tiene umbral de fallo");
+    // el listado es PÚBLICO: la transparencia lo enseña
+    afirmar(pagina.includes("ARCHIVO.md"), "/transparencia no publica el archivo declarado");
+  });
+
   await verificar("cada ruta del censo existe de verdad en src/app/", () => {
     for (const r of rutas) {
       const rel = r === "/" ? "src/app/page.tsx" : `src/app${r}/page.tsx`;
