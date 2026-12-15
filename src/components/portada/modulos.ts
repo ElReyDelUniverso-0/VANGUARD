@@ -82,7 +82,7 @@ export const MODULOS: Modulo[] = [
     nav: "/mundos",
     img: "/imagenes-reales/satelite.jpg",
     gancho: "El mapa, el atlas, los 200 países con sus medidas, las potencias con su arsenal y los rostros que firman las decisiones. Antes eran dos módulos (Terreno e Inteligencia) que se miraban de espaldas.",
-    destacadas: ["/mapas", "/mapas/taller", "/mundos", "/mundo", "/tierra", "/rostros"],
+    destacadas: ["/mapas", "/mapas/indice", "/mundos", "/mundo", "/tierra", "/rostros"],
     pestanas: [
             { href: "/mundo-muerto", label: "El Mundo Muerto", img: "/imagenes-reales/mundo-muerto.jpg", txt: "Un esqueleto humano en 3D, hueso a hueso, con trece módulos crudos: trata de personas, rutas de órganos, depredadores, pena de muerte, periodistas asesinados, sobredosis, suicidio, feminicidios, migrantes… Cada cifra con su fuente." },
             { href: "/global-danger", label: "Global Danger", img: "/imagenes-reales/satelite.jpg", txt: "El observatorio mundial de riesgos: mapa en vivo, contaminación, brotes, hambre, desastres, ambiente y recursos, cada cifra con fecha, fuente y método." },
@@ -109,7 +109,6 @@ export const MODULOS: Modulo[] = [
       { href: "/datos-mundiales", label: "Datos del mundo", img: "/imagenes-reales/dubai.jpg", txt: "52 indicadores de 200 países, cada uno con su fuente y su año." },
             { href: "/pulso-mundial", label: "Pulso mundial", img: "/imagenes-reales/satelite.jpg", txt: "Indicadores del Banco Mundial y la cronología del planeta." },
             { href: "/infraestructura", label: "Atlas infraestructura", img: "/imagenes-reales/satelite.jpg", txt: "Aeropuertos, puertos, puentes, presas, centrales y edificios emblemáticos: el catálogo mundial con sus nueve campos por obra." },
-            { href: "/mapas/taller", label: "Taller de mapas", img: "/imagenes-reales/satelite.jpg", txt: "Crea un mapa 2D o 3D con tus puntos, tus fichas y tus fuentes, y expórtalo en GeoJSON, JSON o HTML." },
             { href: "/mapas/indice", label: "El índice de mapas", img: "/imagenes-reales/gps.jpg", txt: "Todas las superficies de mapa de la casa, una por una, con su motor y su fuente." },
             // v436.9 · SALAS QUE ESTABAN ENTERRADAS (misión de reorganización).
             // /inteligencia tenía página y funcionaba, pero no la nombraba ningún
@@ -184,13 +183,11 @@ export const MODULOS: Modulo[] = [
     nav: "/mi-universo",
     img: "/imagenes-reales/pentagono.jpg",
     gancho: "Tu perfil, tu memoria de aparato, las misiones vividas, lo que mide el latido y el orden de batalla con las 156 salas. Aquí no hay noticias: aquí está lo tuyo y el estado de la máquina.",
-    destacadas: ["/mi-universo", "/perfil", "/estado", "/objetivos", "/taller", "/orden"],
+    destacadas: ["/mi-universo", "/perfil", "/estado", "/objetivos", "/estudio", "/orden"],
     pestanas: [
             { href: "/mi-universo", label: "Mi universo", img: "/imagenes-reales/satelite.jpg", txt: "Tus puertas repartidas en grupos, con tu memoria de aparato: lo que ya viste, lo que marcaste y lo que aprendió de ti." },
             { href: "/objetivos", label: "Objetivos", img: "/imagenes-reales/pentagono.jpg", txt: "Misiones, retos y torneos: lo que hay que hacer hoy." },
             { href: "/universo", label: "El universo diario", img: "/imagenes-reales/dubai.jpg", txt: "Créditos, colecciones y tu base personal." },
-            { href: "/taller", label: "El Taller", img: "/imagenes-reales/control.jpg", txt: "Crea proyectos con portadas, personajes, herramientas, juegos y secuencias de vídeo. Prueba y exporta; no publica automáticamente." },
-            { href: "/creadores", label: "La Forja", img: "/imagenes-reales/control.jpg", txt: "Publica mapas, escenarios, investigaciones, simulaciones y proyectos con tu nombre." },
             { href: "/mision", label: "Misión 100", img: "/imagenes-reales/pentagono.jpg", txt: "Reparte Vanguard y suma reclutas." },
             { href: "/perfil", label: "Mi perfil", img: "/imagenes-reales/control.jpg", txt: "Tu carnet de agente, tu código y tus permisos." },
             { href: "/modo", label: "Modo y cuenta", img: "/imagenes-reales/control.jpg", txt: "Elige cómo juegas y entra con tu alias." },
@@ -315,6 +312,20 @@ export const MODULOS: Modulo[] = [
       { href: "/critica", label: "La crítica", img: "/imagenes-reales/area51.jpg", txt: "Destructor y constructor, el método y las falencias: todo de verdad." },
     ],
   },
+  {
+    id: "studio", nombre: "Vanguard Studio", corto: "Studio",
+    lema: "Mundos, juegos, diseño y mapas en un único espacio de creación",
+    nav: "/estudio", img: "/imagenes-reales/control.jpg",
+    gancho: "Construye un mundo en 2D o 3D, programa con lógica visual, pruébalo y guarda versiones. Abre las herramientas de diseño, medios y mapas sin abandonar Studio; respalda las tres bibliotecas en un solo paquete.",
+    destacadas: ["/estudio", "/estudio/galeria", "/creadores"],
+    pestanas: [
+      { href: "/estudio", label: "Vanguard Studio", txt: "El estudio unificado: mundos y juegos con vista 3D, diseño, medios y mapas; biblioteca y respaldo portable." },
+      { href: "/estudio/galeria", label: "Galería de mundos", txt: "Abre, juega y remezcla mundos publicados." },
+      { href: "/creadores", label: "La Forja", txt: "Publicación con autoría y moderación; no se publica sin tu confirmación." },
+      { href: "/taller", label: "Diseño y medios · acceso directo", txt: "El editor original sigue disponible y comparte sus proyectos con Studio." },
+      { href: "/mapas/taller", label: "Mapas · acceso directo", txt: "El editor original y sus datos se conservan, también dentro de Studio." },
+    ],
+  },
 ];
 
 // ── v472.0 · IDS FUSIONADOS — la llave histórica sigue abierta (MISIÓN 002).
@@ -337,6 +348,7 @@ function dentro(ruta: string, href: string) {
 /** el módulo al que pertenece una ruta (o null para la portada y /lectura) */
 export function moduloDe(ruta: string | null): Modulo | null {
   if (!ruta) return null;
+  if (["/estudio", "/taller", "/creadores", "/mapas/taller"].some(p => dentro(ruta,p))) return MODULOS.find(m=>m.id === "studio") ?? null;
   if (ruta.startsWith("/modulo/")) return MODULOS.find((m) => ruta === `/modulo/${m.id}`) ?? null;
   if (dentro(ruta, "/conflicto")) return MODULOS[0]; // fichas /conflicto/[tag]
   if (dentro(ruta, "/noticia")) return MODULOS[0];
@@ -352,7 +364,7 @@ export const portadaDe = (m: Modulo) => `/modulo/${m.id}`;
 
 /** a dónde lleva la cabecera: los módulos con sala-vestíbulo propia entran
  *  directo a ella; los nuevos entran por su portada */
-const CON_VESTIBULO = ["redaccion", "mundo", "saber", "casa"];
+const CON_VESTIBULO = ["redaccion", "mundo", "saber", "casa", "studio"];
 export const entradaDe = (m: Modulo) => (CON_VESTIBULO.includes(m.id) ? m.nav : portadaDe(m));
 
 /** los módulos que se enseñan al público (el Estado vive aparte, al pie) */

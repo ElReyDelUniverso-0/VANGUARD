@@ -82,7 +82,7 @@
       "id": "lib/nucleo",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 44,
+      "enlacesSalientes": 43,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -880,6 +880,15 @@
       "api": 2
     },
     {
+      "id": "components/estudio",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 6,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "app/trailer",
       "tipo": "ruta",
       "rutas": 1,
@@ -1043,15 +1052,6 @@
     },
     {
       "id": "lib/mision003",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 5,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
-    },
-    {
-      "id": "components/estudio",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 5,

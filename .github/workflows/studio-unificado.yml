@@ -1,0 +1,45 @@
+name: Vanguard Studio — aplicación real
+on:
+  pull_request:
+    paths:
+      - 'src/components/estudio/**'
+      - 'src/lib/estudio/**'
+      - 'src/components/portada/modulos.ts'
+      - 'src/app/estudio/page.tsx'
+      - 'tools/rendimiento/*studio*'
+      - 'tsconfig.studio.json'
+      - '.github/workflows/studio-unificado.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: studio-unificado-validacion
+  cancel-in-progress: true
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VANGUARD_CF: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=12288'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: rm -f bun.lock bun.lockb
+      - run: npm ci --no-audit --no-fund
+      - run: node tools/rendimiento/probar-studio.mjs && node scripts/pruebas-estudio.mjs && node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-navegacion.mjs
+      - run: npx tsc -p tsconfig.studio.json --noEmit
+      - run: npx opennextjs-cloudflare build
+      - run: |
+          npm install --prefix /tmp/studio-qa playwright --no-audit --no-fund
+          /tmp/studio-qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: NODE_PATH=/tmp/studio-qa/node_modules node tools/rendimiento/qa-studio.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-unificado-qa
+          path: /tmp/vanguard-studio-qa

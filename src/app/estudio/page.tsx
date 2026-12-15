@@ -7,9 +7,9 @@ import { EntradaEstudio } from "@/components/estudio/entrada";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "El Estudio — crea tu mundo en Vanguard",
+  title: "Vanguard Studio — mundos, juegos, diseño y mapas",
   description:
-    "Creator Studio de Vanguard: elige una plantilla, cambia el terreno, coloca objetos, escribe la lógica con bloques, pruébalo y publícalo. Sin programar para empezar; sin límites para seguir.",
+    "Crea mundos y juegos con vista 2D/3D, lógica visual y versiones. Diseño, medios y cartografía en un mismo Studio, con respaldo portable de tus proyectos.",
   alternates: { canonical: "/estudio" },
 };
 

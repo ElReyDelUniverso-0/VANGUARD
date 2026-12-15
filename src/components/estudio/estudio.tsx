@@ -48,14 +48,19 @@ import { Propiedades, type Seleccion } from "./propiedades";
 import { Publicar } from "./publicar";
 import { Reproductor } from "./reproductor";
 import "./estudio.css";
+import { studioTextos } from "@/lib/estudio/studio-idiomas";
+import { moverPieza, duplicarPieza, quitarPieza } from "@/lib/estudio/studio-operaciones";
+import { Explorador } from "./explorador";
 
 const ICONO: Record<TipoObjeto, string> = {
   bloque: "Bloque", arbol: "Árbol", torre: "Torre", puerta: "Puerta", cofre: "Cofre",
   antorcha: "Antorcha", bandera: "Bandera", agua: "Agua", meta: "Meta",
 };
 
-export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
+export function Estudio({ idioma = "es", activo = true }: { idioma?: IdiomaEstudio; activo?: boolean }) {
   const t = useMemo(() => textos(idioma), [idioma]);
+  const st = useMemo(() => studioTextos(idioma), [idioma]);
+  const [vista3d,setVista3d] = useState(false);
 
   const [listo, setListo] = useState(false);
   const [mundo, setMundo] = useState<Mundo | null>(null);
@@ -281,7 +286,7 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
     return (
       <div className="vg-est">
         <div className="vg-est-inicio">
-          <div className="vg-est-marca">VANGUARD<small>CREATOR STUDIO · v474.0</small></div>
+          <div className="vg-est-marca">VANGUARD<small>CREATOR STUDIO</small></div>
           <h1 className="vg-est-h1">{t.title}: <span>{t.subtitle}</span></h1>
           <p className="vg-est-sub">{t.intro}</p>
 
@@ -388,8 +393,8 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
           onChange={(e) => editar((m) => { m.nombre = e.target.value; })}
           style={{ maxWidth: 260 }}
         />
-        <button className="vg-est-btn" onClick={deshacerCambio} disabled={pila.antes.length === 0} title={t.undo}>↶</button>
-        <button className="vg-est-btn" onClick={rehacerCambio} disabled={pila.despues.length === 0} title={t.redo}>↷</button>
+        <button className="vg-est-btn" onClick={deshacerCambio} disabled={pila.antes.length === 0} title={t.undo} aria-label={t.undo}>↶</button>
+        <button className="vg-est-btn" onClick={rehacerCambio} disabled={pila.despues.length === 0} title={t.redo} aria-label={t.redo}>↷</button>
         <button className="vg-est-btn" onClick={guardarAhora}>{t.save}</button>
         <button
           className={`vg-est-btn ${modo === "probar" ? "activo" : ""}`}
@@ -508,10 +513,12 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
         {/* ── escenario ── */}
         <main className="vg-est-stage">
           {modo === "probar" ? (
-            <Reproductor mundo={mundo} t={t} onSalir={() => setModo("editar")} />
+            <Reproductor mundo={mundo} t={t} vista3d={vista3d && activo} idioma={idioma} onSalir={() => setModo("editar")} />
           ) : (
             <>
+              <div className="studio-view"><button type="button" className="vg-est-btn" aria-pressed={!vista3d} onClick={()=>setVista3d(false)}>{st.view2d}</button><button type="button" className="vg-est-btn" aria-pressed={vista3d} onClick={()=>setVista3d(true)}>{st.view3d}</button></div>
               <Tablero
+                vista3d={vista3d && activo} idioma={idioma}
                 mundo={mundo}
                 estado={null}
                 modo="editar"
@@ -543,6 +550,7 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
 
         {/* ── panel derecho ── */}
         <aside className="vg-est-panel">
+          <Explorador mundo={mundo} seleccion={seleccion} t={st} onSeleccion={s=>{setSeleccion(s);setPanel("props");}} onMover={(id,x,y)=>{if(x<0||y<0||x>=LADO||y>=LADO){setAviso(st.move+": 1–"+LADO);return;}if(mundo.objetos.some(o=>o.id!==id&&o.x===x&&o.y===y)){setAviso(st.occupied);return;}editar(m=>{moverPieza(m,id,x,y);});}} />
           <div className="vg-est-tabs">
             <button className="vg-est-btn" aria-pressed={panel === "props"} onClick={() => setPanel("props")}>{t.props}</button>
             <button className="vg-est-btn" aria-pressed={panel === "logica"} onClick={() => setPanel("logica")}>{t.logic}</button>
@@ -557,25 +565,13 @@ export function Estudio({ idioma = "es" }: { idioma?: IdiomaEstudio }) {
               onMundo={editar}
               onEliminar={() => {
                 if (seleccion.tipo !== "objeto") return;
-                editar((m) => { m.objetos = m.objetos.filter((o) => o.id !== seleccion.id); });
+                editar((m) => { quitarPieza(m, seleccion.id); });
                 setSeleccion({ tipo: "mundo", id: "" });
               }}
               onDuplicar={() => {
                 if (seleccion.tipo !== "objeto") return;
-                const o = mundo.objetos.find((x) => x.id === seleccion.id);
-                if (!o) return;
-                const libre = (() => {
-                  for (let dy = 0; dy < LADO; dy++) {
-                    for (let dx = 0; dx < LADO; dx++) {
-                      const x = (o.x + dx) % LADO;
-                      const y = (o.y + dy) % LADO;
-                      if (!mundo.objetos.some((o2) => o2.x === x && o2.y === y)) return { x, y };
-                    }
-                  }
-                  return null;
-                })();
-                if (!libre) return;
-                editar((m) => { m.objetos.push({ ...o, id: objetoNuevo(o.tipo, libre.x, libre.y).id, x: libre.x, y: libre.y }); });
+                if(mundo.objetos.length >= MAX_OBJETOS){setAviso(st.limit);return;}
+                editar(m=>{duplicarPieza(m,seleccion.id);});
               }}
             />
           )}

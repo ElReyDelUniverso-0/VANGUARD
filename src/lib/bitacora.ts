@@ -21,6 +21,14 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.7", nombre: "VANGUARD STUDIO — crear en una sola mesa", tipo: "tecno",
+    hitos: [
+      "Studio reúne mundos y juegos, diseño y medios, mapas y biblioteca con los editores reales de Vanguard. Las rutas y los proyectos anteriores se conservan; el índice tiene una entrada propia al estudio unificado.",
+      "El mismo mundo y el mismo motor de lógica se ven en plano2D o escena3D bajo demanda. Explorador buscable, posición de piezas, deshacer/rehacer, versiones y controles táctiles de prueba. Las vistas3D se liberan al ocultar su pestaña.",
+      "Un respaldo portable reúne las tres bibliotecas guardadas. Importación validada, con confirmación, sin sobrescribir IDs y con rollback si falla el almacenamiento. No publica sin consentimiento. Primera etapa: no incluye multijugador, física libre ni scripts arbitrarios.",
+    ],
+  },
+  {
     version: "v476.6",
     nombre: "LA ENTRADA VIVA — la portada enseña el día, y la última sala sin buscador ya lo tiene",
     tipo: "nav",

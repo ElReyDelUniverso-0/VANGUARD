@@ -7,12 +7,12 @@
   "bienConectadas": 211,
   "huerfanas": [],
   "paginasConReferencias": 224,
-  "mediaReferencias": 14.04,
+  "mediaReferencias": 14.08,
   "rutas": [
     {
       "ruta": "/",
       "tipo": "pagina",
-      "referencias": 154,
+      "referencias": 155,
       "desde": [
         "app/abandonados/lugar/[id]/page.tsx",
         "app/abandonados/page.tsx",
@@ -1833,12 +1833,12 @@
     {
       "ruta": "/config",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
         "app/crecimiento/page.tsx",
         "components/config/panel-ajustes.tsx",
-        "components/portada/modulos.ts",
-        "lib/nucleo/fusiones.ts"
+        "components/estudio/studio.tsx",
+        "components/portada/modulos.ts"
       ]
     },
     {
@@ -1980,7 +1980,7 @@
     {
       "ruta": "/creadores",
       "tipo": "pagina",
-      "referencias": 30,
+      "referencias": 31,
       "desde": [
         "app/comunidad/comunidad-cliente.tsx",
         "app/creadores/publicar/page.tsx",
@@ -2401,7 +2401,7 @@
     {
       "ruta": "/estudio",
       "tipo": "pagina",
-      "referencias": 13,
+      "referencias": 15,
       "desde": [
         "app/creadores/page.tsx",
         "app/empezar/page.tsx",
@@ -2412,7 +2412,7 @@
     {
       "ruta": "/estudio/galeria",
       "tipo": "pagina",
-      "referencias": 10,
+      "referencias": 12,
       "desde": [
         "app/creadores/page.tsx",
         "app/estudio/mundo/[id]/page.tsx",
