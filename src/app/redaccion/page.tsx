@@ -42,6 +42,7 @@ import { ModulosRejilla } from "@/components/portada/modulos-rejilla";
 import { SignosPortada } from "@/components/portada/signos-portada";
 import { BarraExplorar } from "@/components/portada/barra-explorar";
 import { VotacionTarjeta } from "@/components/portada/votacion-tarjeta";
+import { diaClave } from "@/lib/votacion-dia";
 import { MODULOS_PUBLICOS } from "@/components/portada/modulos";
 // v406.0 LA TRAVESÍA — el hilo (continúa donde lo dejaste) y la puerta a la entrada inmersiva
 import { HiloPortada } from "@/components/travesia/hilo-portada";
@@ -289,7 +290,7 @@ export default async function Portada() {
             visto: una pregunta del día para todo el planeta. Determinista y
             predecible: el tablero es el mismo para todos por fecha, y la
             pregunta de mañana ya se sabe hoy. */}
-        <VotacionTarjeta />
+        <VotacionTarjeta dia={diaClave()} />
 
         <section id="mapa" className="vx-sec vxp-ancla" aria-label="Mapa de conflictos">
           <TituloSeccion sello="Sección 07 · Radar" titulo="El mapa vivo" sub="Dónde se mueve el mundo ahora mismo." enlace="/mundo" textoEnlace="Mapa 3D" />

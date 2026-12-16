@@ -8382,6 +8382,8 @@
 // rutas sí lo vio («la base no respondió y no hay memoria…» en live/streams,
 // live/schedule, nucleo/acontecimientos, verify, ugc, mp/stats) y el latido dijo
 // «up» en 100 medidas seguidas. Instrumento antes que parche.
+// (anterior) export const APP_VERSION = "v476.34"; // VOTACIÓN Y MODERACIÓN SIN DESAJUSTE
+// (anterior) export const APP_VERSION = "v476.32";
 // v476.34 · EL CLIENTE NO HEREDA — la causa del db:"down" con ms:0, por fin con
 // nombre: bajo carga mixta (12 rutas con BD, 64 peticiones) 20 de 250 consultas
 // fallaban con «This promise was created by a request that has since ended, so it

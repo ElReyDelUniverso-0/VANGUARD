@@ -19,26 +19,34 @@ import {
   guardarTuVotacion,
   diaClave,
   type TuVotacion,
+  type Votacion,
 } from "@/lib/votacion-dia";
 // v476.13 · hojas de ruta: solo lo que esta página pinta.
 import "@/app/operacion-rutas.css";
 
 export default function PageVotacion() {
-  const [votacion] = useState(() => votacionDelDia());
-  const [base] = useState(() => resultadosBase(votacion));
+  const [clave, setClave] = useState("");
+  const [votacion, setVotacion] = useState<Votacion | null>(null);
+  const [base, setBase] = useState<ReturnType<typeof resultadosBase> | null>(null);
   const [tu, setTu] = useState<TuVotacion>(null);
   const [lista, setLista] = useState<TuVotacion>(null);
-  const [manana] = useState(() => votacionDeManana());
+  const [manana, setManana] = useState<ReturnType<typeof votacionDeManana> | null>(null);
 
   useEffect(() => {
+    const hoy = diaClave();
+    const v = votacionDelDia();
+    setClave(hoy);
+    setVotacion(v);
+    setBase(resultadosBase(v));
+    setManana(votacionDeManana());
     const guardada = leerTuVotacion();
-    if (guardada && guardada.clave === diaClave()) {
+    if (guardada && guardada.clave === hoy) {
       setTu(guardada);
       setLista(guardada);
     }
   }, []);
 
-  const tablero = lista ? aplicarVoto(base, lista.indice) : base;
+  const tablero = lista && base ? aplicarVoto(base, lista.indice) : base;
   const yaVoto = Boolean(tu);
 
   const votar = (i: number) => {
@@ -58,8 +66,8 @@ export default function PageVotacion() {
         </div>
 
         <div className="vx-vot-enc vx-vot-enc--grande">
-          <span className="vx-sello">VOTACIÓN DEL MUNDO · {diaClave()}</span>
-          <h1 className="vx-vot-q">{votacion.pregunta}</h1>
+          <span className="vx-sello">VOTACIÓN DEL MUNDO · {clave}</span>
+          <h1 className="vx-vot-q">{votacion?.pregunta}</h1>
           <p className="vx-vot-sub">
             Una pregunta para todo el planeta. El tablero base es el mismo para
             todos, derivado determinísticamente de la fecha: sólido, predecible y
@@ -68,7 +76,7 @@ export default function PageVotacion() {
         </div>
 
         <div className="vx-vot-board vx-vot-board--grande" role="list">
-          {tablero.resultados.map((r, i) => (
+          {tablero?.resultados.map((r, i) => (
             <div
               key={r.texto}
               className={`vx-vot-opt${lista?.indice === i ? " vx-vot-opt--Tuyo" : ""}${r.texto === tablero.ganador ? " vx-vot-opt--Gano" : ""}`}
@@ -93,8 +101,8 @@ export default function PageVotacion() {
 
         <div className="vx-vot-pie">
           <span>
-            <b>{tablero.total.toLocaleString("es-ES")}</b> votos planetarios ·
-            líder del día: <b>{tablero.ganador}</b> (+{tablero.margen} pts sobre el segundo)
+            <b>{tablero?.total.toLocaleString("es-ES")}</b> votos planetarios ·
+            líder del día: <b>{tablero?.ganador}</b> (+{tablero?.margen} pts sobre el segundo)
           </span>
           {yaVoto ? (
             <span className="vx-vot-anim">Tu voto ya está contado · gracias, piloto.</span>
@@ -106,7 +114,7 @@ export default function PageVotacion() {
         <div className="vx-vot-doble">
           <div className="vx-vot-manana">
             <span className="vx-sello">Próxima votación · predecible</span>
-            <p className="vx-vot-q-sm">{manana.pregunta}</p>
+            <p className="vx-vot-q-sm">{manana?.pregunta}</p>
             <p className="vx-vot-sub">
               La pregunta de mañana ya se sabe hoy: la casa calcula la fecha
               con antelación. Nadie se queda fuera del debate.

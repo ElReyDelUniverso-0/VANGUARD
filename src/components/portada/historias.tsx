@@ -178,7 +178,14 @@ export function Historias({ grupos }: { grupos: GrupoHistoria[] }) {
             <button className="vx-visor-zona" style={{ right: 0 }} onClick={siguiente} aria-label="Siguiente" />
             <div className="vx-visor-txt">
               <span className="vx-meta">
-                <b>{n.fuente}</b> · {haceTexto(n.fecha)}
+                <b>{n.fuente}</b> ·{" "}
+                {/* v476.33 · ARREGLO 418: «hace N min» se recalcula al hidratar
+                    con el reloj del visitante y el HTML servido (prerender con
+                    caché) trae el minuto anterior → React 418. El patrón de la
+                    casa (hace.tsx): guardia + relectura tras montar. */}
+                <time dateTime={n.fecha} suppressHydrationWarning>
+                  {haceTexto(n.fecha)}
+                </time>
               </span>
               <h3>{n.titulo}</h3>
               {n.resumen && <p>{n.resumen.length > 170 ? n.resumen.slice(0, 167) + "…" : n.resumen}</p>}
