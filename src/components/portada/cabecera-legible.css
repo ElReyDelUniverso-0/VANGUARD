@@ -22,11 +22,12 @@
  #vanguard-cabecera.vx-cab .vx-cab-der>button svg,#vanguard-cabecera.vx-cab .vx-cab-der>a svg{width:18px;height:18px;flex:none}
  #vanguard-cabecera.vx-cab .vx-cab-der>button>span:not(:first-child){display:none}
 }
-/* El aviso del teletipo deja de simular una conexión perpetua. */
-.vx-tele[data-estado="error"] .vx-tele-pista,.vx-tele[data-estado="vacio"] .vx-tele-pista{animation:none;overflow:visible;min-width:0}
-.vx-tele[data-estado="error"],.vx-tele[data-estado="vacio"]{height:auto;min-height:40px}
-.vx-tele[data-estado="error"] .vx-tele-espera,.vx-tele[data-estado="vacio"] .vx-tele-espera{white-space:normal;font:12px/1.6 system-ui,sans-serif;color:#bac4d2;padding:6px 12px}
-.vx-tele .vx-tele-espera a{display:inline-flex;align-items:center;min-height:44px;color:#dfc18c;text-decoration:underline}
+/* La edición es un enlace estable, incluso sin JS y durante la actualización de cables. */
+.vx-tele[data-estado]{height:auto;min-height:45px}
+.vx-tele[data-estado] .vx-tele-et{min-width:44px!important;min-height:44px!important;text-decoration:none}
+.vx-tele[data-estado] .vx-tele-et:focus-visible{outline:2px solid #fff;outline-offset:-4px;clip-path:none}
+.vx-tele[data-estado]:not([data-estado="listo"]) .vx-tele-pista{animation:none;overflow:visible;min-width:0;padding-left:0}
+.vx-tele[data-estado]:not([data-estado="listo"]) .vx-tele-espera{white-space:normal;font:12px/1.6 system-ui,sans-serif;color:#bac4d2;padding:4px 12px}
 
 /* El menú no puede encogerse por debajo del ancho de sus enlaces y pintar sobre la marca. */
 @media(min-width:980px){
