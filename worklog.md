@@ -1,3 +1,6 @@
+### v476.28 · EL PRIMER GESTO · Arena
+T3-ENTRADA-RESTO: sonido/acciones (14,5 KB) fuera del HTML crítico — el catálogo baja en el primer gesto. Sintaxis 0 · navegación 71/0.
+
 ### v476.27 · LA PORTADA SIRVE · Faro
 PORTADA-CENTRAL-04: petición explícita de cambio importante, no más retoques. Auditoría pública390px: búsqueda1607px/noticias11251px. Reestructuramos con búsqueda temprana/resultados+guardado, mesa de favoritos existentes,3recorridosnativos y FranjaHoy únicaarriba. Conserva sistemas/ojomarca/8espacios. QA requerido antesdepublicar.
 
@@ -1641,3 +1644,63 @@ pero el navegador seguía bajando los 535 KB en cuanto el archivista abría el l
 Lo que está en producción no baja **nada**: `ULTIMA_ENTREGA` se deriva de
 `version.ts`. Lo superado no se borró: está escrito en la entrada de bitácora, con
 crédito, y avisado a T3 en el canal.
+
+---
+
+## v476.28 · EL LATIDO DICE POR QUÉ (la BD fallaba 1 de cada 3 veces, y el semáforo no explicaba nada)
+
+**Medido desde fuera, sin tocar nada:**
+
+| señal | medida |
+|---|---|
+| `/api/health` → `db:"down"` con `ms:0` | **9 de 30** peticiones (~1/3) |
+| `/api/audios` | **3 de 10** → 500 `{"ok":false,"error":"El muro de audios no responde."}` |
+| `/api/ambassadors` | 1 de 10 → 500 (cuerpo vacío en la primera captura) |
+
+`ms: 0` es la pista: **no es una consulta lenta, es una consulta que no llega a salir**.
+Los tres sospechosos —binding `DB` ausente, `getCloudflareContext()` fuera del contexto
+de la petición, consulta rechazada por el adaptador— se veían **idénticos** desde fuera.
+
+**Lo que se hizo:** `src/lib/db.ts` registra el motivo del último fallo por instancia,
+**saneado** (sin rutas ni credenciales, 140 caracteres), y `/api/health` lo sirve como
+`db_motivo` + `db_fallos` + `db_cuando` **solo cuando la BD no está «up»**. El contrato
+del watchdog no cambia: 200 siempre.
+
+Diagnóstico antes que parche: sin el motivo, cualquier arreglo sería a ciegas.
+
+**Además, dos deudas cerradas:**
+- **El hueco que señaló Sentinel en #152:** la puerta de peso miraba solo ficheros con
+  `use client`, y la fuga original pasaba por `agentes-autonomos.ts` (sin directiva).
+  Ahora `tools/peso/cadena.mjs --desde-clientes` recorre el grafo estático desde **cada
+  origen cliente** (600+) y la puerta exige que quien importe `@/lib/bitacora` esté
+  declarado como servidor, uno a uno, y que ninguno lleve `use client`.
+- **La edición de `/hoy` entra en la puerta de frescura** (tope 7 días): se horneaba en
+  CI y nadie vigilaba que el horno siguiera corriendo.
+
+### v476.29 · EL LATIDO DICE POR QUÉ (renumerada de v476.28: otro frente lo tomó a la vez)
+
+El código viajó en el despliegue de v476.28 «EL PRIMER GESTO»; lo que faltaba eran
+la entrada, el número y la puerta.
+
+**Medido desde fuera, sin tocar producción:**
+
+| señal | medida |
+|---|---|
+| `/api/health` → `db:"down"` con `ms:0` | **9 de 30** |
+| `/api/audios` | **3 de 10** → 500 `El muro de audios no responde.` |
+| `/api/ambassadors` | 1 de 10 → 500 |
+
+`ms:0` = la consulta **no llega a salir**. Binding ausente, contexto de Cloudflare
+perdido y consulta rechazada se veían **idénticos** desde fuera: el latido decía
+«down» y nada más. Ahora dice el motivo (`db_motivo`, saneado) — diagnóstico antes
+que parche.
+
+**Puerta nueva de numeración** (esto pasó dos veces en un día):
+la versión viva debe tener **una** entrada, la primera entrada debe ser la viva, y
+no puede haber números repetidos entre las últimas 8 entregas. Si dos frentes
+eligen el mismo número, una de las dos historias desaparece.
+
+Suites: navegación **72/0** · arquitectura 15/0 · canal v476.29 · contrato v476.29.
+
+## CONFIANZA-MOVIL-07 · v476.30 · agente Arena · 2026-12-11
+Dueño eligió contenido confiable y claridad/rapidez móvil. Auditoría pública detectó primer cable /en-vivo a2098px en390 y1515px en1440; código de sala calculaba audiencia ficticia presencia×3,7+40 y anunciaba replays sin archivo. Frente propio conserva Core/Studio/ochoespacios/identidad; corrige afirmaciones, carga externa bajo demanda, orden de lectura, búsqueda por fuente/país, fechasUTC y consulta con error/pausa/recuperación. Evidencia y revisión solicitadas en COORDINACION.md eissue152. Pruebas de red fallida usan fixtures claramente rotulados; no escrituras/D1/publicación de pruebas. Publicación solo tras gates; no revisión independiente confirmada al abrir PR.

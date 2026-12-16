@@ -6703,7 +6703,7 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (codename anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
+// (codename anterior) export const APP_CODENAME = "EL PRIMER GESTO";
 // (versión anterior) export const APP_VERSION = "v476.17";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 
@@ -7952,7 +7952,7 @@
 // ═══════════════════════════════════════════════════════════════════
 // (anterior) export const APP_VERSION = "v476.2";
 // (anterior) export const APP_CODENAME = "EL TABLÓN";
-// (anterior) export const APP_VERSION_ANTERIOR = "v476.11"; // relevo de la casa
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.27"; // La portada sirve (de la casa)
 // (anterior) export const APP_VERSION = "v476.4";
 // (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
@@ -8366,9 +8366,17 @@
 // (anterior, renumerado) export const APP_VERSION = "v476.23";
 // (anterior) export const APP_VERSION = "v476.24";
 // (anterior) export const APP_CODENAME = "LA FRESCURA DECLARADA";
-export const APP_VERSION = "v476.27";
-export const APP_CODENAME = "LA PORTADA SIRVE";
-export const APP_VERSION_ANTERIOR = "v476.26";
+// (anterior) export const APP_VERSION = "v476.27";
+// v476.29 · EL LATIDO DICE POR QUÉ (renumerada: v476.28 la tomó el frente del
+// primer gesto a la vez — el código de este corte ya viajó en ese despliegue, lo
+// que faltaba era la entrada y el número). Medido desde fuera: /api/health
+// devolvía db:"down" con ms:0 en 9 de 30 peticiones y las rutas con BD fallaban
+// (audios 3/10 · ambassadors 1/10) con 500. ms:0 = la consulta no llega a salir;
+// binding ausente, contexto de Cloudflare perdido y consulta rechazada se veían
+// idénticos. Ahora src/lib/db.ts guarda el motivo (saneado) y /api/health lo dice.
+export const APP_VERSION = "v476.30";
+export const APP_CODENAME = "SEÑAL HONESTA, LECTURA DIRECTA";
+export const APP_VERSION_ANTERIOR = "v476.28"; // EL PRIMER GESTO
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

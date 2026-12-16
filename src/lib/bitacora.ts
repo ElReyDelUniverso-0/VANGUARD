@@ -20,6 +20,26 @@ export interface EntradaBitacora {
   tipo: "nav" | "musica" | "mundo" | "ia" | "tecno" | "reten" | "luxe";
 }
 export const BITACORA: EntradaBitacora[] = [
+  {version:"v476.30",nombre:"SEÑAL HONESTA, LECTURA DIRECTA",tipo:"nav",hitos:["Noticias y búsqueda antes de las métricas y del carrusel: la auditoría previa situó el primer cable público390px a2098px del inicio.","Estado de consulta explícito, fallo conserva muestra, respuesta inválida rechazada, pausa cancela la petición y recuperación manual. Fecha absolutaUTC y fuente original accesible sinJS; valoración del medio no certifica el hecho.","Parrilla externa sin vídeos hasta abrir un canal y un solo reproductor a la vez. Se elimina el contador inventado presencia×3,7+40.","Replays sinarchivo identificados como fichas: no se anuncia reproducción ni se incrementan vistas por abrirlas. Salas comunitarias y cámara local no se confunden con transmisión audiovisual.","QA Next con fallos/red inválida/pausa y restauración de consulta, búsqueda, fechas/fuentes, SSR, cuatroanchos y reproductor bajo demanda; sin escrituras durante las pruebas."]},
+
+  {
+    version: "v476.29",
+    nombre: "EL LATIDO DICE POR QUÉ — el semáforo de la BD deja de mentir a medias (renumerada: v476.28 la tomó otro frente)",
+    tipo: "tecno",
+    hitos: [
+      "Medido desde fuera, sin tocar producción: /api/health devolvía db:\"down\" con ms:0 en 9 de 30 peticiones, y las rutas con base de datos fallaban en su fail-soft — /api/audios 3 de 10 y /api/ambassadors 1 de 10 respondían 500. El cuerpo del 500 es honesto («El muro de audios no responde»), pero no dice por qué; y el latido solo decía «down».",
+      "ms:0 es la pista: un fallo instantáneo no es una consulta lenta, es una consulta que no llega a salir. Los tres sospechosos —binding DB ausente, cliente D1 pedido fuera del contexto de la petición, consulta rechazada por el adaptador— se veían exactamente igual desde fuera. Sin el motivo, cualquier arreglo sería a ciegas.",
+      "src/lib/db.ts registra ahora el motivo del último fallo por instancia —saneado: rutas y credenciales fuera, 140 caracteres— y /api/health lo sirve como db_motivo, con db_fallos y db_cuando, solo cuando la BD no está «up». El contrato del watchdog no cambia: sigue respondiendo 200 siempre; solo añade el porqué.",
+      "Se cierra el hueco que señaló Sentinel en #152: mirar solo los ficheros con «use client» dejaba pasar la fuga si un módulo SIN directiva la importaba (era el caso de agentes-autonomos.ts). tools/peso/cadena.mjs estrena --desde-clientes: recorre el grafo estático desde CADA origen cliente (hoy 600+) y la puerta exige que quien importe la bitácora grande esté declarado como servidor, uno a uno, y que ninguno lleve «use client».",
+      "La edición de /hoy entra en la puerta de frescura (tope 7 días): se horneaba en CI y nadie vigilaba que el horno siguiera corriendo. Y nace la PUERTA DE NUMERACIÓN: la versión viva tiene que tener UNA sola entrada de bitácora y ningún número repetido entre las últimas entregas — esta entrega se renumeró dos veces en un día porque dos frentes eligieron el mismo número a la vez.",
+    ],
+  },
+  {
+    version: "v476.28",
+    nombre: "EL PRIMER GESTO — el catálogo de sonido baja con el primer toque",
+    tipo: "tecno",
+    hitos: ["T3-ENTRADA-RESTO, segundo recorte: sonido/acciones (14,5 KB) fuera del HTML crítico — el catálogo baja en desbloquearSonido() y se cachea. Sintaxis 0 · navegación 71/0."],
+  },
   {version:"v476.27",nombre:"LA PORTADA SIRVE — búsqueda, mesa de trabajo y edición real",tipo:"nav",hitos:["La auditoría pública390px encontró el buscador en1607px y la edición en11251px: el contenido útil estaba enterrado bajo la presentación.","Portada reorganizada: buscar al entrar, coincidencias del catálogo al escribir y guardar desde el resultado en los mismos favoritos locales existentes.","Mesa con tres recorridos nativos sinJS: entender una noticia, explorar un país y empezar un proyecto; cada paso abre herramientas existentes, no aplicaciones duplicadas.","La edición horneada existente sube al espacio editorial con fecha y fuentes, una sola instancia y sin nuevas peticiones ni feed paralelo. El ojo, los ochoespacios y las herramientas conectadas permanecen.","Verificación requerida de búsqueda, guardado/persistencia, rutas200, ediciónSSR y cincoanchos, además de las regresiones previas."]},
   {version:"v476.26",nombre:"LAS PUERTAS SE LEEN — marco común y primera misión",tipo:"nav",hitos:["Faro: controles44px y rótulos móviles, búsqueda visible, ochoespacios con selector nativo sinJavaScript y nombres compartidos.","Teletipo con carga, contenido, vacío y fallo; espera limitada8s y enlace a edición del día, sin actividad inventada.","Umbral: primera misión conserva campaña original SSR, QRsemántico y destinos de Atlas; integración autorizada7747161315.","Se preservan todos los ajustes de peso/bitácora25. Gate Next real y QA combinados requeridos antes de publicar."]},
   {
