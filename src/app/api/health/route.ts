@@ -33,6 +33,36 @@ export const GET = conManejo("/api/health", async (req, t0) => {
   // latido no. Aquí se hacen N consultas DENTRO de la misma petición —mismo
   // isolate, mismo binding— y se declara cada intento con su motivo. Es el
   // instrumento que faltaba para nombrar el fallo en vez de adivinarlo.
+  // v476.41 · LA PRUEBA DE MODELO · ?modelo=1
+  // El incidente: TODAS las rutas con consultas de modelo respondían 503 (0/10)
+  // mientras SELECT 1 seguía en 35-50 ms. Dos caminos a la misma base, uno sano y
+  // otro muerto — y el motivo no salía en ningún sitio porque las rutas se lo
+  // callan en su fail-soft. Aquí se ejecutan tres consultas de modelo y se declara
+  // cada una con su tiempo y su mensaje, para no volver a adivinar.
+  if (new URL(req.url).searchParams.get("modelo") === "1") {
+    const d = db as unknown as Record<string, {
+      count: () => Promise<number>;
+      findMany: (a?: unknown) => Promise<unknown[]>;
+    }>;
+    const pruebas: Array<{ nombre: string; ok: boolean; ms: number; n?: number; motivo?: string }> = [];
+    const correr = async (nombre: string, fn: () => Promise<unknown>) => {
+      const t = Date.now();
+      try {
+        const r = await fn();
+        pruebas.push({ nombre, ok: true, ms: Date.now() - t, n: Array.isArray(r) ? r.length : Number(r) });
+      } catch (e) {
+        pruebas.push({ nombre, ok: false, ms: Date.now() - t, motivo: String((e as Error)?.message ?? e).slice(0, 240) });
+      }
+    };
+    await correr("newsVerify.count", () => d.newsVerify.count());
+    await correr("newsVerify.findMany+votes", () => d.newsVerify.findMany({ take: 2, include: { votes: true } }));
+    await correr("newsItem.count", () => d.newsItem.count());
+    return NextResponse.json(
+      { ok: true, version: APP_VERSION, prueba_modelo: pruebas, db_motivo: motivoBd().motivo },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const veces = Math.max(0, Math.min(10, Number(new URL(req.url).searchParams.get("bd") ?? 0)));
   if (veces > 0) {
     const intentos: Array<{ ok: boolean; ms: number; motivo?: string }> = [];

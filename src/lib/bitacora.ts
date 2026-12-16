@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.41",
+    nombre: "LA PRUEBA DE MODELO — cuando todas las rutas con base callan, el latido tiene que hablar",
+    tipo: "tecno",
+    hitos: [
+      "Situación medida: /api/verify, /api/audios, /api/ugc y /api/nucleo/acontecimientos devolvían 503 en el 100% de las peticiones (0/10, repetido), mientras /api/health?bd=10 hacía diez consultas SELECT 1 en 35-50 ms con cero fallos. Dos caminos a la misma base, uno sano y otro muerto.",
+      "Lo peor no era el fallo: era que NADIE decía por qué. Cada ruta se lo calla en su fail-soft («la base no respondió y no hay memoria previa» es honesto, pero no sirve para arreglar nada) y el motivo que registra db.ts vive por isolate, así que casi nunca aparece en el latido que consultas.",
+      "Arreglo de instrumento: /api/health?modelo=1 ejecuta tres consultas de modelo —un count, un findMany con su relación incluida y otro count— y devuelve cada una con su tiempo y su mensaje de error, más el último motivo registrado. Cuesta tres consultas que la casa hace de todos modos en /nucleo, y solo se ejecuta si se pide.",
+      "Y una lección que costó dos releases: la envoltura del proxy (v476.37/38) se revirtió con razón aparente y el 0/10 siguió igual — es decir, el diagnóstico «era la envoltura» era falso y se corrige aquí. Sin prueba de modelo, el siguiente intento también habría sido a ciegas.",
+    ],
+  },
+  {
     version: "v476.40",
     nombre: "LA BASE VOLVIÓ A CONTESTAR — una envoltura bienintencionada dejó sin base a todas las rutas de modelo",
     tipo: "tecno",

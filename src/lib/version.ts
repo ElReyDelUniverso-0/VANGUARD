@@ -8426,9 +8426,14 @@
 // Se revierte SOLO esa envoltura, a la versión que medía 22/30 antes del cambio;
 // src/lib/prisma-perezosa.ts queda sin usar y el reintento puede volver cuando se
 // pruebe contra D1 de verdad.
-export const APP_VERSION = "v476.40";
-export const APP_CODENAME = "LA BASE VOLVIÓ A CONTESTAR";
-export const APP_VERSION_ANTERIOR = "v476.39";
+// v476.41 · LA PRUEBA DE MODELO — /api/health?modelo=1 ejecuta tres consultas de
+// modelo (count, findMany con relación, count) y declara cada una con su tiempo y
+// su mensaje de error. Motivo: en v476.39/40 todas las rutas con modelo estaban a
+// 0/10 mientras SELECT 1 iba en 35-50 ms, y el motivo no aparecía en ninguna parte
+// porque las rutas se lo callan en su fail-soft. Instrumentar antes que suponer.
+export const APP_VERSION = "v476.41";
+export const APP_CODENAME = "LA PRUEBA DE MODELO";
+export const APP_VERSION_ANTERIOR = "v476.40";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports
