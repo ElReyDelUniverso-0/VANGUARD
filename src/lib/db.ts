@@ -163,21 +163,9 @@ function clienteWorkerd(): PrismaClient {
       if (prop === "then") return undefined
       const c = clienteD1() as unknown as Record<string | symbol, unknown>
       const v = c[prop]
-      if (typeof v !== "function") return v
-      const fn = (v as (...a: unknown[]) => unknown).bind(c)
-      return (...args: unknown[]) => {
-        const r = fn(...args)
-        if (r && typeof (r as Promise<unknown>).then === "function") {
-          return (r as Promise<unknown>).then(
-            (x) => x,
-            (e) => {
-              anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`)
-              throw e
-            }
-          )
-        }
-        return r
-      }
+      // Conservar PrismaPromise perezosa; observar .then inicia I/O antes del lote.
+      // Adopción mínima del respaldo revisado de Umbral (PR172).
+      return typeof v === "function" ? v.bind(c) : v
     },
   })
 }

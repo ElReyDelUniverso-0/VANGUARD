@@ -16,6 +16,8 @@ import { VanguardMarkSvg } from "@/components/vanguard/vanguard-mark-svg";
 // fuente única que viste /conflicto/[tag] y el sitemap): los teatros de la
 // sala dejan de ser tags crudos y hablan humano. Fallback honesto: si un
 // tag no estuviera en el catálogo, viaja tal cual — nunca se inventa.
+import { fechaHora } from "@/lib/procedencia";
+import "./sala-confiable.css";
 import { TEATROS } from "@/lib/teatros";
 
 export interface CableVivo {
@@ -82,8 +84,12 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
   const [cables, setCables] = useState<CableVivo[]>(iniciales);
   const [calientes, setCalientes] = useState<CableVivo[]>(calientesIniciales);
   const [stats, setStats] = useState<StatsVivo>(statsIniciales);
-  const [reloj, setReloj] = useState("");              // solo cliente (sin mismatch)
-  const [sondeadoHace, setSondeadoHace] = useState(0); // segundos desde el último sondeo
+  const [ahora, setAhora] = useState<number | null>(null);
+  const [ultimaConsulta, setUltimaConsulta] = useState<string | null>(null);
+  const [conexion, setConexion] = useState<"inicial" | "consultando" | "ok" | "error">("inicial");
+  const [busqueda, setBusqueda] = useState("");
+  const consultaRef = useRef<(() => void) | null>(null);
+  const peticionRef = useRef<AbortController | null>(null);
   const [flash, setFlash] = useState<Set<string>>(new Set());
   const [filtro, setFiltro] = useState<"todo" | "urgente" | "teatro">("todo");
   const [teatroElegido, setTeatroElegido] = useState("");
@@ -100,67 +106,57 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
   const [nuevosEspera, setNuevosEspera] = useState(0);
   const abajoRef = useRef(false);
 
-  // el reloj de la sala: segundos vivos (la edad de los cables se mueve con él)
+  // Un solo reloj de 30 s; no rerenderizar todas las noticias cada segundo.
   useEffect(() => {
-    setReloj(new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
-    let vivo = true;
-    let seg = 0;
-    const iv = window.setInterval(() => {
-      if (!vivo) return;
-      seg++;
-      setSondeadoHace(seg);
-      setReloj(new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
-    }, 1000);
-    return () => { vivo = false; window.clearInterval(iv); };
+    setAhora(Date.now());
+    const id = window.setInterval(() => { if (!document.hidden) setAhora(Date.now()); }, 30_000);
+    return () => window.clearInterval(id);
   }, []);
 
-  // EL LATIDO: sondeo cada 30 s, solo con la pestaña visible; la página
-  // nunca se recarga — los cables entran solos (ley v190). v254: si el
-  // visitante puso el latido EN PAUSA, el sondeo duerme y reintenta en
-  // 5 s — al reanudar, la misma cadena retoma el pulso sin cadenas dobles.
   useEffect(() => {
-    let vivo = true;
-    let timer = 0;
+    let vivo = true, timer = 0, flashTimer = 0;
     const sondear = async () => {
-      if (!vivo) return;
-      if (pausaRef.current) {
-        timer = window.setTimeout(sondear, 5000); // en pausa: reintentar pronto
-        return;
-      }
-      if (typeof document !== "undefined" && document.visibilityState !== "visible") {
-        timer = window.setTimeout(sondear, 5000); // dormida: reintentar pronto
-        return;
-      }
+      window.clearTimeout(timer);
+      if (!vivo || pausaRef.current || document.hidden || peticionRef.current) return;
+      const controller = new AbortController();
+      peticionRef.current = controller;
+      const limite = window.setTimeout(() => controller.abort("timeout"), 12_000);
+      setConexion("consultando");
       try {
-        const r = await fetch("/api/pulso?forma=sala", { cache: "no-store" });
-        if (r.ok) {
-          const j = (await r.json()) as { ok?: boolean; items?: CableVivo[]; calientes?: CableVivo[]; stats?: StatsVivo };
-          if (j.ok && Array.isArray(j.items) && vivo) {
-            const nuevos = j.items.filter((c) => c && c.id && !vistos.current.has(c.id));
-            for (const c of j.items) vistos.current.add(c.id);
-            if (nuevos.length > 0) {
-              setFlash(new Set(nuevos.map((c) => c.id)));
-              window.setTimeout(() => setFlash(new Set()), 5000);
-              // llegaron mientras leías (lejos de la cabeza): contarlos,
-              // no escondértelos — la subida es UN toque tuyo (ley v190)
-              if (abajoRef.current) setNuevosEspera((n) => n + nuevos.length);
-            }
-            setCables(j.items);
-            if (Array.isArray(j.calientes)) setCalientes(j.calientes);
-            if (j.stats) setStats(j.stats);
-            setSondeadoHace(0);
-          }
+        const r = await fetch("/api/pulso?forma=sala", { cache: "no-store", signal: controller.signal });
+        if (!r.ok) throw Error("HTTP " + r.status);
+        const j = await r.json();
+        const cableValido = (c: CableVivo) => c && [c.id,c.t,c.f,c.u,c.fecha,c.s,c.conflicto,c.pais,c.paisNombre,c.tag].every(x=>typeof x === "string") && !!c.id && Number.isFinite(Date.parse(c.fecha)) && Number.isFinite(c.impacto) && Number.isFinite(c.cred) && ["urgente","critico","alto","desarrollo","contexto"].includes(c.tier) && (c.img === undefined || typeof c.img === "string");
+        if (!j.ok || !Array.isArray(j.items) || !j.items.every(cableValido) || !Array.isArray(j.calientes) || !j.calientes.every(cableValido) || !j.stats || !Number.isFinite(Date.parse(j.stats.generado)) || ![j.stats.hoy,j.stats.ultimaHora,j.stats.urgente,j.stats.teatros,j.stats.paises].every(x=>Number.isFinite(x) && x>=0)) throw Error("Respuesta no válida");
+        if (!vivo || controller.signal.aborted || pausaRef.current) return;
+        const nuevos = j.items.filter((c: CableVivo) => !vistos.current.has(c.id));
+        for (const c of j.items) vistos.current.add(c.id);
+        if (nuevos.length) {
+          setFlash(new Set(nuevos.map((c: CableVivo) => c.id)));
+          window.clearTimeout(flashTimer);
+          flashTimer = window.setTimeout(() => { if (vivo) setFlash(new Set()); }, 5000);
+          if (abajoRef.current) setNuevosEspera(n => n + nuevos.length);
         }
-      } catch { /* sin señal: el próximo latido reintenta */ }
-      if (vivo) timer = window.setTimeout(sondear, 30_000);
+        setCables(j.items);setCalientes(j.calientes);setStats(j.stats);
+        setUltimaConsulta(new Date().toISOString());setAhora(Date.now());setConexion("ok");
+      } catch {
+        if (vivo && !pausaRef.current && !document.hidden) setConexion("error");
+      } finally {
+        window.clearTimeout(limite);
+        if (peticionRef.current === controller) peticionRef.current = null;
+        if (vivo && !pausaRef.current && !document.hidden) timer = window.setTimeout(sondear, 30_000);
+      }
     };
-    timer = window.setTimeout(sondear, 30_000);
-    return () => { vivo = false; window.clearTimeout(timer); };
+    const visibilidad = () => {
+      if (document.hidden) {window.clearTimeout(timer);peticionRef.current?.abort();}
+      else if (!pausaRef.current) void sondear();
+    };
+    consultaRef.current = () => { void sondear(); };
+    document.addEventListener("visibilitychange", visibilidad);
+    void sondear();
+    return () => {vivo=false;window.clearTimeout(timer);window.clearTimeout(flashTimer);peticionRef.current?.abort();peticionRef.current=null;consultaRef.current=null;document.removeEventListener("visibilitychange",visibilidad);};
   }, []);
 
-  // el guardián de la posición: ¿está el visitante lejos de la cabeza?
-  // (la pila solo se ofrece si los nuevos llegaron fuera de su vista;
-  // al volver cerca de la cabeza, la cuenta se limpia sola)
   useEffect(() => {
     const enScroll = () => {
       const lejos = window.scrollY > 480;
@@ -180,14 +176,11 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
   }, [cables]);
 
   const filtrados = useMemo(() => {
-    if (filtro === "urgente") return cables.filter((c) => c.tier === "urgente" || c.tier === "critico");
-    if (filtro === "teatro") return cables.filter((c) => c.conflicto === teatroElegido);
-    return cables;
-  }, [cables, filtro, teatroElegido]);
-
-  const rompiendo = stats.frescoMin !== null && stats.frescoMin <= 15 && cables[0]
-    ? cables[0]
-    : null;
+    const q = busqueda.trim().toLocaleLowerCase("es");
+    return cables.filter(c => (filtro !== "urgente" || c.tier === "urgente" || c.tier === "critico") && (filtro !== "teatro" || c.conflicto === teatroElegido) && (!q || `${c.t} ${c.s} ${c.f} ${c.paisNombre}`.toLocaleLowerCase("es").includes(q)));
+  }, [cables, filtro, teatroElegido, busqueda]);
+  const edadPrimero = ahora !== null && cables[0] ? ahora - Date.parse(cables[0].fecha) : Infinity;
+  const rompiendo = edadPrimero >= 0 && edadPrimero <= 15 * 60_000 ? cables[0] : null;
 
   // v259.0 EL TEATRO CON NOMBRE — la señal más fresca de la sala, derivada
   // del cable [0] de la muestra (los más nuevos primero, pulso v213): la
@@ -200,7 +193,7 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
   const masFresca = cables[0] ?? null;
 
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-200">
+    <main id="sala-cables" className="sala-confiable min-h-screen bg-zinc-950 text-zinc-200">
       {/* ===== cabecera de la sala ===== */}
       <div className="border-b border-zinc-800 bg-zinc-950/95 sticky top-0 z-20">
         <div className="max-w-3xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
@@ -224,14 +217,14 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
         <header className="pt-8 pb-4">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] uppercase text-red-400 border border-red-500/50 bg-red-500/10 rounded px-2.5 py-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse inline-block" />
-              En vivo · directo
+              
+              Archivo de noticias · actualización periódica
             </span>
-            <span className="font-mono text-sm text-zinc-400 tabular-nums" suppressHydrationWarning>{reloj}</span>
+            
           </div>
           {/* v402.0 — el título grande ya lo da la portada de la sala: aquí, el rótulo del directo */}
           <h2 className="mt-3 font-display text-lg sm:text-xl font-black tracking-[0.12em] uppercase text-zinc-100">
-            Cables entrando
+            Noticias con fuente
           </h2>
         </header>
 
@@ -256,94 +249,17 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
           </Link>
         )}
 
-        {/* ===== EL MEDIDOR DEL PLANETA ===== */}
-        <section className="mt-5 grid grid-cols-3 sm:grid-cols-5 gap-2">
-          {([
-            { l: "Cables hoy", v: stats.hoy, c: "text-zinc-100" },
-            { l: "Última hora", v: stats.ultimaHora, c: "text-red-300" },
-            { l: "Urgentes", v: stats.urgente, c: "text-orange-300" },
-            { l: "Teatros vivos", v: stats.teatros, c: "text-amber-300" },
-            { l: "Países", v: stats.paises, c: "text-cyan-300" },
-          ] as const).map((m) => (
-            <div key={m.l} className="border border-zinc-800 rounded-md bg-zinc-900/60 px-3 py-2.5">
-              <div className="font-mono text-[8px] uppercase tracking-widest text-zinc-500">{m.l}</div>
-              <div className={`font-display text-xl font-black mt-0.5 tabular-nums ${m.c}`}>{m.v}</div>
-            </div>
-          ))}
+        <section className="sala-estado" aria-label="Estado de actualización">
+          <p role="status">{pausado ? "Actualización pausada por ti." : conexion === "error" ? "Sin señal de actualización. Conservamos la última muestra; no es una consulta nueva." : conexion === "consultando" ? "Consultando el archivo…" : conexion === "ok" ? "Archivo consultado correctamente. Eso no verifica cada noticia." : "Muestra inicial del archivo; aún no consultada en este navegador."}</p>
+          <p>Fecha de la muestra: {fechaHora(stats.generado)}{ultimaConsulta ? ` · Última consulta correcta: ${fechaHora(ultimaConsulta)}` : ""}</p>
+          <p>La valoración del medio y el impacto son orientativos, no verifican el hecho. El resumen puede estar redactado por Vanguard. Abre la fuente original y contrasta.</p>
+          <div className="sala-acciones">
+            <button type="button" disabled={conexion === "consultando" && !pausado} onClick={() => {pausaRef.current=false;setPausado(false);consultaRef.current?.();}}>Actualizar ahora</button>
+            <button type="button" aria-pressed={pausado} onClick={() => {const nuevo=!pausado;pausaRef.current=nuevo;setPausado(nuevo);if(nuevo){peticionRef.current?.abort();setConexion("inicial");}else window.setTimeout(()=>consultaRef.current?.(),0);}}>{pausado ? "Reanudar actualización" : "Pausar actualización"}</button>
+          </div>
         </section>
-        {/* v259.0 — la declaración de frescura de la sala: amber con la MISMA
-            regla del rompiendo (≤ 15 min), zinc si no; el title lleva la hora
-            exacta formateada por Intl (patrón refugio v251 / espejo v256 /
-            puente v257) — cero fechas escritas a mano, guardia v234 en pie. */}
-        {masFresca && (() => {
-          const frescoMin = Math.max(0, Math.round((Date.now() - new Date(masFresca.fecha).getTime()) / 60000));
-          const lineaFresca = `la señal más fresca de la sala: ${masFresca.f} — última señal ${edadViva(masFresca.fecha).toLowerCase()}`;
-          return (
-            <p
-              title={`El cable más nuevo de la muestra: ${masFresca.t} · ${new Date(masFresca.fecha).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" })}`}
-              suppressHydrationWarning
-              className={`mt-3 font-mono text-[10px] uppercase tracking-widest ${frescoMin <= 15 ? "text-amber-300" : "text-zinc-500"}`}
-            >
-              {lineaFresca}
-            </p>
-          );
-        })()}
-        <p className="mt-2 font-mono text-[9px] uppercase tracking-widest text-zinc-600 text-right flex items-center justify-end gap-3 flex-wrap">
-          <span>
-            {pausado
-              ? `latido en pausa · última señal hace ${sondeadoHace}s · ${cables.length} cables en sala`
-              : `sondeado hace ${sondeadoHace}s · ${cables.length} cables en sala`}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              const nuevo = !pausado;
-              pausaRef.current = nuevo; // el latido lee el ref, no la cáscara
-              setPausado(nuevo);
-            }}
-            aria-pressed={pausado}
-            className={`font-mono text-[9px] uppercase tracking-widest rounded px-2 py-0.5 border transition-colors ${pausado ? "border-amber-500/60 text-amber-300 hover:bg-amber-500/10" : "border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-300"}`}
-          >
-            {pausado ? "REANUDAR EL LATIDO ▸" : "PAUSAR EL LATIDO ❚❚"}
-          </button>
-        </p>
 
-        {/* ===== LO MÁS CALIENTE (el morbo con regla: impacto 0-100) ===== */}
-        {calientes.length > 0 && (
-          <section className="mt-6">
-            <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-amber-400">
-              LO MÁS CALIENTE — POR IMPACTO
-            </h2>
-            <div className="mt-3 flex gap-3 overflow-x-auto pb-2 -mx-5 px-5">
-              {calientes.map((c) => {
-                const t = TIER_ESTILO[c.tier] ?? TIER_ESTILO.contexto;
-                return (
-                  <Link
-                    key={c.id}
-                    href={`/noticia/${c.id}`}
-                    className="shrink-0 w-64 border border-zinc-800 rounded-md bg-zinc-900/60 p-3 hover:border-amber-500/60 transition-colors"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className={`font-display text-2xl font-black tabular-nums ${c.tier === "urgente" ? "text-red-400" : c.tier === "critico" ? "text-orange-300" : "text-amber-300"}`}>
-                        {c.impacto}
-                      </span>
-                      <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
-                        <div className={`h-full ${t.barra}`} style={{ width: `${c.impacto}%` }} />
-                      </div>
-                    </div>
-                    <p className="mt-2 text-[12px] font-bold leading-snug text-zinc-200 line-clamp-3">
-                      {c.t}
-                    </p>
-                    <p className="mt-1.5 font-mono text-[8px] uppercase tracking-widest text-zinc-500 truncate">
-                      {c.f} · <span suppressHydrationWarning>{edadViva(c.fecha)}</span>
-                    </p>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
+        <div className="sala-busqueda"><label htmlFor="buscar-cables">Buscar en esta muestra por noticia, medio o país</label><input id="buscar-cables" type="search" value={busqueda} onChange={e=>setBusqueda(e.target.value)} placeholder="Título, medio o país" /><p>{filtrados.length} de {cables.length} noticias</p></div>
         {/* ===== FILTROS ===== */}
         <section className="mt-6 flex flex-wrap items-center gap-2">
           <button
@@ -377,7 +293,7 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
           {filtrados.length === 0 && (
             <div className="border border-zinc-800 rounded-md bg-zinc-900/40 px-4 py-8 text-center">
               <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-                nada con ese filtro en la muestra — la sala sigue latiendo
+                No hay noticias con estos filtros en la muestra.
               </p>
             </div>
           )}
@@ -395,7 +311,7 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
                     className="font-mono text-[11px] font-bold text-zinc-300 tabular-nums"
                     suppressHydrationWarning
                   >
-                    {new Date(c.fecha).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}
+                    {fechaHora(c.fecha)}
                   </time>
                   <span className={`font-mono text-[8px] uppercase tracking-widest border rounded px-1.5 py-0.5 ${t.chip}`}>
                     {t.label}
@@ -445,26 +361,94 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
                 <div className="mt-2 flex items-center gap-2 flex-wrap font-mono text-[8px] uppercase tracking-widest">
                   <span className="text-zinc-400">{c.f}</span>
                   <span className={`border rounded px-1 py-0.5 ${c.cred >= 8 ? "border-green-500/50 text-green-300" : c.cred >= 5 ? "border-cyan-400/40 text-cyan-300/90" : "border-zinc-700 text-zinc-500"}`}>
-                    {nivelDe(c.cred)}
+                    Valoración del medio: {nivelDe(c.cred)}
                   </span>
                   {c.paisNombre && c.paisNombre !== "Internacional" && (
                     <span className="text-zinc-600">{c.paisNombre}</span>
                   )}
-                  {c.u && c.u.startsWith("http") && (
+                  {/^https?:\/\//i.test(c.u) ? (
                     <a
                       href={c.u}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-auto -my-2 inline-flex min-h-[32px] items-center px-2 -mr-2 text-zinc-400 hover:text-zinc-200"
+                      className="ml-auto -my-2 inline-flex min-h-[44px] items-center px-2 -mr-2 text-zinc-400 hover:text-zinc-200"
                     >
-                      VER FUENTE ↗
+                      Abrir fuente original ↗
                     </a>
-                  )}
+                  ) : <span>Sin enlace de fuente original</span>}
                 </div>
               </article>
             );
           })}
         </section>
+
+        {/* ===== EL MEDIDOR DEL PLANETA ===== */}
+        <section className="mt-5 grid grid-cols-3 sm:grid-cols-5 gap-2">
+          {([
+            { l: "Cables hoy", v: stats.hoy, c: "text-zinc-100" },
+            { l: "Última hora", v: stats.ultimaHora, c: "text-red-300" },
+            { l: "Urgentes", v: stats.urgente, c: "text-orange-300" },
+            { l: "Teatros vivos", v: stats.teatros, c: "text-amber-300" },
+            { l: "Países", v: stats.paises, c: "text-cyan-300" },
+          ] as const).map((m) => (
+            <div key={m.l} className="border border-zinc-800 rounded-md bg-zinc-900/60 px-3 py-2.5">
+              <div className="font-mono text-[8px] uppercase tracking-widest text-zinc-500">{m.l}</div>
+              <div className={`font-display text-xl font-black mt-0.5 tabular-nums ${m.c}`}>{m.v}</div>
+            </div>
+          ))}
+        </section>
+        {/* v259.0 — la declaración de frescura de la sala: amber con la MISMA
+            regla del rompiendo (≤ 15 min), zinc si no; el title lleva la hora
+            exacta formateada por Intl (patrón refugio v251 / espejo v256 /
+            puente v257) — cero fechas escritas a mano, guardia v234 en pie. */}
+        {masFresca && (() => {
+          const frescoMin = Math.max(0, Math.round((Date.now() - new Date(masFresca.fecha).getTime()) / 60000));
+          const lineaFresca = `la señal más fresca de la sala: ${masFresca.f} — última señal ${edadViva(masFresca.fecha).toLowerCase()}`;
+          return (
+            <p
+              title={`El cable más nuevo de la muestra: ${masFresca.t} · ${new Date(masFresca.fecha).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" })}`}
+              suppressHydrationWarning
+              className={`mt-3 font-mono text-[10px] uppercase tracking-widest ${frescoMin <= 15 ? "text-amber-300" : "text-zinc-500"}`}
+            >
+              {lineaFresca}
+            </p>
+          );
+        })()}
+        {/* ===== LO MÁS CALIENTE (el morbo con regla: impacto 0-100) ===== */}
+        {calientes.length > 0 && (
+          <section className="mt-6">
+            <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-amber-400">
+              LO MÁS CALIENTE — POR IMPACTO
+            </h2>
+            <div className="mt-3 flex gap-3 overflow-x-auto pb-2 -mx-5 px-5">
+              {calientes.map((c) => {
+                const t = TIER_ESTILO[c.tier] ?? TIER_ESTILO.contexto;
+                return (
+                  <Link
+                    key={c.id}
+                    href={`/noticia/${c.id}`}
+                    className="shrink-0 w-64 border border-zinc-800 rounded-md bg-zinc-900/60 p-3 hover:border-amber-500/60 transition-colors"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className={`font-display text-2xl font-black tabular-nums ${c.tier === "urgente" ? "text-red-400" : c.tier === "critico" ? "text-orange-300" : "text-amber-300"}`}>
+                        {c.impacto}
+                      </span>
+                      <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                        <div className={`h-full ${t.barra}`} style={{ width: `${c.impacto}%` }} />
+                      </div>
+                    </div>
+                    <p className="mt-2 text-[12px] font-bold leading-snug text-zinc-200 line-clamp-3">
+                      {c.t}
+                    </p>
+                    <p className="mt-1.5 font-mono text-[8px] uppercase tracking-widest text-zinc-500 truncate">
+                      {c.f} · <span suppressHydrationWarning>{edadViva(c.fecha)}</span>
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* ===== v254.0 LA PILA DE LOS QUE LLEGARON MIENTRAS LEÍAS —
             solo existe si llegaron lejos de tu vista y nunca se navega
@@ -474,7 +458,7 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
           <button
             type="button"
             onClick={() => {
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              document.getElementById("sala-cables")?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
               setNuevosEspera(0);
             }}
             aria-live="polite"
@@ -487,7 +471,7 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
         {/* ===== salidas de la sala ===== */}
         <footer className="mt-10 border-t border-zinc-800 pt-5 text-center space-y-2">
           <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-600">
-            sondeo cada 30 s · la página jamás se recarga · exactitud: solo cables reales con fuente
+            Actualización cada 30 s con la pestaña visible · puedes pausarla · consulta siempre la fuente original
           </p>
           <div className="flex items-center justify-center gap-5 font-mono text-[10px] uppercase tracking-widest">
             <Link href="/vertigo" className="text-amber-400 hover:text-amber-300">VÉRTIGO ▸▸</Link>

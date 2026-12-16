@@ -11,7 +11,7 @@
 // (STUN de Google), clip de los últimos 30s (MediaRecorder) y reclamo de ganancias.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PanelHeader } from "@/components/vanguard/panel-header";
+
 // v164 TODO EN VOLUMEN — los directos en vivo alimentan su sala 3D
 import { useSala3DContenido } from "../use-sala3d-contenido";
 import {
@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useGameStore } from "@/lib/game-store";
 import { useProfileStore } from "@/lib/profile-store";
 import { Countryball } from "@/components/vanguard/countryball";
@@ -31,7 +31,8 @@ import {
   NEWS_CHANNELS, LIVE_CATEGORIES, LIVE_RULES, VIEWER_REWARDS, REACTIONS,
   MIN_LEVEL_LIVE,
 } from "@/lib/rewards";
-import { HeroOro } from "@/components/vanguard/hero-oro";
+import "./en-vivo-confiable.css";
+
 
 // ============ TIPOS ============
 interface LiveStreamRow {
@@ -72,6 +73,7 @@ function fmt(n: number): string {
 
 // ============ COMPONENTE ============
 export function EnVivoPanel() {
+  const reducir = useReducedMotion();
   const alias = useGameStore((s) => s.alias);
   const level = useGameStore((s) => s.level);
   const addCoins = useGameStore((s) => s.addCoins);
@@ -80,7 +82,7 @@ export function EnVivoPanel() {
   const cbAvatar = useProfileStore((s) => s.cbAvatar);
 
   const [section, setSection] = useState<"medios" | "comunidad" | "programacion" | "replays" | "midirecto" | "reglas">("medios");
-  const [presence, setPresence] = useState(1);
+  const [presence, setPresence] = useState<number | null>(null);
   const sidRef = useRef<string>(Math.random().toString(36).slice(2));
 
   // presencia global: heartbeat cada 30s
@@ -93,8 +95,8 @@ export function EnVivoPanel() {
         body: JSON.stringify({ action, sid: sidRef.current }),
       })
         .then((r) => r.json())
-        .then((d) => { if (alive) setPresence(Math.max(1, d.online || 0)); })
-        .catch(() => {});
+        .then((d) => { if (alive) setPresence(Number.isInteger(d.online) && d.online >= 0 ? d.online : null); })
+        .catch(() => { if (alive) setPresence(null); });
     };
     beat("join");
     const t = setInterval(() => beat("join"), 30000);
@@ -109,15 +111,10 @@ export function EnVivoPanel() {
   }, []);
 
   return (
-    <div className="space-y-4" id="en-vivo">
-      <HeroOro panel="envivo" />
-      <PanelHeader
-        title="EN VIVO MUNDIAL"
-        subtitle="Noticias reales + comunidad transmitiendo ahora"
-        icon={<Radio className="w-4 h-4" />}
-        color="red"
-        right={
-          <div className="flex items-center gap-2 text-[10px] font-mono">
+    <div className="space-y-4 confianza-medios" id="en-vivo">
+      <header className="space-y-2"><p className="text-xs font-mono text-amber">VANGUARD / CANALES Y COMUNIDAD</p><h1 className="text-2xl font-bold">Canales y salas, sin señales inventadas</h1><p className="text-sm leading-relaxed text-muted-foreground">Elige un canal externo para abrirlo. No cargamos vídeos hasta que tú lo decidas.</p></header>
+      <p className="rounded border border-amber-hud/50 p-3 text-sm leading-relaxed" role="note">Los canales externos no tienen emisión verificada por Vanguard. Las salas comunitarias y los replays son registros: no prueban una transmisión de vídeo ni audiencia conectada. Los registros titulados E2E son pruebas.</p>
+          <div className="medios-presencia">
             {/* v191.0 EL ALGORITMO: los canales en vivo viven también en PARA TI */}
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("vanguard:navigate", { detail: "foryou" }))}
@@ -128,19 +125,17 @@ export function EnVivoPanel() {
             <span className="flex items-center gap-1.5 px-2 py-1 border border-red-hud/50 rounded-sm bg-red-hud/10">
               <span className="w-2 h-2 rounded-full bg-red-hud blink-soft" />
               <Eye className="w-3 h-3 text-red-hud" />
-              {presence} EN VANGUARD
+              {presence === null ? "PRESENCIA SIN SEÑAL" : `${presence} SESIONES EN LA SALA`}
             </span>
           </div>
-        }
-      />
 
       {/* tabs internos */}
       <div className="flex gap-1 overflow-x-auto thin-scroll pb-1" style={{ scrollbarWidth: "none" }}>
         {([
           { k: "medios", l: "📺 MEDIOS OFICIALES" },
-          { k: "comunidad", l: "👥 COMUNIDAD EN VIVO" },
+          { k: "comunidad", l: "👥 SALAS COMUNITARIAS" },
           { k: "programacion", l: "🗓️ PROGRAMACIÓN" },
-          { k: "replays", l: "📼 REPLAYS" },
+          { k: "replays", l: "📼 REGISTROS DE REPLAYS" },
           { k: "midirecto", l: "🔴 MI DIRECTO" },
           { k: "reglas", l: "📜 REGLAS & PREMIOS" },
         ] as const).map((t) => (
@@ -162,10 +157,10 @@ export function EnVivoPanel() {
       <AnimatePresence mode="wait">
         <motion.div
           key={section}
-          initial={{ opacity: 0, y: 6 }}
+          initial={reducir ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: reducir ? 0 : 0.15 }}
         >
           {section === "medios" && <MediosSection presence={presence} />}
           {section === "comunidad" && <ComunidadSection alias={alias || "Anónimo"} cbAvatar={cbAvatar} onGoLive={() => setSection("midirecto")} />}
@@ -180,7 +175,8 @@ export function EnVivoPanel() {
 }
 
 // ============ SECCIÓN 1: MEDIOS OFICIALES ============
-function MediosSection({ presence }: { presence: number }) {
+function MediosSection({ presence }: { presence: number | null }) {
+  const reducir = useReducedMotion();
   const [lang, setLang] = useState("");
   const [perspective, setPerspective] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -190,6 +186,23 @@ function MediosSection({ presence }: { presence: number }) {
     [lang, perspective]
   );
   const expandedCh = NEWS_CHANNELS.find((c) => c.id === expanded);
+  useEffect(() => {
+    if (!expanded) return;
+    const anterior = document.activeElement as HTMLElement | null;
+    const dialogo = document.querySelector<HTMLElement>('#en-vivo [role="dialog"]');
+    const elementos = () => Array.from(dialogo?.querySelectorAll<HTMLElement>('button,a[href],iframe') ?? []).filter(e => e.getClientRects().length);
+    elementos().find(e => e.getAttribute('aria-label') === 'Cerrar')?.focus();
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault();setExpanded(null); }
+      if (e.key === 'Tab') {
+        const xs=elementos(),primero=xs[0],ultimo=xs[xs.length-1];
+        if (e.shiftKey && document.activeElement===primero) { e.preventDefault();ultimo?.focus(); }
+        else if (!e.shiftKey && document.activeElement===ultimo) {e.preventDefault();primero?.focus();}
+      }
+    };
+    document.addEventListener('keydown',tecla);
+    return () => {document.removeEventListener('keydown',tecla);anterior?.focus();};
+  }, [expanded]);
 
   return (
     <div className="space-y-3">
@@ -209,25 +222,19 @@ function MediosSection({ presence }: { presence: number }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {filtered.map((ch) => (
           <div key={ch.id} className="hud-panel border-amber-hud overflow-hidden">
-            <div className="relative aspect-video bg-[#0A0A0F]">
-              <iframe
-                src={`https://www.youtube.com/embed/live_stream?channel=${ch.channelId}&autoplay=1&mute=1&rel=0`}
-                title={ch.name}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-                className="absolute inset-0 h-full w-full"
-              />
-              {/* badge LIVE pulsante */}
-              <span className="absolute top-2 left-2 flex items-center gap-1 px-1.5 py-0.5 bg-red-600 text-white text-[9px] font-mono font-bold rounded-sm z-10">
-                <span className="w-1.5 h-1.5 rounded-full bg-white blink-soft" /> LIVE
-              </span>
+            <div className="medios-canal-entrada">
+              <div className="medios-canal-descripcion">
+                <Radio className="h-8 w-8 text-amber" aria-hidden="true" />
+                <p className="text-sm font-semibold">{ch.name}</p>
+                <p className="text-xs text-muted-foreground">El reproductor externo se carga solo al abrirlo. No comprobamos si el canal está emitiendo.</p>
+              </div>
               <button
                 onClick={() => setExpanded(ch.id)}
-                className="absolute bottom-2 right-2 z-10 flex items-center gap-1 px-2 py-1 bg-black/70 border border-amber-hud/40 text-amber text-[9px] font-mono rounded-sm hover:bg-black/90"
-                title="Expandir a pantalla completa (audio activado)"
+                className="medios-canal-abrir"
+                title={`Abrir reproductor de ${ch.name}`}
+                aria-label={`Abrir canal ${ch.name}`}
               >
-                <Expand className="w-3 h-3" /> EXPANDIR
+                <Expand className="w-3 h-3" /> ABRIR CANAL
               </button>
             </div>
             <div className="p-2.5 flex items-center justify-between gap-2">
@@ -239,8 +246,7 @@ function MediosSection({ presence }: { presence: number }) {
                 </div>
               </div>
               <div className="text-right shrink-0">
-                <div className="text-[10px] font-mono text-red-hud flex items-center gap-1 justify-end"><span className="w-1.5 h-1.5 rounded-full bg-red-hud blink-soft" />EN VIVO</div>
-                <div className="text-[9px] font-mono text-muted-foreground">{fmt(Math.round(presence * 3.7 + 40))} aquí · a</div>
+                <div className="text-xs font-mono text-muted-foreground">Canal externo</div>
               </div>
             </div>
           </div>
@@ -250,7 +256,7 @@ function MediosSection({ presence }: { presence: number }) {
         <div className="hud-panel p-6 text-center text-[11px] font-mono text-muted-foreground">No hay canales con ese filtro.</div>
       )}
       <p className="text-[9px] font-mono text-muted-foreground">
-        AUDIO SOLO DEL STREAM SELECCIONADO: la parrilla está silenciada; al expandir un canal se activa su audio.
+        AHORRO DE DATOS: ningún vídeo se carga hasta que abres un canal. Solo se monta un reproductor a la vez.
         Si YouTube bloquea la reproducción embebida, usa el enlace directo del canal.
       </p>
 
@@ -258,7 +264,7 @@ function MediosSection({ presence }: { presence: number }) {
       <AnimatePresence>
         {expandedCh && (
           <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            initial={reducir ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{duration:reducir ? 0 : 0.15}}
             className="fixed inset-0 z-50 bg-[#0A0A0F]/97 backdrop-blur-md flex flex-col"
             role="dialog" aria-modal="true" aria-label={`Stream expandido de ${expandedCh.name}`}
           >
@@ -266,7 +272,7 @@ function MediosSection({ presence }: { presence: number }) {
               <div className="flex items-center gap-2">
                 <Countryball code={expandedCh.country} size={24} />
                 <span className="font-mono text-xs font-bold">{expandedCh.name}</span>
-                <span className="flex items-center gap-1 px-1.5 py-0.5 bg-red-600 text-white text-[9px] font-mono font-bold rounded-sm"><span className="w-1.5 h-1.5 rounded-full bg-white blink-soft" /> LIVE</span>
+                <span className="text-xs text-muted-foreground">SEÑAL EXTERNA</span>
               </div>
               <div className="flex items-center gap-2">
                 {/* cambiar de stream con un click */}
@@ -281,7 +287,7 @@ function MediosSection({ presence }: { presence: number }) {
                 <button onClick={() => setExpanded(null)} className="p-1.5 border border-border/60 rounded-sm hover:bg-secondary" aria-label="Cerrar"><X className="w-4 h-4" /></button>
               </div>
             </div>
-            <div className="flex-1 flex flex-col lg:flex-row min-h-0">
+            <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-y-auto">
               <div className="relative flex-1 bg-black min-h-[40vh]">
                 <iframe
                   key={expandedCh.id}
@@ -302,7 +308,7 @@ function MediosSection({ presence }: { presence: number }) {
 }
 
 // Chat lateral de la sala (medios oficiales) — persistente vía API global de sala
-function LiveSalaChat({ channelName, presence }: { channelName: string; presence: number }) {
+function LiveSalaChat({ channelName, presence }: { channelName: string; presence: number | null }) {
   const alias = useGameStore((s) => s.alias);
   const cbAvatar = useProfileStore((s) => s.cbAvatar);
   const [messages, setMessages] = useState<ChatRow[]>([]);
@@ -344,7 +350,7 @@ function LiveSalaChat({ channelName, presence }: { channelName: string; presence
     <aside className="w-full lg:w-80 border-t lg:border-t-0 lg:border-l border-amber-hud/30 flex flex-col max-h-64 lg:max-h-none" aria-label="Chat de la sala en vivo">
       <div className="px-3 py-2 border-b border-amber-hud/20 text-[10px] font-mono font-bold flex items-center justify-between">
         <span>💬 CHAT DE LA SALA</span>
-        <span className="text-red-hud">{presence} online</span>
+        <span className="text-red-hud">{presence === null ? "presencia sin señal" : `${presence} sesiones de sala`}</span>
       </div>
       <div ref={boxRef} className="flex-1 overflow-y-auto thin-scroll p-2 space-y-1.5 max-h-40 lg:max-h-[60vh]">
         {messages.length === 0 && <div className="text-[10px] font-mono text-muted-foreground text-center py-6">Sé el primero en comentar el directo.</div>}
@@ -380,11 +386,11 @@ function ComunidadSection({ alias, cbAvatar, onGoLive }: { alias: string; cbAvat
     "En Vivo",
     "#FF3D55",
     streams.length
-      ? `${streams.length} DIRECTOS AHORA · ${streams.reduce((a, b) => a + (b.viewers || 0), 0)} ESPECTADORES`
-      : "SINTONIZANDO LOS DIRECTOS…",
+      ? `${streams.length} SALAS REGISTRADAS · sin señal audiovisual verificada`
+      : "CARGANDO REGISTROS DE SALAS…",
     streams.slice(0, 6).map((st) => ({
       t: st.title || st.streamerName,
-      v: `${st.viewers || 0} 👁`.replace(" 👁", " VIENDO"),
+      v: `${st.viewers || 0} 👁`.replace(" 👁", " REGISTRADOS"),
       p: Math.min(100, Math.round(((st.viewers || 0) / Math.max(1, streams[0]?.viewers || 1)) * 100)),
       color: "#FF3D55",
     })),
@@ -451,7 +457,7 @@ function ComunidadSection({ alias, cbAvatar, onGoLive }: { alias: string; cbAvat
                 </span>
               </div>
               <div className="p-2.5 space-y-1">
-                <div className="text-[11px] font-bold leading-tight line-clamp-2">{s.title}</div>
+                <div className="text-[11px] font-bold leading-tight line-clamp-2">{s.title}</div>{/^E2E[:\s]/i.test(s.title) && <p className="text-sm text-amber">PRUEBA E2E · no es una emisión real</p>}
                 <div className="flex items-center gap-1.5 text-[9px] font-mono text-muted-foreground">
                   <Countryball code={s.country} size={14} angry={false} />
                   <span className="text-cyan-hud font-bold">{s.streamerName}</span>
@@ -621,14 +627,14 @@ function WatchCommunity({ stream, alias, cbAvatar, onBack }: { stream: LiveStrea
               ))}
               <Countryball code={live.country} size={72} className="relative z-10" />
               <div className="relative z-10 mt-3 text-center px-4">
-                <div className="font-mono text-sm font-bold">{live.title}</div>
+                <div className="font-mono text-sm font-bold">{live.title}</div><p className="mt-2 text-sm">Esta sala no incluye señal de vídeo o audio. El chat no es una transmisión audiovisual.</p>
                 <div className="text-[10px] font-mono text-muted-foreground mt-1">{catInfo?.icon} {catInfo?.label} · inició hace {mins} min</div>
               </div>
               <span className="absolute top-2 left-2 flex items-center gap-1 px-1.5 py-0.5 bg-red-600 text-white text-[10px] font-mono font-bold rounded-sm">
-                <span className="w-2 h-2 rounded-full bg-white blink-soft" /> EN VIVO
+                REGISTRO DE SALA
               </span>
               <span className="absolute top-2 right-2 px-2 py-0.5 bg-black/70 text-[10px] font-mono text-white rounded-sm flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-red-hud" /> {live.viewers} VIENDO AHORA · pico {live.peakViewers}
+                <Eye className="w-3.5 h-3.5 text-red-hud" /> {live.viewers} registrados · sin audiencia verificada
               </span>
               {/* reacciones flotantes */}
               <div className="pointer-events-none absolute inset-0 z-20">
@@ -767,7 +773,7 @@ function ProgramacionSection({ alias }: { alias: string }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
       <div className="space-y-2">
-        <div className="text-[11px] font-mono font-bold text-amber">🗓️ PRÓXIMOS DIRECTOS PROGRAMADOS</div>
+        <div className="text-[11px] font-mono font-bold text-amber">🗓️ PROGRAMACIÓN REGISTRADA · COMPRUEBA LA FECHA</div>
         {items.map((it) => {
           const d = new Date(it.scheduledAt);
           const day = d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "short" });
@@ -814,8 +820,7 @@ function ReplaysSection() {
   useEffect(() => { load(); }, [load]);
 
   const open = (r: ReplayRow) => {
-    fetch("/api/live/replays", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: r.id }) }).catch(() => {});
-    toast.info(`📼 Reproduciendo replay: ${r.title}`, { description: `${r.durationMin} min · pico de ${r.peakViewers} espectadores` });
+    toast.info(`Ficha: ${r.title}`, { description: "Este registro no contiene un archivo de vídeo reproducible. Abrir la ficha no cuenta como reproducción." });
   };
 
   return (
@@ -832,7 +837,7 @@ function ReplaysSection() {
               <span className="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/70 text-[9px] font-mono text-white rounded-sm">{r.durationMin} min</span>
             </div>
             <div className="p-2.5 space-y-1">
-              <div className="text-[11px] font-bold leading-tight line-clamp-2">{r.title}</div>
+              <div className="text-[11px] font-bold leading-tight line-clamp-2">{r.title}</div>{/^E2E[:\s]/i.test(r.title) && <p className="text-sm text-amber">PRUEBA E2E · no es una emisión real</p>}
               <div className="flex items-center justify-between text-[9px] font-mono text-muted-foreground">
                 <span className="flex items-center gap-1"><Countryball code="un" size={13} angry={false} /> {r.streamerName}</span>
                 <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {fmt(r.views)} · pico {r.peakViewers}</span>
@@ -955,7 +960,7 @@ function MiDirectoSection({ alias, level, cbAvatar, addCoins }: { alias: string;
       rec.start(1500);
       recorderRef.current = rec;
     } catch { /* sin clip si el navegador no soporta MediaRecorder */ }
-    toast.success("🔴 ESTÁS EN VIVO — tu stream ya aparece en COMUNIDAD");
+    toast.success("Sala registrada en Comunidad", { description: "La cámara es una vista local: no se está enviando vídeo a otros visitantes." });
     startMicMeter();
   };
 
@@ -1095,9 +1100,9 @@ function MiDirectoSection({ alias, level, cbAvatar, addCoins }: { alias: string;
         <div className="hud-panel border-red-hud p-3 space-y-2">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="flex items-center gap-1.5 px-2 py-1 bg-red-600 text-white text-[10px] font-mono font-bold rounded-sm">
-              <span className="w-2 h-2 rounded-full bg-white blink-soft" /> ESTÁS EN VIVO
+              <span className="w-2 h-2 rounded-full bg-white blink-soft" /> SALA ABIERTA · CÁMARA LOCAL
             </span>
-            <span className="text-[11px] font-mono flex items-center gap-1.5"><Eye className="w-4 h-4 text-red-hud" /> {live.viewers} viendo · pico {live.peakViewers} · {live.totalViews} entradas</span>
+            <span className="text-[11px] font-mono flex items-center gap-1.5"><Eye className="w-4 h-4 text-red-hud" /> {live.viewers} registrados · {live.totalViews} entradas · no es audiencia de vídeo verificada</span>
           </div>
           {/* video local (WebRTC getUserMedia) */}
           <div className="relative aspect-video bg-black rounded-sm overflow-hidden">
@@ -1146,7 +1151,7 @@ function MiDirectoSection({ alias, level, cbAvatar, addCoins }: { alias: string;
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
       {/* configuración del live */}
       <div className="hud-panel border-red-hud/50 p-3 space-y-2.5">
-        <div className="text-[11px] font-mono font-bold text-red-hud">🔴 INICIAR TRANSMISIÓN EN VIVO</div>
+        <div className="text-[11px] font-mono font-bold text-red-hud">ABRIR SALA Y CÁMARA LOCAL</div>
         <div>
           <label className="text-[9px] font-mono text-muted-foreground" htmlFor="live-title">Título del directo</label>
           <Input id="live-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder='Ej: "Análisis en vivo del frente este — con mapas"' className="text-xs mt-1" maxLength={140} />
@@ -1209,7 +1214,7 @@ function MiDirectoSection({ alias, level, cbAvatar, addCoins }: { alias: string;
             <div className="text-[11px] font-mono font-bold text-green-hud flex items-center gap-1.5"><TrendingUp className="w-4 h-4" /> RESUMEN DE TU DIRECTO</div>
             <div className="text-[10px] font-mono space-y-0.5">
               <div>Duración: {summary.minutes} min · Pico de audiencia: {summary.peak}</div>
-              <div className="text-amber">Ganado: +{summary.bonus} monedas (ya en "GANANCIAS DE DIRECTOS") + replay generado 📼</div>
+              <div className="text-amber">Ganado: +{summary.bonus} monedas (ya en "GANANCIAS DE DIRECTOS") + ficha de sesión generada (sin vídeo adjunto)</div>
             </div>
           </motion.div>
         )}
