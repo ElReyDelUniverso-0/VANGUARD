@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.34",
+    nombre: "VOTACIÓN Y MODO SIN DESAJUSTE — las dos causas del 418 que faltaban",
+    tipo: "tecno",
+    hitos: [
+      "La v476.33 cerró el error 418 en historias y en el globo. Quedaban dos causas, encontradas comparando en producción el HTML servido con lo que pinta el navegador: en /redaccion y /votacion, la Votación del mundo se calculaba con la fecha del momento de pintar (la página guardada traía la votación de un día y el navegador la del siguiente); en /tierra, la etiqueta de modo del mapa se decidía según el equipo durante el primer pintado y el servidor no puede saberlo.",
+      "Votación del mundo en la tarjeta (portada de redacción): el servidor le pasa al navegador el día con el que preparó la votación, así los dos pintan lo mismo; después de montar, si el día ya es otro, se actualiza a la votación de hoy.",
+      "Votación del mundo en su sala: la pregunta, el tablero y la de mañana se calculan justo después de montar, no durante el primer pintado.",
+      "Tierra: el modo del equipo (completo o ligero) se decide después de montar. En el primer pintado ambos lados pintan «completo».",
+      "Pruebas en local, en modo de desarrollo y con la fecha del navegador adelantada un día: /redaccion, /votacion y /tierra abren en escritorio y en móvil sin ningún aviso de desajuste de hidratación. Antes, esas tres páginas daban el error 418 en producción.",
+    ],
+  },
+  {
     version: "v476.33",
     nombre: "EL 418 CAZADO — el error de React que el auditor dejó sin arreglo",
     tipo: "tecno",

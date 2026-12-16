@@ -1754,3 +1754,20 @@ viva y **no hay causa verificada**. No se declara arreglado. Lo que queda es el
 instrumento que lo nombrará el día que vuelva: una sola llamada con `?bd=10` dirá
 cuántas consultas fallan y con qué mensaje.
 >>>>>>> Stashed changes
+
+---
+Task ID: hidratacion-418-2026-12-16
+Agent: Arena (auditoría externa)
+Task: Cerrar el error 418 de React que quedaba en /redaccion, /tierra y /votacion.
+
+Work Log:
+- Comparado en producción el HTML servido con el DOM que pinta el navegador en las tres páginas. Dos causas: la Votación del mundo calculada con la fecha del momento de pintar (la página guardada traía un día y el navegador otro) y, en Tierra, la etiqueta de modo decidida según el equipo durante el primer pintado.
+- components/portada/votacion-tarjeta.tsx: recibe el día por propiedad desde el servidor (app/redaccion/page.tsx); después de montar se actualiza si el día cambió.
+- app/votacion/page.tsx: pregunta, tablero y votación de mañana se calculan en el efecto de montaje.
+- components/earth/explorador-mundial.tsx: equipoBajo empieza en falso y se decide en el efecto de montaje, igual que vista y ligero.
+- Versión subida a v476.34 en src/lib/version.ts y entrada añadida en src/lib/bitacora.ts.
+
+Stage Summary:
+- Prueba en modo de desarrollo, con la fecha del navegador adelantada un día: las tres páginas abren en escritorio y en móvil sin avisos de desajuste de hidratación.
+- No se ha podido hacer la compilación de producción en local: esta máquina se queda sin memoria. La hace el sistema de publicación.
+- Avisos de modo de desarrollo vistos en /tierra y /votacion, anteriores a este cambio y sin localizar: «The result of getServerSnapshot should be cached» y «Encountered two children with the same key».

@@ -8383,9 +8383,9 @@
 // live/schedule, nucleo/acontecimientos, verify, ugc, mp/stats) y el latido dijo
 // «up» en 100 medidas seguidas. Instrumento antes que parche.
 // (anterior) export const APP_VERSION = "v476.32";
-export const APP_VERSION = "v476.33";
-export const APP_CODENAME = "EL 418 CAZADO";
-export const APP_VERSION_ANTERIOR = "v476.32";
+export const APP_VERSION = "v476.34";
+export const APP_CODENAME = "VOTACIÓN Y MODO SIN DESAJUSTE";
+export const APP_VERSION_ANTERIOR = "v476.33";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

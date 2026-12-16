@@ -14,19 +14,30 @@ import {
   aplicarVoto,
   leerTuVotacion,
   diaClave,
+  type Votacion,
 } from "@/lib/votacion-dia";
 
-export function VotacionTarjeta() {
-  const [votacion] = useState(() => votacionDelDia());
-  const [base] = useState(() => resultadosBase(votacion));
+function fechaDe(clave: string): Date {
+  return new Date(`${clave}T12:00:00Z`);
+}
+
+export function VotacionTarjeta({ dia }: { dia: string }) {
+  const [clave, setClave] = useState(dia);
+  const [votacion, setVotacion] = useState<Votacion>(() => votacionDelDia(fechaDe(dia)));
+  const [base, setBase] = useState(() => resultadosBase(votacion, fechaDe(dia)));
   const [indice, setIndice] = useState<number | null>(null);
 
   useEffect(() => {
-    const guardada = leerTuVotacion();
-    if (guardada && guardada.clave === diaClave()) {
-      setIndice(guardada.indice);
+    const hoy = diaClave();
+    if (hoy !== clave) {
+      const v = votacionDelDia(fechaDe(hoy));
+      setClave(hoy);
+      setVotacion(v);
+      setBase(resultadosBase(v, fechaDe(hoy)));
     }
-  }, []);
+    const guardada = leerTuVotacion();
+    setIndice(guardada && guardada.clave === hoy ? guardada.indice : null);
+  }, [clave]);
 
   const tablero = indice === null ? base : aplicarVoto(base, indice);
 
@@ -35,7 +46,7 @@ export function VotacionTarjeta() {
       <div className="vx-wrap">
         <div className="vx-vot-card">
           <div className="vx-vot-enc">
-            <span className="vx-sello">VOTACIÓN DEL MUNDO · {diaClave()}</span>
+            <span className="vx-sello">VOTACIÓN DEL MUNDO · {clave}</span>
             <h2 className="vx-vot-q">{votacion.pregunta}</h2>
             <p className="vx-vot-sub">Una pregunta para todo el planeta. El tablero es el mismo para todos, por fecha: sólido y predecible.</p>
           </div>

@@ -91,17 +91,10 @@ export function ExploradorMundial({
   acontecimientos?: PuntoAcontecimiento[];
 }) {
   const { t } = useT();
-  const equipoBajo = useMemo(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return presupuesto3D().clase === "bajo";
-    } catch {
-      return false;
-    }
-  }, []);
+  const [equipoBajo, setEquipoBajo] = useState(false);
 
-  const [vista, setVista] = useState<"3d" | "2d">(equipoBajo ? "2d" : "3d");
-  const [ligero, setLigero] = useState(equipoBajo);
+  const [vista, setVista] = useState<"3d" | "2d">("3d");
+  const [ligero, setLigero] = useState(false);
   const [sub, setSub] = useState<SubVista>("explorar");
   const [capaId, setCapaId] = useState<CapaEarthId>("regiones");
   const [consulta, setConsulta] = useState("");
@@ -113,6 +106,20 @@ export function ExploradorMundial({
   const [punto, setPunto] = useState<{ lat: number; lng: number } | null>(null);
   const [medir, setMedir] = useState(false);
   const [medida, setMedida] = useState<{ id: number; lat: number; lng: number }[]>([]);
+
+  useEffect(() => {
+    let bajo = false;
+    try {
+      bajo = presupuesto3D().clase === "bajo";
+    } catch {
+      bajo = false;
+    }
+    setEquipoBajo(bajo);
+    if (bajo) {
+      setVista("2d");
+      setLigero(true);
+    }
+  }, []);
   const [guardados, setGuardados] = useState<Guardado[]>([]);
   const [comparacion, setComparacion] = useState<{ a: string | null; b: string | null }>({ a: null, b: null });
   const nonce = useRef(0);
