@@ -94,12 +94,44 @@ const EN_WORKERD =
   (navigator as { userAgent?: string }).userAgent === "Cloudflare-Workers"
 
 function clienteAusente(): PrismaClient {
-  const rechazo = () => Promise.reject(new Error("BD no disponible en Cloudflare Workers"))
+  const rechazo = () => {
+    anotarFalloBd(estadoBd.motivo || "BD no disponible en Cloudflare Workers (sin binding DB o sin contexto de petición)");
+    return Promise.reject(new Error("BD no disponible en Cloudflare Workers"));
+  }
   const hoja: ProxyHandler<(...a: unknown[]) => unknown> = {
     get: (_t, prop) => (prop === "then" ? undefined : new Proxy(() => undefined, hoja)),
     apply: () => rechazo(),
   }
   return new Proxy(() => undefined, hoja) as unknown as PrismaClient
+}
+
+// v476.28 · EL LATIDO DICE POR QUÉ — el semáforo de la BD decía "down" y nada
+// más. Medido desde fuera, /api/health devolvía db:"down" con ms:0 en ~1 de cada
+// 3 peticiones (y las rutas de BD caían en su fail-soft), un fallo INSTANTÁNEO:
+// no es una consulta lenta, es una consulta que no llega a salir. Sin el motivo,
+// el diagnóstico de la casa no puede distinguir «D1 no disponible», «sin binding»
+// o «I/O de otra petición» — los tres se ven igual. Aquí queda el motivo de la
+// última vez, saneado (sin rutas ni credenciales), para que /api/health lo diga.
+const estadoBd: { motivo: string; cuando: number; veces: number } = { motivo: "", cuando: 0, veces: 0 };
+
+export function motivoBd(): { motivo: string; cuando: number; veces: number } {
+  return { ...estadoBd };
+}
+
+/** Sanea un mensaje de error de BD: sin rutas, sin URLs, sin credenciales. */
+function sanearBd(mensaje: string): string {
+  return mensaje
+    .replace(/\b(file:|https?:\/\/)\S+/gi, "[ruta]")
+    .replace(/\b[A-Za-z0-9_-]{32,}\b/g, "[credencial]")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 140);
+}
+
+function anotarFalloBd(motivo: string): void {
+  estadoBd.motivo = sanearBd(motivo);
+  estadoBd.cuando = Date.now();
+  estadoBd.veces += 1;
 }
 
 const clientesD1 = new WeakMap<object, PrismaClient>()
@@ -109,14 +141,18 @@ function clienteD1(): PrismaClient {
   try {
     const env = getCloudflareContext().env as unknown as Record<string, unknown>
     const binding = env.DB as object | undefined
-    if (!binding) return AUSENTE
+    if (!binding) {
+      anotarFalloBd("binding DB ausente en el entorno de la petición");
+      return AUSENTE
+    }
     let c = clientesD1.get(binding)
     if (!c) {
       c = new PrismaClient({ adapter: new PrismaD1(binding as never), log: ['error'] })
       clientesD1.set(binding, c)
     }
     return c
-  } catch {
+  } catch (e) {
+    anotarFalloBd(`sin contexto de Cloudflare: ${e instanceof Error ? e.message : String(e)}`)
     return AUSENTE
   }
 }
@@ -127,7 +163,21 @@ function clienteWorkerd(): PrismaClient {
       if (prop === "then") return undefined
       const c = clienteD1() as unknown as Record<string | symbol, unknown>
       const v = c[prop]
-      return typeof v === "function" ? (v as (...a: unknown[]) => unknown).bind(c) : v
+      if (typeof v !== "function") return v
+      const fn = (v as (...a: unknown[]) => unknown).bind(c)
+      return (...args: unknown[]) => {
+        const r = fn(...args)
+        if (r && typeof (r as Promise<unknown>).then === "function") {
+          return (r as Promise<unknown>).then(
+            (x) => x,
+            (e) => {
+              anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`)
+              throw e
+            }
+          )
+        }
+        return r
+      }
     },
   })
 }

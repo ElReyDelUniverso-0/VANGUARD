@@ -8366,9 +8366,20 @@
 // (anterior, renumerado) export const APP_VERSION = "v476.23";
 // (anterior) export const APP_VERSION = "v476.24";
 // (anterior) export const APP_CODENAME = "LA FRESCURA DECLARADA";
-export const APP_VERSION = "v476.27";
-export const APP_CODENAME = "LA PORTADA SIRVE";
-export const APP_VERSION_ANTERIOR = "v476.26";
+
+export const APP_VERSION = "v476.28";
+export const APP_CODENAME = "EL LATIDO DICE POR QUÉ";
+export const APP_VERSION_ANTERIOR = "v476.27"; // LA PORTADA SIRVE
+
+// v476.28 · EL LATIDO DICE POR QUÉ — medido desde fuera contra producción:
+// /api/health devolvía db:"down" con ms:0 en ~1 de cada 3 peticiones, y las rutas
+// con base de datos caían en su fail-soft (audios 3/10 · ambassadors 1/10 · en
+// 30 medidas, 9 «down»). Un fallo INSTANTÁNEO no es una consulta lenta: la
+// consulta no llega a salir. Pero el latido solo decía «down» — y sin motivo no
+// se puede distinguir «binding ausente», «sin contexto de Cloudflare» o «consulta
+// rechazada». Ahora /api/health dice db_motivo (saneado: sin rutas ni
+// credenciales) y db_fallos/db_cuando. Diagnóstico antes que parche.
+
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

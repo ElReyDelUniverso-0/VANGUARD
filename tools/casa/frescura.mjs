@@ -42,6 +42,16 @@ const ARTEFACTOS = [
     tope: MAX_DIAS,
   },
   {
+    // v476.28 · la edición de /hoy: se hornea en CI (workflow, paso «edición de
+    // hoy») y el Worker solo la lee. Quedaba fuera de la puerta de frescura: si
+    // el horno dejaba de correr, /hoy servía la edición de la semana pasada sin
+    // que nadie se enterara. Tope corto: es noticia del día.
+    nombre: "la edición de hoy (/hoy)",
+    archivo: join(RAIZ, "src", "lib", "hoy", "edicion-horneada.json"),
+    horno: "el paso «edición de hoy» de .github/workflows/cloudflare.yml",
+    tope: MAX_DIAS,
+  },
+  {
     // La historia solo cambia cuando alguien publica; 30 días es de sobra, y
     // equivocarse aquí significa servir una bitácora que no menciona el release
     // que el visitante está viendo.

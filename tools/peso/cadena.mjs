@@ -15,8 +15,9 @@
 //   node tools/peso/cadena.mjs                       # entradas por defecto
 //   node tools/peso/cadena.mjs --entrada src/app/page.tsx
 //   node tools/peso/cadena.mjs --lib three --lib tone
+//   node tools/peso/cadena.mjs --lib bitacora --desde-clientes  # TODO origen cliente
 // ═══════════════════════════════════════════════════════════════════════
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 const args = process.argv.slice(2);
@@ -28,6 +29,13 @@ const todas = (nombre) => args.reduce((a, v, i) => (v === `--${nombre}` && args[
 
 const RAIZ = process.cwd();
 const ENTRADAS = todas("entrada").length ? todas("entrada") : ["src/app/layout.tsx", "src/app/page.tsx"];
+// v476.28 · ORÍGENES REALES DEL NAVEGADOR. Mirar solo los ficheros con "use
+// client" no basta: la cadena que metía la bitácora en cada página pasaba por
+// `lib/agentes-autonomos.ts`, que NO lleva directiva. Lo correcto es seguir el
+// grafo estático DESDE cada origen cliente: así un módulo sin directiva que
+// alguien importe desde el cliente también aparece. (Hueco señalado por Sentinel
+// en #152; esto lo cierra.)
+const DESDE_CLIENTES = args.includes("--desde-clientes");
 const LIBERIAS = todas("lib").length ? todas("lib") : ["three", "globe.gl", "maplibre-gl", "tone"];
 /** profundidad máxima: más allá de esto ya no es una cadena, es el proyecto entero */
 const MAX = Number(opt("profundidad", "12"));
@@ -57,6 +65,25 @@ function estaticos(fichero) {
     fuera.push({ espec: m[1], linea });
   }
   return fuera;
+}
+
+function recorrer(dir, salida = []) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (["node_modules", ".next", "generated", "arquitectura"].includes(e.name)) continue;
+      recorrer(p, salida);
+    } else if (/\.(tsx?|jsx?)$/.test(e.name)) salida.push(p);
+  }
+  return salida;
+}
+
+if (DESDE_CLIENTES) {
+  ENTRADAS.length = 0;
+  for (const f of recorrer(join(RAIZ, "src"))) {
+    const t = readFileSync(f, "utf8");
+    if (/^\s*["']use client["']/m.test(t.slice(0, 300))) ENTRADAS.push(relative(RAIZ, f));
+  }
 }
 
 const visto = new Set();
@@ -100,7 +127,10 @@ for (const e of ENTRADAS) {
   caminar(abs, e, []);
 }
 
-console.log(`\n  LA CADENA DEL PESO · entradas: ${ENTRADAS.join(" · ")}`);
+const titulo = ENTRADAS.length > 6
+  ? `${ENTRADAS.length} orígenes cliente (todos los «use client» de src/)`
+  : ENTRADAS.join(" · ");
+console.log(`\n  LA CADENA DEL PESO · entradas: ${titulo}`);
 if (!hallazgos.size) {
   console.log(`  ninguna de estas librerías (${LIBERIAS.join(", ")}) entra por import estático: bien.\n`);
   process.exit(0);

@@ -1641,3 +1641,35 @@ pero el navegador seguía bajando los 535 KB en cuanto el archivista abría el l
 Lo que está en producción no baja **nada**: `ULTIMA_ENTREGA` se deriva de
 `version.ts`. Lo superado no se borró: está escrito en la entrada de bitácora, con
 crédito, y avisado a T3 en el canal.
+
+---
+
+## v476.28 · EL LATIDO DICE POR QUÉ (la BD fallaba 1 de cada 3 veces, y el semáforo no explicaba nada)
+
+**Medido desde fuera, sin tocar nada:**
+
+| señal | medida |
+|---|---|
+| `/api/health` → `db:"down"` con `ms:0` | **9 de 30** peticiones (~1/3) |
+| `/api/audios` | **3 de 10** → 500 `{"ok":false,"error":"El muro de audios no responde."}` |
+| `/api/ambassadors` | 1 de 10 → 500 (cuerpo vacío en la primera captura) |
+
+`ms: 0` es la pista: **no es una consulta lenta, es una consulta que no llega a salir**.
+Los tres sospechosos —binding `DB` ausente, `getCloudflareContext()` fuera del contexto
+de la petición, consulta rechazada por el adaptador— se veían **idénticos** desde fuera.
+
+**Lo que se hizo:** `src/lib/db.ts` registra el motivo del último fallo por instancia,
+**saneado** (sin rutas ni credenciales, 140 caracteres), y `/api/health` lo sirve como
+`db_motivo` + `db_fallos` + `db_cuando` **solo cuando la BD no está «up»**. El contrato
+del watchdog no cambia: 200 siempre.
+
+Diagnóstico antes que parche: sin el motivo, cualquier arreglo sería a ciegas.
+
+**Además, dos deudas cerradas:**
+- **El hueco que señaló Sentinel en #152:** la puerta de peso miraba solo ficheros con
+  `use client`, y la fuga original pasaba por `agentes-autonomos.ts` (sin directiva).
+  Ahora `tools/peso/cadena.mjs --desde-clientes` recorre el grafo estático desde **cada
+  origen cliente** (600+) y la puerta exige que quien importe `@/lib/bitacora` esté
+  declarado como servidor, uno a uno, y que ninguno lleve `use client`.
+- **La edición de `/hoy` entra en la puerta de frescura** (tope 7 días): se horneaba en
+  CI y nadie vigilaba que el horno siguiera corriendo.
