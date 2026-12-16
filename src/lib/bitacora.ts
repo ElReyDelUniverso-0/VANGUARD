@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.31",
+    nombre: "PRIMER GESTO, TRANSACCIONES ÍNTEGRAS",
+    tipo: "tecno",
+    hitos: [
+      "La validación de las acciones de sonido usa el mismo catálogo bajo demanda, sin añadirlo a la carga inicial. Si tarda o falla, no suena nada por la descarga y el siguiente gesto puede reintentar; se respetan silencio, calma, visibilidad y cadencia.",
+      "El cliente de base de datos conserva las operaciones perezosas de Prisma para iniciar los lotes dentro de la transacción. El latido conserva HTTP 200 y distingue binding ausente, contexto ausente, consulta rechazada o lenta con códigos fijos del sondeo actual, sin publicar excepciones internas.",
+      "Regresiones reproducidas con audio simulado y adaptador D1 real con binding de prueba, sin operaciones de usuario ni cambios de esquema. No es una garantía de disponibilidad continua de D1.",
+    ],
+  },
+  {
     version: "v476.30",
     nombre: "UNA HOJA QUE EL NAVEGADOR ENTIENDE — navegador.css vuelve a leerse en desarrollo",
     tipo: "tecno",
