@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.32",
+    nombre: "LA BASE SE DEJA INTERROGAR — el latido puede insistir y decir qué falló",
+    tipo: "tecno",
+    hitos: [
+      "El barrido de 320 rutas contra producción encontró lo que el latido no veía: ocho rutas se repusieron en la segunda vuelta y varias contestaron con su fail-soft —«la base no respondió y no hay memoria para este espacio» en /api/live/streams/sala-chat y /api/live/schedule, «El registro de acontecimientos no responde» en /api/nucleo/acontecimientos, «No se pudo leer el ranking» en /api/mp/stats—. En la misma ventana, 100 latidos seguidos dijeron db:up.",
+      "La explicación honesta: el latido hace UNA consulta trivial por petición, y un fallo de 1 en 10 consultas no aparece así. Insistir desde fuera tampoco sirve, porque cada petición puede caer en un isolate distinto y el motivo (v476.29) se registra por instancia.",
+      "Solución de instrumento, no de parche: /api/health?bd=N (1..10) hace N consultas DENTRO de la misma petición —mismo isolate, mismo binding— y devuelve cada intento con su tiempo y su motivo. Es lo que faltaba para nombrar el fallo en vez de adivinarlo: si vuelve, la primera llamada con ?bd=10 lo dirá con palabras.",
+      "Lo que NO se hizo: dar por arreglado lo que solo dejó de verse. Entre el despliegue de v476.31 y esta entrega, 100 latidos y 40 llamadas a rutas con base respondieron bien: el síntoma desapareció, pero no se sabe por qué, y eso queda escrito.",
+    ],
+  },
+  {
     version: "v476.31",
     nombre: "EL PRIMER GESTO II · ARREGLO — un nombre que faltaba y la carrera del primer clic",
     tipo: "tecno",

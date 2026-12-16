@@ -23,8 +23,42 @@ const DB_TIMEOUT_MS = 3500;
 
 // v473.0 MISIÓN 002 FASE 4 — migrada a conManejo (una a una). El contrato del
 // latido NO cambia: el watchdog sigue recibiendo siempre 200 con db/memoria.
-export const GET = conManejo("/api/health", async (_req, t0) => {
+export const GET = conManejo("/api/health", async (req, t0) => {
   const started = t0;
+
+  // v476.32 · LA PRUEBA DE INSISTENCIA · ?bd=N (1..10)
+  // Un solo SELECT 1 por latido no caza un fallo que aparece en 1 de cada 10
+  // consultas: el barrido de 320 rutas sí lo vio («la base no respondió»), el
+  // latido no. Aquí se hacen N consultas DENTRO de la misma petición —mismo
+  // isolate, mismo binding— y se declara cada intento con su motivo. Es el
+  // instrumento que faltaba para nombrar el fallo en vez de adivinarlo.
+  const veces = Math.max(0, Math.min(10, Number(new URL(req.url).searchParams.get("bd") ?? 0)));
+  if (veces > 0) {
+    const intentos: Array<{ ok: boolean; ms: number; motivo?: string }> = [];
+    for (let i = 0; i < veces; i++) {
+      const t = Date.now();
+      try {
+        await db.$queryRaw`SELECT 1`;
+        intentos.push({ ok: true, ms: Date.now() - t });
+      } catch (e) {
+        intentos.push({
+          ok: false,
+          ms: Date.now() - t,
+          motivo: (e instanceof Error ? e.message : String(e)).slice(0, 160),
+        });
+      }
+    }
+    const fallos = intentos.filter((x) => !x.ok).length;
+    return NextResponse.json(
+      {
+        ok: true,
+        version: APP_VERSION,
+        prueba_bd: { intentos: veces, fallos, detalle: intentos },
+        db_motivo: motivoBd().motivo,
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  }
   let dbStatus: "up" | "slow" | "down" = "down";
   try {
     await Promise.race([
