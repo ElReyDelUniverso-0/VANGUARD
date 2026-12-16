@@ -19,8 +19,14 @@ import { leer, guardar, type Preferencias } from "@/lib/interfaz/vivo";
 // primera nota puede llegar docenas de ms más tarde, nunca antes de lo legal.
 type ModAcciones = typeof import("@/lib/sonido/acciones");
 let ACC: ModAcciones | null = null;
+let cargandoAcciones = false;
 function precargarAcciones(): void {
-  if (!ACC) void import("@/lib/sonido/acciones").then((m) => { ACC = m; });
+  if (ACC || cargandoAcciones) return;
+  cargandoAcciones = true;
+  void import("@/lib/sonido/acciones")
+    .then((m) => { ACC = m; })
+    .catch(() => { /* sin catálogo no hay sonido; otro gesto podrá reintentar */ })
+    .finally(() => { cargandoAcciones = false; });
 }
 
 let desbloqueado = false;
@@ -65,7 +71,7 @@ function oculto(): boolean {
  */
 function permite(accion: Accion | string, opciones?: { forzar?: boolean }): accion is Accion {
   if (typeof window === "undefined") return false;
-  if (!ACC) { precargarAcciones(); return false; }
+  if (!ACC) { if (desbloqueado) precargarAcciones(); return false; }
   if (!ACC.esAccion(accion)) return false;
   const p = leer();
   if (
@@ -125,5 +131,7 @@ export function accionDeElemento(el: Element | null): Accion | null {
   if (!el) return null;
   const raiz = el.closest("[data-vg-son]");
   const valor = raiz?.getAttribute("data-vg-son");
-  return esAccion(valor ?? "") ? (valor as Accion) : null;
+  if (!valor) return null;
+  if (!ACC && desbloqueado) precargarAcciones();
+  return ACC?.esAccion(valor) ? valor : null;
 }
