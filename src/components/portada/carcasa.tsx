@@ -74,12 +74,12 @@ function TeletipoVivo() {
   const pista = cables.length ? [...cables, ...cables] : [];
   return (
     <div className="vx-tele" aria-label="Teletipo de última hora" data-estado={estado}>
-      <span className="vx-tele-et">
-        <span className="vx-punto" /> CABLES
-      </span>
+      <Link className="vx-tele-et" href="/hoy" prefetch={false} aria-label="Ver la edición del día (Hoy)">
+        <span className="vx-punto" aria-hidden="true" /> CABLES · HOY
+      </Link>
       <div className="vx-tele-pista" data-vacia={cables.length ? "0" : "1"}>
         {cables.length === 0 ? (
-          <span className="vx-tele-espera" role="status">{estado === "cargando" ? "Consultando cables…" : estado === "vacio" ? "No hay cables en esta respuesta." : "No se pudieron cargar los cables."}{estado !== "cargando" && <> <Link href="/hoy">Ver la edición del día →</Link></>}</span>
+          <span className="vx-tele-espera" role="status">{estado === "vacio" ? "No hay cables en esta respuesta." : estado === "error" ? "No se pudieron cargar los cables." : null}</span>
         ) : (
           pista.map((n, i) => (
             <Link
