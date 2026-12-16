@@ -1771,3 +1771,37 @@ Stage Summary:
 - Prueba en modo de desarrollo, con la fecha del navegador adelantada un día: las tres páginas abren en escritorio y en móvil sin avisos de desajuste de hidratación.
 - No se ha podido hacer la compilación de producción en local: esta máquina se queda sin memoria. La hace el sistema de publicación.
 - Avisos de modo de desarrollo vistos en /tierra y /votacion, anteriores a este cambio y sin localizar: «The result of getServerSnapshot should be cached» y «Encountered two children with the same key».
+
+---
+
+## v476.34 → v476.36 · EL 503 CON BASE DE DATOS: dos intentos míos, una vuelta atrás y el diagnóstico bueno
+
+**Lo que se midió (todo desde fuera, contra producción):**
+
+| versión | cambio | resultado en las rutas con base |
+|---|---|---|
+| v476.32 | (base) | 12/12 OK en las cinco rutas castigadas |
+| v476.34 | cliente de Prisma por petición | **/api/verify 29/40 fallos**, /api/nucleo 32/44, /nucleo y /ciencia con `1102` |
+| v476.35 | promesa en vuelo por petición (`memoriaCorta`, `hoy/cache`) | **1101** en las mismas rutas, /nucleo 3/10 |
+| v476.36 | **vuelta exacta a v476.32** | /api/verify 22/30 OK · health `db:up` 8/10 |
+
+Los dos intentos empeoraron producción y **se retiran**, con el número delante.
+
+**La cadena real, medida con el instrumento que dejó v476.32:**
+
+1. **D1 se cuelga a veces.** `/api/health` responde `db:"slow"` con `ms:3500` exactos
+   (el reloj del latido) y **sin motivo**. En la misma ventana, `?bd=10` hace diez
+   consultas en **33–49 ms cada una, cero fallos**. Sano = rápido; de vez en cuando
+   una consulta **no vuelve**.
+2. **La consulta abandonada queda pendiente** dentro del isolate (el reloj del latido,
+   los timeouts de ruta).
+3. **La siguiente petición hereda esa promesa muerta** — «This promise was created by
+   a request that has since ended» — y eso sale al visitante como `500 · error code:
+   1101` (`/api/verify` 8/30 espaciado, ugc, mp/stats, nucleo/acontecimientos,
+   live/replays: 25–45 %) o `1102` en `/nucleo`.
+
+**Por qué no se siguió:** los dos remedios que probé atacaban los pasos 2 y 3, no el 1.
+Queda por probar, **con medida antes/después y no en caliente**: la bandera
+`handle_cross_request_promise_resolution` de Cloudflare, o un reintento a nivel de
+ruta. El instrumento (`/api/health?bd=10`, `db_motivo`, contador de contextos) queda
+puesto para el que lo tome.
