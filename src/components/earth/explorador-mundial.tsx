@@ -117,6 +117,13 @@ export function ExploradorMundial({
   const [comparacion, setComparacion] = useState<{ a: string | null; b: string | null }>({ a: null, b: null });
   const nonce = useRef(0);
   const nonceZoom = useRef(0);
+  // v476.33 · ARREGLO 418: next/dynamic ssr:false con fallback de TEXTO
+  // hidrata distinto si el chunk del globo ya está en caché (el cliente pinta
+  // el globo donde el servidor pintó «DESPLEGANDO EL PLANETA…» → React 418).
+  // La puerta de montaje hace que SSR e hidratación pinten el MISMO fallback;
+  // el globo entra al montar, sin desajuste.
+  const [globoListo, setGloboListo] = useState(false);
+  useEffect(() => { setGloboListo(true); }, []);
 
   const capa = capaEarthPorId(capaId);
   const ficha = seleccion ? fichaPais(seleccion.iso2) : null;
@@ -378,6 +385,7 @@ export function ExploradorMundial({
           {/* ── el planeta ────────────────────────────────────────── */}
           <div className="earth-marco">
             {vista === "3d" ? (
+              globoListo ? (
               <GlobeMap3D
                 height="min(62vh, 600px)"
                 minHeight={320}
@@ -395,6 +403,9 @@ export function ExploradorMundial({
                 onGlobeClick={alClicGlobo}
                 dimColor={capa.viewMode === "satelite" ? "rgba(148,163,205,0.05)" : "rgba(148,163,205,0.10)"}
               />
+              ) : (
+                <div className="earth-cargando"><p>DESPLEGANDO EL PLANETA…</p></div>
+              )
             ) : (
               <MapaAtlas2D
                 colores={capa.regiones ? COLORES_REGION : null}

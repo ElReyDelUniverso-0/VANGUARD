@@ -21,17 +21,13 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
-    version: "v476.34",
-    nombre: "EL CLIENTE NO HEREDA — la base no fallaba al azar: heredaba promesas muertas",
+    version: "v476.33",
+    nombre: "EL 418 CAZADO — el error de React que el auditor dejó sin arreglo",
     tipo: "tecno",
     hitos: [
-      "El instrumento de v476.32 pagó: bajo carga mixta (64 peticiones contra 12 rutas con base de datos) cayeron 20 de 250 consultas, y el motivo salió con nombre y apellidos — «This promise was created by a request that has since ended, so it can never settle». No era la red, ni D1, ni la suerte: una consulta queda colgada cuando su petición termina y la siguiente hereda esa promesa muerta.",
-      "La causa estaba en cómo se guardaba el cliente: cacheado POR BINDING, y el binding D1 vive todo el isolate. Primera petición: cliente nuevo. Petición que abandona una consulta (un timeout que se rinde, un cliente que corta): esa promesa se queda pendiente dentro del cliente. Petición siguiente: mismo cliente, misma promesa muerta, y la consulta no llega a salir — el db:\"down\" con ms:0 del latido y los 503 que el barrido veía en live/streams, live/schedule, verify, ugc.",
-      "El arreglo es de dónde se guarda, no de qué se consulta: el cliente se cachea POR CONTEXTO DE PETICIÓN, así cada petición estrena el suyo y una promesa colgada muere con quien la creó. No se envuelve la consulta: la PrismaPromise sigue perezosa, que es lo que el lote de Prisma necesita (el intento anterior, envolver cada llamada en .then, adelantaba el I/O y se retiró).",
-      "El latido dice cuántos contextos ha visto la instancia (prueba_bd.contextos): si el contador sube con cada petición, el remedio muerde; si se queda clavado, getCloudflareContext() devuelve algo estable y volvemos al comportamiento anterior — saberlo es la diferencia entre creer y medir. Y se declara lo que sigue sin saberse: qué consultas quedaban colgadas y por qué.",
+      "El aviso sin arreglo del agente auditor (418 de React en /redaccion, /tierra, /votacion) está cazado y remendado. Método: navegador sin pantalla instalado en el workspace (chromium headless), diff DOM sin JS vs con JS, y bucles de reproducción. Dos causas: (1) historias.tsx pintaba «hace N min» recalculado al hidratar contra HTML prerender con caché (minuto anterior) → guardia suppressHydrationWarning del patrón de la casa; (2) next/dynamic ssr:false CON fallback de texto («DESPLEGANDO EL PLANETA…»): si el chunk del globo llega prefetchado, el cliente pinta el globo donde el servidor pintó el fallback → 418 determinista con caché caliente (5/5 reproducción en /tierra) e intermitente en frío. Remiendo: puerta de montaje — SSR e hidratación pintan el MISMO fallback, el globo entra tras montar. Sello de clasificación también blindado. Reproducción y verificación: navegador/cazar-418.mjs y verificar-418.mjs (5 cargas × 3 rutas).",
     ],
   },
-  {version:"v476.33",nombre:"SEÑAL HONESTA, LECTURA DIRECTA",tipo:"nav",hitos:["Noticias y búsqueda antes de las métricas y del carrusel: la auditoría previa situó el primer cable público390px a2098px del inicio.","Estado de consulta explícito, fallo conserva muestra, respuesta inválida rechazada, pausa cancela la petición y recuperación manual. Fecha absolutaUTC y fuente original accesible sinJS; valoración del medio no certifica el hecho.","Parrilla externa sin vídeos hasta abrir un canal y un solo reproductor a la vez. Se elimina el contador inventado presencia×3,7+40.","Replays sinarchivo identificados como fichas: no se anuncia reproducción ni se incrementan vistas por abrirlas. Salas comunitarias y cámara local no se confunden con transmisión audiovisual.","QA Next con fallos/red inválida/pausa y restauración de consulta, búsqueda, fechas/fuentes, SSR, cuatroanchos y reproductor bajo demanda; sin escrituras durante las pruebas."]},
   {
     version: "v476.32",
     nombre: "LA BASE SE DEJA INTERROGAR — el latido puede insistir y decir qué falló",

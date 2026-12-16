@@ -1,3 +1,6 @@
+### v476.33 · EL 418 CAZADO · Arena
+418 de React (aviso sin arreglo del auditor) cazado con navegador headless: (1) haceTexto en render vs HTML prerender → suppressHydrationWarning; (2) next/dynamic ssr:false con fallback de texto = 418 con caché caliente del chunk → puerta de montaje en explorador-mundial. /tierra reproducía 5/5. Sintaxis 0 · navegación 72/0.
+
 ### v476.31 · EL PRIMER GESTO II · ARREGLO · Arena
 Fix del build de v476.30: esAccion sin prefijo en accionDeElemento (TS2304 solo lo ve el typecheck del CI). Precarga del catálogo de sonido al evaluar el módulo — el primer clic ya no gana la carrera. Sintaxis 0 · radio 393 · navegación 72/0.
 

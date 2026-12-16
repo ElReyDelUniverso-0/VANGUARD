@@ -42,7 +42,11 @@ export function Clasificacion() {
       <div className="op-franja" aria-hidden="true" />
       <div className="op-sello" aria-hidden="true">
         <b>Confidencial</b>
-        <span>Sector 05 · {hora}</span>
+        {/* v476.33 · ARREGLO 418: el sello arranca «--:--:--Z» y el primer tick
+            lo reescribe; con el HTML prerenderado servido desde caché, React
+            comparaba contra el texto ya avanzado. Guardia del patrón de la
+            casa (reloj.tsx): el reloj manda su hora, no la del servidor. */}
+        <span suppressHydrationWarning>Sector 05 · {hora}</span>
       </div>
     </>
   );
