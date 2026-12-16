@@ -23,8 +23,8 @@
  #vanguard-cabecera.vx-cab .vx-cab-der>button>span:not(:first-child){display:none}
 }
 /* La edición es un enlace estable, incluso sin JS y durante la actualización de cables. */
-.vx-tele[data-estado]{height:auto;min-height:44px}
-.vx-tele[data-estado] .vx-tele-et{min-height:44px;text-decoration:none}
+.vx-tele[data-estado]{height:auto;min-height:45px}
+.vx-tele[data-estado] .vx-tele-et{min-width:44px!important;min-height:44px!important;text-decoration:none}
 .vx-tele[data-estado] .vx-tele-et:focus-visible{outline:2px solid #fff;outline-offset:-4px;clip-path:none}
 .vx-tele[data-estado]:not([data-estado="listo"]) .vx-tele-pista{animation:none;overflow:visible;min-width:0;padding-left:0}
 .vx-tele[data-estado]:not([data-estado="listo"]) .vx-tele-espera{white-space:normal;font:12px/1.6 system-ui,sans-serif;color:#bac4d2;padding:4px 12px}
