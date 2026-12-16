@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { db, motivoBd } from "@/lib/db";
 import { APP_VERSION } from "@/lib/version";
 import { conManejo } from "@/lib/sistema/contrato";
 
@@ -36,6 +36,9 @@ export const GET = conManejo("/api/health", async (_req, t0) => {
     dbStatus = e instanceof Error && e.message === "db-timeout" ? "slow" : "down";
   }
   const mem = process.memoryUsage();
+  // v476.28: cuando la BD no está «up», el latido dice POR QUÉ (ya saneado: sin
+  // rutas ni credenciales). Un semáforo sin motivo no sirve para arreglar nada.
+  const fallo = dbStatus === "up" ? null : motivoBd();
   return NextResponse.json(
     {
       ok: true, // el PROCESO responde: para el cliente esto es lo que importa
@@ -45,6 +48,7 @@ export const GET = conManejo("/api/health", async (_req, t0) => {
       heap: Math.round(mem.heapUsed / 1048576),
       uptime: Math.round(process.uptime()),
       version: APP_VERSION,
+      ...(fallo ? { db_motivo: fallo.motivo, db_fallos: fallo.veces, db_cuando: fallo.cuando } : {}),
     },
     { headers: { "Cache-Control": "no-store" } }
   );
