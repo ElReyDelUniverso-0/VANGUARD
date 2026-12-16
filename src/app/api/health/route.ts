@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db, motivoBd } from "@/lib/db";
+import { sondearBd, type ResultadoSondeoBd } from "@/lib/db";
 import { APP_VERSION } from "@/lib/version";
 import { conManejo } from "@/lib/sistema/contrato";
 
@@ -25,20 +25,15 @@ const DB_TIMEOUT_MS = 3500;
 // latido NO cambia: el watchdog sigue recibiendo siempre 200 con db/memoria.
 export const GET = conManejo("/api/health", async (_req, t0) => {
   const started = t0;
-  let dbStatus: "up" | "slow" | "down" = "down";
-  try {
-    await Promise.race([
-      db.$queryRaw`SELECT 1`,
-      new Promise((_, rej) => setTimeout(() => rej(new Error("db-timeout")), DB_TIMEOUT_MS)),
-    ]);
-    dbStatus = "up";
-  } catch (e) {
-    dbStatus = e instanceof Error && e.message === "db-timeout" ? "slow" : "down";
-  }
+  let reloj: ReturnType<typeof setTimeout> | undefined;
+  const resultado = await Promise.race([
+    sondearBd(),
+    new Promise<ResultadoSondeoBd | "consulta_lenta">(resolver => {
+      reloj = setTimeout(() => resolver("consulta_lenta"), DB_TIMEOUT_MS);
+    }),
+  ]).finally(() => clearTimeout(reloj));
+  const dbStatus = resultado === "up" ? "up" : resultado === "consulta_lenta" ? "slow" : "down";
   const mem = process.memoryUsage();
-  // v476.28: cuando la BD no está «up», el latido dice POR QUÉ (ya saneado: sin
-  // rutas ni credenciales). Un semáforo sin motivo no sirve para arreglar nada.
-  const fallo = dbStatus === "up" ? null : motivoBd();
   return NextResponse.json(
     {
       ok: true, // el PROCESO responde: para el cliente esto es lo que importa
@@ -48,7 +43,7 @@ export const GET = conManejo("/api/health", async (_req, t0) => {
       heap: Math.round(mem.heapUsed / 1048576),
       uptime: Math.round(process.uptime()),
       version: APP_VERSION,
-      ...(fallo ? { db_motivo: fallo.motivo, db_fallos: fallo.veces, db_cuando: fallo.cuando } : {}),
+      ...(resultado !== "up" ? { db_motivo: resultado, db_cuando: Date.now() } : {}),
     },
     { headers: { "Cache-Control": "no-store" } }
   );
