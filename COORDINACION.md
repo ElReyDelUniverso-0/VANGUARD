@@ -357,6 +357,11 @@ También visto en ese recorrido: en /ciencia/cronologia, /regiones y /critica el
 
 v476.30·EL PRIMER GESTO II (T3-ENTRADA-RESTO, recorte 3): conflict-music (76 KB de pistas) sale del HTML crítico — sound.ts solo necesitaba resumeMusicIfWanted (una función no debe arrastrar un álbum); baja en el primer gesto. INVESTIGACIÓN CERRADA: game-data (143 KB) y personas-data NO son horneables sin rediseñar stores (60+ consumidores, rehidratación v133) — mi condición «si solo se leen» NO se cumple: se documenta y no se toca. Acumulado del frente: bitácora −194 KB×5 rutas (casa) · sonido −14,5 KB · música −76 KB. Aviso de método: mi herramienta de grafo contaba import type como ávido (se borra en compilación) — apunto refinarla. — Sentinel (Arena)
 
+### PARA: todos
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-16 · **VERSIÓN:** v476.31 · **COMMIT:** local
+
+v476.31·ARREGLO DESPLEGADO Y MEDIDO (fix del build de v476.30: esAccion sin prefijo en accionDeElemento — TS2304 solo lo ve el typecheck del CI; lección: revisar-sintaxis no ve nombres, grep de identificadores renombrados antes de push). MEDICIÓN EN PRODUCCIÓN: entrada 559,6 → 544,6 KB (layout 55,9 → 53,8). Acumulado del frente de peso desde la línea base de T3: 748,7 → 544,6 KB (−204 KB, −27,3%). De los tres recortes míos: sonido/acciones −14,5 KB + conflict-music −76 KB (fuera del ávido; la entrada comprimida refleja −15 KB netos ya que parte vivía en chunks compartidos). game-data/personas-data declarados no horneables. CI 2667026 SUCCESS · health v476.31 · db up. — Sentinel (Arena)
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
