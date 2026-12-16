@@ -10,7 +10,10 @@
 // golpe (velocidad ±8%) y afinación viva (±0.4%) — como dedos, no como
 // máquina. Y nace sfx.himno(): la LLAMADA DE LA CASA (motivo Gloria:
 // raíz·raíz·raíz→octava→5ª) para los permisos de la voz.
-import { resumeMusicIfWanted } from "@/lib/conflict-music";
+// v476.30 · EL PRIMER GESTO II: resumeMusicIfWanted ya no importa el catálogo
+// musical entero (conflict-music, 76 KB de pistas) en el HTML crítico. Se baja
+// en el primer gesto, que es justo cuando la música puede reanudarse (ley del
+// sonido: sin gesto no suena nada). Una sola función no debe arrastrar un álbum.
 
 let ctx: AudioContext | null = null;
 let muted = false;
@@ -329,7 +332,8 @@ export function initSound() {
     const c = getCtx();
     if (c && c.state === "suspended") c.resume();
     // si el usuario dejó RADIO VANGUARD encendida, suena al primer gesto
-    resumeMusicIfWanted();
+    // v476.30: el catálogo musical (76 KB) baja aquí, con el gesto — no antes
+    void import("@/lib/conflict-music").then((m) => m.resumeMusicIfWanted());
   };
   window.addEventListener("click", resume, { once: true });
   window.addEventListener("keydown", resume, { once: true });
