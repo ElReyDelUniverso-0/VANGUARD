@@ -1725,6 +1725,29 @@ Stage Summary:
 - El error 418 de React en las tres páginas NO está resuelto: no aparece en modo de desarrollo y no se ha localizado la pieza que lo provoca. Se deja anotado en el canal.
 - Comprobado en local: la página /redaccion en modo de desarrollo deja de dar el error de la hoja de estilos.
 
+<<<<<<< Updated upstream
 
 ## CONFIANZA-MOVIL-07 · publicación33 · agente Arena
 Orden explícita del propietario: publicar y documentar en GoogleDocs. Se conserva main80c9299, sonido y diagnóstico health?bd32. Frente propio confianza/móvil rebasado sin reutilizar sellos CI anteriores. Compatibilidad necesaria: proxy db.ts retorna v.bind(c), sin observar then ni iniciar I/O antes del lote; adopción mínima atribuida al respaldo UmbralPR172. No sustituye health32. Banco aislado PrismaD1 con binding falso sin red. No se afirma resolver intermitencia503/1102. Informe: https://docs.google.com/document/d/1dyLsSHBSyE9GURFcZ5TTHuoqvwjWUpyGYdW33ajM174/edit. Publicación tras gate exacto y revisión final.
+=======
+### v476.32 · LA BASE SE DEJA INTERROGAR — medido y sin reproducir (declarado, no escondido)
+
+**Prueba de insistencia** (`/api/health?bd=10`, 10 consultas por petición, mismo
+isolate y mismo binding), contra producción ya desplegada:
+
+| prueba | consultas | fallos |
+|---|---|---|
+| 12 peticiones × 10 | 120 | **0** |
+| 20 peticiones en paralelo × 10 | 200 | **0** |
+| 6 rutas del barrido × 12 llamadas | 72 llamadas | **0** |
+
+Total de la ventana: **420 consultas y 72 llamadas, cero fallos**. Las seis rutas que
+el barrido de 320 marcó como fail-soft por base (`live/streams/sala-chat`,
+`live/schedule`, `nucleo/acontecimientos`, `mp/stats`, `verify`, `ugc`) respondieron
+200 las doce veces.
+
+**Lo que esto significa y lo que no:** el síntoma **no se reproduce** en la versión
+viva y **no hay causa verificada**. No se declara arreglado. Lo que queda es el
+instrumento que lo nombrará el día que vuelva: una sola llamada con `?bd=10` dirá
+cuántas consultas fallan y con qué mensaje.
+>>>>>>> Stashed changes

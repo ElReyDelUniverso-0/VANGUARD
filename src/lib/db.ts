@@ -135,20 +135,63 @@ function anotarFalloBd(motivo: string): void {
 }
 
 const clientesD1 = new WeakMap<object, PrismaClient>()
+
+// v476.34 · contador de contextos de petición vistos por esta instancia: si sube
+// con cada petición, el cliente se está estrenando por petición (lo que se
+// busca); si se queda clavado, `getCloudflareContext()` devuelve algo estable y
+// el remedio degenera en el comportamiento anterior — saberlo es la diferencia
+// entre creer y medir.
+let contextosVistos = 0
+const idsContexto = new WeakMap<object, number>()
+function idDelContexto(): number {
+  try {
+    const ctx = getCloudflareContext() as unknown as object
+    let id = idsContexto.get(ctx)
+    if (id === undefined) {
+      id = ++contextosVistos
+      idsContexto.set(ctx, id)
+    }
+    return id
+  } catch {
+    return 0
+  }
+}
+export function contextosBd(): { contextos: number; idActual: number } {
+  return { contextos: contextosVistos, idActual: idDelContexto() }
+}
 const AUSENTE = EN_WORKERD ? clienteAusente() : (null as unknown as PrismaClient)
 
-function clienteD1(): PrismaClient {
+function clienteD1(forzarNuevo = false): PrismaClient {
   try {
-    const env = getCloudflareContext().env as unknown as Record<string, unknown>
+    // v476.34 · EL CLIENTE NO HEREDA PROMESAS MUERTAS.
+    //
+    // Medido bajo carga mixta (64 peticiones contra 12 rutas con BD): 20 de 250
+    // consultas fallaban con «This promise was created by a request that has
+    // since ended, so it can never settle». El cliente se cacheaba POR BINDING y
+    // el binding vive todo el isolate: si una consulta quedaba colgada cuando su
+    // petición terminaba (un timeout que abandona, un cliente que corta), la
+    // siguiente petición heredaba esa promesa muerta y su consulta no llegaba a
+    // salir — el db:"down" con ms:0 del latido y los 503 de las rutas.
+    //
+    // Ahora se cachea POR CONTEXTO DE PETICIÓN: cada petición estrena su cliente
+    // (mismo binding, otra entrada en el mapa) y una promesa colgada muere con la
+    // petición que la creó. No se envuelve la consulta: la PrismaPromise sigue
+    // siendo perezosa, que es lo que el lote de Prisma necesita.
+    //
+    // Si `getCloudflareContext()` devolviera un contexto estable, esto degenera
+    // en el comportamiento anterior (mismo cliente, mismo binding): no empeora.
+    const ctx = getCloudflareContext() as unknown as object
+    const env = (ctx as { env?: Record<string, unknown> }).env ?? {};
     const binding = env.DB as object | undefined
     if (!binding) {
       anotarFalloBd("binding DB ausente en el entorno de la petición");
       return AUSENTE
     }
-    let c = clientesD1.get(binding)
+    const clave = (ctx as object) ?? binding;
+    let c = forzarNuevo ? undefined : clientesD1.get(clave)
     if (!c) {
       c = new PrismaClient({ adapter: new PrismaD1(binding as never), log: ['error'] })
-      clientesD1.set(binding, c)
+      clientesD1.set(clave, c)
     }
     return c
   } catch (e) {
@@ -161,7 +204,8 @@ function clienteWorkerd(): PrismaClient {
   return new Proxy({} as PrismaClient, {
     get: (_t, prop) => {
       if (prop === "then") return undefined
-      const c = clienteD1() as unknown as Record<string | symbol, unknown>
+      const real = clienteD1();
+      const c = real as unknown as Record<string | symbol, unknown>
       const v = c[prop]
       // Conservar PrismaPromise perezosa; observar .then inicia I/O antes del lote.
       // Adopción mínima del respaldo revisado de Umbral (PR172).

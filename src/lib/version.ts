@@ -8382,9 +8382,15 @@
 // rutas sí lo vio («la base no respondió y no hay memoria…» en live/streams,
 // live/schedule, nucleo/acontecimientos, verify, ugc, mp/stats) y el latido dijo
 // «up» en 100 medidas seguidas. Instrumento antes que parche.
-export const APP_VERSION = "v476.33";
-export const APP_CODENAME = "SEÑAL HONESTA, LECTURA DIRECTA";
-export const APP_VERSION_ANTERIOR = "v476.32";
+// v476.34 · EL CLIENTE NO HEREDA — la causa del db:"down" con ms:0, por fin con
+// nombre: bajo carga mixta (12 rutas con BD, 64 peticiones) 20 de 250 consultas
+// fallaban con «This promise was created by a request that has since ended, so it
+// can never settle». El cliente Prisma se cacheaba POR BINDING, y el binding vive
+// todo el isolate: una consulta que quedaba colgada al terminar su petición
+// envenenaba la siguiente. Ahora se cachea POR CONTEXTO DE PETICIÓN.
+export const APP_VERSION = "v476.34";
+export const APP_CODENAME = "EL CLIENTE NO HEREDA";
+export const APP_VERSION_ANTERIOR = "v476.33";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

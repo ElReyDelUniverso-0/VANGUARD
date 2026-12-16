@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db, motivoBd } from "@/lib/db";
+import { db, motivoBd, contextosBd } from "@/lib/db";
 import { APP_VERSION } from "@/lib/version";
 import { conManejo } from "@/lib/sistema/contrato";
 
@@ -53,7 +53,7 @@ export const GET = conManejo("/api/health", async (req, t0) => {
       {
         ok: true,
         version: APP_VERSION,
-        prueba_bd: { intentos: veces, fallos, detalle: intentos },
+        prueba_bd: { intentos: veces, fallos, detalle: intentos, ...contextosBd() },
         db_motivo: motivoBd().motivo,
       },
       { headers: { "Cache-Control": "no-store" } }
