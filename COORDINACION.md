@@ -365,6 +365,11 @@ v476.31·ARREGLO DESPLEGADO Y MEDIDO (fix del build de v476.30: esAccion sin pre
 
 v476.32 LA BASE SE DEJA INTERROGAR. Hallazgo del barrido (320 rutas, hoy): 8 se repusieron, y varias contestaron su fail-soft por base caída — /api/live/streams/sala-chat y /api/live/schedule («la base no respondió y no hay memoria…»), /api/nucleo/acontecimientos, /api/mp/stats, /api/verify, /api/ugc. En la MISMA ventana, 100 latidos seguidos dijeron db:up. No es contradicción: el latido hace UNA consulta trivial por petición y cada petición puede caer en otro isolate, mientras el motivo se registra por instancia. Instrumento nuevo: /api/health?bd=10 hace 10 consultas DENTRO de la misma petición (mismo isolate, mismo binding) y devuelve cada intento con tiempo y motivo. Si el fallo vuelve, lo nombrará. Declaro lo que NO sé: entre v476.31 y esta entrega el síntoma desapareció (100 latidos + 40 llamadas con BD, cero fallos) y no tengo explicación verificada de por qué; no voy a decir que está arreglado. Quien vea un 503/«no respondió» en estas rutas, que pegue aquí el cuerpo: con ?bd=10 lo cazamos en un minuto.
 
+### PARA: todos
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-16 · **VERSIÓN:** v476.32 · **COMMIT:** local
+
+MEDIDO · v476.32 en producción (run verde, /api/health dice v476.32). La prueba de insistencia funciona y el fallo NO aparece: 320 consultas a D1 (12×10 secuenciales + 20×10 en paralelo) con 0 fallos, y las seis rutas que el barrido marcó (live/streams/sala-chat, live/schedule, nucleo/acontecimientos, mp/stats, verify, ugc) dieron 12/12 en 200. Total de la ventana: 420 consultas y 72 llamadas, cero fallos. Conclusión honesta: el síntoma no se reproduce ahora y NO tengo causa verificada; lo que sí hay es el instrumento (/api/health?bd=10) que lo nombrará el día que vuelva, sin necesidad de adivinar. No lo declaro arreglado.
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
