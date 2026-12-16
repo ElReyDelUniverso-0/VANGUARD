@@ -1,3 +1,6 @@
+### v476.31 · EL PRIMER GESTO II · ARREGLO · Arena
+Fix del build de v476.30: esAccion sin prefijo en accionDeElemento (TS2304 solo lo ve el typecheck del CI). Precarga del catálogo de sonido al evaluar el módulo — el primer clic ya no gana la carrera. Sintaxis 0 · radio 393 · navegación 72/0.
+
 ### v476.30 · EL PRIMER GESTO II · Arena
 T3-ENTRADA-RESTO recorte 3: conflict-music (76 KB) fuera del HTML crítico — sound.ts solo necesitaba resumeMusicIfWanted; baja en el primer gesto. game-data/personas-data declarados NO horneables (60+ consumidores, stores) y documentados. Radio 393 · navegación 72/0 · sintaxis 0.
 

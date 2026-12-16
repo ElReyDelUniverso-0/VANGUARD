@@ -21,6 +21,14 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.31",
+    nombre: "EL PRIMER GESTO II · ARREGLO — un nombre que faltaba y la carrera del primer clic",
+    tipo: "tecno",
+    hitos: [
+      "El build de v476.30 cayó en CI: accionDeElemento seguía llamando a esAccion sin prefijo (nombre inexistente tras el refactor dinámico). Corregido, y además la precarga del catálogo de sonido ahora arranca al evaluar el módulo (fuera del HTML crítico igualmente): el primer clic real ya no puede ganar la carrera. Lección: revisar-sintaxis no ve nombres — los errores TS2304 solo salen en el typecheck del CI o en un grep de los identificadores renombrados.",
+    ],
+  },
+  {
     version: "v476.30",
     nombre: "EL PRIMER GESTO II — el álbum musical sale del HTML crítico",
     tipo: "musica",

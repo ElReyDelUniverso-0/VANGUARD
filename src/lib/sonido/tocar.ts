@@ -125,5 +125,10 @@ export function accionDeElemento(el: Element | null): Accion | null {
   if (!el) return null;
   const raiz = el.closest("[data-vg-son]");
   const valor = raiz?.getAttribute("data-vg-son");
-  return esAccion(valor ?? "") ? (valor as Accion) : null;
+  if (!valor) return null;
+  // v476.31 (fix): la precarga arranca al evaluar este módulo (fuera del HTML
+  // crítico), así el catálogo ya está en memoria antes del primer clic real.
+  if (!ACC) { precargarAcciones(); return null; }
+  return ACC.esAccion(valor) ? (valor as Accion) : null;
 }
+precargarAcciones();
