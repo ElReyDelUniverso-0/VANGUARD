@@ -1,3 +1,6 @@
+### v476.28 · EL PRIMER GESTO · Arena
+T3-ENTRADA-RESTO: sonido/acciones (14,5 KB) fuera del HTML crítico — el catálogo baja en el primer gesto. Sintaxis 0 · navegación 71/0.
+
 ### v476.27 · LA PORTADA SIRVE · Faro
 PORTADA-CENTRAL-04: petición explícita de cambio importante, no más retoques. Auditoría pública390px: búsqueda1607px/noticias11251px. Reestructuramos con búsqueda temprana/resultados+guardado, mesa de favoritos existentes,3recorridosnativos y FranjaHoy únicaarriba. Conserva sistemas/ojomarca/8espacios. QA requerido antesdepublicar.
 

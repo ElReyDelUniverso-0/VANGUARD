@@ -10,11 +10,18 @@
 
 import { initSound, isMuted, setMuted, tocar, type NotaVoz } from "@/lib/sound";
 import { calmaActiva } from "@/lib/calma";
-import {
-  ACCIONES, esAccion, marcarDisparo, puedeSonar, tocaAhora,
-  type Accion,
-} from "@/lib/sonido/acciones";
+import type { Accion } from "@/lib/sonido/acciones";
 import { leer, guardar, type Preferencias } from "@/lib/interfaz/vivo";
+
+// v476.28 · EL PRIMER GESTO: el catálogo de acciones (14,5 KB) ya no viaja en
+// el HTML crítico. La ley de la casa dice que NADA suena sin gesto previo, así
+// que el catálogo se baja al primer gesto (desbloquearSonido) y se cachea: la
+// primera nota puede llegar docenas de ms más tarde, nunca antes de lo legal.
+type ModAcciones = typeof import("@/lib/sonido/acciones");
+let ACC: ModAcciones | null = null;
+function precargarAcciones(): void {
+  if (!ACC) void import("@/lib/sonido/acciones").then((m) => { ACC = m; });
+}
 
 let desbloqueado = false;
 let oyentesPuestos = false;
@@ -32,6 +39,7 @@ export function desbloquearSonido(): void {
     const una = () => {
       desbloqueado = true;
       initSound();
+      precargarAcciones();
       // el sonido apagado del Dueño también se respeta al arrancar
       const p = leer();
       if (!p.sonido) setMuted(true);
@@ -57,10 +65,11 @@ function oculto(): boolean {
  */
 function permite(accion: Accion | string, opciones?: { forzar?: boolean }): accion is Accion {
   if (typeof window === "undefined") return false;
-  if (!esAccion(accion)) return false;
+  if (!ACC) { precargarAcciones(); return false; }
+  if (!ACC.esAccion(accion)) return false;
   const p = leer();
   if (
-    !puedeSonar({
+    !ACC.puedeSonar({
       mudo: isMuted() || !p.sonido,
       calma: calmaActiva(),
       gesto: desbloqueado || opciones?.forzar === true,
@@ -70,15 +79,15 @@ function permite(accion: Accion | string, opciones?: { forzar?: boolean }): acci
     return false;
   }
   const ahora = Date.now();
-  if (!tocaAhora(accion, ahora)) return false;
-  marcarDisparo(accion, ahora);
+  if (!ACC.tocaAhora(accion, ahora)) return false;
+  ACC.marcarDisparo(accion, ahora);
   return true;
 }
 
 /** La señal pública. Silenciosa cuando debe serlo. */
 export function suena(accion: Accion | string, opciones?: { forzar?: boolean }): boolean {
   if (!permite(accion, opciones)) return false;
-  tocar(ACCIONES[accion].notas);
+  tocar(ACC!.ACCIONES[accion].notas);
   return true;
 }
 

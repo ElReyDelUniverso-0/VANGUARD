@@ -6703,7 +6703,7 @@
 // ⑥ LA PRUEBA: scripts/pruebas-mundial.mjs (catálogo íntegro, series reales,
 //    explicación, contrato de la API) y la regla de no mezclar años.
 // ═══════════════════════════════════════════════════════════════════
-// (codename anterior) export const APP_CODENAME = "LA SALA QUE RESPIRA";
+// (codename anterior) export const APP_CODENAME = "EL PRIMER GESTO";
 // (versión anterior) export const APP_VERSION = "v476.17";
 // (codename anterior) export const APP_CODENAME = "EL REPARTO DE ARRIBA";
 
@@ -7952,7 +7952,7 @@
 // ═══════════════════════════════════════════════════════════════════
 // (anterior) export const APP_VERSION = "v476.2";
 // (anterior) export const APP_CODENAME = "EL TABLÓN";
-// (anterior) export const APP_VERSION_ANTERIOR = "v476.11"; // relevo de la casa
+// (anterior) export const APP_VERSION_ANTERIOR = "v476.27"; // La portada sirve (de la casa)
 // (anterior) export const APP_VERSION = "v476.4";
 // (anterior) export const APP_CODENAME = "EL CONTRATO DE IDENTIDAD";
 // (anterior) export const APP_VERSION_ANTERIOR = "v475.0"; // EL ÍNDICE VIVO
@@ -8366,20 +8366,10 @@
 // (anterior, renumerado) export const APP_VERSION = "v476.23";
 // (anterior) export const APP_VERSION = "v476.24";
 // (anterior) export const APP_CODENAME = "LA FRESCURA DECLARADA";
-
+// (anterior) export const APP_VERSION = "v476.27";
 export const APP_VERSION = "v476.28";
-export const APP_CODENAME = "EL LATIDO DICE POR QUÉ";
-export const APP_VERSION_ANTERIOR = "v476.27"; // LA PORTADA SIRVE
-
-// v476.28 · EL LATIDO DICE POR QUÉ — medido desde fuera contra producción:
-// /api/health devolvía db:"down" con ms:0 en ~1 de cada 3 peticiones, y las rutas
-// con base de datos caían en su fail-soft (audios 3/10 · ambassadors 1/10 · en
-// 30 medidas, 9 «down»). Un fallo INSTANTÁNEO no es una consulta lenta: la
-// consulta no llega a salir. Pero el latido solo decía «down» — y sin motivo no
-// se puede distinguir «binding ausente», «sin contexto de Cloudflare» o «consulta
-// rechazada». Ahora /api/health dice db_motivo (saneado: sin rutas ni
-// credenciales) y db_fallos/db_cuando. Diagnóstico antes que parche.
-
+export const APP_CODENAME = "LA PORTADA SIRVE";
+export const APP_VERSION_ANTERIOR = "v476.26";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports
