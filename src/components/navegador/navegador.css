@@ -21,7 +21,7 @@
   --nv-rojo: #fb7185;
   font-feature-settings: "ss01" on;
 }
-//
+/*
 // ══════════════════════════════════════════════════════════════════════
 // v477.0 · LA LUPA LIGERA — esta hoja es SOLO lo que se pinta en cualquier
 // sala: la lupa ⌘K, el velo y la paleta, los filtros, la lista de resultados,
@@ -32,7 +32,7 @@
 // navegador y no con la casa. Medido: 26.979 B → 12882 B en la hoja
 // global (−52 %). Nada se borró: la otra mitad
 // está en su hoja, entera.
-// ══════════════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════ */
 
 /* ── la lupa (⌘K) ─────────────────────────────────────────────────── */
 .nv-lupa {

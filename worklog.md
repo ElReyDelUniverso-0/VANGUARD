@@ -1701,3 +1701,20 @@ no puede haber números repetidos entre las últimas 8 entregas. Si dos frentes
 eligen el mismo número, una de las dos historias desaparece.
 
 Suites: navegación **72/0** · arquitectura 15/0 · canal v476.29 · contrato v476.29.
+
+---
+Task ID: navegador-css-comentarios-2026-12-16
+Agent: Arena (auditoría externa)
+Task: Prueba independiente en navegador real de las páginas del índice de Vanguard en producción.
+
+Work Log:
+- Recorridas en un navegador real las 181 rutas del índice de navegación en producción: las 181 responden 200.
+- Seis dieron señales: /redaccion, /tierra y /votacion lanzan el error 418 de React al cargar; en /ciencia/cronologia, /critica y /regiones el servidor respondió 503 a una precarga de /mundos o /en-vivo.
+- Para diagnosticar en modo de desarrollo se encontró que src/components/navegador/navegador.css llevaba su encabezado de comentarios con «//»: el motor de desarrollo no podía leer la hoja.
+- Corregido el delimitador del comentario. Ninguna regla cambia.
+- Versión subida a v476.30 en src/lib/version.ts y entrada añadida en src/lib/bitacora.ts.
+
+Stage Summary:
+- En producción la hoja ya se servía sin el bloque (la compilación lo borra), así que el visitante no cambia; el modo de desarrollo vuelve a leerla.
+- El error 418 de React en las tres páginas NO está resuelto: no aparece en modo de desarrollo y no se ha localizado la pieza que lo provoca. Se deja anotado en el canal.
+- Comprobado en local: la página /redaccion en modo de desarrollo deja de dar el error de la hoja de estilos.

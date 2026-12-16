@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.30",
+    nombre: "UNA HOJA QUE EL NAVEGADOR ENTIENDE — navegador.css vuelve a leerse en desarrollo",
+    tipo: "tecno",
+    hitos: [
+      "Hallazgo de una prueba independiente en navegador real: el encabezado de comentarios de src/components/navegador/navegador.css estaba escrito con «//» desde la v476.11. CSS no tiene esa forma de comentario y el motor de desarrollo respondía «Parsing CSS source code failed», así que esa hoja no se aplicaba al trabajar en local.",
+      "En producción no afectaba al visitante: la compilación borraba el bloque y la primera regla (.nv-lupa) llegaba entera, comprobado en una compilación propia.",
+      "Cambio: el mismo texto, delimitado como comentario de CSS. No cambia ninguna regla, color ni medida.",
+      "Anotado sin arreglo: en producción, /redaccion, /tierra y /votacion dan el error 418 de React al cargarse (el texto del servidor no coincide con el del navegador). En modo de desarrollo no aparece y no se ha localizado la pieza que lo provoca.",
+    ],
+  },
+  {
     version: "v476.29",
     nombre: "EL LATIDO DICE POR QUÉ — el semáforo de la BD deja de mentir a medias (renumerada: v476.28 la tomó otro frente)",
     tipo: "tecno",
