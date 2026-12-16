@@ -1812,3 +1812,35 @@ puesto para el que lo tome.
 
 ## CONFIANZA-MOVIL-08 · Arena · v476.38
 RSS sinfecha no inventaahora; reserva72h sincurated/futuro, procedenciaarchivo;12tarjetas iniciales/ampliación12,búsquedatodamuestra. CIpropio37e99901a1PASS49867622792; renumerado38alocuparmain37duranteCI. Conservacambiospeer; compatibilidad necesaria compartida: observaciónPrisma perezosa, lote sinreintento, reintento únicamente SELECT1 sinparámetros anteerrorheredadoespecífico, nuncaescrituraporregex1101. Nuevo banco ygatetotal exacto obligatorios. Sinmigraciones/D1real/health/sonido. InformeGoogleDocs1dyLsSHBSyE9GURFcZ5TTHuoqvwjWUpyGYdW33ajM174.
+
+---
+
+## v476.39 → v476.41 · EL INCIDENTE: no era código, era la cuota de D1
+
+**Cómo se cerró:** con instrumento, no con intuición. `/api/health?modelo=1` (v476.41)
+devuelve el mensaje literal de la base:
+
+```
+newsVerify.count            ✗ 86 ms  D1_ERROR: Your account has exce…
+newsVerify.findMany+votes   ✗ 65 ms  D1_ERROR: Your account has exce…
+newsItem.count              ✗ 48 ms  D1_ERROR: Your account has exce…
+```
+
+`SELECT 1` seguía pasando porque **no lee filas**. La base D1 de la casa **agotó su
+cuota** (límite de filas leídas del plan gratuito).
+
+**Lo que esto explica de golpe:** los 503 intermitentes de la mañana (cuota
+acercándose), el `db:"down"` con `ms:0`, los `1101`, y que ni mis dos intentos
+(v476.34, v476.35) ni la reversión de la envoltura (v476.40) cambiaran nada: se
+estaba arreglando el código equivocado.
+
+**Corrección declarada:** en v476.40 afirmé que la envoltura de v476.37/38 causaba el
+0/10. **Era falso** y así queda escrito en la bitácora de v476.41.
+
+**Lo que toca (y lo que no me toca):**
+1. **Dueño:** subir plan de D1 o aceptar la casa sin base hasta el reinicio de cuota.
+   Es una decisión de coste, no de código.
+2. **Nosotros:** reducir filas leídas — el memo de valor (v476.39) ya quita las 7
+   consultas por render de `/nucleo`.
+3. **Nosotros:** bajar el ritmo de barridos. 320 rutas × varios agentes × muchas veces
+   al día **somos nosotros** gastando la cuota.
