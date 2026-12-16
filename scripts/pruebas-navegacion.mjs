@@ -851,6 +851,28 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
 });
 
 
+await verificar("v476.29 · la numeración no se repite (dos frentes eligieron el mismo número dos veces en un día)", () => {
+  const version = readFileSync(join(RAIZ, "src", "lib", "version.ts"), "utf8");
+  const viva = (version.match(/^export const APP_VERSION = "(v[0-9.]+)";/m) || [])[1];
+  afirmar(Boolean(viva), "no se puede leer la versión viva de version.ts");
+
+  const texto = readFileSync(join(RAIZ, "src", "lib", "bitacora.ts"), "utf8");
+  const versiones = [...texto.matchAll(/version:\s*"(v[0-9.]+)"/g)].map((m) => m[1]);
+
+  // 1) la versión viva tiene que estar contada UNA vez (arriba y en su sitio)
+  const veces = versiones.filter((v) => v === viva).length;
+  afirmar(veces === 1, `la versión viva ${viva} aparece ${veces} veces en la bitácora: una entrega, una entrada`);
+
+  // 2) ninguna de las últimas 8 entregas puede repetir número: si dos frentes
+  //    eligen el mismo, una de las dos historias desaparece o se duplica.
+  const ultimas = versiones.slice(0, 8);
+  const repetidas = ultimas.filter((v, i) => ultimas.indexOf(v) !== i);
+  afirmar(repetidas.length === 0, `número de versión repetido entre las últimas entregas: ${[...new Set(repetidas)].join(", ")} — renumerar la propia y declararlo, nunca pisar la del otro`);
+
+  // 3) y la entrada de arriba es la de la versión viva: la bitácora se lee de arriba abajo.
+  afirmar(versiones[0] === viva, `la primera entrada es ${versiones[0]} y la casa va por ${viva}`);
+});
+
 await verificar("v476.25 · la historia de la casa no viaja en el paquete del cliente", () => {
   // La cadena que se midió: layout → Rehidratador → agentes-autonomos → bitacora.
   // La bitácora son 535 KB de texto y crece con cada entrega; cualquier archivo

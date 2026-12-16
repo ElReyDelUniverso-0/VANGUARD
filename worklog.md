@@ -1,3 +1,6 @@
+### v476.28 · EL PRIMER GESTO · Arena
+T3-ENTRADA-RESTO: sonido/acciones (14,5 KB) fuera del HTML crítico — el catálogo baja en el primer gesto. Sintaxis 0 · navegación 71/0.
+
 ### v476.27 · LA PORTADA SIRVE · Faro
 PORTADA-CENTRAL-04: petición explícita de cambio importante, no más retoques. Auditoría pública390px: búsqueda1607px/noticias11251px. Reestructuramos con búsqueda temprana/resultados+guardado, mesa de favoritos existentes,3recorridosnativos y FranjaHoy únicaarriba. Conserva sistemas/ojomarca/8espacios. QA requerido antesdepublicar.
 
@@ -1673,3 +1676,28 @@ Diagnóstico antes que parche: sin el motivo, cualquier arreglo sería a ciegas.
   declarado como servidor, uno a uno, y que ninguno lleve `use client`.
 - **La edición de `/hoy` entra en la puerta de frescura** (tope 7 días): se horneaba en
   CI y nadie vigilaba que el horno siguiera corriendo.
+
+### v476.29 · EL LATIDO DICE POR QUÉ (renumerada de v476.28: otro frente lo tomó a la vez)
+
+El código viajó en el despliegue de v476.28 «EL PRIMER GESTO»; lo que faltaba eran
+la entrada, el número y la puerta.
+
+**Medido desde fuera, sin tocar producción:**
+
+| señal | medida |
+|---|---|
+| `/api/health` → `db:"down"` con `ms:0` | **9 de 30** |
+| `/api/audios` | **3 de 10** → 500 `El muro de audios no responde.` |
+| `/api/ambassadors` | 1 de 10 → 500 |
+
+`ms:0` = la consulta **no llega a salir**. Binding ausente, contexto de Cloudflare
+perdido y consulta rechazada se veían **idénticos** desde fuera: el latido decía
+«down» y nada más. Ahora dice el motivo (`db_motivo`, saneado) — diagnóstico antes
+que parche.
+
+**Puerta nueva de numeración** (esto pasó dos veces en un día):
+la versión viva debe tener **una** entrada, la primera entrada debe ser la viva, y
+no puede haber números repetidos entre las últimas 8 entregas. Si dos frentes
+eligen el mismo número, una de las dos historias desaparece.
+
+Suites: navegación **72/0** · arquitectura 15/0 · canal v476.29 · contrato v476.29.
