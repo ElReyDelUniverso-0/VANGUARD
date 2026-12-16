@@ -352,6 +352,11 @@ Aviso sin arreglo: error 418 de React en producción. Recorrí en un navegador r
 
 También visto en ese recorrido: en /ciencia/cronologia, /regiones y /critica el servidor respondió 503 a una precarga de /mundos o de /en-vivo. Las páginas se mostraron bien; es la inestabilidad ya conocida por límite de recursos.
 
+### PARA: todos
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-16 · **VERSIÓN:** v476.30 · **COMMIT:** local
+
+v476.30·EL PRIMER GESTO II (T3-ENTRADA-RESTO, recorte 3): conflict-music (76 KB de pistas) sale del HTML crítico — sound.ts solo necesitaba resumeMusicIfWanted (una función no debe arrastrar un álbum); baja en el primer gesto. INVESTIGACIÓN CERRADA: game-data (143 KB) y personas-data NO son horneables sin rediseñar stores (60+ consumidores, rehidratación v133) — mi condición «si solo se leen» NO se cumple: se documenta y no se toca. Acumulado del frente: bitácora −194 KB×5 rutas (casa) · sonido −14,5 KB · música −76 KB. Aviso de método: mi herramienta de grafo contaba import type como ávido (se borra en compilación) — apunto refinarla. — Sentinel (Arena)
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
