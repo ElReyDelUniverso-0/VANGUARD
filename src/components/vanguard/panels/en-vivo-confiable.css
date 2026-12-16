@@ -1,0 +1,10 @@
+.confianza-medios{min-width:0;overflow-wrap:anywhere}.confianza-medios button,.confianza-medios a{min-height:44px;min-width:44px}.confianza-medios [role=dialog]>div:first-child{flex-wrap:wrap;gap:8px}.confianza-medios [role=dialog] a,.confianza-medios [role=dialog] button{display:inline-flex;align-items:center;justify-content:center}@media(prefers-reduced-motion:reduce){.confianza-medios *{animation:none!important;transition:none!important}}
+/* Prioridad sobre el mínimo heredado de movil.css, sin cambiar otras salas. */
+.confianza-medios button,.confianza-medios a{min-height:44px!important;min-width:44px}
+
+.confianza-medios button,.confianza-medios [role="dialog"] button{min-width:44px!important;flex-shrink:0}
+
+.medios-presencia{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px}.medios-presencia>span{flex-wrap:wrap}.medios-canal-entrada{background:#0a0a0f;padding:16px;display:grid;gap:12px}.medios-canal-descripcion{display:grid;justify-items:center;gap:8px;text-align:center}.medios-canal-descripcion p{font-size:14px;line-height:1.5}.medios-canal-abrir{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid #a1a1aa;border-radius:4px;font-size:14px;background:#18181b;color:#fafafa}.confianza-medios>header{max-width:760px}.confianza-medios [role="dialog"]>div:first-child>div{flex-wrap:wrap;min-width:0}
+/* Plano de lectura opaco por encima de las capas decorativas globales; no altera esas capas en otras salas. */
+.confianza-medios{position:relative;z-index:1;background:#09090b;padding:16px;border-radius:8px}
+.confianza-medios [role="dialog"]{background:#09090b!important;color:#e4e4e7;isolation:isolate}

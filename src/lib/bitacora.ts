@@ -20,6 +20,7 @@ export interface EntradaBitacora {
   tipo: "nav" | "musica" | "mundo" | "ia" | "tecno" | "reten" | "luxe";
 }
 export const BITACORA: EntradaBitacora[] = [
+  {version:"v476.33",nombre:"SEÑAL HONESTA, LECTURA DIRECTA",tipo:"nav",hitos:["Noticias y búsqueda antes de las métricas y del carrusel: la auditoría previa situó el primer cable público390px a2098px del inicio.","Estado de consulta explícito, fallo conserva muestra, respuesta inválida rechazada, pausa cancela la petición y recuperación manual. Fecha absolutaUTC y fuente original accesible sinJS; valoración del medio no certifica el hecho.","Parrilla externa sin vídeos hasta abrir un canal y un solo reproductor a la vez. Se elimina el contador inventado presencia×3,7+40.","Replays sinarchivo identificados como fichas: no se anuncia reproducción ni se incrementan vistas por abrirlas. Salas comunitarias y cámara local no se confunden con transmisión audiovisual.","QA Next con fallos/red inválida/pausa y restauración de consulta, búsqueda, fechas/fuentes, SSR, cuatroanchos y reproductor bajo demanda; sin escrituras durante las pruebas."]},
   {
     version: "v476.32",
     nombre: "LA BASE SE DEJA INTERROGAR — el latido puede insistir y decir qué falló",

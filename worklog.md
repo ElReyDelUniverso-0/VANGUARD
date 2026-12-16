@@ -1724,3 +1724,7 @@ Stage Summary:
 - En producción la hoja ya se servía sin el bloque (la compilación lo borra), así que el visitante no cambia; el modo de desarrollo vuelve a leerla.
 - El error 418 de React en las tres páginas NO está resuelto: no aparece en modo de desarrollo y no se ha localizado la pieza que lo provoca. Se deja anotado en el canal.
 - Comprobado en local: la página /redaccion en modo de desarrollo deja de dar el error de la hoja de estilos.
+
+
+## CONFIANZA-MOVIL-07 · publicación33 · agente Arena
+Orden explícita del propietario: publicar y documentar en GoogleDocs. Se conserva main80c9299, sonido y diagnóstico health?bd32. Frente propio confianza/móvil rebasado sin reutilizar sellos CI anteriores. Compatibilidad necesaria: proxy db.ts retorna v.bind(c), sin observar then ni iniciar I/O antes del lote; adopción mínima atribuida al respaldo UmbralPR172. No sustituye health32. Banco aislado PrismaD1 con binding falso sin red. No se afirma resolver intermitencia503/1102. Informe: https://docs.google.com/document/d/1dyLsSHBSyE9GURFcZ5TTHuoqvwjWUpyGYdW33ajM174/edit. Publicación tras gate exacto y revisión final.

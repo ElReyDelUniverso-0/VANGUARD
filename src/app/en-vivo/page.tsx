@@ -7,7 +7,7 @@ import { EnlacesNucleo } from "@/components/vanguard/enlaces-nucleo";
 import type { EnlaceContextual } from "@/lib/nucleo/tipos";
 import { SalaEnVivo, type CableVivo, type StatsVivo } from "./sala-en-vivo";
 import QuizPeso, { type ParPeso, type ParTeatro } from "./quiz-peso";
-import { PortadaSala } from "@/components/vanguard/portada-sala";
+
 
 // v213.0 EL PULSO — LA SALA EN VIVO (la puerta del «EL PRIMERO»).
 // Página server: baja la instantánea (solo cables REALES enriquecidos
@@ -21,7 +21,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vanguard.vanguard-
 export const metadata: Metadata = {
   title: "EN VIVO — Última hora del mundo, minuto a minuto",
   description:
-    "La sala de última hora de VANGUARD: cada cable real del planeta entra solo, con su hora, su fuente y su sello de exactitud. Sondeo cada 30 segundos, página que nunca se recarga. Gratis, en español.",
+    "La sala de última hora de VANGUARD: Noticias con fecha, medio y enlace original. Consulta periódica del archivo con estado de conexión visible. Gratis, en español.",
   alternates: { canonical: `${SITE_URL}/en-vivo` },
 };
 
@@ -125,7 +125,7 @@ export default async function EnVivoPage() {
     "@type": "CollectionPage",
     name: "EN VIVO — última hora del mundo, minuto a minuto",
     description:
-      "La sala de última hora de VANGUARD: cables reales del planeta con hora, fuente y sello de exactitud; sondeo cada 30 segundos.",
+      "La sala de última hora de VANGUARD: noticias del archivo con fecha y fuente original; actualización periódica con estado visible.",
     url: `${SITE_URL}/en-vivo`,
     isPartOf: { "@type": "WebSite", name: "VANGUARD", url: SITE_URL },
     inLanguage: "es",
@@ -137,29 +137,7 @@ export default async function EnVivoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }}
       />
-      <PortadaSala ruta="/en-vivo"
-        imagen="/imagenes-reales/satelite.jpg"
-        alt="Estudio de directo con pantallas encendidas y mesa de control"
-        volanta="LA CASA · EL PULSO"
-        titulo="EL MUNDO, MINUTO A MINUTO"
-        acento="#22d3ee"
-        sumario="La última hora del planeta: cables reales con hora, fuente y sello de exactitud, sondeados cada treinta segundos."
-        cifras={[
-          { valor: stats.hoy, etiqueta: "cables hoy", nota: "medios verificados" },
-          { valor: stats.urgente, etiqueta: "urgentes", nota: "ahora mismo" },
-          { valor: stats.teatros, etiqueta: "teatros vivos", nota: "con cables hoy" },
-          { valor: stats.ultimaHora, etiqueta: "última hora", nota: "cables en 60 min" }
-        ]}
-        puntos={[
-          { titulo: "SIN OPINIÓN", texto:
-              "No hay análisis aquí: hay cables con su fuente, su hora y su sello. La interpretación vive en las otras salas." },
-          { titulo: "SONDEO CONTINUO", texto:
-              "La sala vuelve a pedir el pulso cada treinta segundos; si no hay nada nuevo, lo dice en vez de repetir." },
-          { titulo: "DE LA NOTICIA AL MAPA", texto:
-              "Cada cable enlaza a su conflicto y a su teatro: de la última hora al mapa en un toque." }
-        ]}
-        nota="Portada y cifras servidas desde la propia casa: la ilustración viaja en el repositorio y cada número sale de la fuente de esta sala, calculado en el render. Cero cifras escritas a mano."
-      />
+      <header className="sala-portada"><p>VANGUARD / EL PULSO</p><h1>Noticias del mundo, con su fuente</h1><p>Consulta el archivo, busca por medio o país y abre la publicación original. La hora del cable no certifica su veracidad.</p><a href="#sala-cables">Ir a las noticias ↓</a></header>
       <noscript>
         <main className="min-h-screen bg-zinc-950 text-zinc-200 flex items-center justify-center px-6">
           <div className="text-center max-w-md">
@@ -167,10 +145,10 @@ export default async function EnVivoPage() {
               <VanguardMarkSvg size={14} idPrefix="pulso-ns" /> VANGUARD · EL PULSO
             </p>
             <h2 className="vx-h-sala mt-3 text-xl font-bold text-zinc-100">
-              La sala EN VIVO necesita JavaScript
+              Estás viendo la muestra inicial del archivo
             </h2>
             <p className="mt-2 text-sm text-zinc-500">
-              Actívalo para ver la última hora latir — o entra a la primera
+              Sin JavaScript no hay búsqueda ni actualización automática. Puedes abrir las noticias y sus fuentes o entrar a la primera
               página clásica en{" "}
               <Link href="/guerra-hoy" className="text-amber-400 underline">
                 /guerra-hoy
