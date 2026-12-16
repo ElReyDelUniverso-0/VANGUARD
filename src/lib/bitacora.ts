@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.36",
+    nombre: "VUELTA A LO QUE FUNCIONA — dos intentos míos empeoraron la base, y se retiran",
+    tipo: "tecno",
+    hitos: [
+      "Lo que estaba roto: bajo carga mixta, 20 de 250 consultas fallaban con «This promise was created by a request that has since ended» y varias rutas con base contestaban 503. Lo que NO estaba roto, y se comprobó: esas mismas rutas respondían 12 de 12 en v476.32.",
+      "Intento 1 (v476.34): cliente de Prisma estrenado por petición, para no heredar promesas muertas. En el arnés dio 0 fallos de 250 — y en la casa real hizo daño: sin caché de sentencias por isolate, las rutas con bastante base empezaron a caer por CPU. Medido: /api/verify 29 fallos de 40, /api/nucleo/acontecimientos 32 de 40, /nucleo y /ciencia con 1102 de Cloudflare.",
+      "Intento 2 (v476.35): retirada la anterior y atacada la causa aparente —`memoriaCorta`, `memoriaCortaConClaves` y `hoy/cache.ts` guardaban la promesa en vuelo por isolate—. Tampoco: las rutas pasaron a fallar 30-65% con 1101 (excepción no capturada en el Worker) y /nucleo 3 de 10.",
+      "Decisión: volver EXACTAMENTE a la implementación de v476.32, que es la última medida buena, y no seguir experimentando en producción. Se conserva el instrumento (db_motivo, /api/health?bd=N, contador de contextos), porque es lo que permitió llegar hasta aquí y es lo que dirá la verdad en el próximo intento.",
+      "Lo que queda por probar, con medida y fuera de horas de carga: la bandera de compatibilidad de Cloudflare `handle_cross_request_promise_resolution`, que es el remedio documentado para promesas que cruzan de petición. No se toca la configuración del Worker sin medir antes y después. Y queda una pregunta sin responder que no se disimula: por qué el mismo código respondía 12 de 12 en v476.32 y fallaba en cuanto se tocó el camino de la base.",
+    ],
+  },
+  {
     version: "v476.35",
     nombre: "LA PROMESA NO CRUZA — el 503 con base de datos tenía nombre, y mi primer arreglo fue el equivocado",
     tipo: "tecno",

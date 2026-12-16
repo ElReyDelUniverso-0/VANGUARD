@@ -3,7 +3,6 @@ import path from "path"
 import { PrismaClient } from '@prisma/client'
 import { PrismaD1 } from '@prisma/adapter-d1'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
-import { contextosVistos } from '@/lib/sistema/peticion'
 
 // v183.1 EL RELEVO — LA BD RESPIRA EN VERCEL:
 // la casa corre con SQLite (db/custom.db, 38 modelos, comprometida al repo),
@@ -136,13 +135,6 @@ function anotarFalloBd(motivo: string): void {
 }
 
 const clientesD1 = new WeakMap<object, PrismaClient>()
-
-// v476.35 · la identidad de la petición vive en src/lib/sistema/peticion.ts
-// (la comparten este módulo y memoriaCorta: los dos cacheaban promesas).
-export function contextosBd(): { contextos: number; idActual: number } {
-  const c = contextosVistos()
-  return { contextos: c.contextos, idActual: c.idActual }
-}
 const AUSENTE = EN_WORKERD ? clienteAusente() : (null as unknown as PrismaClient)
 
 function clienteD1(): PrismaClient {
@@ -150,16 +142,9 @@ function clienteD1(): PrismaClient {
     const env = getCloudflareContext().env as unknown as Record<string, unknown>
     const binding = env.DB as object | undefined
     if (!binding) {
-      anotarFalloBd("binding DB ausente en el entorno de la petición")
+      anotarFalloBd("binding DB ausente en el entorno de la petición");
       return AUSENTE
     }
-    // v476.35 · VUELTA A LA CACHÉ BARATA. v476.34 estrenó un cliente por petición
-    // para no heredar promesas muertas: funcionaba contra el síntoma, pero cada
-    // cliente nuevo pierde su caché de sentencias y las rutas con bastante base
-    // empezaron a caer por CPU (503 · 1102 en /nucleo y /ciencia). La causa real
-    // no era el cliente: era cachear PROMESAS entre peticiones en `memoriaCorta`
-    // (arreglado allí, ver src/lib/sistema/memoria.ts). Aquí vuelve a haber uno
-    // por binding —barato— y el isolate conserva su caché de sentencias.
     let c = clientesD1.get(binding)
     if (!c) {
       c = new PrismaClient({ adapter: new PrismaD1(binding as never), log: ['error'] })
@@ -176,12 +161,23 @@ function clienteWorkerd(): PrismaClient {
   return new Proxy({} as PrismaClient, {
     get: (_t, prop) => {
       if (prop === "then") return undefined
-      const real = clienteD1();
-      const c = real as unknown as Record<string | symbol, unknown>
+      const c = clienteD1() as unknown as Record<string | symbol, unknown>
       const v = c[prop]
-      // Conservar PrismaPromise perezosa; observar .then inicia I/O antes del lote.
-      // Adopción mínima del respaldo revisado de Umbral (PR172).
-      return typeof v === "function" ? v.bind(c) : v
+      if (typeof v !== "function") return v
+      const fn = (v as (...a: unknown[]) => unknown).bind(c)
+      return (...args: unknown[]) => {
+        const r = fn(...args)
+        if (r && typeof (r as Promise<unknown>).then === "function") {
+          return (r as Promise<unknown>).then(
+            (x) => x,
+            (e) => {
+              anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`)
+              throw e
+            }
+          )
+        }
+        return r
+      }
     },
   })
 }

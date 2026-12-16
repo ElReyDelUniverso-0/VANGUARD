@@ -8399,9 +8399,18 @@
 // sentencias = CPU = 503·1102 en /nucleo y /ciencia): se retira y se deja la
 // caché barata por binding. Ahora la promesa en vuelo se comparte solo dentro de
 // la misma petición (src/lib/sistema/peticion.ts).
-export const APP_VERSION = "v476.35";
-export const APP_CODENAME = "LA PROMESA NO CRUZA";
-export const APP_VERSION_ANTERIOR = "v476.34";
+// v476.36 · VUELTA A LO QUE FUNCIONA — dos intentos míos contra el 503 con base
+// (v476.34 cliente por petición; v476.35 promesa en vuelo por petición) y los dos
+// empeoraron la producción: las rutas con base pasaron de responder a fallar 30-65%
+// con 1101/500, y /nucleo y /ciencia devolvían 1102. Se vuelve EXACTAMENTE a la
+// implementación de v476.32, que es la última medida buena, y se deja el
+// instrumento (db_motivo, ?bd=N, contador de contextos). Lo aprendido y lo que
+// NO se sabe queda escrito en la bitácora: el fallo real es de plataforma
+// (promesa que cruza de petición) y su remedio documentado es una bandera de
+// compatibilidad de Cloudflare, que se probará aparte y con medida.
+export const APP_VERSION = "v476.36";
+export const APP_CODENAME = "VUELTA A LO QUE FUNCIONA";
+export const APP_VERSION_ANTERIOR = "v476.35";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports
