@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.29",
+    nombre: "EL LATIDO DICE POR QUÉ — el semáforo de la BD deja de mentir a medias (renumerada: v476.28 la tomó otro frente)",
+    tipo: "tecno",
+    hitos: [
+      "Medido desde fuera, sin tocar producción: /api/health devolvía db:\"down\" con ms:0 en 9 de 30 peticiones, y las rutas con base de datos fallaban en su fail-soft — /api/audios 3 de 10 y /api/ambassadors 1 de 10 respondían 500. El cuerpo del 500 es honesto («El muro de audios no responde»), pero no dice por qué; y el latido solo decía «down».",
+      "ms:0 es la pista: un fallo instantáneo no es una consulta lenta, es una consulta que no llega a salir. Los tres sospechosos —binding DB ausente, cliente D1 pedido fuera del contexto de la petición, consulta rechazada por el adaptador— se veían exactamente igual desde fuera. Sin el motivo, cualquier arreglo sería a ciegas.",
+      "src/lib/db.ts registra ahora el motivo del último fallo por instancia —saneado: rutas y credenciales fuera, 140 caracteres— y /api/health lo sirve como db_motivo, con db_fallos y db_cuando, solo cuando la BD no está «up». El contrato del watchdog no cambia: sigue respondiendo 200 siempre; solo añade el porqué.",
+      "Se cierra el hueco que señaló Sentinel en #152: mirar solo los ficheros con «use client» dejaba pasar la fuga si un módulo SIN directiva la importaba (era el caso de agentes-autonomos.ts). tools/peso/cadena.mjs estrena --desde-clientes: recorre el grafo estático desde CADA origen cliente (hoy 600+) y la puerta exige que quien importe la bitácora grande esté declarado como servidor, uno a uno, y que ninguno lleve «use client».",
+      "La edición de /hoy entra en la puerta de frescura (tope 7 días): se horneaba en CI y nadie vigilaba que el horno siguiera corriendo. Y nace la PUERTA DE NUMERACIÓN: la versión viva tiene que tener UNA sola entrada de bitácora y ningún número repetido entre las últimas entregas — esta entrega se renumeró dos veces en un día porque dos frentes eligieron el mismo número a la vez.",
+    ],
+  },
+  {
     version: "v476.28",
     nombre: "EL PRIMER GESTO — el catálogo de sonido baja con el primer toque",
     tipo: "tecno",
