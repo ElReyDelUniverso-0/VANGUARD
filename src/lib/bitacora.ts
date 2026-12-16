@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.37",
+    nombre: "LOS CONTEOS NO SE RECUENTAN — /nucleo deja de gastar CPU en siete consultas por visita",
+    tipo: "tecno",
+    hitos: [
+      "Mapa de latencias medido desde fuera (16 salas, 3 peticiones cada una): /conocimiento 3,37 s de mediana, /nucleo 1,75 s con una caída, /radio 1,41 s, / 1,34 s — y todas las respuestas con cache-control no-store, es decir, la casa repinta todo en cada visita. /cuartel no falla: es un 308 de siempre.",
+      "/nucleo es la que rompe: hacía SIETE consultas por render (dos count, dos findMany con distinct sobre 600 y 800 filas, y tres count más) para pintar cuatro cifras de cabecera, y devolvía 1102 de Cloudflare —el error de CPU— en las horas cargadas (3 de 8 en una ventana, 9 de 10 en otra: es la carga, no la ruta).",
+      "Arreglo: src/lib/sistema/memo-valor.ts, un memo que cachea el VALOR ya resuelto 60 s por isolate y NUNCA guarda la promesa. Es exactamente la lección de v476.34 y v476.35, los dos intentos que se retiraron por empeorar producción: en workerd una promesa creada por una petición no puede resolverse en otra. Un contador de cabecera con un minuto de desfase se declara aquí y no engaña a nadie; una página que devuelve 1102 sí.",
+      "Puerta nueva: el memo no puede guardar promesas ni encadenar .then (si alguien lo cambia, la puerta lo canta), y /nucleo tiene que usarlo. Navegación 73/0.",
+    ],
+  },
+  {
     version: "v476.36",
     nombre: "VUELTA A LO QUE FUNCIONA — dos intentos míos empeoraron la base, y se retiran",
     tipo: "tecno",

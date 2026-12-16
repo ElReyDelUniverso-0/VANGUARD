@@ -851,6 +851,22 @@ await verificar("v476.14 · EL BARRIDO mide de una en una (y no confunde una pue
 });
 
 
+await verificar("v476.37 · el memo de valor no guarda promesas (la lección de v476.34/35)", () => {
+  const ruta = join(RAIZ, "src", "lib", "sistema", "memo-valor.ts");
+  afirmar(existsSync(ruta), "falta src/lib/sistema/memo-valor.ts: el memo seguro por valor");
+  const t = readFileSync(ruta, "utf8");
+  // Lo que se cachea es el VALOR: si aparece una promesa guardada, vuelve el
+  // fallo que costó dos releases y dos vueltas atrás.
+  afirmar(!/(let|const)\s+\w+\s*:\s*Promise/.test(t), "memo-valor guarda una promesa: en workerd no puede cruzar de petición");
+  afirmar(!/\.then\(/.test(t), "memo-valor encadena .then: eso comparte la promesa entre llamadas");
+  afirmar(/await calcular\(\)/.test(t), "memo-valor no espera el cálculo dentro de la propia llamada");
+
+  // Y /nucleo, que devolvía 1102 por CPU, usa el memo para sus siete conteos.
+  const nucleo = readFileSync(join(RAIZ, "src", "app", "nucleo", "page.tsx"), "utf8");
+  afirmar(/memoValor\(conteosReales/.test(nucleo), "/nucleo vuelve a contar siete veces por render (1102 por CPU)");
+  afirmar(/conteosEnMemoria\(\)/.test(nucleo), "el render de /nucleo no usa el memo de conteos");
+});
+
 await verificar("v476.29 · la numeración no se repite (dos frentes eligieron el mismo número dos veces en un día)", () => {
   const version = readFileSync(join(RAIZ, "src", "lib", "version.ts"), "utf8");
   const viva = (version.match(/^export const APP_VERSION = "(v[0-9.]+)";/m) || [])[1];

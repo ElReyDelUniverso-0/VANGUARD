@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { VanguardMarkSvg } from "@/components/vanguard/vanguard-mark-svg";
 import { db } from "@/lib/db";
+import { memoValor } from "@/lib/sistema/memo-valor";
 import { TEATROS } from "@/lib/teatros";
 import { PAISES_ATLAS } from "@/lib/atlas-data";
 import { EXPEDIENTES } from "@/lib/expedientes-datos";
@@ -86,6 +87,15 @@ const SELLO_PERMISO: Record<string, string> = {
   cuenta: "CON CUENTA",
   dueno: "DUEÑO",
 };
+
+// v476.37 · LOS CONTEOS NO SE RECUENTAN EN CADA VISITA. Siete consultas por
+// render (dos `distinct` sobre 600/800 filas incluidas) para pintar cuatro
+// cifras de cabecera, y /nucleo devolvía 1102 de Cloudflare (CPU) en las horas
+// cargadas. Se cachea el VALOR ya resuelto 60 s por isolate con memoValor, que
+// no guarda promesas: nada puede cruzar de una petición a otra (la lección de
+// v476.34/v476.35, que se retiraron). El dato de cabecera es un contador, no
+// una decisión: un minuto de desfase se declara aquí y no engaña a nadie.
+const conteosEnMemoria = memoValor(conteosReales, 60_000);
 
 async function conteosReales() {
   const desde = new Date(Date.now() - 24 * 3600_000);
@@ -284,7 +294,7 @@ export default async function NucleoPage({
     : null;
 
   const [conteos, ficha] = await Promise.all([
-    conteosReales(),
+    conteosEnMemoria(),
     idEnt ? fichaEntidad(idEnt) : Promise.resolve(null),
   ]);
 

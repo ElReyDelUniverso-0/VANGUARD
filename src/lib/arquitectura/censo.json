@@ -7,7 +7,7 @@
   "bienConectadas": 213,
   "huerfanas": [],
   "paginasConReferencias": 227,
-  "mediaReferencias": 14.1,
+  "mediaReferencias": 14.11,
   "rutas": [
     {
       "ruta": "/",
@@ -3354,7 +3354,7 @@
     {
       "ruta": "/nucleo",
       "tipo": "pagina",
-      "referencias": 53,
+      "referencias": 54,
       "desde": [
         "app/arquitectura/page.tsx",
         "app/audios/page.tsx",
