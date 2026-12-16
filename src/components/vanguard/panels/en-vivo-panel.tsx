@@ -11,7 +11,7 @@
 // (STUN de Google), clip de los últimos 30s (MediaRecorder) y reclamo de ganancias.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PanelHeader } from "@/components/vanguard/panel-header";
+
 // v164 TODO EN VOLUMEN — los directos en vivo alimentan su sala 3D
 import { useSala3DContenido } from "../use-sala3d-contenido";
 import {
@@ -114,13 +114,7 @@ export function EnVivoPanel() {
     <div className="space-y-4 confianza-medios" id="en-vivo">
       <header className="space-y-2"><p className="text-xs font-mono text-amber">VANGUARD / CANALES Y COMUNIDAD</p><h1 className="text-2xl font-bold">Canales y salas, sin señales inventadas</h1><p className="text-sm leading-relaxed text-muted-foreground">Elige un canal externo para abrirlo. No cargamos vídeos hasta que tú lo decidas.</p></header>
       <p className="rounded border border-amber-hud/50 p-3 text-sm leading-relaxed" role="note">Los canales externos no tienen emisión verificada por Vanguard. Las salas comunitarias y los replays son registros: no prueban una transmisión de vídeo ni audiencia conectada. Los registros titulados E2E son pruebas.</p>
-      <PanelHeader
-        title="EN VIVO MUNDIAL"
-        subtitle="Canales externos y salas de la comunidad · disponibilidad no verificada"
-        icon={<Radio className="w-4 h-4" />}
-        color="red"
-        right={
-          <div className="flex items-center gap-2 text-[10px] font-mono">
+          <div className="medios-presencia">
             {/* v191.0 EL ALGORITMO: los canales en vivo viven también en PARA TI */}
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("vanguard:navigate", { detail: "foryou" }))}
@@ -134,8 +128,6 @@ export function EnVivoPanel() {
               {presence === null ? "PRESENCIA SIN SEÑAL" : `${presence} SESIONES EN LA SALA`}
             </span>
           </div>
-        }
-      />
 
       {/* tabs internos */}
       <div className="flex gap-1 overflow-x-auto thin-scroll pb-1" style={{ scrollbarWidth: "none" }}>
@@ -230,15 +222,15 @@ function MediosSection({ presence }: { presence: number | null }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {filtered.map((ch) => (
           <div key={ch.id} className="hud-panel border-amber-hud overflow-hidden">
-            <div className="relative aspect-video bg-[#0A0A0F]">
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
+            <div className="medios-canal-entrada">
+              <div className="medios-canal-descripcion">
                 <Radio className="h-8 w-8 text-amber" aria-hidden="true" />
                 <p className="text-sm font-semibold">{ch.name}</p>
                 <p className="text-xs text-muted-foreground">El reproductor externo se carga solo al abrirlo. No comprobamos si el canal está emitiendo.</p>
               </div>
               <button
                 onClick={() => setExpanded(ch.id)}
-                className="absolute bottom-2 right-2 z-10 flex items-center gap-1 px-2 py-1 bg-black/70 border border-amber-hud/40 text-amber text-[9px] font-mono rounded-sm hover:bg-black/90"
+                className="medios-canal-abrir"
                 title={`Abrir reproductor de ${ch.name}`}
                 aria-label={`Abrir canal ${ch.name}`}
               >
