@@ -8374,9 +8374,10 @@
 // (audios 3/10 · ambassadors 1/10) con 500. ms:0 = la consulta no llega a salir;
 // binding ausente, contexto de Cloudflare perdido y consulta rechazada se veían
 // idénticos. Ahora src/lib/db.ts guarda el motivo (saneado) y /api/health lo dice.
+// (anterior) export const APP_VERSION = "v476.29";
 export const APP_VERSION = "v476.30";
-export const APP_CODENAME = "UNA HOJA QUE EL NAVEGADOR ENTIENDE";
-export const APP_VERSION_ANTERIOR = "v476.29"; // EL LATIDO DICE POR QUÉ
+export const APP_CODENAME = "EL PRIMER GESTO II";
+export const APP_VERSION_ANTERIOR = "v476.29"; // EL LATIDO DICE POR QUÉ (de la casa)
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

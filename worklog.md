@@ -1,3 +1,6 @@
+### v476.30 · EL PRIMER GESTO II · Arena
+T3-ENTRADA-RESTO recorte 3: conflict-music (76 KB) fuera del HTML crítico — sound.ts solo necesitaba resumeMusicIfWanted; baja en el primer gesto. game-data/personas-data declarados NO horneables (60+ consumidores, stores) y documentados. Radio 393 · navegación 72/0 · sintaxis 0.
+
 ### v476.28 · EL PRIMER GESTO · Arena
 T3-ENTRADA-RESTO: sonido/acciones (14,5 KB) fuera del HTML crítico — el catálogo baja en el primer gesto. Sintaxis 0 · navegación 71/0.
 
