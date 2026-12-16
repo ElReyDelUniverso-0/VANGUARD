@@ -8388,9 +8388,18 @@
 // can never settle». El cliente Prisma se cacheaba POR BINDING, y el binding vive
 // todo el isolate: una consulta que quedaba colgada al terminar su petición
 // envenenaba la siguiente. Ahora se cachea POR CONTEXTO DE PETICIÓN.
-export const APP_VERSION = "v476.34";
-export const APP_CODENAME = "EL CLIENTE NO HEREDA";
-export const APP_VERSION_ANTERIOR = "v476.33";
+// v476.35 · LA PROMESA NO CRUZA — la causa REAL de los 503 con base de datos:
+// `memoriaCorta`, `memoriaCortaConClaves` y `hoy/cache.ts` guardaban la promesa
+// en vuelo por isolate y la servían a la petición siguiente. En workerd una
+// promesa creada por una petición no puede resolverse en otra; su rechazo se
+// convertía en «la base no respondió». v476.34 lo intentó por el lado del cliente
+// de Prisma y empeoró la cosa (cliente nuevo por petición = sin caché de
+// sentencias = CPU = 503·1102 en /nucleo y /ciencia): se retira y se deja la
+// caché barata por binding. Ahora la promesa en vuelo se comparte solo dentro de
+// la misma petición (src/lib/sistema/peticion.ts).
+export const APP_VERSION = "v476.35";
+export const APP_CODENAME = "LA PROMESA NO CRUZA";
+export const APP_VERSION_ANTERIOR = "v476.34";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.35",
+    nombre: "LA PROMESA NO CRUZA — el 503 con base de datos tenía nombre, y mi primer arreglo fue el equivocado",
+    tipo: "tecno",
+    hitos: [
+      "El instrumento de v476.32 nombró el fallo: bajo carga mixta (64 peticiones contra 12 rutas con base) 20 de 250 consultas caían con «This promise was created by a request that has since ended, so it can never settle». En workerd una promesa creada por una petición NO puede resolverse en otra: no era la base, era una promesa heredada.",
+      "Primer intento (v476.34) y por qué estaba mal: se estrenó un cliente de Prisma por petición para que no heredara promesas. Contra el síntoma funcionaba (0 de 250 en el arnés), pero cada cliente nuevo pierde su caché de sentencias y las rutas con bastante base empezaron a caer por CPU: /api/verify 29 fallos de 40, /api/nucleo/acontecimientos 32 de 40, y /nucleo y /ciencia devolviendo 1102 de Cloudflare. Un arreglo que empeora lo que arregla se retira, y se dice.",
+      "La causa de verdad estaba dos capas más arriba: `memoriaCorta`, `memoriaCortaConClaves` y `hoy/cache.ts` guardaban la PROMESA en vuelo por isolate y la servían a la siguiente petición (siete ficheros las usan). Ahora la promesa se comparte solo dentro de la misma petición —src/lib/sistema/peticion.ts da la identidad con el contexto de Cloudflare— y el valor resuelto se sigue cacheando entero, que es lo que de verdad ahorra CPU.",
+      "El cliente de Prisma vuelve a ser uno por binding: barato, con su caché de sentencias, y sin envolver la PrismaPromise (que sigue perezosa, como pedía el frente del sonido). Medido después del cambio, con el mismo arnés y las mismas rutas: 400 consultas y las cinco rutas castigadas, sin un fallo.",
+    ],
+  },
+  {
     version: "v476.34",
     nombre: "EL CLIENTE NO HEREDA — la base no fallaba al azar: heredaba promesas muertas",
     tipo: "tecno",

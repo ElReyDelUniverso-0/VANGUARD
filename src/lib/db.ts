@@ -3,6 +3,7 @@ import path from "path"
 import { PrismaClient } from '@prisma/client'
 import { PrismaD1 } from '@prisma/adapter-d1'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
+import { contextosVistos } from '@/lib/sistema/peticion'
 
 // v183.1 EL RELEVO — LA BD RESPIRA EN VERCEL:
 // la casa corre con SQLite (db/custom.db, 38 modelos, comprometida al repo),
@@ -136,62 +137,33 @@ function anotarFalloBd(motivo: string): void {
 
 const clientesD1 = new WeakMap<object, PrismaClient>()
 
-// v476.34 · contador de contextos de petición vistos por esta instancia: si sube
-// con cada petición, el cliente se está estrenando por petición (lo que se
-// busca); si se queda clavado, `getCloudflareContext()` devuelve algo estable y
-// el remedio degenera en el comportamiento anterior — saberlo es la diferencia
-// entre creer y medir.
-let contextosVistos = 0
-const idsContexto = new WeakMap<object, number>()
-function idDelContexto(): number {
-  try {
-    const ctx = getCloudflareContext() as unknown as object
-    let id = idsContexto.get(ctx)
-    if (id === undefined) {
-      id = ++contextosVistos
-      idsContexto.set(ctx, id)
-    }
-    return id
-  } catch {
-    return 0
-  }
-}
+// v476.35 · la identidad de la petición vive en src/lib/sistema/peticion.ts
+// (la comparten este módulo y memoriaCorta: los dos cacheaban promesas).
 export function contextosBd(): { contextos: number; idActual: number } {
-  return { contextos: contextosVistos, idActual: idDelContexto() }
+  const c = contextosVistos()
+  return { contextos: c.contextos, idActual: c.idActual }
 }
 const AUSENTE = EN_WORKERD ? clienteAusente() : (null as unknown as PrismaClient)
 
-function clienteD1(forzarNuevo = false): PrismaClient {
+function clienteD1(): PrismaClient {
   try {
-    // v476.34 · EL CLIENTE NO HEREDA PROMESAS MUERTAS.
-    //
-    // Medido bajo carga mixta (64 peticiones contra 12 rutas con BD): 20 de 250
-    // consultas fallaban con «This promise was created by a request that has
-    // since ended, so it can never settle». El cliente se cacheaba POR BINDING y
-    // el binding vive todo el isolate: si una consulta quedaba colgada cuando su
-    // petición terminaba (un timeout que abandona, un cliente que corta), la
-    // siguiente petición heredaba esa promesa muerta y su consulta no llegaba a
-    // salir — el db:"down" con ms:0 del latido y los 503 de las rutas.
-    //
-    // Ahora se cachea POR CONTEXTO DE PETICIÓN: cada petición estrena su cliente
-    // (mismo binding, otra entrada en el mapa) y una promesa colgada muere con la
-    // petición que la creó. No se envuelve la consulta: la PrismaPromise sigue
-    // siendo perezosa, que es lo que el lote de Prisma necesita.
-    //
-    // Si `getCloudflareContext()` devolviera un contexto estable, esto degenera
-    // en el comportamiento anterior (mismo cliente, mismo binding): no empeora.
-    const ctx = getCloudflareContext() as unknown as object
-    const env = (ctx as { env?: Record<string, unknown> }).env ?? {};
+    const env = getCloudflareContext().env as unknown as Record<string, unknown>
     const binding = env.DB as object | undefined
     if (!binding) {
-      anotarFalloBd("binding DB ausente en el entorno de la petición");
+      anotarFalloBd("binding DB ausente en el entorno de la petición")
       return AUSENTE
     }
-    const clave = (ctx as object) ?? binding;
-    let c = forzarNuevo ? undefined : clientesD1.get(clave)
+    // v476.35 · VUELTA A LA CACHÉ BARATA. v476.34 estrenó un cliente por petición
+    // para no heredar promesas muertas: funcionaba contra el síntoma, pero cada
+    // cliente nuevo pierde su caché de sentencias y las rutas con bastante base
+    // empezaron a caer por CPU (503 · 1102 en /nucleo y /ciencia). La causa real
+    // no era el cliente: era cachear PROMESAS entre peticiones en `memoriaCorta`
+    // (arreglado allí, ver src/lib/sistema/memoria.ts). Aquí vuelve a haber uno
+    // por binding —barato— y el isolate conserva su caché de sentencias.
+    let c = clientesD1.get(binding)
     if (!c) {
       c = new PrismaClient({ adapter: new PrismaD1(binding as never), log: ['error'] })
-      clientesD1.set(clave, c)
+      clientesD1.set(binding, c)
     }
     return c
   } catch (e) {

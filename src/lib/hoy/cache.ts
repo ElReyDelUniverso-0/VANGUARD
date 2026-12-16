@@ -20,8 +20,13 @@ export type Archivo = { at: number; notas: Nota[]; caida: boolean };
 /** Cinco minutos: lo que tarda en cambiar el día y lo que aguanta el borde. */
 export const VIDA_MS = 5 * 60 * 1000;
 
+import { idPeticion } from "@/lib/sistema/peticion";
+
 let actual: Archivo | null = null;
-let enVuelo: Promise<Archivo> | null = null;
+// v476.35 · la promesa en vuelo NO cruza de petición (workerd: una promesa
+// creada por una petición no puede resolverse en otra; su rechazo se convertía
+// en «la base no respondió»). Se comparte solo dentro de la misma petición.
+let enVuelo: { p: Promise<Archivo>; pid: number } | null = null;
 
 /** Solo para las pruebas: deja el módulo como recién arrancado. */
 export function olvidarArchivo() {
@@ -41,9 +46,10 @@ function vigente(a: Archivo | null, ahora: number): a is Archivo {
  */
 export async function archivoDeLaEdicion(ahora = Date.now()): Promise<Archivo> {
   if (vigente(actual, ahora)) return actual;
-  if (enVuelo) return enVuelo;
+  const pid = idPeticion();
+  if (enVuelo && enVuelo.pid === pid) return enVuelo.p;
 
-  enVuelo = (async () => {
+  const vuelo = (async () => {
     try {
       const notas = await obtenerNotas();
       const nuevo: Archivo = { at: Date.now(), notas, caida: false };
@@ -56,9 +62,10 @@ export async function archivoDeLaEdicion(ahora = Date.now()): Promise<Archivo> {
       actual = fallo;
       return fallo;
     } finally {
-      enVuelo = null;
+      if (enVuelo?.pid === pid) enVuelo = null;
     }
   })();
 
-  return enVuelo;
+  enVuelo = { p: vuelo, pid };
+  return vuelo;
 }
