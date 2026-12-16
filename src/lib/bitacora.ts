@@ -21,11 +21,25 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.31",
+    nombre: "PRIMER GESTO, TRANSACCIONES ÍNTEGRAS",
+    tipo: "tecno",
+    hitos: [
+      "La validación de las acciones de sonido usa el mismo catálogo bajo demanda, sin añadirlo a la carga inicial. Si tarda o falla, no suena nada por la descarga y el siguiente gesto puede reintentar; se respetan silencio, calma, visibilidad y cadencia.",
+      "El cliente de base de datos conserva las operaciones perezosas de Prisma para iniciar los lotes dentro de la transacción. El latido conserva HTTP 200 y distingue binding ausente, contexto ausente, consulta rechazada o lenta con códigos fijos del sondeo actual, sin publicar excepciones internas.",
+      "Regresiones reproducidas con audio simulado y adaptador D1 real con binding de prueba, sin operaciones de usuario ni cambios de esquema. No es una garantía de disponibilidad continua de D1.",
+    ],
+  },
+  {
     version: "v476.30",
     nombre: "EL PRIMER GESTO II — el álbum musical sale del HTML crítico",
     tipo: "musica",
     hitos: [
       "T3-ENTRADA-RESTO, recorte 3: conflict-music (76 KB de pistas) ya no viaja en cada página. sound.ts solo necesitaba resumeMusicIfWanted — una función no debe arrastrar un álbum: ahora se baja en el primer gesto (justo cuando la música puede reanudarse por ley). Recortes acumulados del frente de peso: bitácora 535 KB → estático (casa) · sonido/acciones 14,5 KB · conflict-music 76 KB. Investigación declarada: game-data (143 KB) y personas-data NO son horneables sin rediseñar stores (60+ consumidores, rehidratación v133) — condición «solo se leen» incumplida, se documenta y no se toca.",
+      "Hallazgo de una prueba independiente en navegador real: el encabezado de comentarios de src/components/navegador/navegador.css estaba escrito con «//» desde la v476.11. CSS no tiene esa forma de comentario y el motor de desarrollo respondía «Parsing CSS source code failed», así que esa hoja no se aplicaba al trabajar en local.",
+      "En producción no afectaba al visitante: la compilación borraba el bloque y la primera regla (.nv-lupa) llegaba entera, comprobado en una compilación propia.",
+      "Cambio: el mismo texto, delimitado como comentario de CSS. No cambia ninguna regla, color ni medida.",
+      "Anotado sin arreglo: en producción, /redaccion, /tierra y /votacion dan el error 418 de React al cargarse (el texto del servidor no coincide con el del navegador). En modo de desarrollo no aparece y no se ha localizado la pieza que lo provoca.",
     ],
   },
   {

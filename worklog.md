@@ -1721,3 +1721,11 @@ Stage Summary:
 - En producción la hoja ya se servía sin el bloque (la compilación lo borra), así que el visitante no cambia; el modo de desarrollo vuelve a leerla.
 - El error 418 de React en las tres páginas NO está resuelto: no aparece en modo de desarrollo y no se ha localizado la pieza que lo provoca. Se deja anotado en el canal.
 - Comprobado en local: la página /redaccion en modo de desarrollo deja de dar el error de la hoja de estilos.
+
+---
+
+## v476.31 · PRIMER GESTO, TRANSACCIONES ÍNTEGRAS
+
+Candidato Umbral sobre la base 2c3a1da. Las pruebas de publicación de 6243c13 fallaron antes de publicar por la referencia sin import a `esAccion`; el historial no se toma como prueba de que v476.28 o v476.29 hubieran estado vivas. El último release público comprobado antes de este candidato fue v476.27.
+
+Se conserva el catálogo diferido hasta el gesto y la forma perezosa del cliente Prisma; el diagnóstico del latido se limita a códigos de estado de la petición actual. No se publican textos internos. Las pruebas aisladas `tools/sonido/qa-primer-gesto.cjs` y `tools/casa/qa-latido-prisma.cjs` no usan audio real, no consultan D1 de producción y no garantizan disponibilidad continua. Sin migraciones ni cambios a Studio, portada, PR170 o PR171. Release pendiente de CI exacta, coordinación y verificación pública.
