@@ -1808,3 +1808,7 @@ Queda por probar, **con medida antes/después y no en caliente**: la bandera
 `handle_cross_request_promise_resolution` de Cloudflare, o un reintento a nivel de
 ruta. El instrumento (`/api/health?bd=10`, `db_motivo`, contador de contextos) queda
 puesto para el que lo tome.
+
+
+## CONFIANZA-MOVIL-08 · Arena · v476.38
+RSS sinfecha no inventaahora; reserva72h sincurated/futuro, procedenciaarchivo;12tarjetas iniciales/ampliación12,búsquedatodamuestra. CIpropio37e99901a1PASS49867622792; renumerado38alocuparmain37duranteCI. Conservacambiospeer; compatibilidad necesaria compartida: observaciónPrisma perezosa, lote sinreintento, reintento únicamente SELECT1 sinparámetros anteerrorheredadoespecífico, nuncaescrituraporregex1101. Nuevo banco ygatetotal exacto obligatorios. Sinmigraciones/D1real/health/sonido. InformeGoogleDocs1dyLsSHBSyE9GURFcZ5TTHuoqvwjWUpyGYdW33ajM174.

@@ -1,3 +1,4 @@
+import { observarOperacion, esSondeoLectura } from "./prisma-perezosa";
 import fs from "fs"
 import path from "path"
 import { PrismaClient } from '@prisma/client'
@@ -165,39 +166,12 @@ function clienteWorkerd(): PrismaClient {
       const v = c[prop]
       if (typeof v !== "function") return v
       const fn = (v as (...a: unknown[]) => unknown).bind(c)
-      return (...args: unknown[]) => {
-        // v476.37 · EL REINTENTO HONESTO — el remedio de ruta para el 1101.
-        // Cadena medida por la casa (v476.36): D1 se cuelga a veces → la
-        // consulta se abandona → la SIGUIENTE petición hereda la promesa
-        // («This promise was created by a request that has since ended») y
-        // sale como error 1101. La promesa heredada NUNCA llegó a ejecutarse
-        // en la petición viva, así que reintentarla UNA vez aquí es seguro
-        // también para escrituras: crea una consulta nueva, de la petición
-        // actual. Solo ante esa clase de error; cualquier otro fallo pasa
-        // como siempre (fail-soft honesto, nunca callar).
-        const intentar = (pendienteDeReintento: boolean): unknown => {
-          const r = fn(...args)
-          if (r && typeof (r as Promise<unknown>).then === "function") {
-            return (r as Promise<unknown>).then(
-              (x) => x,
-              (e) => {
-                const msg = e instanceof Error ? e.message : String(e)
-                if (
-                  pendienteDeReintento &&
-                  /promise was created by a request|cross-request|1101/i.test(msg)
-                ) {
-                  estadoBd.reintentos += 1
-                  return intentar(false)
-                }
-                anotarFalloBd(`consulta rechazada: ${msg}`)
-                throw e
-              }
-            )
-          }
-          return r
-        }
-        return intentar(true)
-      }
+      return (...args: unknown[]) => observarOperacion(
+        fn(...args),
+        esSondeoLectura(prop, args) ? () => fn(...args) : null,
+        e => anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`),
+        () => { estadoBd.reintentos += 1; },
+      )
     },
   })
 }

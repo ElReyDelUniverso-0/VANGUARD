@@ -20,6 +20,7 @@ export interface EntradaBitacora {
   tipo: "nav" | "musica" | "mundo" | "ia" | "tecno" | "reten" | "luxe";
 }
 export const BITACORA: EntradaBitacora[] = [
+  {version:"v476.38",nombre:"FECHA REAL, LECTURA LIGERA",tipo:"nav",hitos:["Sin fecha editorial no se inventa ahora: el agregador RSS exige fecha válida y excluye futuro del feed cronológico.","La reserva de archivo excluye curated y cumple la misma ventana72h; se declara su presencia en la sala, sin confundir consulta con medios disponibles.","En móvil se montan12 noticias y se amplía por decisión del lector; búsqueda sobre toda la muestra y sin precarga automática de cada noticia.","Banco aislado reproduce el defecto previo y comprueba frescura/procedencia; QA navegador amplía12/24 y encuentra la noticia25. No implica verificar cada hecho ni medir hardware físico."]},
   {
     version: "v476.37",
     nombre: "EL REINTENTO HONESTO — el remedio de ruta para las promesas heredadas",
