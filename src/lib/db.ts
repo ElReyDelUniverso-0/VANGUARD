@@ -1,3 +1,4 @@
+import { observarOperacion, esSondeoLectura } from "./prisma-perezosa";
 import fs from "fs"
 import path from "path"
 import { PrismaClient } from '@prisma/client'
@@ -112,9 +113,9 @@ function clienteAusente(): PrismaClient {
 // el diagnóstico de la casa no puede distinguir «D1 no disponible», «sin binding»
 // o «I/O de otra petición» — los tres se ven igual. Aquí queda el motivo de la
 // última vez, saneado (sin rutas ni credenciales), para que /api/health lo diga.
-const estadoBd: { motivo: string; cuando: number; veces: number } = { motivo: "", cuando: 0, veces: 0 };
+const estadoBd: { motivo: string; cuando: number; veces: number; reintentos: number } = { motivo: "", cuando: 0, veces: 0, reintentos: 0 };
 
-export function motivoBd(): { motivo: string; cuando: number; veces: number } {
+export function motivoBd(): { motivo: string; cuando: number; veces: number; reintentos: number } {
   return { ...estadoBd };
 }
 
@@ -165,19 +166,12 @@ function clienteWorkerd(): PrismaClient {
       const v = c[prop]
       if (typeof v !== "function") return v
       const fn = (v as (...a: unknown[]) => unknown).bind(c)
-      return (...args: unknown[]) => {
-        const r = fn(...args)
-        if (r && typeof (r as Promise<unknown>).then === "function") {
-          return (r as Promise<unknown>).then(
-            (x) => x,
-            (e) => {
-              anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`)
-              throw e
-            }
-          )
-        }
-        return r
-      }
+      return (...args: unknown[]) => observarOperacion(
+        fn(...args),
+        esSondeoLectura(prop, args) ? () => fn(...args) : null,
+        e => anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`),
+        () => { estadoBd.reintentos += 1; },
+      )
     },
   })
 }

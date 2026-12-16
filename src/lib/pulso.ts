@@ -33,6 +33,7 @@ const PAIS_MEDIO: Record<string, string> = {
 
 type FilaPulso = {
   id: string; title: string; url: string; source: string; imageUrl: string | null;
+  origen?: "medio" | "archivo";
   publishedAt: Date; tacticalTag: string | null; conflictTag: string | null;
   sourceCountry: string | null; summary: string | null;
 };
@@ -40,6 +41,7 @@ type FilaPulso = {
 export async function filasVivas(): Promise<FilaPulso[]> {
   const notas = await obtenerNotas().catch(() => []);
   return notas.map((n) => ({
+    origen: n.origen,
     id: n.id,
     title: n.titulo,
     url: n.url,
@@ -63,6 +65,7 @@ export function nivelFuente(cred: number): string {
 }
 
 export interface StatsPulso {
+  archivo?: number;     // filas obtenidas del respaldo en la muestra
   hoy: number;          // cables reales de las últimas 24 h
   ultimaHora: number;   // cables reales de los últimos 60 min
   urgente: number;      // tier URGENTE + CRÍTICO en la muestra
@@ -87,7 +90,7 @@ export async function instantaneaPulso(): Promise<InstantaneaPulso> {
     ? vivas.slice(0, 60)
     : await db.newsItem
         .findMany({
-          where: { externalId: { not: { startsWith: "curated-" } } },
+          where: { externalId: { not: { startsWith: "curated-" } }, publishedAt: { gte: new Date(Date.now() - 72 * 3600_000), lte: new Date() } },
           orderBy: { publishedAt: "desc" },
           take: 60,
         })
@@ -116,10 +119,11 @@ export async function instantaneaPulso(): Promise<InstantaneaPulso> {
   // contadores del medidor: se cuentan sobre la MISMA fuente que se muestra
   const ahora = Date.now();
   const base = vivas.length ? vivas : rows;
-  const hoy = base.filter((r) => ahora - r.publishedAt.getTime() <= 24 * 3600_000).length;
-  const ultimaHora = base.filter((r) => ahora - r.publishedAt.getTime() <= 3600_000).length;
+  const enVentana = (r: FilaPulso, ms: number) => { const edad = ahora - r.publishedAt.getTime(); return Number.isFinite(edad) && edad >= 0 && edad <= ms; };
+  const hoy = base.filter((r) => enVentana(r, 24 * 3600_000)).length;
+  const ultimaHora = base.filter((r) => enVentana(r, 3600_000)).length;
   const porTeatro = new Set(
-    base.filter((r) => r.conflictTag && ahora - r.publishedAt.getTime() <= 24 * 3600_000).map((r) => r.conflictTag)
+    base.filter((r) => r.conflictTag && enVentana(r, 24 * 3600_000)).map((r) => r.conflictTag)
   );
 
   const paises = new Set<string>();
@@ -133,6 +137,7 @@ export async function instantaneaPulso(): Promise<InstantaneaPulso> {
     items: ricos,
     calientes,
     stats: {
+      archivo: vivas.length ? rows.filter(r => r.origen === "archivo").length : rows.length,
       hoy,
       ultimaHora,
       urgente,

@@ -16,6 +16,7 @@ export type Nota = {
   url: string;
   fuente: string;
   imagen: string | null;
+  origen?: "medio" | "archivo"; // procedencia de obtención, no verificación del hecho
   fecha: string; // ISO
   region: Region;
   conflicto: string | null; // key de CONFLICTOS
@@ -121,16 +122,19 @@ async function leerMedio(m: Medio): Promise<Nota[]> {
       const titulo = textoPlano(tag(raw, "title"));
       let url = desescapar(tag(raw, "link"));
       if (!url) url = raw.match(/rdf:about="([^"]+)"/)?.[1] ?? "";
-      if (!titulo || !url.startsWith("http")) continue;
+      if (!titulo || !enlacePublico(url)) continue;
       url = limpiarUrl(url);
       const fechaRaw = tag(raw, "pubDate") || tag(raw, "dc:date") || tag(raw, "updated");
-      const fecha = fechaRaw ? new Date(desescapar(fechaRaw)) : new Date();
+      // Sin fecha editorial no inventar «ahora»: excluir del feed cronológico.
+      if (!fechaRaw.trim()) continue;
+      const fecha = new Date(desescapar(fechaRaw));
       if (Number.isNaN(fecha.getTime())) continue;
       const resumen = textoPlano(tag(raw, "description"))
         .replace(/\s*(Leer m[aá]s|Leer|Seguir leyendo|Ver m[aá]s)\.?\s*$/i, "")
         .slice(0, 420);
       const texto = `${titulo} ${resumen}`;
       out.push({
+        origen: "medio",
         id: claveDeUrl(url),
         titulo,
         resumen: resumen.startsWith("http") ? "" : resumen,
@@ -173,14 +177,19 @@ function huella(t: string): string {
     .join(" ");
 }
 
+function enlacePublico(entrada: string): boolean {
+  try { const u = new URL(entrada); return ["https:", "http:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password; } catch { return false; }
+}
+
 async function respaldoBD(): Promise<Nota[]> {
   try {
-    const filas = await db.newsItem.findMany({ orderBy: { publishedAt: "desc" }, take: 60 });
+    const filas = await db.newsItem.findMany({ where: { externalId: { not: { startsWith: "curated-" } } }, orderBy: { publishedAt: "desc" }, take: 60 });
     return filas
-      .filter((f) => f.url && f.url.startsWith("http"))
+      .filter((f) => enlacePublico(f.url) && Number.isFinite(new Date(f.publishedAt).getTime()))
       .map((f) => {
         const texto = `${f.title} ${f.summary ?? ""}`;
         return {
+          origen: "archivo" as const,
           id: claveDeUrl(f.url),
           titulo: f.title,
           resumen: (f.summary ?? "").slice(0, 420),
@@ -207,19 +216,20 @@ export async function obtenerNotas(): Promise<Nota[]> {
     .flat()
     .filter((n) => {
       const t = new Date(n.fecha).getTime();
-      return t > limite && t < ahora + 15 * 60_000; // ni viejas ni del futuro
+      return t > limite && t <= ahora; // ni viejas ni del futuro
     })
     .sort((a, b) => +new Date(b.fecha) - +new Date(a.fecha));
 
   if (todas.length < 12) {
     const bd = await respaldoBD();
-    todas = [...todas, ...bd];
+    // La reserva también cumple la ventana: el fallo de red no rejuvenece el archivo.
+    todas = [...todas, ...bd.filter(n => { const t = Date.parse(n.fecha); return t > limite && t <= ahora; })];
   }
 
   const vistas = new Set<string>();
   const ids = new Set<string>();
   const unicas: Nota[] = [];
-  for (const n of todas) {
+  for (const n of todas.sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))) {
     const h = huella(n.titulo);
     if (vistas.has(h) || ids.has(n.id)) continue;
     vistas.add(h);

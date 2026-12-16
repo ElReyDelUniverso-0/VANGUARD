@@ -8408,15 +8408,16 @@
 // NO se sabe queda escrito en la bitácora: el fallo real es de plataforma
 // (promesa que cruza de petición) y su remedio documentado es una bandera de
 // compatibilidad de Cloudflare, que se probará aparte y con medida.
-// v476.37 · LOS CONTEOS NO SE RECUENTAN — /nucleo hacía SIETE consultas por
-// render (dos `distinct` sobre 600/800 filas incluidas) para pintar cuatro cifras
-// de cabecera, y en las horas cargadas devolvía 1102 (CPU). Ahora esos conteos se
-// cachean 60 s por isolate con src/lib/sistema/memo-valor.ts, que guarda el VALOR
-// y nunca la promesa: es la lección de v476.34 y v476.35, los dos intentos que se
-// retiraron por empeorar producción.
-export const APP_VERSION = "v476.37";
+// (anterior) export const APP_VERSION = "v476.36";
+// v476.39 · LOS CONTEOS NO SE RECUENTAN (renumerada: v476.37 y v476.38 los tomó
+// el frente de la fecha real y el reintento honesto mientras yo publicaba).
+// /nucleo hacía SIETE consultas por render para pintar cuatro cifras de cabecera
+// y devolvía 1102 (CPU) en horas cargadas. Ahora esos conteos se cachean 60 s por
+// isolate con src/lib/sistema/memo-valor.ts, que guarda el VALOR y nunca la
+// promesa — la lección de v476.34/v476.35, los dos intentos que se retiraron.
+export const APP_VERSION = "v476.39";
 export const APP_CODENAME = "LOS CONTEOS NO SE RECUENTAN";
-export const APP_VERSION_ANTERIOR = "v476.36";
+export const APP_VERSION_ANTERIOR = "v476.38";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

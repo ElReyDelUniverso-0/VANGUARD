@@ -13,6 +13,8 @@ on:
       - 'src/components/vanguard/panels/en-vivo*'
       - 'tools/confianza/**'
       - 'tsconfig.confianza.json'
+      - 'src/lib/portada/notas.ts'
+      - 'src/lib/pulso.ts'
       - '.github/workflows/identidad-util.yml'
   workflow_dispatch: {}
 permissions:
@@ -38,6 +40,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: node scripts/pruebas-arquitectura.mjs && node scripts/pruebas-nucleo.mjs && node scripts/pruebas-estudio.mjs && node scripts/pruebas-navegacion.mjs
       - run: node tools/tablon.mjs --comprobar && node tools/identidad/contrato.mjs --comprobar && node tools/navegacion/indice.mjs --comprobar
+      - run: node tools/confianza/qa-frescura.cjs
+      - run: node tools/confianza/qa-reintento-seguro.cjs
       - run: node tools/confianza/prisma-perezoso.cjs
       - run: npx tsc --project tsconfig.confianza.json --noEmit
       - run: npx opennextjs-cloudflare build
