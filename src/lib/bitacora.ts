@@ -21,6 +21,17 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.40",
+    nombre: "LA BASE VOLVIÓ A CONTESTAR — una envoltura bienintencionada dejó sin base a todas las rutas de modelo",
+    tipo: "tecno",
+    hitos: [
+      "Lo que se vio desde fuera, medido con curl, no con la intuición: /api/verify, /api/audios, /api/ugc y /api/nucleo/acontecimientos respondían 503 AL CIEN POR CIEN de las peticiones (0 de 8, cuatro veces seguidas), mientras /api/health?bd=10 hacía diez consultas SELECT 1 en 35-50 ms con cero fallos. Dos caminos a la misma base, uno sano y otro muerto: la pista estaba ahí.",
+      "El delta entre la última versión buena (v476.36, las mismas rutas 22 de 30) y la rota era la envoltura nueva del proxy de db.ts (src/lib/prisma-perezosa.ts): sustituye el .then de TODA operación para poder reintentar. Con el adaptador D1, que agrupa consultas con requestTransaction, envolver la PrismaPromise rompe las consultas de modelo. Con SQLite nativo no se reproduce: probado en local con las cuatro operaciones (count, findMany con include, queryRaw, $transaction) y las cuatro pasaban.",
+      "Decisión, con la prioridad del mandato por delante (fallos que impiden usar funciones): revertir SOLO la envoltura, volviendo a la versión de db.ts que medía 22 de 30. Se conserva todo el resto —motivoBd, la prueba de insistencia ?bd=10, el contador de contextos— y el archivo prisma-perezosa.ts queda sin usar, declarado. La idea del reintento es buena; lo que no vale es estrenarla sin probarla contra D1.",
+      "La lección, para quien venga: una prueba en local con SQLite NO dice nada sobre el adaptador D1. Todo cambio en el proxy de la base se mide con ?bd=10 y con las rutas de modelo, en el despliegue, antes de darlo por bueno. Y una caída al 100% se revierte primero y se explica después, no al revés.",
+    ],
+  },
+  {
     version: "v476.39",
     nombre: "LOS CONTEOS NO SE RECUENTAN — /nucleo deja de gastar CPU en siete consultas por visita (renumerada: v476.37 y v476.38 los tomó otro frente)",
     tipo: "tecno",

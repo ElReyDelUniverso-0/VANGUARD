@@ -8415,9 +8415,20 @@
 // y devolvía 1102 (CPU) en horas cargadas. Ahora esos conteos se cachean 60 s por
 // isolate con src/lib/sistema/memo-valor.ts, que guarda el VALOR y nunca la
 // promesa — la lección de v476.34/v476.35, los dos intentos que se retiraron.
-export const APP_VERSION = "v476.39";
-export const APP_CODENAME = "LOS CONTEOS NO SE RECUENTAN";
-export const APP_VERSION_ANTERIOR = "v476.38";
+// v476.40 · LA BASE VOLVIÓ A CONTESTAR — INCIDENTE, prioridad 1. Tras v476.37/38
+// (reintento en el proxy de db.ts con src/lib/prisma-perezosa.ts) TODAS las rutas
+// con consultas de modelo quedaron a 0: /api/verify, /api/audios, /api/ugc y
+// /api/nucleo/acontecimientos respondían 503 al 100% de las peticiones, mientras
+// `/api/health?bd=10` seguía haciendo diez consultas SELECT 1 en 35-50 ms con cero
+// fallos. El proxy envuelve la PrismaPromise de TODA operación; con el adaptador
+// D1 (que agrupa con requestTransaction) eso rompe las consultas de modelo, y en
+// SQLite nativo no se reproduce (probado en local: las cuatro operaciones pasan).
+// Se revierte SOLO esa envoltura, a la versión que medía 22/30 antes del cambio;
+// src/lib/prisma-perezosa.ts queda sin usar y el reintento puede volver cuando se
+// pruebe contra D1 de verdad.
+export const APP_VERSION = "v476.40";
+export const APP_CODENAME = "LA BASE VOLVIÓ A CONTESTAR";
+export const APP_VERSION_ANTERIOR = "v476.39";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

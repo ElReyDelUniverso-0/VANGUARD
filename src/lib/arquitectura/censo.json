@@ -796,7 +796,7 @@
     {
       "ruta": "/api/health",
       "tipo": "api",
-      "referencias": 6,
+      "referencias": 7,
       "desde": [
         "app/estado/estado-latido.tsx",
         "app/estado/page.tsx",
