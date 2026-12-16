@@ -2,3 +2,5 @@
 /* Las hojas móviles heredadas fijan 24px!important: las acciones de esta sala deben seguir siendo táctiles. */
 .sala-confiable button,.sala-confiable article a[target="_blank"],.sala-portada a{min-height:44px!important}
 .sala-portada,.sala-confiable{position:relative;z-index:1;background:#09090b}
+
+.sala-mas{margin:16px 0;padding:12px;border:1px solid #52525b;border-radius:8px;font-size:14px;line-height:1.5}.sala-mas button{border:1px solid #67e8f9;padding:10px 16px;border-radius:6px;margin-top:8px;color:#cffafe}

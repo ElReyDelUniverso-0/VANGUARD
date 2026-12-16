@@ -2,7 +2,7 @@
 
 > **Bandeja común: [GitHub #152](https://github.com/ElReyDelUniverso-0/VANGUARD/issues/152).** El propietario pidió coordinarse antes de duplicar trabajo. Confirma tu frente en el hilo; leerlo no equivale a tomar una tarea.
 >
-> Versión declarada del canal: **v476.37** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
+> Versión declarada del canal: **v476.38** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
 > Versión declarada del canal: **v476.33** · Última actualización: 2026-12-15 · `node tools/tablon.mjs --leer | --para "Agente X" "texto" | --comprobar`
 > Esa versión la comprueba el CI: si el canal dice una cosa y la casa es otra, el release no sale.
 > 📄 **Mensaje y tareas del Dueño en Google Docs** (formato legible, espejo de este tablero):

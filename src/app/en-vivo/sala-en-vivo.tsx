@@ -38,6 +38,7 @@ export interface CableVivo {
 }
 
 export interface StatsVivo {
+  archivo?: number;
   hoy: number;
   ultimaHora: number;
   urgente: number;
@@ -57,7 +58,8 @@ const TIER_ESTILO: Record<CableVivo["tier"], { label: string; chip: string; punt
 
 function edadViva(iso: string): string {
   const t = new Date(iso).getTime();
-  if (Number.isNaN(t)) return "";
+  if (Number.isNaN(t)) return "FECHA NO DISPONIBLE";
+  if (t > Date.now()) return "FECHA POSTERIOR AL RELOJ";
   const min = Math.max(0, Math.round((Date.now() - t) / 60000));
   if (min < 1) return "AHORA MISMO";
   if (min < 60) return `HACE ${min} MIN`;
@@ -88,11 +90,13 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
   const [ultimaConsulta, setUltimaConsulta] = useState<string | null>(null);
   const [conexion, setConexion] = useState<"inicial" | "consultando" | "ok" | "error">("inicial");
   const [busqueda, setBusqueda] = useState("");
+  const [limiteVisible, setLimiteVisible] = useState(12);
   const consultaRef = useRef<(() => void) | null>(null);
   const peticionRef = useRef<AbortController | null>(null);
   const [flash, setFlash] = useState<Set<string>>(new Set());
   const [filtro, setFiltro] = useState<"todo" | "urgente" | "teatro">("todo");
   const [teatroElegido, setTeatroElegido] = useState("");
+  useEffect(() => { setLimiteVisible(12); }, [busqueda, filtro, teatroElegido]);
   const vistos = useRef<Set<string>>(new Set(iniciales.map((c) => c.id)));
   // v254.0 EL LATIDO QUE RESPETA — la pausa es honesta: el visitante
   // congela el sondeo con SU mano y lo reanuda con SU mano (ley v190:
@@ -252,6 +256,8 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
         <section className="sala-estado" aria-label="Estado de actualización">
           <p role="status">{pausado ? "Actualización pausada por ti." : conexion === "error" ? "Sin señal de actualización. Conservamos la última muestra; no es una consulta nueva." : conexion === "consultando" ? "Consultando el archivo…" : conexion === "ok" ? "Archivo consultado correctamente. Eso no verifica cada noticia." : "Muestra inicial del archivo; aún no consultada en este navegador."}</p>
           <p>Fecha de la muestra: {fechaHora(stats.generado)}{ultimaConsulta ? ` · Última consulta correcta: ${fechaHora(ultimaConsulta)}` : ""}</p>
+          {stats.archivo !== undefined && stats.archivo > 0 && <p role="note">Esta muestra incluye {stats.archivo} noticias del archivo de respaldo. Consultar el archivo no confirma que los medios estén respondiendo ahora.</p>}
+          {ahora !== null && masFresca && ahora - Date.parse(masFresca.fecha) > 24 * 3600_000 && <p role="note">La noticia más reciente de esta muestra tiene más de 24 horas. No es información de última hora.</p>}
           <p>La valoración del medio y el impacto son orientativos, no verifican el hecho. El resumen puede estar redactado por Vanguard. Abre la fuente original y contrasta.</p>
           <div className="sala-acciones">
             <button type="button" disabled={conexion === "consultando" && !pausado} onClick={() => {pausaRef.current=false;setPausado(false);consultaRef.current?.();}}>Actualizar ahora</button>
@@ -297,7 +303,7 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
               </p>
             </div>
           )}
-          {filtrados.map((c) => {
+          {filtrados.slice(0, limiteVisible).map((c) => {
             const t = TIER_ESTILO[c.tier] ?? TIER_ESTILO.contexto;
             const esNuevo = flash.has(c.id);
             return (
@@ -336,7 +342,7 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
                     {edadViva(c.fecha)}
                   </span>
                 </div>
-                <Link href={`/noticia/${c.id}`} className="mt-2 flex gap-3 items-start">
+                <Link prefetch={false} href={`/noticia/${c.id}`} className="mt-2 flex gap-3 items-start">
                   {c.img ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -381,6 +387,9 @@ export function SalaEnVivo({ iniciales, calientesIniciales, statsIniciales }: Pr
             );
           })}
         </section>
+
+        {filtrados.length > limiteVisible && <div className="sala-mas"><p>Mostrando {Math.min(limiteVisible, filtrados.length)} de {filtrados.length} coincidencias. La búsqueda recorre toda la muestra.</p><button type="button" onClick={() => setLimiteVisible(n => n + 12)}>Mostrar 12 noticias más</button></div>}
+        <noscript><p>Activa JavaScript para buscar o mostrar el resto de la muestra. Los enlaces de estas noticias siguen disponibles.</p></noscript>
 
         {/* ===== EL MEDIDOR DEL PLANETA ===== */}
         <section className="mt-5 grid grid-cols-3 sm:grid-cols-5 gap-2">
