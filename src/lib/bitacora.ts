@@ -21,6 +21,14 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.37",
+    nombre: "EL REINTENTO HONESTO — el remedio de ruta para las promesas heredadas",
+    tipo: "tecno",
+    hitos: [
+      "El frente que la casa dejó declarado («un reintento a nivel de ruta»), ejecutado en el punto de estrangulamiento de db.ts: ante el error de promesa heredada (1101 «created by a request that has since ended») la consulta se reintenta UNA vez — seguro incluso para escrituras, porque esa promesa nunca llegó a ejecutarse en la petición viva. Contador reintentos en motivoBd() para medir. LO QUE ESTO NO CURE: los cuelgues PRIMARIOS de D1 (la consulta que no vuelve, 30/30 fail-soft en una ventana medida hoy) — para eso queda la bandera handle_cross_request_promise_resolution de Cloudflare, que la casa declaró para su ventana. Medida antes: verify 0/30 OK en la ventana caliente de hoy (22/30 en la de v476.36).",
+    ],
+  },
+  {
     version: "v476.36",
     nombre: "VUELTA A LO QUE FUNCIONA — dos intentos míos empeoraron la base, y se retiran",
     tipo: "tecno",

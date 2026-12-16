@@ -8408,9 +8408,10 @@
 // NO se sabe queda escrito en la bitácora: el fallo real es de plataforma
 // (promesa que cruza de petición) y su remedio documentado es una bandera de
 // compatibilidad de Cloudflare, que se probará aparte y con medida.
-export const APP_VERSION = "v476.36";
-export const APP_CODENAME = "VUELTA A LO QUE FUNCIONA";
-export const APP_VERSION_ANTERIOR = "v476.35";
+// (anterior) export const APP_VERSION = "v476.36";
+export const APP_VERSION = "v476.37";
+export const APP_CODENAME = "EL REINTENTO HONESTO";
+export const APP_VERSION_ANTERIOR = "v476.36";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

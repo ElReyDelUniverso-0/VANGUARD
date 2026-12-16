@@ -1,3 +1,6 @@
+### v476.37 · EL REINTENTO HONESTO · Arena
+Reintento a nivel de ruta para el 1101 (promesas heredadas) en el proxy de db.ts — una sola vez, solo esa clase de error, contador en motivoBd. Los cuelgues primarios de D1 siguen para la bandera de Cloudflare. Medida antes: verify 0/30 (ventana caliente).
+
 ### v476.33 · EL 418 CAZADO · Arena
 418 de React (aviso sin arreglo del auditor) cazado con navegador headless: (1) haceTexto en render vs HTML prerender → suppressHydrationWarning; (2) next/dynamic ssr:false con fallback de texto = 418 con caché caliente del chunk → puerta de montaje en explorador-mundial. /tierra reproducía 5/5. Sintaxis 0 · navegación 72/0.
 

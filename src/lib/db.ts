@@ -112,9 +112,9 @@ function clienteAusente(): PrismaClient {
 // el diagnóstico de la casa no puede distinguir «D1 no disponible», «sin binding»
 // o «I/O de otra petición» — los tres se ven igual. Aquí queda el motivo de la
 // última vez, saneado (sin rutas ni credenciales), para que /api/health lo diga.
-const estadoBd: { motivo: string; cuando: number; veces: number } = { motivo: "", cuando: 0, veces: 0 };
+const estadoBd: { motivo: string; cuando: number; veces: number; reintentos: number } = { motivo: "", cuando: 0, veces: 0, reintentos: 0 };
 
-export function motivoBd(): { motivo: string; cuando: number; veces: number } {
+export function motivoBd(): { motivo: string; cuando: number; veces: number; reintentos: number } {
   return { ...estadoBd };
 }
 
@@ -166,17 +166,37 @@ function clienteWorkerd(): PrismaClient {
       if (typeof v !== "function") return v
       const fn = (v as (...a: unknown[]) => unknown).bind(c)
       return (...args: unknown[]) => {
-        const r = fn(...args)
-        if (r && typeof (r as Promise<unknown>).then === "function") {
-          return (r as Promise<unknown>).then(
-            (x) => x,
-            (e) => {
-              anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`)
-              throw e
-            }
-          )
+        // v476.37 · EL REINTENTO HONESTO — el remedio de ruta para el 1101.
+        // Cadena medida por la casa (v476.36): D1 se cuelga a veces → la
+        // consulta se abandona → la SIGUIENTE petición hereda la promesa
+        // («This promise was created by a request that has since ended») y
+        // sale como error 1101. La promesa heredada NUNCA llegó a ejecutarse
+        // en la petición viva, así que reintentarla UNA vez aquí es seguro
+        // también para escrituras: crea una consulta nueva, de la petición
+        // actual. Solo ante esa clase de error; cualquier otro fallo pasa
+        // como siempre (fail-soft honesto, nunca callar).
+        const intentar = (pendienteDeReintento: boolean): unknown => {
+          const r = fn(...args)
+          if (r && typeof (r as Promise<unknown>).then === "function") {
+            return (r as Promise<unknown>).then(
+              (x) => x,
+              (e) => {
+                const msg = e instanceof Error ? e.message : String(e)
+                if (
+                  pendienteDeReintento &&
+                  /promise was created by a request|cross-request|1101/i.test(msg)
+                ) {
+                  estadoBd.reintentos += 1
+                  return intentar(false)
+                }
+                anotarFalloBd(`consulta rechazada: ${msg}`)
+                throw e
+              }
+            )
+          }
+          return r
         }
-        return r
+        return intentar(true)
       }
     },
   })
