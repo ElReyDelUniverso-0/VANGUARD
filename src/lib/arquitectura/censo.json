@@ -1,6 +1,6 @@
 {
   "version": "v412.0",
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "paginas": 227,
   "rutasApi": 151,
   "total": 378,
@@ -252,10 +252,11 @@
     {
       "ruta": "/api/audios",
       "tipo": "api",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
         "app/audios/grabador.tsx",
         "lib/api/catalogo.ts",
+        "lib/bitacora.ts",
         "lib/catalogo-real.ts"
       ]
     },

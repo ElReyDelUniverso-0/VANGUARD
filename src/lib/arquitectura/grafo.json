@@ -1,8 +1,8 @@
 {
   "version": "v414.0",
-  "generado": "2026-12-16",
+  "generado": "2026-12-17",
   "fuente": {
-    "censo": "src/lib/arquitectura/censo.json · 2026-12-16 · 227 páginas · 151 rutas de API",
+    "censo": "src/lib/arquitectura/censo.json · 2026-12-17 · 227 páginas · 151 rutas de API",
     "registro": "125 módulos · 184 dependencias declaradas"
   },
   "areas": [
@@ -1051,6 +1051,15 @@
       "api": 0
     },
     {
+      "id": "lib/bitacora.ts",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 5,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
       "id": "lib/version.ts",
       "tipo": "soporte",
       "rutas": 0,
@@ -1312,6 +1321,15 @@
       "api": 1
     },
     {
+      "id": "api/audios",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 0,
+      "enlacesEntrantes": 4,
+      "paginas": 0,
+      "api": 1
+    },
+    {
       "id": "api/cronica",
       "tipo": "ruta",
       "rutas": 1,
@@ -1373,15 +1391,6 @@
       "enlacesEntrantes": 4,
       "paginas": 0,
       "api": 1
-    },
-    {
-      "id": "lib/bitacora.ts",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
-      "api": 0
     },
     {
       "id": "api/mision003",
@@ -1709,15 +1718,6 @@
     },
     {
       "id": "api/arquitecto",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 0,
-      "enlacesEntrantes": 3,
-      "paginas": 0,
-      "api": 1
-    },
-    {
-      "id": "api/audios",
       "tipo": "ruta",
       "rutas": 1,
       "enlacesSalientes": 0,

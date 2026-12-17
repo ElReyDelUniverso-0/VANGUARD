@@ -1835,6 +1835,10 @@ Y un fallo real que el incidente tapaba: en `/api/verify` la memoria corta viví
 la cola se leía entera siempre. Vivir en el módulo es la diferencia entre una caché y
 un adorno. El perfil del votante sigue yendo fresco: es una fila y es suya.
 
+Y el memo aprendió a **olvidar** (`olvidar()`): los `POST` de audios y verify lo llaman
+al terminar. Quien acaba de votar o de subir su audio ve lo suyo al instante; los
+lectores anónimos sí pueden esperar treinta segundos a que cambie el muro.
+
 Ninguna caché nueva guarda promesas entre peticiones (`src/lib/sistema/memo-valor.ts`
 guarda el valor). Es la lección de v476.34/v476.35, retirados en v476.36.
 

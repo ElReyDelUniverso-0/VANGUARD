@@ -18,19 +18,32 @@
 // que estar al segundo, esto no es lo que buscas.
 // ═══════════════════════════════════════════════════════════════════
 
-export type MemoDeValor<T> = () => Promise<T>;
+export type MemoDeValor<T> = (() => Promise<T>) & {
+  /** tira lo guardado: la próxima llamada lee de verdad (tras escribir, no antes) */
+  olvidar: () => void;
+};
 
 export function memoValor<T>(calcular: () => Promise<T>, vidaMs: number): MemoDeValor<T> {
   let valor: T;
   let tieneValor = false;
   let at = 0;
 
-  return async function obtener(): Promise<T> {
+  async function obtener(): Promise<T> {
     if (tieneValor && Date.now() - at < vidaMs) return valor;
     const fresco = await calcular(); // promesa NUEVA por llamada: nada cruza
     valor = fresco;
     tieneValor = true;
     at = Date.now();
     return fresco;
+  }
+
+  // v476.42 · OLVIDAR — quien escribe tiene que verlo escrito. El memo sirve para
+  // lectores anónimos; el votante que acaba de votar no puede esperar 30 s a que
+  // su propio voto aparezca. Los POST invalidan al terminar.
+  obtener.olvidar = () => {
+    tieneValor = false;
+    at = 0;
   };
+
+  return obtener;
 }

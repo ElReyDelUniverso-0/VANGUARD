@@ -95,6 +95,8 @@ export async function POST(req: Request) {
     }
   }
 
+  // su propio voto entra en la lista ya, no dentro de 30 s
+  itemsEnMemoria.olvidar();
   return NextResponse.json({ ok: true, resolved, correct });
 }
 

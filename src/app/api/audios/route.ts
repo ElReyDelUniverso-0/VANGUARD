@@ -81,6 +81,7 @@ export async function POST(req: NextRequest) {
     const fila = await db.audioComandante.create({
       data: { autor, titulo, duracion, mediaId: media.id },
     });
+    listaEnMemoria.olvidar(); // el audio recién subido suena ya, no dentro de 30 s
     return NextResponse.json({
       ok: true,
       id: fila.id,
