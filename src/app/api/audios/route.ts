@@ -9,16 +9,26 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { muro, claveCliente, sanitizarLinea } from "@/lib/fortaleza";
+import { memoValor } from "@/lib/sistema/memo-valor";
 
 const TECHO_BYTES = 3_000_000; // 3 MB de audio ≈ 90 s de webm opus
 const TECHO_SEG = 90;
 
+// v476.42 · MENOS LECTURAS, MISMA VERDAD. Este GET hacía dos consultas en CADA
+// petición (y con los barridos somos muchos pidiendo lo mismo). Se cachea el
+// VALOR 30 s por isolate con memoValor —nunca la promesa, que es lo que rompía
+// en workerd—: el muro de audios no cambia al ritmo de las visitas.
+const listaEnMemoria = memoValor(async () => {
+  const [lista, total] = await Promise.all([
+    db.audioComandante.findMany({ orderBy: { createdAt: "desc" }, take: 30 }),
+    db.audioComandante.count(),
+  ]);
+  return { lista, total };
+}, 30_000);
+
 export async function GET() {
   try {
-    const [lista, total] = await Promise.all([
-      db.audioComandante.findMany({ orderBy: { createdAt: "desc" }, take: 30 }),
-      db.audioComandante.count(),
-    ]);
+    const { lista, total } = await listaEnMemoria();
     return NextResponse.json({
       ok: true,
       total,

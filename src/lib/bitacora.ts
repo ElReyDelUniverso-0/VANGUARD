@@ -21,6 +21,18 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.42",
+    nombre: "LA CUOTA SE CUIDA LEYENDO MENOS — la base no estaba rota, estaba agotada; ahora la casa lee menos filas",
+    tipo: "tecno",
+    hitos: [
+      "El diagnóstico que cerró el incidente, medido: con ?modelo=1 las tres consultas de modelo fallan con «D1_ERROR: Your account has exceeded…», mientras SELECT 1 responde en 31-50 ms. La base no estaba rota: la cuenta había agotado su cuota de filas leídas. Eso explica de una vez los 503 intermitentes de la mañana, el db:down con ms:0, los 1101/1102 y que ningún arreglo de código moviera el número.",
+      "Reparto de responsabilidades, escrito para que no se confunda: el plan de D1 lo sube el dueño (decisión tomada y fuera de mi alcance); bajar las filas leídas es mío. Un plan más grande compra tiempo, no derecho a leer de más.",
+      "Un fallo real escondido detrás del incidente: la memoria corta de /api/verify vivía DENTRO del handler, así que se creaba vacía en cada petición y nunca acertaba — la cola se leía entera veinte veces por minuto. Ahora vive en el módulo, guarda el VALOR 30 s, y el perfil del votante sigue yendo fresco porque es una fila y es suyo.",
+      "/api/audios guarda lista y total 30 s; /api/ugc guarda 60 s sus tres count y su groupBy de cabecera, y sigue sirviendo fresca la lista que el visitante mira. Ninguna caché guarda promesas entre peticiones: es la lección de v476.34/35 y no se repite.",
+      "Regla de operación que queda: un barrido completo de rutas por release. Medir cuesta cuota, y con la cuota agotada medir de más es parte del problema.",
+    ],
+  },
+  {
     version: "v476.41",
     nombre: "LA PRUEBA DE MODELO — cuando todas las rutas con base callan, el latido tiene que hablar",
     tipo: "tecno",

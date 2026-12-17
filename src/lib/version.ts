@@ -8431,9 +8431,19 @@
 // su mensaje de error. Motivo: en v476.39/40 todas las rutas con modelo estaban a
 // 0/10 mientras SELECT 1 iba en 35-50 ms, y el motivo no aparecía en ninguna parte
 // porque las rutas se lo callan en su fail-soft. Instrumentar antes que suponer.
-export const APP_VERSION = "v476.41";
-export const APP_CODENAME = "LA PRUEBA DE MODELO";
-export const APP_VERSION_ANTERIOR = "v476.40";
+// v476.42 · LA CUOTA SE CUIDA LEYENDO MENOS — el incidente del 0/10 no era de
+// código: la cuenta D1 agotó su cuota de filas leídas (medido en v476.41 con
+// ?modelo=1: todo count/findMany devuelve D1_ERROR, SELECT 1 no). El dueño sube
+// el plan; nosotros bajamos lo que la casa lee. Tres rutas recalculaban sus
+// cifras en CADA petición y ahora las guardan 30-60 s como VALOR (nunca la
+// promesa, lección de v476.34/35): /api/verify (la cola de verificación se leía
+// entera y su memoria vivía DENTRO del handler, así que nacía vacía cada vez —
+// ése era un fallo de verdad, no cuota), /api/audios (lista + total) y /api/ugc
+// (tres count + un groupBy de cabecera). Y una regla de operación: un barrido
+// completo de rutas por release, no más.
+export const APP_VERSION = "v476.42";
+export const APP_CODENAME = "LA CUOTA SE CUIDA LEYENDO MENOS";
+export const APP_VERSION_ANTERIOR = "v476.41";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

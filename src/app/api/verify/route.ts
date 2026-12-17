@@ -3,34 +3,38 @@ import { db } from "@/lib/db";
 import { muro, claveCliente } from "@/lib/fortaleza";
 import { sesionDuenoReq } from "@/lib/auth-server";
 import { recordVerifyResult, upsertProfile, notify } from "@/lib/contrib-server";
-import { memoriaCorta } from "@/lib/sistema/memoria";
+import { memoValor } from "@/lib/sistema/memo-valor";
+
+// v476.42 · la lista de verificaciones, cacheada 30 s por isolate (valor, nunca promesa).
+const itemsEnMemoria = memoValor(
+  () =>
+    db.newsVerify.findMany({
+      orderBy: [{ resolved: "asc" }, { createdAt: "desc" }],
+      take: 20,
+      include: { votes: true },
+    }),
+  30 * 1000,
+);
 
 // GET /api/verify — cola de noticias a verificar (no resueltas primero)
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const voter = (searchParams.get("voter") || "").slice(0, 24);
-  // v476.17 · memoria corta sobre la lista (lo caro); el perfil del votante
-  // es una fila y viaja siempre fresco. Si D1 tiene prisa: se avisa.
-  const itemsEnMemoria = memoriaCorta(
-    () =>
-      db.newsVerify.findMany({
-        orderBy: [{ resolved: "asc" }, { createdAt: "desc" }],
-        take: 20,
-        include: { votes: true },
-      }),
-    30 * 1000,
-  );
+  // v476.17 nació con memoria corta; v476.42 corrige el error de fondo: la memoria
+  // estaba DENTRO del handler, así que se creaba vacía en cada petición y NUNCA
+  // acertaba — el muro de verificaciones se leía entero cada vez. Ahora vive en el
+  // módulo (una por isolate) y guarda el VALOR 30 s, nunca la promesa.
+  // El perfil del votante es una fila y viaja siempre fresco.
   try {
-    const { valor: items, caida, haceMs } = await itemsEnMemoria();
+    const items = await itemsEnMemoria();
     const profile = voter ? await db.contributorProfile.findUnique({ where: { alias: voter } }).catch(() => null) : null;
     const accuracy = profile && profile.verifTotal > 0 ? Math.round((profile.verifHits / profile.verifTotal) * 100) : null;
-    return NextResponse.json(
-      caida
-        ? { items, accuracy, elite: profile?.badges.includes("elite") ?? false, aviso: `la base tardó; verificaciones de hace ${Math.round(haceMs / 1000)} s`, stale: true }
-        : { items, accuracy, elite: profile?.badges.includes("elite") ?? false },
-    );
+    return NextResponse.json({ items, accuracy, elite: profile?.badges.includes("elite") ?? false });
   } catch {
-    return NextResponse.json({ items: [], accuracy: null, elite: false, aviso: "la base no respondió y no hay memoria previa", stale: true }, { status: 503 });
+    return NextResponse.json(
+      { items: [], accuracy: null, elite: false, aviso: "la base no respondió y no hay memoria previa", stale: true },
+      { status: 503 }
+    );
   }
 }
 

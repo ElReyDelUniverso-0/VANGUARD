@@ -1815,6 +1815,36 @@ RSS sinfecha no inventaahora; reserva72h sincurated/futuro, procedenciaarchivo;1
 
 ---
 
+## v476.42 · LA CUOTA SE CUIDA LEYENDO MENOS
+
+La causa del 0/10 quedó medida en v476.41 y no era código: con `?modelo=1` las tres
+consultas de modelo devuelven `D1_ERROR: Your account has exceeded…` (48-86 ms) y
+`SELECT 1` sigue pasando porque no lee filas. **La cuenta D1 agotó su cuota.** El dueño
+sube el plan (decisión de coste, suya); lo mío es bajar las filas que la casa lee.
+
+Lo hecho en esta entrega:
+
+| Ruta | Antes (por petición) | Ahora |
+| --- | --- | --- |
+| `/api/verify` (GET) | `findMany` de 20 con `votes` **en cada petición** | memo de valor 30 s en el módulo |
+| `/api/audios` | lista + `count` del total | memo de valor 30 s |
+| `/api/ugc` | `findMany` + 3 `count` + `groupBy` | lista fresca · cabecera memorizada 60 s |
+
+Y un fallo real que el incidente tapaba: en `/api/verify` la memoria corta vivía
+**dentro** del handler, así que se creaba vacía en cada petición y **nunca acertaba** —
+la cola se leía entera siempre. Vivir en el módulo es la diferencia entre una caché y
+un adorno. El perfil del votante sigue yendo fresco: es una fila y es suya.
+
+Ninguna caché nueva guarda promesas entre peticiones (`src/lib/sistema/memo-valor.ts`
+guarda el valor). Es la lección de v476.34/v476.35, retirados en v476.36.
+
+**Regla de operación que queda:** un barrido completo de rutas **por release**, no por
+ronda de pruebas. Medir cuesta cuota; con la cuota agotada, medir de más es parte del
+problema.
+
+Suites: typecheck acotado SIN ERRORES en las cuatro piezas · navegación **73/0** ·
+canal vivo `v476.42` (51 mensajes) · bitácora **346 entregas** (511.3 KB).
+
 ## v476.39 → v476.41 · EL INCIDENTE: no era código, era la cuota de D1
 
 **Cómo se cerró:** con instrumento, no con intuición. `/api/health?modelo=1` (v476.41)

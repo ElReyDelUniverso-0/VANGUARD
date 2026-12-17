@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { memoValor } from "@/lib/sistema/memo-valor";
 import { moderateUgc } from "@/lib/ai-moderate";
 import { muro, claveCliente } from "@/lib/fortaleza";
 import { verifySessionToken, SESSION_COOKIE, firmaBorrado, sesionDuenoReq } from "@/lib/auth-server";
@@ -43,6 +44,17 @@ const MAX_PHOTO_BLOB = 900_000; // ~900KB por foto comprimida client-side
 const MAX_AUDIO = 3_200_000; // ~3MB de audio
 const MAX_GAME_HTML = 60_000; // HTML de juego propio, sandbox
 const MAX_MUNDO_SPECS = 24_000; // paquete del Estudio (JSON de un mundo)
+
+// v476.42 · los contadores del muro, cacheados 60 s por isolate (valor, no promesa).
+const cabeceraEnMemoria = memoValor(async () => {
+  const [total, today, pending, byKind] = await Promise.all([
+    db.ugcItem.count({ where: { status: "APROBADO" } }),
+    db.ugcItem.count({ where: { status: "APROBADO", createdAt: { gte: new Date(Date.now() - 24 * 3600_000) } } }),
+    db.ugcItem.count({ where: { status: "PENDIENTE" } }),
+    db.ugcItem.groupBy({ by: ["kind"], where: { status: "APROBADO" }, _count: { kind: true } }),
+  ]);
+  return { total, today, pending, byKind };
+}, 60_000);
 
 export async function GET(req: Request) {
   try {
@@ -163,13 +175,11 @@ export async function GET(req: Request) {
       }
     };
 
-    const [crudos, total, today, pending, byKind] = await Promise.all([
-      traerFilas(),
-      db.ugcItem.count({ where: { status: "APROBADO" } }),
-      db.ugcItem.count({ where: { status: "APROBADO", createdAt: { gte: new Date(Date.now() - 24 * 3600_000) } } }),
-      db.ugcItem.count({ where: { status: "PENDIENTE" } }),
-      db.ugcItem.groupBy({ by: ["kind"], where: { status: "APROBADO" }, _count: { kind: true } }),
-    ]);
+    // v476.42 · los cuatro contadores de cabecera no dependen de la petición y se
+    // recalculaban en CADA visita (tres count + un groupBy): 60 s de memoria de
+    // valor por isolate. La lista sí va fresca, que es lo que el visitante mira.
+    const [crudos, cabecera] = await Promise.all([traerFilas(), cabeceraEnMemoria()]);
+    const { total, today, pending, byKind } = cabecera;
 
     // El muro no pinta las obras de la Forja (su formato es otro): se
     // descartan aquí, con el JSON leído, y se recorta al límite pedido.
