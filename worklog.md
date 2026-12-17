@@ -1846,6 +1846,23 @@ guarda el valor). Es la lección de v476.34/v476.35, retirados en v476.36.
 ronda de pruebas. Medir cuesta cuota; con la cuota agotada, medir de más es parte del
 problema.
 
+### La medida después (publicado v476.42, commit `c22e797`, CI success)
+
+| Instrumento | v476.41 (cuota agotada) | v476.42 (publicado) |
+| --- | --- | --- |
+| `?modelo=1` · `newsVerify.count` | ✗ `D1_ERROR` | **✓ 83 ms · 8 filas** |
+| `?modelo=1` · `findMany+votes` | ✗ `D1_ERROR` | **✓ 62 ms · 2 filas** |
+| `?modelo=1` · `newsItem.count` | ✗ `D1_ERROR` | **✓ 51 ms · 2 012 filas** |
+| `/api/verify` | 0/10 | **5/5** |
+| `/api/audios` | 0/10 | **5/5** |
+| `/api/ugc` | 0/10 | **5/5** |
+| `/api/nucleo/acontecimientos` | 0/10 | **5/5** |
+
+20 de 20. La base volvió: la cuota se reinició o el plan ya está subido — no lo puedo
+distinguir desde aquí y no lo afirmo. Lo que sí es mío y está medido: esas rutas ya no
+leen de más, y el barrido de este release fue **uno** (un instrumento + una vuelta de
+cinco por ruta), como queda escrito en la regla.
+
 Suites: typecheck acotado SIN ERRORES en las cuatro piezas · navegación **73/0** ·
 canal vivo `v476.42` (51 mensajes) · bitácora **346 entregas** (511.3 KB).
 

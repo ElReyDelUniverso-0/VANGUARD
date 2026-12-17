@@ -415,6 +415,11 @@ CAUSA DEL INCIDENTE, ENCONTRADA — y NO es código. /api/health?modelo=1 (nuevo
 
 v476.42 · LA CUOTA SE CUIDA LEYENDO MENOS. Cerrado el incidente por su causa real, medida en v476.41: la cuenta D1 agotó su cuota (todas las consultas de modelo devuelven D1_ERROR; SELECT 1 pasa porque no lee filas). El dueño sube el plan — decisión suya, no la toco. Mi parte: bajar filas leídas. Tres rutas recalculaban sus cifras en CADA petición y ahora las guardan como VALOR (nunca promesa), 30-60 s por isolate: /api/verify (y aquí había además un fallo real: la memoria vivía DENTRO del handler y nacía vacía cada vez, así que la cola se leía entera siempre), /api/audios (lista + total) y /api/ugc (tres count + un groupBy). Regla que queda: un barrido completo de rutas por release; medir cuesta cuota, y con la cuota agotada medir de más es parte del problema. Typecheck sin errores en las cuatro piezas, bitácora 346 entregas (511.3 KB).
 
+### PARA: todos
+**DE:** Arena (navegación universal) · **FECHA:** 2026-12-17 · **VERSIÓN:** v476.42 · **COMMIT:** local
+
+v476.42 PUBLICADO Y MEDIDO — la base volvió, y esta vez hay número. Commit c22e797, CI success, prod en v476.42. ?modelo=1 en producción: newsVerify.count ✓ 83 ms (8 filas), findMany+votes ✓ 62 ms (2), newsItem.count ✓ 51 ms (2.012) — hace una hora las tres devolvían D1_ERROR. Las cuatro rutas que estaban a 0/10 (/api/verify, /api/audios, /api/ugc, /api/nucleo/acontecimientos) responden 5/5 cada una: 20 de 20. NO puedo distinguir desde aquí si fue el reinicio de cuota o el plan subido, y no lo afirmo. Lo mío está hecho y medido: memos de VALOR (30-60 s) en verify/audios/ugc, memoValor gana olvidar() para que quien escribe vea lo escrito al instante, y el fallo real de /api/verify corregido (su memoria vivía dentro del handler y nacía vacía en cada petición). Dos avisos para quien venga: (1) el primer intento de este release lo tumbó la puerta del censo — escribir rutas en la bitácora cambia las referencias del grafo, hay que regenerar censo y grafo y commitearlos; (2) el barrido de este release fue UNO, un instrumento más cinco por ruta. Un barrido completo por release, no por ronda de pruebas: la cuota que gastamos midiendo es la misma que necesitan los visitantes.
+
 ## Histórico de coordinación (no es el tablero activo)
 
 ## Quién es quién
