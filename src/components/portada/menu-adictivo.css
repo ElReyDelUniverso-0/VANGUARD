@@ -185,3 +185,19 @@ html:has(.vg-atlas-menu[open]){overflow:hidden}
 .vg-renacer-sector[data-sector=mirar]{--placa:url('/arte/vanguard-archivo.webp')}
 .vg-renacer-sector[data-sector=mundo]{--placa:url('/arte/vanguard-cartografia.webp')}
 .vg-atlas-sin-js{width:auto;text-decoration:none}
+
+/* Nuevas estampas de sala: decorativas, separadas de texto y controles. */
+.vg-atlas-card[data-modulo=gobierno] { --vg-room-art:url('/arte/vanguard-gobierno.webp'); }
+.vg-atlas-card[data-modulo=critica] { --vg-room-art:url('/arte/vanguard-critica.webp'); }
+.vg-atlas-card:is([data-modulo=gobierno],[data-modulo=critica])::before {
+  content:"";
+  display:block;
+  height:clamp(64px,12vw,104px);
+  margin-bottom:8px;
+  border-radius:3px;
+  border:1px solid #424c54;
+  background:#181e25 var(--vg-room-art) center 52% / cover no-repeat;
+}
+@media (forced-colors:active) {
+  .vg-atlas-card:is([data-modulo=gobierno],[data-modulo=critica])::before { display:none; }
+}

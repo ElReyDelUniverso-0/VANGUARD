@@ -71,7 +71,16 @@ const puertas = ['/guerra-hoy','/mundos','/conocimiento','/mi-universo','/aliens
     for(const nombre of ['grabado','noticias','atlas','academia','studio','archivo','cartografia']) {
       const ruta=`/arte/vanguard-${nombre}.webp`;const r=await c.request.get(base+ruta);assert.equal(r.status(),200,ruta);imagenes[nombre]=(await r.body()).length;
     }
-    assert(Object.values(imagenes).reduce((s,n)=>s+n,0)<135*1024,'presupuesto de arte del menú');
+    assert(Object.values(imagenes).reduce((s,n)=>s+n,0)<135*1024,'presupuesto de arte original del menú');
+    let estampas=0;
+    for (const nombre of ['critica','gobierno']) {
+      const ruta=`/arte/vanguard-${nombre}.webp`;
+      const r=await c.request.get(base+ruta);assert.equal(r.status(),200,ruta);
+      assert.match(r.headers()['content-type'], /^image\/webp/);
+      imagenes[nombre]=(await r.body()).length;estampas+=imagenes[nombre];
+      assert((await p.locator(`[data-modulo=${nombre}]`).evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).includes(ruta));
+    }
+    assert(estampas<44*1024,'presupuesto de las dos estampas decorativas');
     const nj=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
     const n=await nj.newPage();await n.goto(base+'/',{waitUntil:'domcontentloaded'});
     assert(await n.getByRole('link',{name:'Mapa de Vanguard',exact:true}).isVisible(),'entrada alternativa SSR');await nj.close();
