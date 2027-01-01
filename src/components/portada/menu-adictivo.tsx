@@ -26,6 +26,20 @@ const ACCESOS = [
   { id: "aprender", titulo: "Aprender", label: "Academia Vanguard", href: "/academia", txt: "Elige un tema y empieza con una lección.", alias: "cursos lecciones estudiar clases aprender ciencia academia" },
   { id: "crear", titulo: "Crear", label: "Vanguard Studio", href: "/estudio", txt: "Empieza con una plantilla y guarda en tu dispositivo.", alias: "estudio mundos juegos juego videojuego videojuegos hacer construir crear plantillas diseño proyectos" },
 ];
+// Estampas de ambiente: son decorativas y no sustituyen los nombres de sala.
+const ESTAMPAS: Readonly<Partial<Record<string, string>>> = {
+  "redaccion": "/arte/vanguard-sala-redaccion.webp",
+  "mundo": "/arte/vanguard-sala-mundo.webp",
+  "saber": "/arte/vanguard-sala-saber.webp",
+  "casa": "/arte/vanguard-sala-casa.webp",
+  "aliens": "/arte/vanguard-sala-aliens.webp",
+  "gobierno": "/arte/vanguard-gobierno.webp",
+  "morbo": "/arte/vanguard-sala-morbo.webp",
+  "finanzas": "/arte/vanguard-sala-finanzas.webp",
+  "mapa-casa": "/arte/vanguard-sala-mapa-casa.webp",
+  "critica": "/arte/vanguard-critica.webp",
+  "studio": "/arte/vanguard-sala-studio.webp",
+};
 const nombreSala = (sala: { href: string; label: string }) => sala.href === "/guerra-hoy" ? "Frentes hoy" : sala.label;
 const SUGERENCIAS = ["Noticias", "Mapas", "Cursos", "Crear un juego"];
 const PAGINA = 10;
@@ -226,6 +240,7 @@ export function BotonMenuAdictivo({ etiqueta = "Índice" }: { etiqueta?: string 
               <div className="vg-atlas-grid" aria-label="Módulos">
               {seccion.modulos.map((id) => MODULOS_PUBLICOS.find((m) => m.id === id)).filter((m): m is (typeof MODULOS_PUBLICOS)[number] => Boolean(m)).map((m) => (
                 <article key={m.id} className="vg-atlas-card" data-modulo={m.id}>
+                  {ESTAMPAS[m.id] && <img className="vg-atlas-estampa" src={ESTAMPAS[m.id]} alt="" width={640} height={235} loading="lazy" decoding="async" />}
                   <Link href={m.nav} prefetch={false} onClick={navegar} className="vg-atlas-door">
                     <svg viewBox="0 0 20 20" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SIGNOS[m.id] ?? SIGNOS.saber} /></svg>
                     <span><small>{m.corto}</small><strong>{m.nombre}</strong></span><span aria-hidden="true">↗</span>
