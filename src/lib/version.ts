@@ -8441,9 +8441,9 @@
 // ése era un fallo de verdad, no cuota), /api/audios (lista + total) y /api/ugc
 // (tres count + un groupBy de cabecera). Y una regla de operación: un barrido
 // completo de rutas por release, no más.
-export const APP_VERSION = "v476.42";
-export const APP_CODENAME = "LA CUOTA SE CUIDA LEYENDO MENOS";
-export const APP_VERSION_ANTERIOR = "v476.41";
+export const APP_VERSION = "v476.43";
+export const APP_CODENAME = "ARCHIVO NOCTURNO — ENCUENTRA TU CAMINO";
+export const APP_VERSION_ANTERIOR = "v476.42";
 // v476.25 · EL PESO DE LA ENTRADA — la crónica sale del HTML crítico (PUERTA SEGUNDA).
 // T3 midió la entrada en ~760 KB de JavaScript comprimido y atribuyó el mayor
 // archivo a «three, globe.gl, maplibre y Tone». El censo por grafo de imports

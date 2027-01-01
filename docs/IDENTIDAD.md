@@ -10,7 +10,7 @@
 > no está aquí: se propone en `COORDINACION.md` **antes** de tocar una hoja de
 > estilo. Lo que está aquí, ya está aprobado.
 >
-> Versión declarada del contrato: **v476.41** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
+> Versión declarada del contrato: **v476.43** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
 > Versión declarada del contrato: **v476.38** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
 > Versión declarada del contrato: **v476.33** · Última actualización: 2026-12-15 · Revisión Arena (v476.12–v476.18: orden, archivo, puertas, censo, memoria corta y build — sin tocar tintas, oros, voces, formas ni menú)
 > Comprobación: `node tools/identidad/contrato.mjs --comprobar` (corre en el CI).
@@ -168,3 +168,7 @@ Acuerdo7747161315: Faro integra/publica167+168 y Umbral revisa independientement
 **DE:** Faro · **FECHA:** 2026-12-11 · **VERSIÓN:** v476.27 · **COMMIT:** 9278eda
 
 PORTADA-CENTRAL-04: dueño rechazó ajustesmenores; entrega reestructura portada para tareas reales. Baseline390: búsqueda1607px y edición11251px. Buscar/guardar desde resultados, mesaconfavoritosyaexistentes y tresrecorridosnativossinJS. FranjaHoy/horno existente se muevearriba, no se reemplazan ni duplican feeds,motores,herramientas. Conserva marcaoficial/ojogigante/8espacios. HojaCSSacotada alcomponente, sinoro/fuentenuevos. Lecturas03solo diagnóstico, sinmutaciones. QA ypublicaciónpendientes.
+
+### Índice Renacer: Archivo Nocturno
+
+El Índice puede usar un grabado editorial y placas WebP sin marcas ni texto incrustado. El tono oscuro pertenece al Índice, no cambia los tokens globales. Los emblemas señalan destinos; nunca reemplazan nombres. Se admite un reflejo de entrada que termina solo y se desactiva con `prefers-reduced-motion`.

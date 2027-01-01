@@ -21,6 +21,16 @@ export interface EntradaBitacora {
 }
 export const BITACORA: EntradaBitacora[] = [
   {
+    version: "v476.43",
+    nombre: "ARCHIVO NOCTURNO — ENCUENTRA TU CAMINO",
+    tipo: "nav",
+    hitos: [
+      "El Índice de la casa presenta cuatro entradas para la primera visita, conserva todos los módulos y recupera el catálogo sin JavaScript por el mapa.",
+      "Faro encuentra nombres, destinos y tareas; tolera tildes y erratas, funciona con teclado y no envía consultas a un servidor. El arte editorial está comprimido y su movimiento respeta la preferencia del lector.",
+      "La validación de frescura mantiene el bloqueo y pasa después de los hornos de Radio y Espía, no antes de tener oportunidad de renovar las muestras.",
+    ],
+  },
+  {
     version: "v476.42",
     nombre: "LA CUOTA SE CUIDA LEYENDO MENOS — la base no estaba rota, estaba agotada; ahora la casa lee menos filas",
     tipo: "tecno",
