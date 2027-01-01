@@ -17,7 +17,7 @@ async function fixture(page) {
       builder.onResolve({ filter: /^next\/link$/ }, () => ({ path: 'link', namespace: 'fixture' }));
       builder.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: 'import React from "react"; export default function Link(p){ return React.createElement("a",p); }', resolveDir: process.cwd() }));
     } }],
-    bundle: true, jsx: 'automatic', write: false, outfile: '/tmp/vg-atlas.js',
+    bundle: true, external: ['/arte/*'], jsx: 'automatic', write: false, outfile: '/tmp/vg-atlas.js',
   });
   await page.setContent('<!DOCTYPE html><html lang="es"><style>body{background:#0b1118;color:#f8f0df;padding:16px}</style><div class="vx-cab"><div class="vx-cab-der" id="root"></div></div></html>');
   await page.addStyleTag({ content: result.outputFiles.find(f => f.path.endsWith('.css')).text });
@@ -49,7 +49,8 @@ async function fixture(page) {
     else {
       const home = await p.goto(base + '/', { waitUntil: 'domcontentloaded' });
       assert.equal(home.status(), 200);
-      assert.equal(await p.locator('.vg-atlas-trigger').count(), 0, 'No se monta en portada');
+      assert.equal(await p.getByRole('button', { name: 'Menú', exact: true }).count(), 1, 'Portada monta una sola puerta');
+      assert.equal(await p.locator('dialog[open]#vg-indice-clasico').count(), 0, 'No abre por sí solo');
       assert(await p.locator('link[rel="icon"][href*="marca=brujula-v1"]').count() > 0, 'Portada enlaza la marca nueva sin reutilizar la caché vieja');
       assert(await (await p.request.get(base + '/favicon.ico')).ok(), 'ICO de respaldo');
       assert(await (await p.request.get(base + '/icon.svg')).ok(), 'Icono SVG');
@@ -82,9 +83,9 @@ async function fixture(page) {
     await p.screenshot({ path: path.join(out, 'vanguard-menu-clasico.png'), animations: 'disabled' });
     await p.setViewportSize({ width: 390, height: 850 });
     const caminos = d.getByRole('navigation', {name:'Caminos para empezar'});
-    assert.deepEqual(await caminos.locator('a').evaluateAll(xs => xs.map(x => x.getAttribute('href'))), ['/atlas', '/academia', '/estudio']);
-    assert.deepEqual(await caminos.locator('small').allTextContents(), ['Explorar', 'Aprender', 'Crear']);
-    const buscador = d.getByRole('searchbox', {name:'Buscar una herramienta'});
+    assert.deepEqual(await caminos.locator('a').evaluateAll(xs => xs.map(x => x.getAttribute('href'))), ['/hoy', '/atlas', '/academia', '/estudio']);
+    assert.deepEqual(await caminos.locator('small').allTextContents(), ['Infórmate', 'Explorar', 'Aprender', 'Crear']);
+    const buscador = d.getByRole('searchbox', {name:/Qué quieres encontrar/});
     const resultados = d.getByRole('region', {name:'Resultados',exact:true});
     for (const [consulta, href] of [['academía','/academia'],['capitales','/atlas'],['diseño studio','/estudio']]) {
       await buscador.fill(consulta);
@@ -102,10 +103,10 @@ async function fixture(page) {
     await p.waitForFunction(() => document.activeElement?.classList.contains('vg-atlas-trigger'));
     await t.click(); assert.equal(await buscador.inputValue(), '');
     await p.screenshot({ path: path.join(out, 'vanguard-menu-movil.png'), animations: 'disabled' });
-    await d.getByRole('button', { name: 'Juego y medios', exact: true }).click();
+    await d.getByRole('button', { name: 'Creación y comunidad', exact: true }).click();
     assert.equal(await d.locator('a.vg-atlas-door[href="/estudio"]').count(), 1,
-      'Studio sigue visible bajo el filtro de juego y medios');
-    await d.getByRole('button', { name: 'Datos y satélites' }).click();
+      'Studio sigue visible bajo el filtro de creación y comunidad');
+    await d.getByRole('button', { name: 'Mundo y datos' }).click();
     assert.equal(await d.locator('article').count(), 3);
     await p.setViewportSize({ width: 320, height: 820 });
     await d.locator('summary').first().click();
