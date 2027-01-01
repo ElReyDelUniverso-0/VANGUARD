@@ -73,14 +73,17 @@ const puertas = ['/guerra-hoy','/mundos','/conocimiento','/mi-universo','/aliens
     }
     assert(Object.values(imagenes).reduce((s,n)=>s+n,0)<135*1024,'presupuesto de arte original del menú');
     let estampas=0;
-    for (const nombre of ['critica','gobierno']) {
-      const ruta=`/arte/vanguard-${nombre}.webp`;
+    for (const nombre of ['redaccion','mundo','saber','casa','aliens','gobierno','morbo','finanzas','mapa-casa','critica','studio']) {
+      const ruta=`/arte/vanguard-${["critica","gobierno"].includes(nombre) ? "" : "sala-"}${nombre}.webp`;
       const r=await c.request.get(base+ruta);assert.equal(r.status(),200,ruta);
       assert.match(r.headers()['content-type'], /^image\/webp/);
       imagenes[nombre]=(await r.body()).length;estampas+=imagenes[nombre];
-      assert((await p.locator(`[data-modulo=${nombre}]`).evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).includes(ruta));
+      const estampa=p.locator(`[data-modulo=${nombre}] img.vg-atlas-estampa`);
+      assert.equal(await estampa.getAttribute('src'),ruta);
+      assert.equal(await estampa.getAttribute('alt'),'');
+      assert.equal(await estampa.getAttribute('loading'),'lazy');
     }
-    assert(estampas<44*1024,'presupuesto de las dos estampas decorativas');
+    assert(estampas<135*1024,'presupuesto de las once estampas decorativas');
     const nj=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
     const n=await nj.newPage();await n.goto(base+'/',{waitUntil:'domcontentloaded'});
     assert(await n.getByRole('link',{name:'Mapa de Vanguard',exact:true}).isVisible(),'entrada alternativa SSR');await nj.close();
