@@ -49,7 +49,6 @@ jobs:
       - run: node tools/tablon.mjs --comprobar && node tools/identidad/contrato.mjs --comprobar && node tools/navegacion/indice.mjs --comprobar
       - run: node tools/confianza/qa-frescura.cjs
       - run: node tools/confianza/qa-reintento-seguro.cjs
-      - run: node tools/confianza/prisma-perezoso.cjs
       - run: npx tsc --project tsconfig.confianza.json --noEmit
       - run: npx opennextjs-cloudflare build
       - run: npm install --prefix /tmp/identidad-qa playwright --no-audit --no-fund
@@ -78,6 +77,9 @@ jobs:
         env:
           PLAYWRIGHT_PATH: /tmp/identidad-qa/node_modules/playwright
           QA_OUT: /tmp/identidad-evidence/archivo-nocturno
+      # La regresión de Prisma sigue siendo bloqueante; medir primero el producto
+      # deja evidencia del Índice sin convertir este fallo en un aviso.
+      - run: node tools/confianza/prisma-perezoso.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
