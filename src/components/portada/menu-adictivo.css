@@ -69,3 +69,135 @@ html:has(.vg-atlas-menu[open]){overflow:hidden}
 .vg-atlas-resultados a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;height:100%;padding:7px 12px;border:1px solid #535358;border-radius:9px;background:#181d26;color:#f5ecd9;text-decoration:none;overflow-wrap:anywhere}
 .vg-atlas-resultados small{display:block;color:#d4cbb7;font-size:.76rem}
 @media(max-width:650px){.vg-atlas-start,.vg-atlas-resultados ul{grid-template-columns:minmax(0,1fr)}.vg-atlas-path{padding:10px 12px}.vg-atlas-path strong{margin:.1rem 0}}
+
+/* Renacer: identidad clásica, rutas claras y un catálogo sin consultas. */
+.vg-atlas-menu{width:min(1024px,calc(100% - 24px));background:#12110f;border-color:#a58350;border-radius:8px}
+.vg-atlas-menu *{box-sizing:border-box}
+.vg-atlas-menu .vg-atlas-head{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;padding:clamp(18px,4vw,44px);background:radial-gradient(ellipse at 80% 15%,#56302c 0%,transparent 60%),linear-gradient(118deg,#181611 38%,#30241c);border-bottom:1px solid #805e3c}
+.vg-atlas-head::after{content:"";position:absolute;inset:6px;z-index:-1;border:1px solid #ae84553d;pointer-events:none}
+.vg-renacer-marca h2{font:700 clamp(1.8rem,7vw,5.6rem)/1 Georgia,serif;letter-spacing:.025em;color:#fff1cc;text-shadow:0 3px 18px #0008}
+.vg-renacer-marca p{font-size:.7rem;color:#ffe0a0}.vg-renacer-marca p span{margin-inline:.3rem}
+.vg-renacer-sello{display:flex;align-items:center;gap:8px;align-self:center;margin-left:auto;color:#edc78c}
+.vg-renacer-sello svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.15}.vg-renacer-sello svg:nth-child(2){width:65px}
+.vg-atlas-head .vg-atlas-close{position:sticky;top:0;z-index:1}
+.vg-atlas-body{background:radial-gradient(ellipse at 80% 0%,#291d18,transparent 38%),#141210}
+.vg-atlas-start{grid-template-columns:repeat(4,minmax(0,1fr))}.vg-renacer-inicio{color:#f6e5c9;margin:14px 0 8px;font:700 1.15rem Georgia,serif}
+.vg-atlas-path{min-height:88px;--path:#efcea0;border-color:#6b5039;background:linear-gradient(146deg,#33271f,#1b1916)}
+.vg-atlas-path-hoy{--path:#fff0c6;border-color:#af7958;background:linear-gradient(146deg,#62332e,#2c201c)}
+.vg-atlas-path-crear{--path:#f4c591}.vg-atlas-path-aprender{--path:#e7d6af}
+.vg-atlas-section{margin-top:25px;border-bottom:1px solid #6f553b;padding-bottom:3px}.vg-atlas-section h3{font:700 clamp(1.25rem,3vw,1.7rem) Georgia,serif}
+.vg-atlas-filters{margin-top:10px}.vg-atlas-filters button,.vg-atlas-links a,.vg-atlas-foot button{background:#25201b;border-color:#67523f}
+.vg-renacer-sector{padding-top:11px;margin-bottom:21px}.vg-renacer-sector>header{display:flex;gap:10px;align-items:flex-start;margin:0 0 11px}
+.vg-renacer-sector>header>span{font:700 .85rem Georgia,serif;color:#e9be83;padding:4px 6px;border:1px solid #765439}
+.vg-renacer-sector h4{margin:0;color:#fff1ce;font:700 1.3rem Georgia,serif}.vg-renacer-sector header p{margin:4px 0 0;font-size:.82rem;color:#ddd0ba}
+.vg-atlas-card{background:linear-gradient(150deg,#2c241c,#1b1916 75%);border-color:#56483a;border-top-color:var(--atlas-accent)}
+.vg-atlas-card[data-modulo=morbo]{--atlas-accent:#f0ae9a}.vg-atlas-card[data-modulo=studio]{--atlas-accent:#f3be88}
+.vg-atlas-door strong{font-family:Georgia,serif}.vg-atlas-door>svg,.vg-atlas-path svg{transform-origin:center}
+@keyframes vg-renacer-signo{50%{transform:translateY(-3px) rotate(-7deg);filter:drop-shadow(0 0 5px currentColor)}}
+@media(prefers-reduced-motion:no-preference){.vg-atlas-menu[open] .vg-renacer-sello svg:nth-child(2),.vg-atlas-menu :is(a:hover,a:focus-visible)>svg{animation:vg-renacer-signo .65s ease-out both}}
+@media(max-width:860px){.vg-atlas-start{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.vg-atlas-start{grid-template-columns:1fr}.vg-atlas-path{min-height:65px}.vg-renacer-sello{display:none}.vg-atlas-menu{max-height:calc(100dvh - 16px);width:calc(100% - 16px)}}
+
+/* La salida permanece alcanzable incluso al explorar el final del catálogo. */
+.vg-renacer-cerrar{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end;padding-right:clamp(14px,3vw,32px);pointer-events:none}
+.vg-atlas-menu .vg-renacer-cerrar button{margin-top:clamp(14px,3vw,32px);width:44px;min-width:44px;min-height:44px;pointer-events:auto;box-shadow:0 3px 10px #0008}
+.vg-atlas-menu .vg-atlas-head{padding-right:75px}
+.vg-renacer-sugerencias{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-7px 0 12px;color:#d9c8a7;font-size:.79rem}
+.vg-renacer-sugerencias button{min-height:44px;padding:0 9px;border:1px solid #68513c;border-radius:6px;background:#231c16;color:#f7ddb2}
+@media(max-width:390px){.vg-renacer-sugerencias>span{width:100%}}
+
+/* Archivo nocturno. La iconografía vive en el grabado, no encima de la lectura. */
+.vg-atlas-menu{color:#ebe9e2;background:#0c1016;border-color:#605749;border-radius:6px;box-shadow:0 28px 100px #000c}
+.vg-atlas-menu::backdrop{background:rgb(4 7 11 / 90%)}
+.vg-atlas-menu .vg-atlas-head{min-height:clamp(220px,29vw,294px);align-items:flex-end;padding-bottom:clamp(27px,4.8vw,54px);background:#090c10;border-color:#5d564a}
+.vg-atlas-head::after{z-index:0;inset:9px;border-color:#b9a58136}
+.vg-archivo-arte,.vg-archivo-trama{position:absolute;z-index:-1;inset:0;pointer-events:none}
+.vg-archivo-arte{inset:-4%;background:linear-gradient(90deg,#090c10fa 0%,#090c10c9 28%,#090c103c 70%,#090c1038),linear-gradient(0deg,#090c10e0,transparent 48%),url('/arte/vanguard-grabado.webp') 72% 52%/cover no-repeat}
+.vg-archivo-trama{z-index:0;opacity:.16;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),#b4b8b22b calc(12.5% - 1px),#b4b8b22b 12.5%);mask-image:linear-gradient(90deg,transparent,#000 60%,#000)}
+.vg-archivo-trama::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 40%,#d1c8b83b 50%,transparent 60%);opacity:0}
+.vg-renacer-marca{position:relative;z-index:1;max-width:36rem}
+.vg-renacer-marca p{color:#d1bd96;font-size:.67rem;letter-spacing:.23em;margin:0 0 .7rem}
+.vg-renacer-marca p span{color:#b7ada0;margin-inline:.55rem}
+.vg-renacer-marca h2{color:#f0ede5;font:500 clamp(2.7rem,7vw,5.85rem)/.99 Georgia,serif;letter-spacing:-.05em;text-shadow:0 3px 15px #06080d}
+.vg-atlas-head .vg-renacer-marca>span{max-width:36ch;color:#deded9;margin-top:.72rem;line-height:1.45}
+.vg-atlas-menu .vg-renacer-cerrar button{color:#eeede7;background:#10151c;border-color:#6d685e;border-radius:5px}
+.vg-atlas-body{background:linear-gradient(155deg,#151b23 0%,#0c1016 29rem);color:#e6e8e7}
+.vg-atlas-search label{color:#e8e9e6}.vg-atlas-search-box{background:#0d1117;border-color:#687079;color:#d6c6a6;border-radius:5px}
+.vg-renacer-inicio,.vg-atlas-section h3,.vg-renacer-sector h4{color:#eeede8;font-family:Georgia,serif;font-weight:500}
+.vg-renacer-sugerencias{color:#bec2c3}.vg-renacer-sugerencias button,.vg-atlas-filters button,.vg-atlas-links a,.vg-atlas-foot button{border-color:#525961;border-radius:5px;background:#191f26;color:#e1e4e4}
+.vg-atlas-filters button[aria-pressed=true]{background:#d2c19e;border-color:#d2c19e;color:#171813}
+.vg-atlas-path{--path:#cbb99b;border-color:#5b646d;border-radius:4px;background:linear-gradient(150deg,#1c242d,#121820);color:#eeede8}
+.vg-atlas-path-hoy{--path:#efdbb3;border-color:#b49f74;background:linear-gradient(150deg,#333027,#1e2228)}
+.vg-atlas-path span>span,.vg-renacer-sector header p,.vg-atlas-card p{color:#c4c8ca}
+.vg-atlas-section{border-bottom-color:#514f4b}.vg-renacer-sector>header>span{border-color:#555353;color:#d4bf98}.vg-atlas-section a{color:#e1cda8}
+.vg-atlas-card{background:#131920;border-color:#444d55;border-top-color:var(--atlas-accent);border-radius:5px;color:#ebedef}
+.vg-atlas-card[data-modulo]{--atlas-accent:#b5aa91}.vg-atlas-card[data-modulo=redaccion]{--atlas-accent:#d8c097}.vg-atlas-card[data-modulo=mundo]{--atlas-accent:#aac1c7}.vg-atlas-card[data-modulo=morbo]{--atlas-accent:#c3a3a0}
+.vg-atlas-door strong{font-family:system-ui,sans-serif;font-size:1.07rem}
+@media(max-width:540px){.vg-atlas-menu .vg-atlas-head{min-height:216px;padding-right:66px}.vg-archivo-arte{background-position:71% 50%;background-image:linear-gradient(90deg,#090c10f9,#090c10ba 55%,#090c1030),linear-gradient(0deg,#090c10e8,transparent 58%),url('/arte/vanguard-grabado.webp')}}
+@keyframes vg-archivo-profundidad{from{transform:scale(1.045)}to{transform:scale(1)}}
+@keyframes vg-archivo-reflejo{0%{opacity:0;transform:translateX(-28%)}42%{opacity:1}100%{opacity:0;transform:translateX(30%)}}
+@media(prefers-reduced-motion:no-preference){.vg-atlas-menu[open] .vg-archivo-arte{animation:vg-archivo-profundidad 4.8s ease-out both}.vg-atlas-menu[open] .vg-archivo-trama::after{animation:vg-archivo-reflejo 4s ease-in-out .35s both}.vg-atlas-menu :is(a:hover,a:focus-visible)>svg{animation:none}}
+
+/* Faros: cuatro escenas fotográficas; los emblemas siguen siendo gráficos vectoriales. */
+.vg-atlas-path{--foto:none;--halo:#d5b878;position:relative;isolation:isolate;overflow:hidden;min-height:139px;grid-template-columns:32px minmax(0,1fr) auto;align-content:start}
+.vg-atlas-path-hoy{--foto:url('/arte/vanguard-noticias.webp');--halo:#edbe81}
+.vg-atlas-path-explorar{--foto:url('/arte/vanguard-atlas.webp');--halo:#9dcbdf}
+.vg-atlas-path-aprender{--foto:url('/arte/vanguard-academia.webp');--halo:#c9d6a2}
+.vg-atlas-path-crear{--foto:url('/arte/vanguard-studio.webp');--halo:#e6ab91}
+.vg-atlas-path::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#10151dea 5%,#10151dc7 44%,#10151d23),linear-gradient(0deg,#10151de8,transparent 65%),var(--foto) 72% center/cover no-repeat;opacity:.92}
+.vg-atlas-path-hoy::before{background-image:linear-gradient(90deg,#272218e8 3%,#181710b8 44%,#10151d16),linear-gradient(0deg,#1e1e1be0,transparent 75%),var(--foto)}
+.vg-atlas-path .vg-faro-emblema{display:grid;place-items:center;width:32px;height:32px;border:1px solid color-mix(in srgb,var(--halo) 68%,#222831 32%);background:#0e141be8;color:var(--halo);border-radius:50%;box-shadow:0 0 12px color-mix(in srgb,var(--halo) 19%,transparent)}
+.vg-atlas-path .vg-faro-emblema svg,.vg-atlas-path small,.vg-atlas-path b{color:var(--halo)}
+.vg-atlas-path .vg-faro-emblema svg{width:19px;height:19px}
+.vg-atlas-path span>span{color:#e0e3e3}.vg-atlas-path small{font-size:.68rem}
+.vg-atlas-resultados .vg-faro-meta{margin:.3rem 0 .65rem;color:#bfc9cc;font-size:.82rem}
+.vg-atlas-resultados a{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:start;padding:11px 12px;background:#161e26;border-color:#485762}
+.vg-atlas-resultados a>svg,.vg-atlas-resultados a>span:last-child{color:#d5bd92;margin-top:3px}
+.vg-atlas-resultados a small{color:#d5c29d}.vg-atlas-resultados a strong{display:block;color:#eeefeb;margin:.1rem 0}
+.vg-faro-descripcion{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:.82rem;color:#c3cbd0}
+.vg-atlas-resultados .vg-faro-mas{display:block;min-height:44px;margin:12px 0 0;padding:0 12px;color:#ecdbba;border:1px solid #6b6255;border-radius:5px;background:#1b232b}
+@media(prefers-reduced-motion:no-preference){.vg-atlas-path::before{transition:transform .6s ease,opacity .35s ease}.vg-atlas-path:is(:hover,:focus-visible)::before{transform:scale(1.055);opacity:1}.vg-atlas-path:is(:hover,:focus-visible) .vg-faro-emblema svg{animation:vg-renacer-signo .55s ease-out both}}
+@media(max-width:490px){.vg-atlas-path{min-height:82px}.vg-atlas-path::before{background-size:auto,auto,72% auto;background-position:center,center,right center}}
+.vg-atlas-path strong,.vg-atlas-path span>span{text-shadow:0 1px 4px #090d12,0 0 9px #090d12}
+
+/* Oriente: un atajo evita atravesar la portada para llegar a los módulos. */
+.vg-faro-barra{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:4px}
+.vg-atlas-search .vg-faro-barra label{margin:0}.vg-faro-barra label span{display:inline-block;margin-right:6px;color:#dfc49a;font:700 .73rem Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
+.vg-atlas-search .vg-faro-salto{background:transparent;color:#edd5aa;border:1px solid #5b554b;padding:0 9px;text-align:left}
+.vg-faro-salto span{padding-left:3px}
+.vg-faro-conteo{margin:-3px 0 8px;font-size:.8rem;color:#c3cbd0}
+.vg-atlas-section h3,.vg-atlas-search{scroll-margin-top:72px}
+.vg-atlas-section h3:focus-visible{outline:2px solid #e8c56a;outline-offset:4px}
+.vg-atlas-resultados a{scroll-margin-block:78px 18px}
+@media(max-width:490px){
+  .vg-atlas-start{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .vg-atlas-path{min-height:114px;padding:9px;grid-template-columns:25px minmax(0,1fr);gap:6px}
+  .vg-atlas-path .vg-faro-emblema{width:24px;height:24px}.vg-atlas-path .vg-faro-emblema svg{width:15px;height:15px}
+  .vg-atlas-path b{display:none}.vg-atlas-path strong{font-size:.94rem;letter-spacing:0}
+  .vg-atlas-path span>span{font-size:.75rem;line-height:1.32}.vg-atlas-path small{font-size:.61rem;letter-spacing:.03em}
+  .vg-atlas-path::before{background-size:auto,auto,100% auto;background-position:center,center,right bottom}
+  .vg-atlas-search .vg-faro-salto{font-size:.76rem}
+}
+
+/* Placas editoriales: dos secciones, dos archivos, una sola textura de casa. */
+.vg-renacer-sector:is([data-sector=mirar],[data-sector=mundo])>header{position:relative;isolation:isolate;align-items:center;min-height:72px;padding:10px;border:1px solid #454a4e;border-radius:4px;overflow:hidden;background:#11171e}
+.vg-renacer-sector[data-sector=mirar]>header::before,.vg-renacer-sector[data-sector=mundo]>header::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#10161ff7 25%,#10161fc4 59%,#10161f40),var(--placa) right 53%/ min(100%,680px) auto no-repeat;pointer-events:none}
+.vg-renacer-sector[data-sector=mirar]{--placa:url('/arte/vanguard-archivo.webp')}
+.vg-renacer-sector[data-sector=mundo]{--placa:url('/arte/vanguard-cartografia.webp')}
+.vg-atlas-sin-js{width:auto;text-decoration:none}
+
+/* Nuevas estampas de sala: decorativas, separadas de texto y controles. */
+.vg-atlas-card[data-modulo=gobierno] { --vg-room-art:url('/arte/vanguard-gobierno.webp'); }
+.vg-atlas-card[data-modulo=critica] { --vg-room-art:url('/arte/vanguard-critica.webp'); }
+.vg-atlas-card:is([data-modulo=gobierno],[data-modulo=critica])::before {
+  content:"";
+  display:block;
+  height:clamp(64px,12vw,104px);
+  margin-bottom:8px;
+  border-radius:3px;
+  border:1px solid #424c54;
+  background:#181e25 var(--vg-room-art) center 52% / cover no-repeat;
+}
+@media (forced-colors:active) {
+  .vg-atlas-card:is([data-modulo=gobierno],[data-modulo=critica])::before { display:none; }
+}

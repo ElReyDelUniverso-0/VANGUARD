@@ -114,3 +114,11 @@
 /* Mesure visuelle: les pseudo-éléments fixes du body teintaient les nouvelles et rayaient le texte.
    Uniquement la nouvelle entrée; aucun changement dans les autres salles ni dans l'œil. */
 body:has(#vanguard-rebirth)::before,body:has(#vanguard-rebirth)::after{content:none!important;display:none!important}
+
+
+/* El Índice de la casa se abre solo por intención, también en la portada. */
+#vanguard-rebirth .rb-acciones-casa{display:flex;gap:8px;align-items:center;flex-shrink:0}
+#vanguard-rebirth .rb-acciones-casa .vg-atlas-trigger,#vanguard-rebirth .rb-acciones-casa .rb-profile{display:inline-flex;align-items:center;min-width:44px;min-height:44px;justify-content:center;white-space:nowrap;font-size:.75rem}
+#vanguard-rebirth .rb-acciones-casa a.vg-atlas-sin-js{white-space:normal;line-height:1.15}
+@media(max-width:760px){#vanguard-rebirth .rb-header{column-gap:8px}#vanguard-rebirth .rb-acciones-casa{gap:5px}}
+@media(min-width:361px) and (max-width:540px){#vanguard-rebirth .rb-acciones-casa .vg-atlas-trigger span{position:static;width:auto;height:auto;clip-path:none;overflow:visible}#vanguard-rebirth .rb-acciones-casa .vg-atlas-trigger{padding:0 7px}}

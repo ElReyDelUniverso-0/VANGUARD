@@ -8,6 +8,8 @@ import { CATALOGO } from '@/lib/mi-universo/catalogo';
 // sola, sin capas encima: el universo, el ojo y la curiosidad primero. El
 // índice universal sigue vivo y a un gesto: la lupa clásica (⌘K), /buscar,
 // /directorio y el navegador de pestañas siguen en su sitio.
+// v476.43: el nuevo Índice tiene un botón explícito en Rebirth. No se
+// muestra ninguna capa hasta que el visitante pulsa Menú.
 import '@/components/rebirth/rebirth.css';
 import '@/components/rebirth/portada-central.css';
 export const dynamic = 'force-static';
