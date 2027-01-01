@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { MODULOS_PUBLICOS } from "./modulos";
 import { crearBuscadorVanguard, type DestinoVanguard } from "./busqueda-vanguard";
 import "./menu-adictivo.css";
@@ -23,7 +24,7 @@ const ACCESOS = [
   { id: "hoy", titulo: "Infórmate", label: "Lee Hoy", href: "/hoy", txt: "Noticias con enlace a la fuente original.", alias: "edición noticias actualidad prensa titulares leer pasó pasando hoy fuentes resumen" },
   { id: "explorar", titulo: "Explorar", label: "Atlas de países", href: "/atlas", txt: "Encuentra un país y abre su ficha en Tierra.", alias: "países capitales geografía mapa atlas república dominicana rd" },
   { id: "aprender", titulo: "Aprender", label: "Academia Vanguard", href: "/academia", txt: "Elige un tema y empieza con una lección.", alias: "cursos lecciones estudiar clases aprender ciencia academia" },
-  { id: "crear", titulo: "Crear", label: "Vanguard Studio", href: "/estudio", txt: "Empieza con una plantilla y guarda en tu dispositivo.", alias: "estudio mundos juegos juego crear plantillas diseño proyectos" },
+  { id: "crear", titulo: "Crear", label: "Vanguard Studio", href: "/estudio", txt: "Empieza con una plantilla y guarda en tu dispositivo.", alias: "estudio mundos juegos juego videojuego videojuegos hacer construir crear plantillas diseño proyectos" },
 ];
 const nombreSala = (sala: { href: string; label: string }) => sala.href === "/guerra-hoy" ? "Frentes hoy" : sala.label;
 const SUGERENCIAS = ["Noticias", "Mapas", "Cursos", "Crear un juego"];
@@ -37,9 +38,18 @@ const BUSCAR = (() => {
   }
   for (const a of ACCESOS) agregar({ href:a.href, label:a.label, contexto:a.titulo, descripcion:a.txt, aliases:a.alias, signo:a.id, principal:true });
   agregar({ href:"/empezar", label:"Guía para empezar", contexto:"Primeros pasos", descripcion:"Una orientación breve para tu primera visita.", aliases:"inicio ayuda tutorial guia nuevo", signo:"casa" });
+  const lenguajeNatural: Record<string, string> = {
+    "/aliens": "historias extraterrestres ovnis ufos vida alienigena espacio",
+    "/gobierno": "documentos estado trámites información pública instituciones oficiales",
+    "/divisas": "convertir monedas cambio divisas pesos dólares euros tasa",
+    "/finanzas": "calcular vuelto porcentajes unidades interes descuentos cuentas",
+    "/mapa": "todas salas secciones rutas modulos directorio sitio",
+    "/critica": "verificar noticia falsa desinformación comprobar rumores afirmaciones fact check",
+  };
+  agregar({ href:"/#pc-guardados-titulo", label:"Tus favoritos en Vanguard", contexto:"Tu mesa de trabajo", descripcion:"Vuelve a lo que guardaste con la estrella en este dispositivo.", aliases:"mis favoritos guardados guardé biblioteca volver", signo:"casa", principal:true });
   for (const m of MODULOS_PUBLICOS) {
-    agregar({ href:m.nav, label:m.nombre, contexto:"Módulo", descripcion:m.lema, signo:m.id });
-    for (const sala of m.pestanas) agregar({ href:sala.href, label:nombreSala(sala), contexto:m.corto, descripcion:sala.txt, aliases:sala.label, signo:m.id });
+    agregar({ href:m.nav, label:m.nombre, contexto:"Módulo", descripcion:m.lema, aliases:lenguajeNatural[m.nav], signo:m.id });
+    for (const sala of m.pestanas) agregar({ href:sala.href, label:nombreSala(sala), contexto:m.corto, descripcion:sala.txt, aliases:`${sala.label} ${lenguajeNatural[sala.href] ?? ""}`, signo:m.id });
   }
   return crearBuscadorVanguard([...destinos.values()]);
 })();
@@ -62,7 +72,7 @@ const SIGNOS: Record<string, string> = {
   casa: "m2 9 8-6 8 6 M4 8v8h12V8 M8 16v-5h4v5",
 };
 
-export function BotonMenuAdictivo() {
+export function BotonMenuAdictivo({ etiqueta = "Índice" }: { etiqueta?: string } = {}) {
   const [filtro, setFiltro] = useState("todos");
   const [consulta, setConsulta] = useState("");
   const [limite, setLimite] = useState(PAGINA);
@@ -71,6 +81,8 @@ export function BotonMenuAdictivo() {
   const tituloCatalogo = useRef<HTMLHeadingElement>(null);
   const siguienteResultado = useRef<number | null>(null);
   const [abierto, setAbierto] = useState(false);
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
   const dialogo = useRef<HTMLDialogElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
   const cerrar = useRef<HTMLButtonElement>(null);
@@ -144,15 +156,15 @@ export function BotonMenuAdictivo() {
 
   return (
     <>
-      <noscript><a href="/mapa" className="vg-atlas-trigger vg-atlas-sin-js">Mapa de Vanguard</a></noscript>
-      <button ref={boton} type="button" aria-label="Índice" className="vg-atlas-trigger" onClick={abrir}
+      <noscript><style>{`.vg-atlas-trigger[aria-haspopup="dialog"]{display:none!important}`}</style><a href="/mapa" className="vg-atlas-trigger vg-atlas-sin-js">Mapa de Vanguard</a></noscript>
+      <button ref={boton} type="button" aria-label={etiqueta} disabled={!montado} className="vg-atlas-trigger" onClick={abrir}
         aria-haspopup="dialog" aria-expanded={abierto} aria-controls="vg-indice-clasico">
         <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5">
           <path d="M3 5h14M3 10h14M3 15h14" />
         </svg>
-        <span>Índice</span>
+        <span>{etiqueta}</span>
       </button>
-      <dialog ref={dialogo} id="vg-indice-clasico" className="vg-atlas-menu" aria-label="El índice de la casa"
+      {montado && createPortal(<dialog ref={dialogo} id="vg-indice-clasico" className="vg-atlas-menu" aria-label="El índice de la casa"
         onClose={() => { setAbierto(false); boton.current?.focus(); }}
         onPointerDown={(e) => { pulsadoFuera.current = e.target === e.currentTarget; }}
         onClick={(e) => { if (pulsadoFuera.current && e.target === e.currentTarget) cerrarMenu(); }}>
@@ -237,7 +249,7 @@ export function BotonMenuAdictivo() {
             </>}
           </div>
         </div>
-      </dialog>
+      </dialog>, document.body)}
     </>
   );
 }

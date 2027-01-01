@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { MesaTareas } from './mesa-tareas';
 import { LogoVanguard } from '@/components/portada/logo';
+import { BotonMenuAdictivo } from '@/components/portada/menu-adictivo';
 import { ESPACIOS_REBIRTH, espacioDeHref, ETIQUETAS_ESPACIOS } from '@/lib/rebirth/espacios';
 import { alAzar } from '@/lib/navegacion/descubrir';
 import type { PiezaCatalogo } from '@/lib/mi-universo/catalogo';
@@ -60,7 +61,7 @@ export function RebirthHome({ catalogo, actualidad }: { catalogo: PiezaCatalogo[
     <header className="rb-header">
       <a className="rb-brand" href="/" aria-label="Vanguard, inicio"><LogoVanguard conTexto={false}/><span className="pc-wordmark">VANGUARD<small>EXPLORA · COMPRENDE · CREA</small></span></a>
       <nav aria-label="Navegación principal"><a href="#espacios">Universo</a><a href="#descubrir">Descubrir</a><a href="/estudio">Crear ↗</a><a href="/creadores">Comunidad</a><a href="/equipo">Equipo</a><a href="/empezar">Primeros pasos</a></nav>
-      <a className="rb-profile" href="/perfil">Mi perfil <span aria-hidden="true">↗</span></a>
+      <div className="rb-acciones-casa"><BotonMenuAdictivo etiqueta="Menú"/><a className="rb-profile" href="/perfil">Mi perfil <span aria-hidden="true">↗</span></a></div>
     </header>
     <main id="rebirth-contenido">
       <section className="rb-hero" aria-labelledby="rb-titulo">

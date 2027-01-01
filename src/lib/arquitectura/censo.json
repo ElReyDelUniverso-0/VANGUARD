@@ -7,7 +7,7 @@
   "bienConectadas": 213,
   "huerfanas": [],
   "paginasConReferencias": 227,
-  "mediaReferencias": 14.11,
+  "mediaReferencias": 14.14,
   "rutas": [
     {
       "ruta": "/",
@@ -153,7 +153,7 @@
     {
       "ruta": "/aliens",
       "tipo": "pagina",
-      "referencias": 8,
+      "referencias": 9,
       "desde": [
         "app/espacio/page.tsx",
         "app/oscura/page.tsx",
@@ -2081,8 +2081,9 @@
     {
       "ruta": "/critica",
       "tipo": "pagina",
-      "referencias": 3,
+      "referencias": 4,
       "desde": [
+        "components/portada/menu-adictivo.tsx",
         "components/portada/modulos.ts",
         "lib/experiencia/registro.ts",
         "lib/nucleo/registro.ts"
@@ -2266,7 +2267,7 @@
     {
       "ruta": "/divisas",
       "tipo": "pagina",
-      "referencias": 27,
+      "referencias": 28,
       "desde": [
         "app/mapas/page.tsx",
         "app/navegacion/navegacion-sala.tsx",
@@ -2476,12 +2477,12 @@
     {
       "ruta": "/finanzas",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
+        "components/portada/menu-adictivo.tsx",
         "components/portada/modulos.ts",
         "lib/experiencia/registro.ts",
-        "lib/nucleo/registro.ts",
-        "lib/rebirth/espacios.ts"
+        "lib/nucleo/registro.ts"
       ]
     },
     {
@@ -2517,12 +2518,12 @@
     {
       "ruta": "/gobierno",
       "tipo": "pagina",
-      "referencias": 4,
+      "referencias": 5,
       "desde": [
         "app/gobierno/herramientas/page.tsx",
+        "components/portada/menu-adictivo.tsx",
         "components/portada/modulos.ts",
-        "lib/experiencia/registro.ts",
-        "lib/nucleo/registro.ts"
+        "lib/experiencia/registro.ts"
       ]
     },
     {

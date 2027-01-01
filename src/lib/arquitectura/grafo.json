@@ -28,7 +28,7 @@
       "id": "components/portada",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 108,
+      "enlacesSalientes": 111,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -82,7 +82,7 @@
       "id": "lib/nucleo",
       "tipo": "soporte",
       "rutas": 0,
-      "enlacesSalientes": 43,
+      "enlacesSalientes": 42,
       "enlacesEntrantes": 0,
       "paginas": 0,
       "api": 0
@@ -979,6 +979,15 @@
       "api": 0
     },
     {
+      "id": "app/critica",
+      "tipo": "ruta",
+      "rutas": 1,
+      "enlacesSalientes": 2,
+      "enlacesEntrantes": 4,
+      "paginas": 1,
+      "api": 0
+    },
+    {
       "id": "app/radio",
       "tipo": "ruta",
       "rutas": 1,
@@ -1137,15 +1146,6 @@
       "rutas": 1,
       "enlacesSalientes": 3,
       "enlacesEntrantes": 2,
-      "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "app/critica",
-      "tipo": "ruta",
-      "rutas": 1,
-      "enlacesSalientes": 2,
-      "enlacesEntrantes": 3,
       "paginas": 1,
       "api": 0
     },
@@ -1498,15 +1498,6 @@
       "enlacesSalientes": 0,
       "enlacesEntrantes": 4,
       "paginas": 1,
-      "api": 0
-    },
-    {
-      "id": "lib/rebirth",
-      "tipo": "soporte",
-      "rutas": 0,
-      "enlacesSalientes": 4,
-      "enlacesEntrantes": 0,
-      "paginas": 0,
       "api": 0
     },
     {
@@ -1889,6 +1880,15 @@
     },
     {
       "id": "components/zona-cero",
+      "tipo": "soporte",
+      "rutas": 0,
+      "enlacesSalientes": 3,
+      "enlacesEntrantes": 0,
+      "paginas": 0,
+      "api": 0
+    },
+    {
+      "id": "lib/rebirth",
       "tipo": "soporte",
       "rutas": 0,
       "enlacesSalientes": 3,

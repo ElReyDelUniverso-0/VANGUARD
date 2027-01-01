@@ -8,6 +8,12 @@ const base = 'http://127.0.0.1:3041';
 const puertas = ['/guerra-hoy','/mundos','/conocimiento','/mi-universo','/aliens','/gobierno','/morbo','/finanzas','/mapa','/critica','/estudio'];
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
+  // Next standalone no incluye public de forma predeterminada. Primero se comprueba
+  // que OpenNext realmente empaquetó los WebP; para probar HTTP con el servidor Next
+  // se montan las mismas copias de los artefactos que servirá Cloudflare.
+  const arteCF=path.resolve('.open-next/assets/arte');
+  assert(fs.existsSync(path.join(arteCF,'vanguard-grabado.webp')),'el arte debe viajar en el paquete estático de Cloudflare');
+  fs.cpSync(arteCF,path.resolve('.next/standalone/public/arte'),{recursive:true});
   const server=spawn(process.execPath,['server.js'],{cwd:path.resolve('.next/standalone'),env:{...process.env,HOSTNAME:'127.0.0.1',PORT:'3041'},stdio:['ignore','pipe','pipe']});
   let b;
   try {
@@ -24,8 +30,10 @@ const puertas = ['/guerra-hoy','/mundos','/conocimiento','/mi-universo','/aliens
     const medidas=[];
     for(const width of [320,390,760,1440]) {
       await p.setViewportSize({width,height:900});
-      assert.equal((await p.goto(base+'/equipo',{waitUntil:'domcontentloaded'})).status(),200);
-      const trigger=p.locator('button.vg-atlas-trigger');
+      assert.equal((await p.goto(base+'/',{waitUntil:'domcontentloaded'})).status(),200);
+      assert.equal(await p.locator('dialog[open]#vg-indice-clasico').count(),0,'no interrumpir la primera visita');
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'portada sin desborde');
+      const trigger=p.getByRole('button',{name:'Menú',exact:true});
       await trigger.click();
       const d=p.locator('dialog#vg-indice-clasico');await d.waitFor({state:'visible'});
       assert.equal(await d.locator('[data-modulo]').count(),11);
@@ -42,7 +50,7 @@ const puertas = ['/guerra-hoy','/mundos','/conocimiento','/mi-universo','/aliens
       assert.equal(await d.locator('[data-modulo]').count(),3);
       await d.getByRole('button',{name:'Volver a buscar'}).click();
       const buscador=d.getByRole('searchbox');
-      for(const [texto,href] of [['¿qué pasó hoy?','/hoy'],['republcia dominicana','/atlas'],['crear un jeugo','/estudio'],['cursos','/academia/cursos']]) {
+      for(const [texto,href] of [['¿qué pasó hoy?','/hoy'],['republcia dominicana','/atlas'],['ver mis favoritos','/#pc-guardados-titulo'],['historias de extraterrestres','/aliens'],['documentos del Estado','/gobierno'],['cementerios','/morbo'],['convertir monedas','/divisas'],['todas las salas','/mapa'],['verificar si una noticia es falsa','/critica'],['crear un jeugo','/estudio'],['cursos','/academia/cursos']]) {
         await buscador.fill(texto);
         const resultado=d.getByRole('region',{name:'Resultados'}).getByRole('link').first();await resultado.waitFor();
         assert.equal(await resultado.getAttribute('href'),href,`${width}px: ${texto}`);
@@ -52,6 +60,9 @@ const puertas = ['/guerra-hoy','/mundos','/conocimiento','/mi-universo','/aliens
       await p.waitForFunction(()=>document.activeElement.classList.contains('vg-atlas-trigger'));
       medidas.push({width,modulos:11,teclado:true});
     }
+    await p.goto(base+'/equipo',{waitUntil:'domcontentloaded'});
+    await p.getByRole('button',{name:'Índice',exact:true}).click();
+    await p.locator('dialog#vg-indice-clasico').waitFor({state:'visible'});
     const destinos={};
     for(const href of [...puertas,'/hoy','/empezar','/atlas','/academia','/buscar']) {
       const r=await c.request.get(base+href,{timeout:30000});destinos[href]=r.status();assert.equal(r.status(),200,href);
@@ -62,7 +73,7 @@ const puertas = ['/guerra-hoy','/mundos','/conocimiento','/mi-universo','/aliens
     }
     assert(Object.values(imagenes).reduce((s,n)=>s+n,0)<135*1024,'presupuesto de arte del menú');
     const nj=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
-    const n=await nj.newPage();await n.goto(base+'/equipo',{waitUntil:'domcontentloaded'});
+    const n=await nj.newPage();await n.goto(base+'/',{waitUntil:'domcontentloaded'});
     assert(await n.getByRole('link',{name:'Mapa de Vanguard',exact:true}).isVisible(),'entrada alternativa SSR');await nj.close();
     assert.deepEqual(errors,[]);
     const report={medidas,destinos,imagenes,errors,soloLectura:true};

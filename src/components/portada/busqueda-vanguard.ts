@@ -8,7 +8,7 @@ export type DestinoVanguard = {
   principal?: boolean;
 };
 
-const OMITIR = new Set('a al con como cual cuales de del donde el en encontrar es esta estoy hay la las lo los me mi para por puedo que quiero se sobre un una ver y'.split(' '));
+const OMITIR = new Set('a al con como cual cuales de del donde el en encontrar es esta estoy hay la las lo los me mi mis para por puedo queda que quiero se si sobre toda todas todo todos tu tus un una ver y'.split(' '));
 export const normalizarConsulta = (texto: string) => texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g,' ').trim();
 const tokens = (texto: string) => normalizarConsulta(texto).split(' ').filter(Boolean);
 
