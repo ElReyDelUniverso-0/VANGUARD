@@ -147,7 +147,14 @@ function clienteD1(): PrismaClient {
     }
     let c = clientesD1.get(binding)
     if (!c) {
-      c = new PrismaClient({ adapter: new PrismaD1(binding as never), log: ['error'] })
+      const observado = new PrismaClient({
+        adapter: new PrismaD1(binding as never),
+        log: [{ level: 'error', emit: 'event' }],
+      })
+      // Registra un fallo emitido por Prisma sin consumir la operación ni
+      // transformar PrismaPromise. La observación registra un código fijo.
+      observado.$on('error', () => anotarFalloBd('consulta rechazada por Prisma'))
+      c = observado
       clientesD1.set(binding, c)
     }
     return c
@@ -163,21 +170,7 @@ function clienteWorkerd(): PrismaClient {
       if (prop === "then") return undefined
       const c = clienteD1() as unknown as Record<string | symbol, unknown>
       const v = c[prop]
-      if (typeof v !== "function") return v
-      const fn = (v as (...a: unknown[]) => unknown).bind(c)
-      return (...args: unknown[]) => {
-        const r = fn(...args)
-        if (r && typeof (r as Promise<unknown>).then === "function") {
-          return (r as Promise<unknown>).then(
-            (x) => x,
-            (e) => {
-              anotarFalloBd(`consulta rechazada: ${e instanceof Error ? e.message : String(e)}`)
-              throw e
-            }
-          )
-        }
-        return r
-      }
+      return typeof v === "function" ? (v as (...a: unknown[]) => unknown).bind(c) : v
     },
   })
 }

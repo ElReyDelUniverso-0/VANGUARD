@@ -80,6 +80,7 @@ jobs:
       # La regresión de Prisma sigue siendo bloqueante; medir primero el producto
       # deja evidencia del Índice sin convertir este fallo en un aviso.
       - run: node tools/confianza/prisma-perezoso.cjs
+      - run: node tools/casa/qa-prisma-workerd-d1.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
